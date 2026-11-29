@@ -5,8 +5,8 @@
  "description": "مشغّل حلقات التفسير وقصص الأنبياء بالترتيب",
  "lang": "ar",
  "dir": "rtl",
- "start_url": "./player.html",
- "scope": "./",
+ "start_url": "/app/player.html",
+ "scope": "/app/player.html",
  "display": "standalone",
  "orientation": "any",
  "background_color": "#0f172a",
@@ -34,5 +34,6 @@
    "type": "image/png",
    "purpose": "maskable"
   }
- ]
+ ],
+ "prefer_related_applications": false
 }
