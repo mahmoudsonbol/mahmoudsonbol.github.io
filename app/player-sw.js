@@ -1,6 +1,7 @@
-const C = 'halaqat-player-v1';
+const C = 'halaqat-player-v2';
+const FILES = ['./player.html', './player-manifest.json', './player-icon.svg', './player-192.png', './player-512.png', './player-maskable-512.png'];
 self.addEventListener('install', function (e) {
-  e.waitUntil(caches.open(C).then(function (c) { return c.addAll(['./player.html','./player-icon.svg']); }).then(function () { return self.skipWaiting(); }));
+  e.waitUntil(caches.open(C).then(function (c) { return Promise.all(FILES.map(function (f) { return c.add(f).catch(function () {}); })); }).then(function () { return self.skipWaiting(); }));
 });
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (ks) {
@@ -10,12 +11,13 @@ self.addEventListener('activate', function (e) {
 self.addEventListener('fetch', function (e) {
   var u = new URL(e.request.url);
   if (e.request.method !== 'GET' || u.origin !== location.origin) return;
-  if (!u.pathname.endsWith('/player.html')) return;
+  var name = u.pathname.split('/').pop();
+  if (['player.html', 'player-manifest.json', 'player-icon.svg', 'player-192.png', 'player-512.png', 'player-maskable-512.png'].indexOf(name) < 0) return;
   e.respondWith(
     fetch(e.request).then(function (r) {
       var copy = r.clone();
-      caches.open(C).then(function (c) { c.put('./player.html', copy); });
+      caches.open(C).then(function (c) { c.put('./' + name, copy); });
       return r;
-    }).catch(function () { return caches.match('./player.html'); })
+    }).catch(function () { return caches.match('./' + name); })
   );
 });
