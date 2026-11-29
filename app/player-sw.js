@@ -1,4 +1,4 @@
-const C = 'halaqat-player-v2';
+const C = 'halaqat-player-v3';
 const FILES = ['./player.html', './player-manifest.json', './player-icon.svg', './player-192.png', './player-512.png', './player-maskable-512.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(C).then(function (c) { return Promise.all(FILES.map(function (f) { return c.add(f).catch(function () {}); })); }).then(function () { return self.skipWaiting(); }));
