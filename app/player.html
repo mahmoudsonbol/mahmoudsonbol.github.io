@@ -53,7 +53,9 @@ li .ck{flex:0 0 20px;color:#22c55e;font-size:16px}
 .toast.on{opacity:1}
 input[type=file]{display:none}
 .top{padding:14px 14px 0;max-width:1400px;margin:0 auto}
-.seg{display:flex;gap:8px;margin-bottom:10px}
+.seg{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.seg button.gnew{flex:0 0 auto;border-style:dashed;color:#93c5fd}
+#seg1 button{min-width:90px}
 .seg button{flex:1;appearance:none;border:1px solid #2b3d66;background:#16233f;color:#cbd5e1;border-radius:12px;padding:12px 8px;font-size:16px;font-family:inherit;cursor:pointer}
 .seg button.on{background:#2563eb;border-color:#2563eb;color:#fff;font-weight:700}
 .seg.l2 button{padding:9px 8px;font-size:14px}
@@ -76,6 +78,12 @@ header .sub2{font-size:13px;color:#94a3b8;width:100%;margin-top:-4px}
   <div class="seg" id="seg1">
     <button data-g="kids">أطفال</button>
     <button data-g="adult">كبار</button>
+    <button class="gnew" id="gnew">＋ مجلد رئيسي</button>
+  </div>
+  <div class="frow" id="gbar" style="display:none">
+    <span class="lbl">المجلد الرئيسي:</span>
+    <button class="btn sm" id="gren">تسمية</button>
+    <button class="btn sm danger" id="gdel">حذف المجلد الرئيسي</button>
   </div>
   <div class="seg l2" id="seg2">
     <button data-k="stories">قصص الأنبياء<small id="c-stories"></small></button>
@@ -201,10 +209,11 @@ var APP='صدقة جارية د/أسماء سنبل';
 var CATS={kids:{stories:'kids-stories',tafsir:'kids-tafsir'},adult:{stories:'adult-stories',tafsir:'adult-tafsir'}};
 var grp='kids', sub='stories', shelf='';   /* shelf = current folder id */
 var KEY='sadaqa-player-v1';
-function load(){ try{ store=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ store={}; } ['files','sess','counts'].forEach(function(k){ if(!store[k]) store[k]={}; }); if(!store.folders) store.folders=[]; }
+function load(){ try{ store=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ store={}; } ['files','sess','counts'].forEach(function(k){ if(!store[k]) store[k]={}; }); if(!store.folders) store.folders=[]; if(!store.groups) store.groups=[]; }
 function save(){ try{ localStorage.setItem(KEY,JSON.stringify(store)); }catch(e){} }
 load();
-function catKey(){ return CATS[grp][sub]; }
+function catKey(){ return CATS[grp]?CATS[grp][sub]:'g-'+grp; }
+function groupById(id){ var a=store.groups||[]; for(var i=0;i<a.length;i++){ if(a[i].id===id) return a[i]; } return null; }
 function fkey(it){ return shelf+'|'+it.name+'|'+it.file.size; }
 function toast(t){ var e=$('toast'); e.textContent=t; e.className='toast on'; clearTimeout(toast.t); toast.t=setTimeout(function(){ e.className='toast'; },3200); }
 function fmt(t){ t=Math.floor(t||0); var h=Math.floor(t/3600), m=Math.floor(t%3600/60), s=t%60; return (h?h+':':'')+(h&&m<10?'0':'')+m+':'+(s<10?'0':'')+s; }
@@ -212,7 +221,7 @@ function fmt(t){ t=Math.floor(t||0); var h=Math.floor(t/3600), m=Math.floor(t%36
 /* ---------- folders (user named) ---------- */
 function foldersOf(cat){ return store.folders.filter(function(f){ return f.cat===cat; }); }
 function ensureDefault(cat){
-  if(!foldersOf(cat).length){ store.folders.push({id:cat,name:'المجلد الرئيسي',cat:cat}); save(); }
+  if(!foldersOf(cat).length){ store.folders.push({id:cat,name:cat.indexOf('g-')===0?'الملفات':'المجلد الرئيسي',cat:cat}); save(); }
 }
 function folderById(id){ for(var i=0;i<store.folders.length;i++){ if(store.folders[i].id===id) return store.folders[i]; } return null; }
 function newId(){ return 'f'+Date.now().toString(36)+Math.floor(Math.random()*1296).toString(36); }
@@ -224,13 +233,19 @@ function renderFolderSelect(){
 }
 function refreshCounts(){
   ['stories','tafsir'].forEach(function(k){
+    if(!CATS[grp]) return;
     var c=CATS[grp][k], n=0, nf=0; store.folders.forEach(function(f){ if(f.cat===c){ nf++; n+=store.counts[f.id]||0; } });
     $('c-'+k).textContent=n?(n+' ملف'):'فاضي';
   });
   renderFolderSelect();
 }
 function setTabs(){
-  var b1=$('seg1').children, i; for(i=0;i<b1.length;i++) b1[i].classList.toggle('on',b1[i].dataset.g===grp);
+  var s1=$('seg1'), old=s1.querySelectorAll('button.cg'), j;
+  for(j=0;j<old.length;j++) s1.removeChild(old[j]);
+  (store.groups||[]).forEach(function(g){ var b=document.createElement('button'); b.className='cg'; b.dataset.g=g.id; b.textContent=g.name; s1.insertBefore(b,$('gnew')); });
+  var custom=!CATS[grp];
+  $('seg2').style.display=custom?'none':''; $('gbar').style.display=custom?'':'none';
+  var b1=s1.children, i; for(i=0;i<b1.length;i++) if(b1[i].dataset.g) b1[i].classList.toggle('on',b1[i].dataset.g===grp);
   var b2=$('seg2').children; for(i=0;i<b2.length;i++) b2[i].classList.toggle('on',b2[i].dataset.k===sub);
 }
 
@@ -523,6 +538,31 @@ $('pip').onclick=pip; $('fs').onclick=fullscreen;
 
 /* ---------- folder buttons ---------- */
 $('seg1').addEventListener('click',function(e){ var g=e.target.closest?e.target.closest('button'):null; if(g&&g.dataset.g) openCat(g.dataset.g,sub); });
+$('gnew').onclick=function(){
+  var nm=askName('اسم المجلد الرئيسي','');
+  if(!nm) return;
+  var g={id:newId(),name:nm}; store.groups.push(g); save(); openCat(g.id,sub); toast('اتعمل المجلد الرئيسي: '+nm);
+};
+$('gren').onclick=function(){
+  var g=groupById(grp); if(!g) return;
+  var nm=askName('الاسم الجديد للمجلد الرئيسي',g.name); if(!nm) return;
+  g.name=nm; save(); setTabs();
+};
+$('gdel').onclick=function(){
+  var g=groupById(grp); if(!g) return;
+  if(!window.confirm('تمسح المجلد الرئيسي "'+g.name+'" بكل مجلداته وملفاته من التطبيق؟ (الملفات الأصلية على جهازك مش هتتأثر)')) return;
+  v.pause(); ++seq; if(curUrl){ URL.revokeObjectURL(curUrl); curUrl=null; } v.removeAttribute('src'); try{ v.load(); }catch(e){}
+  var cat='g-'+g.id, fs=foldersOf(cat);
+  fs.forEach(function(f){
+    Object.keys(store.files).forEach(function(k){ if(k.indexOf(f.id+'|')===0) delete store.files[k]; });
+    delete store.sess[f.id]; delete store.counts[f.id]; idbDelShelf(f.id).catch(function(){});
+  });
+  store.folders=store.folders.filter(function(x){ return x.cat!==cat; });
+  if(store.cur) delete store.cur[cat];
+  store.groups=store.groups.filter(function(x){ return x.id!==g.id; });
+  items=[]; idx=-1; shelf=''; save(); toast('اتمسح المجلد الرئيسي');
+  openCat('kids','stories');
+};
 $('seg2').addEventListener('click',function(e){ var g=e.target.closest?e.target.closest('button'):null; if(g&&g.dataset.k) openCat(grp,g.dataset.k); });
 $('fsel').onchange=function(){ openFolder($('fsel').value); };
 $('fnew').onclick=function(){
@@ -584,11 +624,15 @@ $('install').onclick=function(){
   dip.prompt();
   if(dip.userChoice&&dip.userChoice.then) dip.userChoice.then(function(c){ if(c&&c.outcome==='accepted') $('install').style.display='none'; dip=null; });
 };
-if('serviceWorker' in navigator && location.protocol.indexOf('http')===0){ navigator.serviceWorker.register('player-sw.js').catch(function(){}); }
+if('serviceWorker' in navigator && location.protocol.indexOf('http')===0){
+  navigator.serviceWorker.getRegistrations().then(function(rs){
+    rs.forEach(function(r){ var w=r.active||r.waiting||r.installing; if(w&&w.scriptURL.indexOf('player-sw.js')>=0&&r.scope.slice(-5)!=='.html') r.unregister(); });
+  }).catch(function(){}).then(function(){ return navigator.serviceWorker.register('player-sw.js',{scope:'./player.html'}); }).catch(function(){});
+}
 
 /* ---------- start ---------- */
 if(store.shelf&&!store.grp){ var o=String(store.shelf).split('|'); if(CATS[o[0]]) { store.grp=o[0]; store.sub=CATS[o[0]][o[1]]?o[1]:'stories'; } }
-var g0=CATS[store.grp]?store.grp:'kids', s0=(CATS[g0]&&CATS[g0][store.sub])?store.sub:'stories';
+var g0=(CATS[store.grp]||groupById(store.grp))?store.grp:'kids', s0=(CATS[g0]&&CATS[g0][store.sub])?store.sub:'stories';
 openCat(g0,s0);
 window.__player={get items(){return items.map(function(i){return i.name;});},get idx(){return idx;},get shelf(){return shelf;},get folders(){return store.folders.map(function(f){return f.name+'@'+f.cat;});},next:next,prev:prev};
 })();
