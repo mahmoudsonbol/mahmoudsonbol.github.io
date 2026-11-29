@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>صدقة جارية د/أسماء سنبل</title>
+<meta name="theme-color" content="#0f172a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="صدقة جارية">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#0f172a;color:#e5e7eb;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);min-height:100vh}
+header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;background:#111c33;border-bottom:1px solid #1f2d4d}
+header h1{font-size:18px;margin:0;flex:1 1 auto}
+.btn{appearance:none;border:1px solid #2b3d66;background:#1b2a4a;color:#e5e7eb;border-radius:10px;padding:10px 14px;font-size:15px;cursor:pointer;font-family:inherit}
+.btn:hover{background:#243659}
+.btn.main{background:#2563eb;border-color:#2563eb;color:#fff}
+.btn.main:hover{background:#1d4ed8}
+.btn:disabled{opacity:.4;cursor:default}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(280px,1fr);gap:14px;padding:14px;max-width:1400px;margin:0 auto}
+@media(max-width:850px){main{grid-template-columns:1fr}}
+.stage{min-width:0}
+video{width:100%;max-height:70vh;background:#000;border-radius:12px;display:block}
+.now{margin:10px 2px;font-size:16px;font-weight:600;word-break:break-word}
+.sub{margin:0 2px 8px;color:#94a3b8;font-size:13px}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.ctrl label{display:flex;align-items:center;gap:6px;font-size:14px;color:#cbd5e1}
+select{background:#1b2a4a;color:#e5e7eb;border:1px solid #2b3d66;border-radius:8px;padding:8px;font-size:14px;font-family:inherit}
+.listbox{background:#111c33;border:1px solid #1f2d4d;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;max-height:80vh}
+.listhead{padding:10px 12px;border-bottom:1px solid #1f2d4d;font-size:14px;color:#cbd5e1;display:flex;justify-content:space-between;gap:8px}
+ol{list-style:none;margin:0;padding:0;overflow:auto;flex:1}
+li{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-bottom:1px solid #18243f;cursor:pointer}
+li:hover{background:#16233f}
+li.cur{background:#1e3a6e}
+li .n{flex:0 0 28px;text-align:center;color:#94a3b8;font-size:13px;padding-top:2px}
+li .t{flex:1;min-width:0}
+li .nm{font-size:14px;word-break:break-word}
+li .tag{font-size:12px;color:#93c5fd;margin-top:2px}
+li .bar{height:3px;background:#243659;border-radius:2px;margin-top:6px;overflow:hidden}
+li .bar i{display:block;height:100%;background:#22c55e;width:0}
+li .ck{flex:0 0 20px;color:#22c55e;font-size:16px}
+.empty{padding:40px 16px;text-align:center;color:#94a3b8;line-height:1.9}
+.drop{outline:3px dashed #2563eb;outline-offset:-8px}
+.hint{font-size:12px;color:#64748b;margin:10px 2px;line-height:1.8}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#1e293b;border:1px solid #334155;color:#e5e7eb;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:9}
+.toast.on{opacity:1}
+input[type=file]{display:none}
+
+.top{padding:14px 14px 0;max-width:1400px;margin:0 auto}
+.seg{display:flex;gap:8px;margin-bottom:10px}
+.seg button{flex:1;appearance:none;border:1px solid #2b3d66;background:#16233f;color:#cbd5e1;border-radius:12px;padding:14px 8px;font-size:17px;font-family:inherit;cursor:pointer}
+.seg button.on{background:#2563eb;border-color:#2563eb;color:#fff;font-weight:700}
+.seg.l2 button{padding:10px 8px;font-size:15px}
+.seg.l2 button.on{background:#0e7490;border-color:#0e7490}
+.seg small{display:block;font-size:12px;opacity:.8;margin-top:2px;font-weight:400}
+.bar2{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:2px 0 0}
+.bar2 label{font-size:13px;color:#cbd5e1;display:flex;gap:6px;align-items:center}
+.btn.danger{border-color:#7f1d1d;color:#fca5a5}
+header .sub2{font-size:13px;color:#94a3b8;width:100%;margin-top:-4px}
+</style>
+</head>
+<body>
+<header>
+  <h1>صدقة جارية د/أسماء سنبل</h1>
+  <div class="sub2">شغّل الحلقات اللي نزّلتها بالترتيب</div>
+</header>
+<div class="top">
+  <div class="seg" id="seg1">
+    <button data-g="kids">أطفال</button>
+    <button data-g="adult">كبار</button>
+  </div>
+  <div class="seg l2" id="seg2">
+    <button data-k="stories">قصص الأنبياء<small id="c-stories"></small></button>
+    <button data-k="tafsir">تفسير القرآن<small id="c-tafsir"></small></button>
+  </div>
+  <div class="bar2">
+    <button class="btn main" id="pickFolder">إضافة فولدر</button>
+    <button class="btn" id="pickFiles">إضافة ملفات</button>
+    <button class="btn danger" id="clearShelf">مسح الرف ده</button>
+    <label><input type="checkbox" id="keep" checked> احفظ الملفات جوه التطبيق (تشتغل أوفلاين من غير ما تختارها تاني)</label>
+    <input type="file" id="fFolder" webkitdirectory multiple>
+    <input type="file" id="fFiles" multiple accept="video/*,audio/*,.mp4,.mkv,.webm,.mov,.m4v,.mp3,.m4a,.ogg,.wav,.avi">
+  </div>
+</div>
+<main>
+  <section class="stage">
+    <video id="v" controls playsinline preload="metadata"></video>
+    <div class="now" id="now"></div>
+    <div class="sub" id="sub"></div>
+    <div class="ctrl">
+      <button class="btn" id="prev" disabled>&#9654; السابق</button>
+      <button class="btn" id="back10" disabled>-10 ث</button>
+      <button class="btn" id="fwd10" disabled>+10 ث</button>
+      <button class="btn" id="next" disabled>التالي &#9664;</button>
+      <select id="speed" title="السرعة">
+        <option value="0.5">0.5x</option><option value="0.75">0.75x</option><option value="1" selected>1x</option>
+        <option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="1.75">1.75x</option>
+        <option value="2">2x</option><option value="2.5">2.5x</option><option value="3">3x</option>
+      </select>
+      <label><input type="checkbox" id="auto" checked> تشغيل تلقائي للتالي</label>
+      <button class="btn" id="reset" disabled>ابدأ الرف من الأول</button>
+    </div>
+    <div class="hint">
+      الملفات بتفضل على جهازك ومفيش رفع لأي حاجة. بيرتّب بالرقم اللي في اسم الملف (الحلقة / الجزء / EP / part، وبيفهم الأرقام العربي). بيفتكر وقفت فين في كل رف.
+      <br>اختصارات الكيبورد: مسافة = تشغيل/إيقاف، &larr; &rarr; = 10 ثواني، N = التالي، P = السابق.
+    </div>
+  </section>
+  <aside class="listbox">
+    <div class="listhead"><span id="cnt">القائمة</span><span id="done"></span></div>
+    <ol id="list"></ol>
+    <div class="empty" id="empty">الرف ده فاضي.<br>اضغط "إضافة فولدر" أو "إضافة ملفات" (أو اسحب الملفات هنا)،<br>وهتترتّب لوحدها بالترتيب الصح.</div>
+  </aside>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+'use strict';
+var AR='\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669', FA='\u06F0\u06F1\u06F2\u06F3\u06F4\u06F5\u06F6\u06F7\u06F8\u06F9';
+var EXT=['mp4','mkv','webm','mov','m4v','mp3','m4a','ogg','wav','avi','ogv'];
+/* ===== parsing + sorting (SORT_START) ===== */
+function norm(s){
+  var o='';
+  for(var k=0;k<s.length;k++){
+    var ch=s.charAt(k), i=AR.indexOf(ch);
+    if(i<0) i=FA.indexOf(ch);
+    o+= i>=0 ? String(i) : ch;
+  }
+  o=o.replace(/[\u064B-\u065F\u0670\u0640]/g,'');
+  o=o.replace(/[\u0623\u0625\u0622]/g,'\u0627');
+  o=o.replace(/\u0649/g,'\u064A');
+  return o.toLowerCase();
+}
+function baseName(p){ var i=Math.max(p.lastIndexOf('/'),p.lastIndexOf('\\')); return i>=0?p.slice(i+1):p; }
+function stripExt(n){ var i=n.lastIndexOf('.'); return i>0?n.slice(0,i):n; }
+function parseName(full){
+  var s=norm(stripExt(baseName(full)));
+  s=s.replace(/(^|[^0-9])(2160|1440|1080|720|480|360|240)p?(?=[^0-9]|$)/g,'$1 ');
+  var ep=null, part=null, m;
+  m=s.match(/(?:^|[^a-z])(?:ep|episode)[\s._-]*0*(\d+)/);
+  if(m) ep=parseInt(m[1],10);
+  if(ep===null){ m=s.match(/(?:\u0627\u0644\u062D\u0644\u0642[\u0629\u0647]|\u062D\u0644\u0642[\u0629\u0647])\s*(?:\u0631\u0642\u0645\s*)?0*(\d+)/); if(m) ep=parseInt(m[1],10); }
+  m=s.match(/(?:^|[^a-z])(?:part|pt|p)[\s._-]*0*(\d+)/);
+  if(m) part=parseInt(m[1],10);
+  if(part===null){
+    var re=/(?:\u0627\u0644\u062C\u0632\u0621|\u062C\u0632\u0621)\s*0*(\d+)/g, mm;
+    while((mm=re.exec(s))!==null){
+      var after=s.slice(re.lastIndex).replace(/^\s+/,'');
+      if(after.indexOf('\u0645\u0646 \u0627\u0644\u0642\u0631\u0627\u0646')===0) continue;
+      part=parseInt(mm[1],10); break;
+    }
+  }
+  var nums=[];
+  if(ep===null && part===null){
+    var all=s.match(/\d+/g)||[];
+    for(var i=0;i<all.length&&nums.length<4;i++) nums.push(parseInt(all[i],10));
+  }
+  return {ep:ep,part:part,nums:nums};
+}
+var coll=(typeof Intl!=='undefined'&&Intl.Collator)?new Intl.Collator(['ar','en'],{numeric:true,sensitivity:'base'}):null;
+function natural(a,b){ return coll?coll.compare(a,b):(a<b?-1:a>b?1:0); }
+function vec(p){ return [p.ep===null?0:p.ep, p.part===null?0:p.part].concat(p.nums); }
+function cmpItems(a,b){
+  var x=vec(a.p), y=vec(b.p), n=Math.max(x.length,y.length);
+  for(var i=0;i<n;i++){
+    var u=i<x.length?x[i]:-1, w=i<y.length?y[i]:-1;
+    if(u!==w) return u-w;
+  }
+  return natural(a.rel,b.rel);
+}
+function sortFiles(list){
+  var items=list.map(function(f){ var rel=f.rel||f.webkitRelativePath||f.name; return {file:f.file||f,rel:rel,name:baseName(rel),p:parseName(rel),rec:f.rec||null}; });
+  items.sort(cmpItems);
+  return items;
+}
+/* ===== (SORT_END) ===== */
+if(typeof window==='undefined'){ module.exports={parseName:parseName,sortFiles:sortFiles,norm:norm}; return; }
+
+var $=function(id){return document.getElementById(id);};
+var v=$('v'), listEl=$('list'), items=[], idx=-1, curUrl=null, store={}, curKey='';
+var SH={kids:{stories:'kids-stories',tafsir:'kids-tafsir'},adult:{stories:'adult-stories',tafsir:'adult-tafsir'}};
+var shelf='', grp='kids', sub='stories';
+var KEY='sadaqa-player-v1';
+function load(){ try{ store=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ store={}; } ['files','sess','counts'].forEach(function(k){ if(!store[k]) store[k]={}; }); }
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(store)); }catch(e){} }
+load();
+function fkey(it){ return shelf+'|'+it.name+'|'+it.file.size; }
+function toast(t){ var e=$('toast'); e.textContent=t; e.className='toast on'; clearTimeout(toast.t); toast.t=setTimeout(function(){ e.className='toast'; },2800); }
+function fmt(t){ t=Math.floor(t||0); var h=Math.floor(t/3600), m=Math.floor(t%3600/60), s=t%60; return (h?h+':':'')+(h&&m<10?'0':'')+m+':'+(s<10?'0':'')+s; }
+
+/* IndexedDB: keeps the picked files inside the app */
+var dbp=null;
+function db(){
+  if(dbp) return dbp;
+  dbp=new Promise(function(res,rej){
+    if(!window.indexedDB){ rej(new Error('no idb')); return; }
+    var r=indexedDB.open('sadaqa-player',1);
+    r.onupgradeneeded=function(){ var d=r.result; var os=d.createObjectStore('files',{keyPath:'k'}); os.createIndex('shelf','shelf'); };
+    r.onsuccess=function(){ res(r.result); }; r.onerror=function(){ rej(r.error); };
+  });
+  return dbp;
+}
+function idbAll(sh){ return db().then(function(d){ return new Promise(function(res,rej){ var q=d.transaction('files','readonly').objectStore('files').index('shelf').getAll(sh); q.onsuccess=function(){ res(q.result||[]); }; q.onerror=function(){ rej(q.error); }; }); }); }
+function idbPut(rec){ return db().then(function(d){ return new Promise(function(res,rej){ var tx=d.transaction('files','readwrite'); tx.objectStore('files').put(rec); tx.oncomplete=function(){ res(); }; tx.onerror=function(){ rej(tx.error); }; tx.onabort=function(){ rej(tx.error||new Error('abort')); }; }); }); }
+function idbDelShelf(sh){ return idbAll(sh).then(function(rs){ return db().then(function(d){ return new Promise(function(res,rej){ var tx=d.transaction('files','readwrite'); var os=tx.objectStore('files'); rs.forEach(function(r){ os.delete(r.k); }); tx.oncomplete=function(){ res(); }; tx.onerror=function(){ rej(tx.error); }; }); }); }); }
+
+function isMedia(f){
+  if(f.type&&(f.type.indexOf('video/')===0||f.type.indexOf('audio/')===0)) return true;
+  var n=f.name.toLowerCase(), i=n.lastIndexOf('.');
+  return i>=0 && EXT.indexOf(n.slice(i+1))>=0;
+}
+function tagOf(p){ var a=[]; if(p.ep!==null) a.push('حلقة '+p.ep); if(p.part!==null) a.push('جزء '+p.part); return a.join(' - '); }
+
+function refreshCounts(){
+  ['stories','tafsir'].forEach(function(k){ var n=store.counts[SH[grp][k]]||0; $('c-'+k).textContent=n?(n+' ملف'):'فاضي'; });
+}
+function setTabs(){
+  var b1=$('seg1').children, i; for(i=0;i<b1.length;i++) b1[i].classList.toggle('on',b1[i].dataset.g===grp);
+  var b2=$('seg2').children; for(i=0;i<b2.length;i++) b2[i].classList.toggle('on',b2[i].dataset.k===sub);
+  refreshCounts();
+}
+function openShelf(g,k){
+  persist();
+  v.pause();
+  grp=g; sub=k; shelf=SH[g][k]; store.shelf=g+'|'+k; save(); setTabs();
+  if(curUrl){ URL.revokeObjectURL(curUrl); curUrl=null; }
+  v.removeAttribute('src'); try{ v.load(); }catch(e){}
+  items=[]; idx=-1; curKey=''; render();
+  $('now').textContent=''; $('sub').textContent=''; document.title='صدقة جارية د/أسماء سنبل';
+  var mine=shelf;
+  idbAll(mine).then(function(rs){
+    if(shelf!==mine) return;
+    items=sortFiles(rs.map(function(r){ return {file:r.blob,rel:r.rel,rec:r}; }));
+    items.forEach(function(it){ it.name=it.rec.name; });
+    store.counts[mine]=items.length; save(); refreshCounts();
+    render();
+    if(items.length){ enable(true); startResume(false); }
+  }).catch(function(){ render(); });
+}
+function enable(on){ ['prev','next','back10','fwd10','reset'].forEach(function(id){ $(id).disabled=!on; }); }
+function startResume(autoplay){
+  var s=store.sess[shelf], i=0, t0=0;
+  if(s){ for(var k=0;k<items.length;k++){ if(fkey(items[k])===s.k){ i=k; t0=s.t||0; break; } } }
+  play(i,t0,autoplay);
+}
+function addFiles(fileList){
+  var arr=[]; for(var i=0;i<fileList.length;i++){ if(isMedia(fileList[i])) arr.push(fileList[i]); }
+  if(!arr.length){ toast('مفيش ملفات فيديو في اللي اخترته'); return; }
+  var have={}; items.forEach(function(it){ have[fkey(it)]=1; });
+  var fresh=[];
+  arr.forEach(function(f){
+    var rel=f.webkitRelativePath||f.name, nm=baseName(rel), k=shelf+'|'+nm+'|'+f.size;
+    if(have[k]) return; have[k]=1;
+    fresh.push({file:f,rel:rel,rec:{k:k,shelf:shelf,name:nm,rel:rel,size:f.size,blob:f}});
+  });
+  if(!fresh.length){ toast('الملفات دي موجودة في الرف بالفعل'); return; }
+  var curK=(idx>=0&&items[idx])?fkey(items[idx]):'';
+  var wasEmpty=!items.length;
+  var all=items.map(function(it){ return {file:it.file,rel:it.rel,rec:it.rec}; }).concat(fresh);
+  items=sortFiles(all);
+  items.forEach(function(it){ it.name=baseName(it.rel); });
+  if(curK){ for(var j=0;j<items.length;j++){ if(fkey(items[j])===curK){ idx=j; break; } } }
+  store.counts[shelf]=items.length; save(); refreshCounts();
+  render(); enable(true);
+  toast('اتضاف '+fresh.length+' ملف');
+  if(wasEmpty) startResume(true);
+  if($('keep').checked) saveFresh(fresh,shelf);
+}
+function saveFresh(fresh,sh){
+  var n=0, failed=false;
+  if(navigator.storage&&navigator.storage.persist){ try{ navigator.storage.persist(); }catch(e){} }
+  fresh.reduce(function(p,f){
+    return p.then(function(){ if(failed) return; return idbPut(f.rec).then(function(){ n++; }).catch(function(){ failed=true; }); });
+  },Promise.resolve()).then(function(){
+    if(failed) toast('اتحفظ '+n+' من '+fresh.length+' بس (المساحة خلصت). الباقي شغال للجلسة دي بس');
+    else toast('اتحفظ '+n+' ملف جوه التطبيق');
+  });
+}
+function render(){
+  listEl.innerHTML='';
+  var done=0;
+  items.forEach(function(it,i){
+    var st=store.files[fkey(it)]||{};
+    if(st.done) done++;
+    var li=document.createElement('li'); li.dataset.i=i; if(i===idx) li.className='cur';
+    var n=document.createElement('div'); n.className='n'; n.textContent=String(i+1);
+    var t=document.createElement('div'); t.className='t';
+    var nm=document.createElement('div'); nm.className='nm'; nm.textContent=it.name; t.appendChild(nm);
+    var tg=tagOf(it.p); if(tg){ var g=document.createElement('div'); g.className='tag'; g.textContent=tg; t.appendChild(g); }
+    var bar=document.createElement('div'); bar.className='bar'; var bi=document.createElement('i');
+    bi.style.width=(st.done?100:(st.d?Math.min(100,Math.round(100*(st.t||0)/st.d)):0))+'%'; bar.appendChild(bi); t.appendChild(bar);
+    var ck=document.createElement('div'); ck.className='ck'; ck.textContent=st.done?'\u2713':'';
+    li.appendChild(n); li.appendChild(t); li.appendChild(ck);
+    li.addEventListener('click',function(){ var s2=store.files[fkey(it)]||{}; play(i,s2.done?0:(s2.t||0),true); });
+    listEl.appendChild(li);
+  });
+  $('cnt').textContent='القائمة: '+items.length+' ملف';
+  $('done').textContent=done?('خلصت '+done):'';
+  $('empty').style.display=items.length?'none':'block';
+}
+function markCur(){
+  var c=listEl.querySelector('li.cur'); if(c) c.classList.remove('cur');
+  var li=listEl.children[idx]; if(li){ li.classList.add('cur'); try{ li.scrollIntoView({block:'nearest'}); }catch(e){} }
+}
+function updateRow(i){
+  var it=items[i], li=listEl.children[i]; if(!it||!li) return;
+  var st=store.files[fkey(it)]||{};
+  li.querySelector('.bar i').style.width=(st.done?100:(st.d?Math.min(100,Math.round(100*(st.t||0)/st.d)):0))+'%';
+  li.querySelector('.ck').textContent=st.done?'\u2713':'';
+  var d=0; for(var k=0;k<items.length;k++){ var s2=store.files[fkey(items[k])]; if(s2&&s2.done) d++; }
+  $('done').textContent=d?('خلصت '+d):'';
+}
+function play(i,t0,autoplay){
+  if(i<0||i>=items.length) return;
+  persist();
+  idx=i; var it=items[i];
+  if(curUrl) URL.revokeObjectURL(curUrl);
+  curUrl=URL.createObjectURL(it.file);
+  v.src=curUrl;
+  v.playbackRate=parseFloat($('speed').value)||1;
+  v.onloadedmetadata=function(){
+    var st=store.files[fkey(it)]||(store.files[fkey(it)]={});
+    st.d=v.duration;
+    if(t0>0 && t0<v.duration-3){ try{ v.currentTime=t0; }catch(e){} }
+    v.playbackRate=parseFloat($('speed').value)||1;
+  };
+  $('now').textContent=(i+1)+' / '+items.length+' : '+it.name;
+  $('sub').textContent=tagOf(it.p);
+  document.title=(i+1)+'/'+items.length+' - '+it.name;
+  markCur(); setSession(it);
+  if(autoplay){ var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){ toast('اضغط تشغيل'); }); }
+  persist();
+}
+function persist(){
+  if(idx<0||!items[idx]||!shelf) return;
+  var it=items[idx], t=v.currentTime||0;
+  var st=store.files[fkey(it)]||(store.files[fkey(it)]={});
+  if(isFinite(v.duration)) st.d=v.duration;
+  if(!st.done||t>5) st.t=t;
+  store.sess[shelf]={k:fkey(it),t:t};
+  store.speed=$('speed').value; store.auto=$('auto').checked; store.keep=$('keep').checked;
+  save();
+}
+var lastSave=0;
+v.addEventListener('timeupdate',function(){ var n=Date.now(); if(n-lastSave<1500) return; lastSave=n; persist(); updateRow(idx); });
+v.addEventListener('pause',function(){ persist(); updateRow(idx); });
+v.addEventListener('ended',function(){
+  var it=items[idx]; if(!it) return;
+  var st=store.files[fkey(it)]||(store.files[fkey(it)]={}); st.done=true; st.t=0;
+  var nx=items[Math.min(idx+1,items.length-1)]; store.sess[shelf]={k:fkey(nx),t:0}; save(); updateRow(idx);
+  if(idx<items.length-1){ if($('auto').checked) play(idx+1,0,true); else toast('خلصت الحلقة'); }
+  else toast('خلصت كل الرف');
+});
+window.addEventListener('pagehide',persist);
+document.addEventListener('visibilitychange',function(){ if(document.hidden) persist(); });
+function next(){ if(idx<items.length-1) play(idx+1,0,true); else toast('دي آخر حلقة'); }
+function prev(){ if(v.currentTime>5){ v.currentTime=0; return; } if(idx>0) play(idx-1,0,true); else toast('دي أول حلقة'); }
+$('next').onclick=next; $('prev').onclick=prev;
+$('back10').onclick=function(){ v.currentTime=Math.max(0,v.currentTime-10); };
+$('fwd10').onclick=function(){ v.currentTime=Math.min(v.duration||1e9,v.currentTime+10); };
+$('speed').onchange=function(){ v.playbackRate=parseFloat($('speed').value)||1; persist(); };
+$('auto').onchange=persist; $('keep').onchange=persist;
+$('reset').onclick=function(){
+  if(!items.length) return;
+  items.forEach(function(it){ delete store.files[fkey(it)]; });
+  delete store.sess[shelf]; save(); render(); play(0,0,true);
+};
+$('clearShelf').onclick=function(){
+  if(!items.length){ toast('الرف فاضي'); return; }
+  if(!confirm('تمسح كل ملفات الرف ده من التطبيق؟ (الملفات الأصلية على جهازك مش هتتأثر)')) return;
+  var sh=shelf, old=items.slice();
+  v.pause(); if(curUrl){ URL.revokeObjectURL(curUrl); curUrl=null; } v.removeAttribute('src'); try{ v.load(); }catch(e){}
+  old.forEach(function(it){ delete store.files[sh+'|'+it.name+'|'+it.file.size]; });
+  delete store.sess[sh]; store.counts[sh]=0; save();
+  items=[]; idx=-1; render(); enable(false); refreshCounts(); $('now').textContent=''; $('sub').textContent='';
+  idbDelShelf(sh).catch(function(){}); toast('اتمسح الرف');
+};
+v.addEventListener('ratechange',function(){ var r=String(v.playbackRate), s=$('speed'); for(var i=0;i<s.options.length;i++){ if(s.options[i].value===r){ s.value=r; break; } } });
+if(store.speed) $('speed').value=store.speed;
+if(store.auto===false) $('auto').checked=false;
+if(store.keep===false) $('keep').checked=false;
+document.addEventListener('keydown',function(e){
+  var tg=(e.target&&e.target.tagName)||''; if(tg==='SELECT'||(tg==='INPUT'&&e.target.type!=='checkbox')) return;
+  if(!items.length) return;
+  var k=e.key;
+  if(k===' '){ e.preventDefault(); if(v.paused) v.play(); else v.pause(); }
+  else if(k==='ArrowLeft'){ e.preventDefault(); v.currentTime=Math.max(0,v.currentTime-10); }
+  else if(k==='ArrowRight'){ e.preventDefault(); v.currentTime=Math.min(v.duration||1e9,v.currentTime+10); }
+  else if(k==='n'||k==='N') next();
+  else if(k==='p'||k==='P') prev();
+});
+function setSession(it){
+  if(!('mediaSession' in navigator)) return;
+  try{
+    navigator.mediaSession.metadata=new MediaMetadata({title:it.name,artist:tagOf(it.p)||'',album:'صدقة جارية د/أسماء سنبل'});
+    navigator.mediaSession.setActionHandler('nexttrack',next);
+    navigator.mediaSession.setActionHandler('previoustrack',prev);
+  }catch(e){}
+}
+$('seg1').addEventListener('click',function(e){ var g=e.target.closest?e.target.closest('button'):null; if(g&&g.dataset.g) openShelf(g.dataset.g,sub); });
+$('seg2').addEventListener('click',function(e){ var g=e.target.closest?e.target.closest('button'):null; if(g&&g.dataset.k) openShelf(grp,g.dataset.k); });
+$('pickFolder').onclick=function(){ $('fFolder').value=''; $('fFolder').click(); };
+$('pickFiles').onclick=function(){ $('fFiles').value=''; $('fFiles').click(); };
+$('fFolder').onchange=function(){ addFiles(this.files); };
+$('fFiles').onchange=function(){ addFiles(this.files); };
+function walkEntry(entry,path,out){
+  return new Promise(function(res){
+    if(entry.isFile){ entry.file(function(f){ try{ Object.defineProperty(f,'webkitRelativePath',{value:path+f.name}); }catch(e){} out.push(f); res(); },function(){ res(); }); }
+    else if(entry.isDirectory){
+      var rd=entry.createReader(), all=[];
+      (function rr(){ rd.readEntries(function(es){ if(!es.length){ Promise.all(all.map(function(x){ return walkEntry(x,path+entry.name+'/',out); })).then(res); } else { all=all.concat(Array.prototype.slice.call(es)); rr(); } },function(){ res(); }); })();
+    } else res();
+  });
+}
+document.addEventListener('dragover',function(e){ e.preventDefault(); document.body.classList.add('drop'); });
+document.addEventListener('dragleave',function(e){ if(!e.relatedTarget) document.body.classList.remove('drop'); });
+document.addEventListener('drop',function(e){
+  e.preventDefault(); document.body.classList.remove('drop');
+  var dt=e.dataTransfer; if(!dt) return;
+  var its=dt.items, out=[];
+  if(its&&its.length&&its[0].webkitGetAsEntry){
+    var ps=[]; for(var i=0;i<its.length;i++){ var en=its[i].webkitGetAsEntry(); if(en) ps.push(walkEntry(en,'',out)); }
+    Promise.all(ps).then(function(){ addFiles(out); });
+  } else addFiles(dt.files);
+});
+/* installable PWA: manifest + service worker */
+try{
+  var base=location.href.split('#')[0].split('?')[0];
+  var mf={name:'صدقة جارية د/أسماء سنبل',short_name:'صدقة جارية',lang:'ar',dir:'rtl',id:base,start_url:base,scope:base.replace(/[^\/]*$/,''),display:'standalone',background_color:'#0f172a',theme_color:'#0f172a',
+    icons:[{src:new URL('player-icon.svg',base).href,sizes:'any',type:'image/svg+xml',purpose:'any'}]};
+  var l=document.createElement('link'); l.rel='manifest'; l.href=URL.createObjectURL(new Blob([JSON.stringify(mf)],{type:'application/manifest+json'})); document.head.appendChild(l);
+}catch(e){}
+if('serviceWorker' in navigator && location.protocol.indexOf('http')===0){ navigator.serviceWorker.register('player-sw.js').catch(function(){}); }
+var last=(store.shelf||'kids|stories').split('|');
+openShelf(SH[last[0]]?last[0]:'kids', (SH[last[0]]&&SH[last[0]][last[1]])?last[1]:'stories');
+window.__player={get items(){return items.map(function(i){return i.name;});},get idx(){return idx;},get shelf(){return shelf;},next:next,prev:prev};
+})();
+</script>
+</body>
+</html>
