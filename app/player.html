@@ -262,7 +262,7 @@ function addFiles(fileList){
   items.forEach(function(it){ it.name=baseName(it.rel); });
   if(curK){ for(var j=0;j<items.length;j++){ if(fkey(items[j])===curK){ idx=j; break; } } }
   store.counts[shelf]=items.length; save(); refreshCounts();
-  render(); enable(true);
+  render(); enable(true); if(idx>=0&&items[idx]){ $('now').textContent=(idx+1)+' / '+items.length+' : '+items[idx].name; document.title=(idx+1)+'/'+items.length+' - '+items[idx].name; markCur(); }
   toast('اتضاف '+fresh.length+' ملف');
   if(wasEmpty) startResume(true);
   if($('keep').checked) saveFresh(fresh,shelf);
