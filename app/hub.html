@@ -131,8 +131,8 @@ function lk(cls,href,label,icon){return '<a class="lk '+cls+'" href="'+esc(href)
 function plinks(p){
   var h='';
   if(p.tg)h+=lk('tg',p.tg,'تيليجرام','tg');
-  if(p.drive)h+=lk('dr',p.drive,'درايف','dr');
-  if(p.drive_unmarked)h+=lk(p.drive?'dr2':'dr',p.drive_unmarked,p.drive?'درايف بدون علامة':'درايف','dr');
+  if(p.drive)h+=lk('dr',p.drive,'Drive','dr');
+  if(p.drive_unmarked)h+=lk(p.drive?'dr2':'dr',p.drive_unmarked,p.drive?'Drive بدون علامة':'Drive','dr');
   if(p.yt)h+=lk('yt',p.yt,'يوتيوب','yt');
   return h;
 }
