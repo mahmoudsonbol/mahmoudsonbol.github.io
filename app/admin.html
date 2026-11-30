@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#000000">
+<title>إدارة التطبيق</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#000;color:#f5efdc;font-family:Tahoma,Arial,sans-serif;padding:16px;max-width:620px;margin:0 auto}h1{color:#d4af37;font-size:20px}h2{color:#d4af37;font-size:16px;margin:22px 0 8px}input,select,button{font-family:inherit;font-size:15px;padding:11px;border-radius:10px;border:1px solid #2a2415;background:#121212;color:#f5efdc;width:100%;margin-bottom:8px}button{background:#d4af37;color:#000;font-weight:700;border:0}button.s{background:transparent;color:#d4af37;border:1px solid #8a6d1d}.it{background:#121212;border:1px solid #2a2415;border-radius:10px;padding:10px;margin-bottom:8px;display:flex;gap:8px;align-items:center}.it b{flex:1;word-break:break-all;font-size:13px}.it button{width:auto;padding:6px 12px;margin:0;background:#3a1010;color:#ff8a8a}.m{color:#a79d82;font-size:13px}.e{color:#ff8a8a;font-size:13px;min-height:18px}</style></head><body>
+<h1>إدارة التطبيق</h1><div class="m"><a href="hub.html" style="color:#d4af37">رجوع للتطبيق</a></div>
+<div id="lg"><h2>دخول</h2><input id="pw" type="password" placeholder="كلمة المرور" autocomplete="current-password"><button id="go">دخول</button><div class="e" id="er"></div></div>
+<div id="ad" style="display:none">
+<h2>إضافة قناة أو رابط</h2>
+<input id="lb" placeholder="الاسم (مثال: قناة تيليجرام الجديدة)"><input id="ur" type="url" dir="ltr" placeholder="https://t.me/..."><select id="ty"><option value="tg">تيليجرام</option><option value="yt">يوتيوب</option><option value="fb">فيسبوك</option><option value="link">رابط آخر</option></select><button id="add">إضافة</button>
+<div class="e" id="er2"></div>
+<h2>القنوات المضافة</h2><div id="ls"></div>
+<button class="s" id="out">خروج</button></div>
+<script>
+var W='https://hub-admin.mahmoudsonbol356.workers.dev',T=sessionStorage.getItem('hubtok'),D={channels:[],projects:[]};
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function draw(){$('ls').innerHTML=D.channels.map(function(c,i){return '<div class="it"><b>'+esc(c.label)+'<br><span class="m" dir="ltr">'+esc(c.url)+'</span></b><button data-i="'+i+'">حذف</button></div>'}).join('')||'<div class="m">مفيش قنوات مضافة لسه.</div>'}
+function show(){$('lg').style.display=T?'none':'block';$('ad').style.display=T?'block':'none'}
+function load(){return fetch(W+'/data').then(function(r){return r.json()}).then(function(d){D=d;draw()})}
+function save(){return fetch(W+'/save',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+T},body:JSON.stringify(D)}).then(function(r){if(r.status===401){T=null;sessionStorage.removeItem('hubtok');show();throw 0}return r.json()})}
+$('go').onclick=function(){$('er').textContent='';fetch(W+'/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:$('pw').value})}).then(function(r){return r.json().then(function(j){return [r.status,j]})}).then(function(x){if(x[0]===200){T=x[1].token;sessionStorage.setItem('hubtok',T);$('pw').value='';show();load()}else $('er').textContent=x[0]===429?'محاولات كتير. استنى 15 دقيقة.':'كلمة المرور غلط.'}).catch(function(){$('er').textContent='مشكلة اتصال.'})};
+$('add').onclick=function(){var l=$('lb').value.trim(),u=$('ur').value.trim();$('er2').textContent='';if(!l||!/^https?:\/\//i.test(u)){$('er2').textContent='اكتب اسم ورابط صحيح يبدأ بـ https://';return}D.channels.push({label:l,url:u,type:$('ty').value});save().then(function(r){if(r.ok){$('lb').value='';$('ur').value='';draw();$('er2').textContent='اتضافت وظهرت للجميع.'}}).catch(function(){})};
+$('ls').onclick=function(e){var i=e.target.getAttribute('data-i');if(i==null)return;D.channels.splice(+i,1);save().then(draw).catch(function(){})};
+$('out').onclick=function(){T=null;sessionStorage.removeItem('hubtok');show()};
+show();if(T)load();
+</script></body></html>
