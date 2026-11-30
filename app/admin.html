@@ -6,7 +6,7 @@
 <div id="lg"><h2>دخول</h2><input id="pw" type="password" placeholder="كلمة المرور" autocomplete="current-password"><button id="go">دخول</button><div class="e" id="er"></div></div>
 <div id="ad" style="display:none">
 <h2>إضافة قناة أو رابط</h2>
-<input id="lb" placeholder="الاسم (مثال: قناة تيليجرام الجديدة)"><input id="ur" type="url" dir="ltr" placeholder="https://t.me/..."><select id="ty"><option value="tg">تيليجرام</option><option value="yt">يوتيوب</option><option value="fb">فيسبوك</option><option value="link">رابط آخر</option></select><button id="add">إضافة</button>
+<input id="lb" placeholder="الاسم (مثال: قناة تيليجرام الجديدة)"><input id="ur" type="url" dir="ltr" placeholder="https://t.me/..."><select id="ty"><option value="tg">تيليجرام</option><option value="yt">يوتيوب</option><option value="fb">فيسبوك</option><option value="link">رابط آخر</option></select><select id="pl"><option value="home" selected>مكان الظهور: الرئيسية</option><option value="tafsir">مكان الظهور: التفسير</option><option value="qisas">مكان الظهور: قصص الأنبياء</option><option value="kids">مكان الظهور: الأطفال</option><option value="pod">مكان الظهور: البودكاست</option><option value="more">مكان الظهور: المزيد</option></select><button id="add">إضافة</button>
 <div class="e" id="er2"></div>
 <h2>القنوات المضافة</h2><div id="ls"></div>
 <button class="s" id="out">خروج</button></div>
@@ -14,13 +14,16 @@
 var W='https://hub-admin.mahmoudsonbol356.workers.dev',T=sessionStorage.getItem('hubtok'),D={channels:[],projects:[]};
 var $=function(i){return document.getElementById(i)};
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
-function draw(){$('ls').innerHTML=D.channels.map(function(c,i){return '<div class="it"><b>'+esc(c.label)+'<br><span class="m" dir="ltr">'+esc(c.url)+'</span></b><button data-i="'+i+'">حذف</button></div>'}).join('')||'<div class="m">مفيش قنوات مضافة لسه.</div>'}
+var PL={home:'الرئيسية',tafsir:'التفسير',qisas:'قصص الأنبياء',kids:'الأطفال',pod:'البودكاست',more:'المزيد'};
+function opts(p){return Object.keys(PL).map(function(k){return '<option value="'+k+'"'+(k===p?' selected':'')+'>'+PL[k]+'</option>'}).join('')}
+function draw(){$('ls').innerHTML=D.channels.map(function(c,i){return '<div class="it"><b>'+esc(c.label)+'<br><span class="m" dir="ltr">'+esc(c.url)+'</span></b><select data-p="'+i+'" style="width:110px;padding:6px;margin:0">'+opts(c.place||'more')+'</select><button data-i="'+i+'">حذف</button></div>'}).join('')||'<div class="m">مفيش قنوات مضافة لسه.</div>'}
 function show(){$('lg').style.display=T?'none':'block';$('ad').style.display=T?'block':'none'}
 function load(){return fetch(W+'/data').then(function(r){return r.json()}).then(function(d){D=d;draw()})}
 function save(){return fetch(W+'/save',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+T},body:JSON.stringify(D)}).then(function(r){if(r.status===401){T=null;sessionStorage.removeItem('hubtok');show();throw 0}return r.json()})}
 $('go').onclick=function(){$('er').textContent='';fetch(W+'/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:$('pw').value})}).then(function(r){return r.json().then(function(j){return [r.status,j]})}).then(function(x){if(x[0]===200){T=x[1].token;sessionStorage.setItem('hubtok',T);$('pw').value='';show();load()}else $('er').textContent=x[0]===429?'محاولات كتير. استنى 15 دقيقة.':'كلمة المرور غلط.'}).catch(function(){$('er').textContent='مشكلة اتصال.'})};
-$('add').onclick=function(){var l=$('lb').value.trim(),u=$('ur').value.trim();$('er2').textContent='';if(!l||!/^https?:\/\//i.test(u)){$('er2').textContent='اكتب اسم ورابط صحيح يبدأ بـ https://';return}D.channels.push({label:l,url:u,type:$('ty').value});save().then(function(r){if(r.ok){$('lb').value='';$('ur').value='';draw();$('er2').textContent='اتضافت وظهرت للجميع.'}}).catch(function(){})};
+$('add').onclick=function(){var l=$('lb').value.trim(),u=$('ur').value.trim();$('er2').textContent='';if(!l||!/^https?:\/\//i.test(u)){$('er2').textContent='اكتب اسم ورابط صحيح يبدأ بـ https://';return}D.channels.push({label:l,url:u,type:$('ty').value,place:$('pl').value});save().then(function(r){if(r.ok){$('lb').value='';$('ur').value='';draw();$('er2').textContent='اتضافت وظهرت للجميع.'}}).catch(function(){})};
 $('ls').onclick=function(e){var i=e.target.getAttribute('data-i');if(i==null)return;D.channels.splice(+i,1);save().then(draw).catch(function(){})};
+$('ls').onchange=function(e){var i=e.target.getAttribute('data-p');if(i==null)return;D.channels[+i].place=e.target.value;save().then(draw).catch(function(){})};
 $('out').onclick=function(){T=null;sessionStorage.removeItem('hubtok');show()};
 show();if(T)load();
 </script></body></html>
