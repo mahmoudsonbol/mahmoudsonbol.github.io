@@ -159,8 +159,8 @@ function renderFav(){var f=ls('hub_fav',[]),h='<h2>مفضلتي</h2><div class="
  f.forEach(function(k){var it=byKey(k);if(it){c++;h+='<div class="sub" style="padding:4px 2px 0">'+esc(it.sec)+'</div><div class="rows">'+it.h+'</div>'}});
  if(!c)h+='<div class="empty">لسه مفيش مفضلة.</div>';$('t-fav').innerHTML=h;stars()}
 function resumeCard(){var l=ls('hub_last',null),p=ls('hub_pod',null),h='';
- if(l){var it=byKey(l.k);h+='<div class="new"><div class="h"><b>كمّل من حيث وقفت</b><i>آخر فتحة</i></div>'+(it?'<div class="rows">'+it.h+'</div>':'<div class="note">'+esc(l.t)+'</div><div class="links">'+lk('gd',l.url,'افتح','go')+'</div>')+'</div>'}
- if(p&&p.src){h+='<div class="pod"><b>كمّل الاستماع: '+esc(p.title)+'</b><small>من الدقيقة '+Math.floor((p.time||0)/60)+':'+('0'+Math.floor((p.time||0)%60)).slice(-2)+'</small><audio controls preload="none" data-pod="1" data-resume="'+(p.time||0)+'" data-title="'+esc(p.title)+'" src="'+esc(p.src)+'"></audio></div>'}
+ if(l){var it=byKey(l.k);h+='<div class="new"><div class="h"><b>آخر حلقة فتحتها</b><i>رابط</i></div>'+(it?'<div class="note" style="margin:0 0 6px">بيفتح الحلقة نفسها، لكن مكان التوقف جوّه تيليجرام أو درايف مش محفوظ.</div><div class="rows">'+it.h+'</div>':'<div class="note">'+esc(l.t)+'</div><div class="links">'+lk('gd',l.url,'افتح','go')+'</div>')+'</div>'}
+ if(p&&p.src){h+='<div class="pod"><b>كمّل الاستماع (بودكاست): '+esc(p.title)+'</b><small>من الدقيقة '+Math.floor((p.time||0)/60)+':'+('0'+Math.floor((p.time||0)%60)).slice(-2)+'</small><audio controls preload="none" data-pod="1" data-resume="'+(p.time||0)+'" data-title="'+esc(p.title)+'" src="'+esc(p.src)+'"></audio></div>'}
  return h}
 
 function xlinks(a){return (a||[]).map(function(l){var t=l.type||'';var c={tg:'tg',yt:'yt',fb:'fb',drive:'dr'}[t]||'gd';return lk(c,l.url,l.label||'فتح',{tg:'tg',yt:'yt',fb:'fb',drive:'dr'}[t]||'go')}).join('')}
@@ -173,7 +173,7 @@ function renderHome(){
   var h='<div class="hero"><div class="big">كل شغلنا في مكان واحد</div><div class="sad">صدقة جارية عن د/أسماء سنبل</div>'
    +'<div class="stats"><div class="stat"><b>'+nT+'</b><span>حلقة تفسير</span></div><div class="stat"><b>'+nQ+'</b><span>جزء قصص</span></div><div class="stat"><b>'+(PODS.stories.length+PODS.tafsir.length)+'</b><span>حلقة صوتية</span></div></div>'
    +'<div class="upd">'+(STAMP?'آخر تحديث للموقع: '+esc(STAMP):'')+'</div></div>';
-  var rc=resumeCard();if(rc)h+='<h2>تكملة</h2>'+rc;
+  var rc=resumeCard();if(rc)h+='<h2>رجوع سريع</h2>'+rc;
   h+='<h2>آخر الإضافات</h2><div class="note">بتتحدث لوحدها كل ما نضيف حلقة جديدة.</div>';
   SERIES.slice().reverse().forEach(function(x){
     var a=D[x[0]]||[];if(!a.length)return;var e=a[a.length-1];
