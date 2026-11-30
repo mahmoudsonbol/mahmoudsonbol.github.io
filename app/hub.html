@@ -102,7 +102,7 @@ footer b{color:var(--gold2)}
   <section class="tab" id="t-fav"></section>
   <section class="tab" id="t-more"></section>
   <section class="tab" id="t-res"></section>
-  <footer>صدقة جارية عن <b>د/أسماء سنبل</b><br><span id="stamp"></span></footer>
+  <footer>صدقة جارية عن <b>د/أسماء سنبل</b><br><span id="stamp"></span><div style="margin-top:10px;color:var(--gold);direction:ltr;font-weight:700">Eng /Mahmoud Sonbol</div></footer>
 </main>
 <nav id="nav">
   <button data-t="home" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>الرئيسية</button>
@@ -132,7 +132,7 @@ function plinks(p){
   var h='';
   if(p.tg)h+=lk('tg',p.tg,'تيليجرام','tg');
   if(p.drive)h+=lk('dr',p.drive,'Drive','dr');
-  if(p.drive_unmarked)h+=lk(p.drive?'dr2':'dr',p.drive_unmarked,p.drive?'Drive بدون علامة':'Drive','dr');
+  if(!p.drive&&p.drive_unmarked)h+=lk('dr',p.drive_unmarked,'Drive','dr');
   if(p.yt)h+=lk('yt',p.yt,'يوتيوب','yt');
   return h;
 }
