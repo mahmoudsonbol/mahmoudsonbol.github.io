@@ -1,146 +1,483 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
 <channel>
 <title>قصص الأنبياء</title>
 <link>https://qisas-audio.mahmoudsonbol356.workers.dev/podcast.html</link>
-<description>قصص الأنبياء عليهم السلام من القرآن الكريم، بأسلوب مبسط. صدقة جارية عن د. أسماء سنبل.</description>
+<description>قصص الأنبياء عليهم السلام من القرآن الكريم بأسلوب مبسط، كل حلقة كاملة في ملف صوتي واحد. صدقة جارية عن د. أسماء سنبل.</description>
 <language>ar</language>
 <itunes:author>صدقة جارية عن د. أسماء سنبل</itunes:author>
-<itunes:summary>قصص الأنبياء عليهم السلام من القرآن الكريم، بأسلوب مبسط. صدقة جارية عن د. أسماء سنبل.</itunes:summary>
 <itunes:image href="https://qisas-audio.mahmoudsonbol356.workers.dev/cover.jpg"/>
 <itunes:category text="Religion &amp; Spirituality"><itunes:category text="Islam"/></itunes:category>
 <itunes:explicit>false</itunes:explicit>
 <itunes:owner><itunes:name>محمود سنبل</itunes:name><itunes:email>mahmoudsonbol356@gmail.com</itunes:email></itunes:owner>
 <itunes:type>serial</itunes:type>
 <item>
+<title>قصة مريم وزكريا ويحيى ٢</title>
+<description>قصة مريم وزكريا ويحيى ٢ — قصص الأنبياء عليهم السلام. صدقة جارية عن د. أسماء سنبل.</description>
+<guid isPermaLink="false">qisas-anbiya-ep53</guid>
+<pubDate>Mon, 30 Nov 2026 03:00:00 +0000</pubDate>
+<enclosure url="https://qisas-audio.mahmoudsonbol356.workers.dev/ep53.mp3" length="7749926" type="audio/mpeg"/>
+<itunes:duration>968</itunes:duration>
+<itunes:episode>53</itunes:episode>
+</item>
+<item>
+<title>قصة مريم وزكريا ويحيى</title>
+<description>قصة مريم وزكريا ويحيى — قصص الأنبياء عليهم السلام. صدقة جارية عن د. أسماء سنبل.</description>
+<guid isPermaLink="false">qisas-anbiya-ep52</guid>
+<pubDate>Sun, 29 Nov 2026 03:00:00 +0000</pubDate>
+<enclosure url="https://qisas-audio.mahmoudsonbol356.workers.dev/ep52.mp3" length="2155960" type="audio/mpeg"/>
+<itunes:duration>269</itunes:duration>
+<itunes:episode>52</itunes:episode>
+</item>
+<item>
+<title>قصة آل عمران</title>
+<description>قصة آل عمران — قصص الأنبياء عليهم السلام. صدقة جارية عن د. أسماء سنبل.</description>
+<guid isPermaLink="false">qisas-anbiya-ep51</guid>
+<pubDate>Sat, 28 Nov 2026 03:00:00 +0000</pubDate>
+<enclosure url="https://qisas-audio.mahmoudsonbol356.workers.dev/ep51.mp3" length="7471565" type="audio/mpeg"/>
+<itunes:duration>933</itunes:duration>
+<itunes:episode>51</itunes:episode>
+</item>
+<item>
+<title>قصة الأعمى والأبرص والأقرع</title>
+<description>قصة الأعمى والأبرص والأقرع — قصص الأنبياء عليهم السلام. صدقة جارية عن د. أسماء سنبل.</description>
+<guid isPermaLink="false">qisas-anbiya-ep50</guid>
+<pubDate>Fri, 27 Nov 2026 03:00:00 +0000</pubDate>
+<enclosure url="https://qisas-audio.mahmoudsonbol356.workers.dev/ep50.mp3" length="9444750" type="audio/mpeg"/>
+<itunes:duration>1180</itunes:duration>
+<itunes:episode>50</itunes:episode>
+</item>
+<item>
+<title>قصة صاحب الجنتين</title>
+<description>قصة صاحب الجنتين — قصص الأنبياء عليهم السلام. صدقة جارية عن د. أسماء سنبل.</description>
+<guid isPermaLink="false">qisas-anbiya-ep49</guid>
+<pubDate>Thu, 26 Nov 2026 03:00:00 +0000</pubDate>
+<enclosure url="https://qisas-audio.mahmoudsonbol356.workers.dev/ep49.mp3" length="12898347" type="audio/mpeg"/>
+<itunes:duration>1612</itunes:duration>
+<itunes:episode>49</itunes:episode>
+</item>
+<item>
+<title>قصة فتية الكهف</title>
+<description>قصة فتية الكهف — قصص الأنبياء عليهم السلام. صدقة جارية عن د. أسماء سنبل.</description>
+<guid isPermaLink="false">qisas-anbiya-ep48</guid>
+<pubDate>Wed, 25 Nov 2026 03:00:00 +0000</pubDate>
+<enclosure url="https://qisas-audio.mahmoudsonbol356.workers.dev/ep48.mp3" length="12334520" type="audio/mpeg"/>
+<itunes:duration>1541</itunes:duration>
+<itunes:episode>48</itunes:episode>
+</item>
+<item>
+<title>قصة أصحاب السبت</title>
+<description>قصة أصحاب السبت — قصص الأنبياء عليهم السلام. صدقة جارية عن د. أسماء سنبل.</description>
+<guid isPermaLink="false">qisas-anbiya-ep47</guid>
+<pubDate>Tue, 24 Nov 2026 03:00:00 +0000</pubDate>
+<enclosure url="https://qisas-audio.mahmoudsonbol356.workers.dev/ep47.mp3" length="10724123" type="audio/mpeg"/>
+<itunes:duration>1340</itunes:duration>
+<itunes:episode>47</itunes:episode>
+</item>
+<item>
+<title>قصة ذو القرنين ٢</title>
+<description>قصة ذو القرنين ٢ — قصص الأنبياء عليهم السلام. صدقة جارية عن د. أسماء سنبل.</description>
+<guid isPermaLink="false">qisas-anbiya-ep46</guid>
+<pubDate>Mon, 23 Nov 2026 03:00:00 +0000</pubDate>
+<enclosure url="https://qisas-audio.mahmoudsonbol356.workers.dev/ep46.mp3" length="13944290" type="audio/mpeg"/>
+<itunes:duration>1742</itunes:duration>
+<itunes:episode>46</itunes:episode>
+</item>
+<item>
+<title>قصة ذو القرنين</title>
+<description>قصة ذو القرنين — قصص الأنبياء عليهم السلام. صدقة جارية عن د. أسماء سنبل.</description>
+<guid isPermaLink="false">qisas-anbiya-ep45</guid>
+<pubDate>Sun, 22 Nov 2026 03:00:00 +0000</pubDate>
+<enclosure url="https://qisas-audio.mahmoudsonbol356.workers.dev/ep45.mp3" length="8727323" type="audio/mpeg"/>
+<itunes:duration>1090</itunes:duration>
+<itunes:episode>45</itunes:episode>
+</item>
+<item>
+<title>قصة عزير</title>
+<description>قصة عزير — قصص الأنبياء عليهم السلام. صدقة جارية عن د. أسماء سنبل.</description>
+<guid isPermaLink="false">qisas-anbiya-ep44</guid>
+<pubDate>Sat, 21 Nov 2026 03:00:00 +0000</pubDate>
+<enclosure url="https://qisas-audio.mahmoudsonbol356.workers.dev/ep44.mp3" length="7825158" type="audio/mpeg"/>
+<itunes:duration>978</itunes:duration>
+<itunes:episode>44</itunes:episode>
+</item>
+<item>
+<title>قصة سليمان ٥</title>
+<description>قصة سليمان ٥ — قصص الأنبياء عليهم السلام. صدقة جارية عن د. أسماء سنبل.</description>
+<guid isPermaLink="false">qisas-anbiya-ep43</guid>
+<pubDate>Fri, 20 Nov 2026 03:00:00 +0000</pubDate>
+<enclosure url="https://qisas-audio.mahmoudsonbol356.workers.dev/ep43.mp3" length="12001825" type="audio/mpeg"/>
+<itunes:duration>1500</itunes:duration>
+<itunes:episode>43</itunes:episode>
+</item>
+<item>
+<title>قصة سليمان ٤</title>
+<description>قصة سليمان ٤ — قصص الأنبياء عليهم السلام. صدقة جارية عن د. أسماء سنبل.</description>
+<guid isPermaLink="false">qisas-anbiya-ep42</guid>
+<pubDate>Thu, 19 Nov 2026 03:00:00 +0000</pubDate>
+<enclosure url="https://qisas-audio.mahmoudsonbol356.workers.dev/ep42.mp3" length="7792349" type="audio/mpeg"/>
+<itunes:duration>973</itunes:duration>
+<itunes:episode>42</itunes:episode>
+</item>
+<item>
+<title>قصة سليمان ٣</title>
+<description>قصة سليمان ٣ — قصص الأنبياء عليهم السلام. صدقة جارية عن د. أسماء سنبل.</description>
+<guid isPermaLink="false">qisas-anbiya-ep41</guid>
+<pubDate>Wed, 18 Nov 2026 03:00:00 +0000</pubDate>
+<enclosure url="https://qisas-audio.mahmoudsonbol356.workers.dev/ep41.mp3" length="9780371" type="audio/mpeg"/>
+<itunes:duration>1222</itunes:duration>
+<itunes:episode>41</itunes:episode>
+</item>
+<item>
+<title>قصة سليمان</title>
+<description>قصة سليمان — قصص الأنبياء عليهم السلام. صدقة جارية عن د. أسماء سنبل.</description>
+<guid isPermaLink="false">qisas-anbiya-ep40</guid>
+<pubDate>Tue, 17 Nov 2026 03:00:00 +0000</pubDate>
+<enclosure url="https://qisas-audio.mahmoudsonbol356.workers.dev/ep40.mp3" length="8657733" type="audio/mpeg"/>
+<itunes:duration>1082</itunes:duration>
+<itunes:episode>40</itunes:episode>
+</item>
+<item>
+<title>قصة داود وسليمان</title>
+<description>قصة داود وسليمان — قصص الأنبياء عليهم السلام. صدقة جارية عن د. أسماء سنبل.</description>
+<guid isPermaLink="false">qisas-anbiya-ep39</guid>
+<pubDate>Mon, 16 Nov 2026 03:00:00 +0000</pubDate>
+<enclosure url="https://qisas-audio.mahmoudsonbol356.workers.dev/ep39.mp3" length="8463173" type="audio/mpeg"/>
+<itunes:duration>1057</itunes:duration>
+<itunes:episode>39</itunes:episode>
+</item>
+<item>
+<title>قصة داود</title>
+<description>قصة داود — قصص الأنبياء عليهم السلام. صدقة جارية عن د. أسماء سنبل.</description>
+<guid isPermaLink="false">qisas-anbiya-ep38</guid>
+<pubDate>Sun, 15 Nov 2026 03:00:00 +0000</pubDate>
+<enclosure url="https://qisas-audio.mahmoudsonbol356.workers.dev/ep38.mp3" length="10505740" type="audio/mpeg"/>
+<itunes:duration>1313</itunes:duration>
+<itunes:episode>38</itunes:episode>
+</item>
+<item>
+<title>قصة طالوت</title>
+<description>قصة طالوت — قصص الأنبياء عليهم السلام. صدقة جارية عن د. أسماء سنبل.</description>
+<guid isPermaLink="false">qisas-anbiya-ep37</guid>
+<pubDate>Sat, 14 Nov 2026 03:00:00 +0000</pubDate>
+<enclosure url="https://qisas-audio.mahmoudsonbol356.workers.dev/ep37.mp3" length="8571633" type="audio/mpeg"/>
+<itunes:duration>1071</itunes:duration>
+<itunes:episode>37</itunes:episode>
+</item>
+<item>
+<title>قصة حزقيل</title>
+<description>قصة حزقيل — قصص الأنبياء عليهم السلام. صدقة جارية عن د. أسماء سنبل.</description>
+<guid isPermaLink="false">qisas-anbiya-ep36</guid>
+<pubDate>Fri, 13 Nov 2026 03:00:00 +0000</pubDate>
+<enclosure url="https://qisas-audio.mahmoudsonbol356.workers.dev/ep36.mp3" length="6650066" type="audio/mpeg"/>
+<itunes:duration>831</itunes:duration>
+<itunes:episode>36</itunes:episode>
+</item>
+<item>
+<title>قصة يوشع</title>
+<description>قصة يوشع — قصص الأنبياء عليهم السلام. صدقة جارية عن د. أسماء سنبل.</description>
+<guid isPermaLink="false">qisas-anbiya-ep35</guid>
+<pubDate>Thu, 12 Nov 2026 03:00:00 +0000</pubDate>
+<enclosure url="https://qisas-audio.mahmoudsonbol356.workers.dev/ep35.mp3" length="8143643" type="audio/mpeg"/>
+<itunes:duration>1017</itunes:duration>
+<itunes:episode>35</itunes:episode>
+</item>
+<item>
+<title>قصة موسى 8</title>
+<description>قصة موسى 8 — قصص الأنبياء عليهم السلام. صدقة جارية عن د. أسماء سنبل.</description>
+<guid isPermaLink="false">qisas-anbiya-ep34</guid>
+<pubDate>Wed, 11 Nov 2026 03:00:00 +0000</pubDate>
+<enclosure url="https://qisas-audio.mahmoudsonbol356.workers.dev/ep34.mp3" length="9538164" type="audio/mpeg"/>
+<itunes:duration>1192</itunes:duration>
+<itunes:episode>34</itunes:episode>
+</item>
+<item>
+<title>قصة موسى 7</title>
+<description>قصة موسى 7 — قصص الأنبياء عليهم السلام. صدقة جارية عن د. أسماء سنبل.</description>
+<guid isPermaLink="false">qisas-anbiya-ep32</guid>
+<pubDate>Mon, 09 Nov 2026 03:00:00 +0000</pubDate>
+<enclosure url="https://qisas-audio.mahmoudsonbol356.workers.dev/ep32.mp3" length="24719069" type="audio/mpeg"/>
+<itunes:duration>3089</itunes:duration>
+<itunes:episode>32</itunes:episode>
+</item>
+<item>
+<title>قصة موسى 6</title>
+<description>قصة موسى 6 — قصص الأنبياء عليهم السلام. صدقة جارية عن د. أسماء سنبل.</description>
+<guid isPermaLink="false">qisas-anbiya-ep31</guid>
+<pubDate>Sun, 08 Nov 2026 03:00:00 +0000</pubDate>
+<enclosure url="https://qisas-audio.mahmoudsonbol356.workers.dev/ep31.mp3" length="14013880" type="audio/mpeg"/>
+<itunes:duration>1751</itunes:duration>
+<itunes:episode>31</itunes:episode>
+</item>
+<item>
+<title>قصة موسى 5</title>
+<description>قصة موسى 5 — قصص الأنبياء عليهم السلام. صدقة جارية عن د. أسماء سنبل.</description>
+<guid isPermaLink="false">qisas-anbiya-ep30</guid>
+<pubDate>Sat, 07 Nov 2026 03:00:00 +0000</pubDate>
+<enclosure url="https://qisas-audio.mahmoudsonbol356.workers.dev/ep30.mp3" length="12194713" type="audio/mpeg"/>
+<itunes:duration>1524</itunes:duration>
+<itunes:episode>30</itunes:episode>
+</item>
+<item>
+<title>قصة موسى 4</title>
+<description>قصة موسى 4 — قصص الأنبياء عليهم السلام. صدقة جارية عن د. أسماء سنبل.</description>
+<guid isPermaLink="false">qisas-anbiya-ep29</guid>
+<pubDate>Fri, 06 Nov 2026 03:00:00 +0000</pubDate>
+<enclosure url="https://qisas-audio.mahmoudsonbol356.workers.dev/ep29.mp3" length="12231911" type="audio/mpeg"/>
+<itunes:duration>1528</itunes:duration>
+<itunes:episode>29</itunes:episode>
+</item>
+<item>
+<title>قصة موسى 3</title>
+<description>قصة موسى 3 — قصص الأنبياء عليهم السلام. صدقة جارية عن د. أسماء سنبل.</description>
+<guid isPermaLink="false">qisas-anbiya-ep28</guid>
+<pubDate>Thu, 05 Nov 2026 03:00:00 +0000</pubDate>
+<enclosure url="https://qisas-audio.mahmoudsonbol356.workers.dev/ep28.mp3" length="13981485" type="audio/mpeg"/>
+<itunes:duration>1747</itunes:duration>
+<itunes:episode>28</itunes:episode>
+</item>
+<item>
+<title>قصة موسى 2</title>
+<description>قصة موسى 2 — قصص الأنبياء عليهم السلام. صدقة جارية عن د. أسماء سنبل.</description>
+<guid isPermaLink="false">qisas-anbiya-ep27</guid>
+<pubDate>Wed, 04 Nov 2026 03:00:00 +0000</pubDate>
+<enclosure url="https://qisas-audio.mahmoudsonbol356.workers.dev/ep27.mp3" length="12421870" type="audio/mpeg"/>
+<itunes:duration>1552</itunes:duration>
+<itunes:episode>27</itunes:episode>
+</item>
+<item>
+<title>قصة موسى 1</title>
+<description>قصة موسى 1 — قصص الأنبياء عليهم السلام. صدقة جارية عن د. أسماء سنبل.</description>
+<guid isPermaLink="false">qisas-anbiya-ep26</guid>
+<pubDate>Tue, 03 Nov 2026 03:00:00 +0000</pubDate>
+<enclosure url="https://qisas-audio.mahmoudsonbol356.workers.dev/ep26.mp3" length="10185789" type="audio/mpeg"/>
+<itunes:duration>1273</itunes:duration>
+<itunes:episode>26</itunes:episode>
+</item>
+<item>
+<title>قصة حلقة 25</title>
+<description>قصة حلقة 25 — قصص الأنبياء عليهم السلام. صدقة جارية عن د. أسماء سنبل.</description>
+<guid isPermaLink="false">qisas-anbiya-ep25</guid>
+<pubDate>Mon, 02 Nov 2026 03:00:00 +0000</pubDate>
+<enclosure url="https://qisas-audio.mahmoudsonbol356.workers.dev/ep25.mp3" length="10278165" type="audio/mpeg"/>
+<itunes:duration>1284</itunes:duration>
+<itunes:episode>25</itunes:episode>
+</item>
+<item>
+<title>قصة حلقة 24</title>
+<description>قصة حلقة 24 — قصص الأنبياء عليهم السلام. صدقة جارية عن د. أسماء سنبل.</description>
+<guid isPermaLink="false">qisas-anbiya-ep24</guid>
+<pubDate>Sun, 01 Nov 2026 03:00:00 +0000</pubDate>
+<enclosure url="https://qisas-audio.mahmoudsonbol356.workers.dev/ep24.mp3" length="11812486" type="audio/mpeg"/>
+<itunes:duration>1476</itunes:duration>
+<itunes:episode>24</itunes:episode>
+</item>
+<item>
+<title>قصة حلقة 23</title>
+<description>قصة حلقة 23 — قصص الأنبياء عليهم السلام. صدقة جارية عن د. أسماء سنبل.</description>
+<guid isPermaLink="false">qisas-anbiya-ep23</guid>
+<pubDate>Sat, 31 Oct 2026 03:00:00 +0000</pubDate>
+<enclosure url="https://qisas-audio.mahmoudsonbol356.workers.dev/ep23.mp3" length="22200444" type="audio/mpeg"/>
+<itunes:duration>2774</itunes:duration>
+<itunes:episode>23</itunes:episode>
+</item>
+<item>
+<title>قصة يوسف ٤</title>
+<description>قصة يوسف ٤ — قصص الأنبياء عليهم السلام. صدقة جارية عن د. أسماء سنبل.</description>
+<guid isPermaLink="false">qisas-anbiya-ep22</guid>
+<pubDate>Fri, 30 Oct 2026 03:00:00 +0000</pubDate>
+<enclosure url="https://qisas-audio.mahmoudsonbol356.workers.dev/ep22.mp3" length="10214001" type="audio/mpeg"/>
+<itunes:duration>1276</itunes:duration>
+<itunes:episode>22</itunes:episode>
+</item>
+<item>
+<title>قصة يوسف ٣</title>
+<description>قصة يوسف ٣ — قصص الأنبياء عليهم السلام. صدقة جارية عن د. أسماء سنبل.</description>
+<guid isPermaLink="false">qisas-anbiya-ep21</guid>
+<pubDate>Thu, 29 Oct 2026 03:00:00 +0000</pubDate>
+<enclosure url="https://qisas-audio.mahmoudsonbol356.workers.dev/ep21.mp3" length="12677035" type="audio/mpeg"/>
+<itunes:duration>1584</itunes:duration>
+<itunes:episode>21</itunes:episode>
+</item>
+<item>
+<title>قصة يوسف ٢</title>
+<description>قصة يوسف ٢ — قصص الأنبياء عليهم السلام. صدقة جارية عن د. أسماء سنبل.</description>
+<guid isPermaLink="false">qisas-anbiya-ep20</guid>
+<pubDate>Wed, 28 Oct 2026 03:00:00 +0000</pubDate>
+<enclosure url="https://qisas-audio.mahmoudsonbol356.workers.dev/ep20.mp3" length="13507728" type="audio/mpeg"/>
+<itunes:duration>1688</itunes:duration>
+<itunes:episode>20</itunes:episode>
+</item>
+<item>
+<title>قصة يوسف</title>
+<description>قصة يوسف — قصص الأنبياء عليهم السلام. صدقة جارية عن د. أسماء سنبل.</description>
+<guid isPermaLink="false">qisas-anbiya-ep19</guid>
+<pubDate>Tue, 27 Oct 2026 03:00:00 +0000</pubDate>
+<enclosure url="https://qisas-audio.mahmoudsonbol356.workers.dev/ep19.mp3" length="9975555" type="audio/mpeg"/>
+<itunes:duration>1246</itunes:duration>
+<itunes:episode>19</itunes:episode>
+</item>
+<item>
+<title>قصة شعيب</title>
+<description>قصة شعيب — قصص الأنبياء عليهم السلام. صدقة جارية عن د. أسماء سنبل.</description>
+<guid isPermaLink="false">qisas-anbiya-ep18</guid>
+<pubDate>Mon, 26 Oct 2026 03:00:00 +0000</pubDate>
+<enclosure url="https://qisas-audio.mahmoudsonbol356.workers.dev/ep18.mp3" length="11622733" type="audio/mpeg"/>
+<itunes:duration>1452</itunes:duration>
+<itunes:episode>18</itunes:episode>
+</item>
+<item>
+<title>قصة إبراهيم ٧</title>
+<description>قصة إبراهيم ٧ — قصص الأنبياء عليهم السلام. صدقة جارية عن د. أسماء سنبل.</description>
+<guid isPermaLink="false">qisas-anbiya-ep17</guid>
+<pubDate>Sun, 25 Oct 2026 03:00:00 +0000</pubDate>
+<enclosure url="https://qisas-audio.mahmoudsonbol356.workers.dev/ep17.mp3" length="4758386" type="audio/mpeg"/>
+<itunes:duration>594</itunes:duration>
+<itunes:episode>17</itunes:episode>
+</item>
+<item>
+<title>قصة إبراهيم ٦</title>
+<description>قصة إبراهيم ٦ — قصص الأنبياء عليهم السلام. صدقة جارية عن د. أسماء سنبل.</description>
+<guid isPermaLink="false">qisas-anbiya-ep16</guid>
+<pubDate>Sat, 24 Oct 2026 03:00:00 +0000</pubDate>
+<enclosure url="https://qisas-audio.mahmoudsonbol356.workers.dev/ep16.mp3" length="8580832" type="audio/mpeg"/>
+<itunes:duration>1072</itunes:duration>
+<itunes:episode>16</itunes:episode>
+</item>
+<item>
+<title>قصة إبراهيم ٥</title>
+<description>قصة إبراهيم ٥ — قصص الأنبياء عليهم السلام. صدقة جارية عن د. أسماء سنبل.</description>
+<guid isPermaLink="false">qisas-anbiya-ep15</guid>
+<pubDate>Fri, 23 Oct 2026 03:00:00 +0000</pubDate>
+<enclosure url="https://qisas-audio.mahmoudsonbol356.workers.dev/ep15.mp3" length="11062464" type="audio/mpeg"/>
+<itunes:duration>1382</itunes:duration>
+<itunes:episode>15</itunes:episode>
+</item>
+<item>
+<title>قصة إبراهيم ٤</title>
+<description>قصة إبراهيم ٤ — قصص الأنبياء عليهم السلام. صدقة جارية عن د. أسماء سنبل.</description>
+<guid isPermaLink="false">qisas-anbiya-ep14</guid>
+<pubDate>Thu, 22 Oct 2026 03:00:00 +0000</pubDate>
+<enclosure url="https://qisas-audio.mahmoudsonbol356.workers.dev/ep14.mp3" length="7691623" type="audio/mpeg"/>
+<itunes:duration>961</itunes:duration>
+<itunes:episode>14</itunes:episode>
+</item>
+<item>
 <title>قصة إبراهيم ٣</title>
 <description>قصة إبراهيم ٣ — قصص الأنبياء عليهم السلام. صدقة جارية عن د. أسماء سنبل.</description>
 <guid isPermaLink="false">qisas-anbiya-ep13</guid>
-<pubDate>Wed, 14 Oct 2026 05:00:00 +0000</pubDate>
-<enclosure url="https://qisas-audio.mahmoudsonbol356.workers.dev/ep13.mp3" length="8833908" type="audio/mpeg"/>
+<pubDate>Wed, 21 Oct 2026 03:00:00 +0000</pubDate>
+<enclosure url="https://qisas-audio.mahmoudsonbol356.workers.dev/ep13.mp3" length="8833906" type="audio/mpeg"/>
 <itunes:duration>1104</itunes:duration>
 <itunes:episode>13</itunes:episode>
-<itunes:explicit>false</itunes:explicit>
 </item>
 <item>
 <title>قصة إبراهيم ٢</title>
 <description>قصة إبراهيم ٢ — قصص الأنبياء عليهم السلام. صدقة جارية عن د. أسماء سنبل.</description>
 <guid isPermaLink="false">qisas-anbiya-ep12</guid>
-<pubDate>Tue, 13 Oct 2026 05:00:00 +0000</pubDate>
-<enclosure url="https://qisas-audio.mahmoudsonbol356.workers.dev/ep12.mp3" length="5871204" type="audio/mpeg"/>
+<pubDate>Tue, 20 Oct 2026 03:00:00 +0000</pubDate>
+<enclosure url="https://qisas-audio.mahmoudsonbol356.workers.dev/ep12.mp3" length="5871202" type="audio/mpeg"/>
 <itunes:duration>733</itunes:duration>
 <itunes:episode>12</itunes:episode>
-<itunes:explicit>false</itunes:explicit>
 </item>
 <item>
 <title>قصة إبراهيم</title>
 <description>قصة إبراهيم — قصص الأنبياء عليهم السلام. صدقة جارية عن د. أسماء سنبل.</description>
 <guid isPermaLink="false">qisas-anbiya-ep11</guid>
-<pubDate>Mon, 12 Oct 2026 05:00:00 +0000</pubDate>
-<enclosure url="https://qisas-audio.mahmoudsonbol356.workers.dev/ep11.mp3" length="4218382" type="audio/mpeg"/>
+<pubDate>Mon, 19 Oct 2026 03:00:00 +0000</pubDate>
+<enclosure url="https://qisas-audio.mahmoudsonbol356.workers.dev/ep11.mp3" length="4218383" type="audio/mpeg"/>
 <itunes:duration>527</itunes:duration>
 <itunes:episode>11</itunes:episode>
-<itunes:explicit>false</itunes:explicit>
 </item>
 <item>
 <title>قصة صالح</title>
 <description>قصة صالح — قصص الأنبياء عليهم السلام. صدقة جارية عن د. أسماء سنبل.</description>
 <guid isPermaLink="false">qisas-anbiya-ep10</guid>
-<pubDate>Sun, 11 Oct 2026 05:00:00 +0000</pubDate>
-<enclosure url="https://qisas-audio.mahmoudsonbol356.workers.dev/ep10.mp3" length="9575776" type="audio/mpeg"/>
+<pubDate>Sun, 18 Oct 2026 03:00:00 +0000</pubDate>
+<enclosure url="https://qisas-audio.mahmoudsonbol356.workers.dev/ep10.mp3" length="9575777" type="audio/mpeg"/>
 <itunes:duration>1196</itunes:duration>
 <itunes:episode>10</itunes:episode>
-<itunes:explicit>false</itunes:explicit>
 </item>
 <item>
 <title>قصة هود</title>
 <description>قصة هود — قصص الأنبياء عليهم السلام. صدقة جارية عن د. أسماء سنبل.</description>
 <guid isPermaLink="false">qisas-anbiya-ep09</guid>
-<pubDate>Sat, 10 Oct 2026 05:00:00 +0000</pubDate>
-<enclosure url="https://qisas-audio.mahmoudsonbol356.workers.dev/ep09.mp3" length="8937759" type="audio/mpeg"/>
+<pubDate>Sat, 17 Oct 2026 03:00:00 +0000</pubDate>
+<enclosure url="https://qisas-audio.mahmoudsonbol356.workers.dev/ep09.mp3" length="8937760" type="audio/mpeg"/>
 <itunes:duration>1117</itunes:duration>
 <itunes:episode>9</itunes:episode>
-<itunes:explicit>false</itunes:explicit>
 </item>
 <item>
 <title>قصة نوح ٣</title>
 <description>قصة نوح ٣ — قصص الأنبياء عليهم السلام. صدقة جارية عن د. أسماء سنبل.</description>
 <guid isPermaLink="false">qisas-anbiya-ep08</guid>
-<pubDate>Fri, 09 Oct 2026 05:00:00 +0000</pubDate>
-<enclosure url="https://qisas-audio.mahmoudsonbol356.workers.dev/ep08.mp3" length="9339629" type="audio/mpeg"/>
+<pubDate>Fri, 16 Oct 2026 03:00:00 +0000</pubDate>
+<enclosure url="https://qisas-audio.mahmoudsonbol356.workers.dev/ep08.mp3" length="9339627" type="audio/mpeg"/>
 <itunes:duration>1167</itunes:duration>
 <itunes:episode>8</itunes:episode>
-<itunes:explicit>false</itunes:explicit>
 </item>
 <item>
 <title>قصة نوح ٢</title>
 <description>قصة نوح ٢ — قصص الأنبياء عليهم السلام. صدقة جارية عن د. أسماء سنبل.</description>
 <guid isPermaLink="false">qisas-anbiya-ep07</guid>
-<pubDate>Thu, 08 Oct 2026 05:00:00 +0000</pubDate>
-<enclosure url="https://qisas-audio.mahmoudsonbol356.workers.dev/ep07.mp3" length="8109576" type="audio/mpeg"/>
+<pubDate>Thu, 15 Oct 2026 03:00:00 +0000</pubDate>
+<enclosure url="https://qisas-audio.mahmoudsonbol356.workers.dev/ep07.mp3" length="8109574" type="audio/mpeg"/>
 <itunes:duration>1013</itunes:duration>
 <itunes:episode>7</itunes:episode>
-<itunes:explicit>false</itunes:explicit>
 </item>
 <item>
 <title>قصة نوح</title>
 <description>قصة نوح — قصص الأنبياء عليهم السلام. صدقة جارية عن د. أسماء سنبل.</description>
 <guid isPermaLink="false">qisas-anbiya-ep06</guid>
-<pubDate>Wed, 07 Oct 2026 05:00:00 +0000</pubDate>
-<enclosure url="https://qisas-audio.mahmoudsonbol356.workers.dev/ep06.mp3" length="7425373" type="audio/mpeg"/>
+<pubDate>Wed, 14 Oct 2026 03:00:00 +0000</pubDate>
+<enclosure url="https://qisas-audio.mahmoudsonbol356.workers.dev/ep06.mp3" length="7425374" type="audio/mpeg"/>
 <itunes:duration>928</itunes:duration>
 <itunes:episode>6</itunes:episode>
-<itunes:explicit>false</itunes:explicit>
 </item>
 <item>
 <title>قصة شيث</title>
 <description>قصة شيث — قصص الأنبياء عليهم السلام. صدقة جارية عن د. أسماء سنبل.</description>
 <guid isPermaLink="false">qisas-anbiya-ep05</guid>
-<pubDate>Tue, 06 Oct 2026 05:00:00 +0000</pubDate>
-<enclosure url="https://qisas-audio.mahmoudsonbol356.workers.dev/ep05.mp3" length="5974219" type="audio/mpeg"/>
+<pubDate>Tue, 13 Oct 2026 03:00:00 +0000</pubDate>
+<enclosure url="https://qisas-audio.mahmoudsonbol356.workers.dev/ep05.mp3" length="5974220" type="audio/mpeg"/>
 <itunes:duration>746</itunes:duration>
 <itunes:episode>5</itunes:episode>
-<itunes:explicit>false</itunes:explicit>
 </item>
 <item>
 <title>قصة قابيل وهابيل</title>
 <description>قصة قابيل وهابيل — قصص الأنبياء عليهم السلام. صدقة جارية عن د. أسماء سنبل.</description>
 <guid isPermaLink="false">qisas-anbiya-ep04</guid>
-<pubDate>Mon, 05 Oct 2026 05:00:00 +0000</pubDate>
-<enclosure url="https://qisas-audio.mahmoudsonbol356.workers.dev/ep04.mp3" length="6373178" type="audio/mpeg"/>
+<pubDate>Mon, 12 Oct 2026 03:00:00 +0000</pubDate>
+<enclosure url="https://qisas-audio.mahmoudsonbol356.workers.dev/ep04.mp3" length="6373179" type="audio/mpeg"/>
 <itunes:duration>796</itunes:duration>
 <itunes:episode>4</itunes:episode>
-<itunes:explicit>false</itunes:explicit>
 </item>
 <item>
 <title>قصة آدم ٣</title>
 <description>قصة آدم ٣ — قصص الأنبياء عليهم السلام. صدقة جارية عن د. أسماء سنبل.</description>
 <guid isPermaLink="false">qisas-anbiya-ep03</guid>
-<pubDate>Sun, 04 Oct 2026 05:00:00 +0000</pubDate>
-<enclosure url="https://qisas-audio.mahmoudsonbol356.workers.dev/ep03.mp3" length="6033572" type="audio/mpeg"/>
+<pubDate>Sun, 11 Oct 2026 03:00:00 +0000</pubDate>
+<enclosure url="https://qisas-audio.mahmoudsonbol356.workers.dev/ep03.mp3" length="6033570" type="audio/mpeg"/>
 <itunes:duration>754</itunes:duration>
 <itunes:episode>3</itunes:episode>
-<itunes:explicit>false</itunes:explicit>
 </item>
 <item>
 <title>قصة آدم ٢</title>
 <description>قصة آدم ٢ — قصص الأنبياء عليهم السلام. صدقة جارية عن د. أسماء سنبل.</description>
 <guid isPermaLink="false">qisas-anbiya-ep02</guid>
-<pubDate>Sat, 03 Oct 2026 05:00:00 +0000</pubDate>
-<enclosure url="https://qisas-audio.mahmoudsonbol356.workers.dev/ep02.mp3" length="6906689" type="audio/mpeg"/>
+<pubDate>Sat, 10 Oct 2026 03:00:00 +0000</pubDate>
+<enclosure url="https://qisas-audio.mahmoudsonbol356.workers.dev/ep02.mp3" length="6906687" type="audio/mpeg"/>
 <itunes:duration>863</itunes:duration>
 <itunes:episode>2</itunes:episode>
-<itunes:explicit>false</itunes:explicit>
 </item>
 <item>
 <title>قصة آدم</title>
 <description>قصة آدم — قصص الأنبياء عليهم السلام. صدقة جارية عن د. أسماء سنبل.</description>
 <guid isPermaLink="false">qisas-anbiya-ep01</guid>
-<pubDate>Fri, 02 Oct 2026 05:00:00 +0000</pubDate>
-<enclosure url="https://qisas-audio.mahmoudsonbol356.workers.dev/ep01.mp3" length="4533305" type="audio/mpeg"/>
+<pubDate>Fri, 09 Oct 2026 03:00:00 +0000</pubDate>
+<enclosure url="https://qisas-audio.mahmoudsonbol356.workers.dev/ep01.mp3" length="4533306" type="audio/mpeg"/>
 <itunes:duration>566</itunes:duration>
 <itunes:episode>1</itunes:episode>
-<itunes:explicit>false</itunes:explicit>
 </item>
 </channel>
 </rss>
