@@ -132,7 +132,6 @@ function plinks(p){
   var h='';
   if(p.tg)h+=lk('tg',p.tg,'تيليجرام','tg');
   if(p.drive)h+=lk('dr',p.drive,'Drive','dr');
-  if(!p.drive&&p.drive_unmarked)h+=lk('dr',p.drive_unmarked,'Drive','dr');
   if(p.yt)h+=lk('yt',p.yt,'يوتيوب','yt');
   return h;
 }
