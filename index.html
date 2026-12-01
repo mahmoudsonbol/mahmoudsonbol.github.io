@@ -77,7 +77,7 @@ let S=[];const app=document.getElementById('app');
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function parts(l){const i=l.indexOf('|');return i<0?{k:'',t:l.trim()}:{k:l.slice(0,i).trim(),t:l.slice(i+1).trim()}}
 const orn='<div class="orn"><i></i><span>✦</span><i></i></div>';
-const foot='<footer>قصص الأنبياء &middot; م. محمود سنبل</footer>';
+const foot='<footer>قصص الأنبياء &middot; م. محمود سنبل<br><span style="display:block;margin-top:8px;font-weight:700">صدقة جارية عن د/أسماء سنبل</span><div style="margin-top:6px;color:#d4af37;direction:ltr;font-weight:700">Eng /Mahmoud Sonbol</div></footer>';
 let q='';
 function home(){
  document.title='قصص الأنبياء | م. محمود سنبل';
