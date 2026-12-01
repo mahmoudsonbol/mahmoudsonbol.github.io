@@ -26,4 +26,8 @@ $('ls').onclick=function(e){var i=e.target.getAttribute('data-i');if(i==null)ret
 $('ls').onchange=function(e){var i=e.target.getAttribute('data-p');if(i==null)return;D.channels[+i].place=e.target.value;save().then(draw).catch(function(){})};
 $('out').onclick=function(){T=null;sessionStorage.removeItem('hubtok');show()};
 show();if(T)load();
-</script></body></html>
+</script>
+<footer style="text-align:center;padding:18px 12px;color:#888;font-size:12px;line-height:1.9">صدقة جارية عن د/أسماء سنبل
+  <div style="margin-top:6px;color:#d4af37;direction:ltr;font-weight:700">Eng /Mahmoud Sonbol</div>
+</footer>
+</body></html>
