@@ -177,7 +177,7 @@ footer b{color:var(--gold2)}
   nm.addEventListener('input',function(){cn.textContent=nm.value.trim()||'اسم الطفل'});
   var d=new Date(), g='', h='';
   try{g=new Intl.DateTimeFormat('ar-EG',{day:'numeric',month:'long',year:'numeric'}).format(d)}catch(e){g=d.toLocaleDateString()}
-  try{h=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(d)}catch(e){h=''}
+  try{h=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(d).replace(/\s*هـ\s*$/,'')}catch(e){h=''}
   document.getElementById('cdt').textContent=h?(h+' هـ — '+g+'م'):g;
   document.getElementById('printbtn').addEventListener('click',function(){window.print()});
   document.getElementById('sharebtn').addEventListener('click',function(){
