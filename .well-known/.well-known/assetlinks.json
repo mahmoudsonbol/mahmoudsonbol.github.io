@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "io.github.mahmoudsonbol.basaer",
+    "sha256_cert_fingerprints": ["31:57:25:5A:2E:11:D9:84:48:FE:62:AC:A3:7C:92:3E:E3:E9:C4:4B:56:99:CE:14:68:F4:13:77:FD:7C:02:BE"]
+  }
+}]
