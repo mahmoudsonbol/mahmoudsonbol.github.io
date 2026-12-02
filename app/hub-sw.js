@@ -1,4 +1,4 @@
-const C='hub-shell-v2';
+const C='hub-shell-v3';
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.add(new Request('/app/hub.html',{cache:'reload'}))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('hub-shell-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.mode==='navigate'&&u.pathname==='/app/hub.html'){e.respondWith(fetch(e.request,{cache:'no-store'}).then(r=>{const c=r.clone();caches.open(C).then(x=>x.put('/app/hub.html',c));return r}).catch(()=>caches.match('/app/hub.html')))}});
