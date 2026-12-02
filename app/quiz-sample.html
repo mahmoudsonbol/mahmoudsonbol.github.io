@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>سؤال بعد كل حلقة + شهادة — نموذج | بصائر</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#000;--card:#121212;--card2:#181818;--line:#2a2415;--gold:#d4af37;--gold2:#f1d37a;--gold3:#8a6d1d;--txt:#f5efdc;--mut:#a79d82;--ok:#34a853;--no:#e05252}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:Tahoma,"Segoe UI","Noto Naskh Arabic",Arial,sans-serif;line-height:1.8;padding-bottom:20px}
+header{position:sticky;top:0;z-index:9;background:linear-gradient(180deg,#0c0c0c,#000);border-bottom:1px solid var(--line);padding:10px 12px;display:flex;align-items:center;gap:10px}
+header a.back{width:36px;height:36px;border:1px solid var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--gold);text-decoration:none;background:var(--card)}
+header a.back svg{width:18px;height:18px;fill:currentColor}
+header .t b{display:block;font-size:17px;color:var(--gold2)}
+header .t span{display:block;font-size:11.5px;color:var(--mut)}
+main{max-width:720px;margin:0 auto;padding:14px 12px 0}
+.ep{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ep .n{font-size:17px;color:var(--gold2);font-weight:700}
+.ep .s{font-size:12.5px;color:var(--mut)}
+.ep a.btn{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#120f06;text-decoration:none;font-weight:700;font-size:13.5px;padding:9px 14px;border-radius:11px;white-space:nowrap}
+.q{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px}
+.q h3{margin:0 0 8px;font-size:15.5px;color:var(--gold2);display:flex;align-items:center;gap:7px}
+.tag{font-size:11px;border:1px solid var(--gold3);color:var(--gold2);border-radius:999px;padding:0 8px;background:rgba(212,175,55,.07)}
+.qt{font-size:15px;margin:0 0 10px;color:#eee6ce}
+.opts{display:grid;gap:8px}
+.opt{background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:11px;padding:11px 12px;font:inherit;font-size:14px;text-align:right;cursor:pointer}
+.opt:active{transform:scale(.99)}
+.opt.ok{border-color:var(--ok);background:rgba(52,168,83,.14)}
+.opt.no{border-color:var(--no);background:rgba(224,82,82,.12)}
+.fb{font-size:13px;margin-top:9px;min-height:18px}
+.fb.ok{color:#7fe0a0}.fb.no{color:#ff9a9a}
+.bar{margin-top:14px;display:flex;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 13px;font-size:14px}
+.stars{color:var(--gold);letter-spacing:2px;font-size:18px}
+.certwrap{margin-top:16px}
+.certwrap.hide{display:none}
+.namebox{display:flex;gap:8px;margin-bottom:10px}
+.namebox input{flex:1;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:11px;padding:11px 12px;font:inherit;font-size:14px}
+.cert{background:linear-gradient(160deg,#0d0b06,#000 60%);border:2px solid var(--gold);border-radius:18px;padding:22px 16px;text-align:center;position:relative;overflow:hidden}
+.cert::before{content:"";position:absolute;inset:8px;border:1px solid var(--gold3);border-radius:12px;pointer-events:none}
+.cert .k{font-size:13px;color:var(--gold);letter-spacing:2px}
+.cert .su{font-size:26px;color:var(--gold2);font-weight:700;margin:6px 0 2px}
+.cert .to{font-size:13px;color:var(--mut);margin-top:10px}
+.cert .nm{font-size:23px;color:#fff;font-weight:700;margin:4px 0 8px;border-bottom:1px dashed var(--gold3);display:inline-block;padding:0 16px 4px}
+.cert .bd{font-size:13.5px;color:#ded6bf;line-height:1.9}
+.cert .st{font-size:22px;color:var(--gold);letter-spacing:4px;margin:10px 0 4px}
+.cert .dt{font-size:12px;color:var(--mut)}
+.cert .br{font-size:11px;color:var(--gold);margin-top:12px;line-height:1.7}
+.acts{display:flex;gap:8px;margin-top:12px}
+.acts button{flex:1;font:inherit;font-size:14px;font-weight:700;border-radius:11px;padding:11px;cursor:pointer;border:1px solid var(--gold3);background:var(--card2);color:var(--gold2)}
+.acts button.pri{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#120f06;border-color:var(--gold)}
+.hint{font-size:12px;color:var(--mut);margin-top:8px;text-align:center}
+footer{max-width:720px;margin:26px auto 0;padding:16px 12px 30px;border-top:1px solid var(--line);text-align:center;font-size:13px;color:var(--mut)}
+footer b{color:var(--gold2)}
+.sig{margin-top:10px;color:var(--gold);direction:ltr;font-weight:700}
+@media print{
+  header,main>.ep,main>.q,main>.bar,.namebox,.acts,.hint,footer,main>h2{display:none!important}
+  body{background:#fff;padding:0;margin:0}
+  main{max-width:none;padding:0}
+  .certwrap{margin:0}
+  .cert{background:#fff;color:#111;border:3px solid #8a6d1d;border-radius:0;min-height:96vh;display:flex;flex-direction:column;justify-content:center}
+  .cert .su,.cert .nm,.cert .k{color:#6b520f}
+  .cert .nm{color:#000;border-color:#8a6d1d}
+  .cert .bd,.cert .dt{color:#333}
+  .cert .st,.cert .br{color:#6b520f}
+  .cert::before{border-color:#c9ae62}
+}
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="hub.html" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M8.6 12l7-7 1.4 1.4L11.4 12l5.6 5.6L15.6 19z"/></svg></a>
+  <div class="t"><b>سؤال بعد كل حلقة + شهادة</b><span>نموذج تجريبي — سورة الفيل</span></div>
+</header>
+<main>
+
+<div class="ep">
+  <div>
+    <div class="n">تفسير سورة الفيل</div>
+    <div class="s">سلسلة تفسير سور القرآن للأطفال</div>
+  </div>
+  <a class="btn" href="https://t.me/tafsir_atfal/91" target="_blank" rel="noopener">شاهد الحلقة</a>
+</div>
+
+<h2 style="font-size:17px;color:var(--gold2);margin:20px 0 8px">الأسئلة</h2>
+
+<div class="q" id="q1">
+  <h3><span class="tag">للصغار</span> سؤال سهل، جوابه في الحلقة</h3>
+  <p class="qt">مين اللي حاول يهدّ الكعبة؟</p>
+  <div class="opts">
+    <button class="opt" data-ok="0">نوح عليه السلام</button>
+    <button class="opt" data-ok="1">أبرهة وجيشه (أصحاب الفيل)</button>
+    <button class="opt" data-ok="0">فرعون</button>
+  </div>
+  <div class="fb" id="f1"></div>
+</div>
+
+<div class="q" id="q2">
+  <h3><span class="tag">للكبار</span> تفسير أعمق</h3>
+  <p class="qt">«فَجَعَلَهُمْ كَعَصْفٍ مَأْكُولٍ» — إيه معنى التعبير ده؟</p>
+  <div class="opts">
+    <button class="opt" data-ok="0">كأنهم جبال عالية</button>
+    <button class="opt" data-ok="0">كأنهم ناس نايمين</button>
+    <button class="opt" data-ok="1">كورق زرع يابس أكلته البهائم</button>
+  </div>
+  <div class="fb" id="f2"></div>
+</div>
+
+<div class="bar">
+  <span>نجومك: <b id="cnt">٠</b> من ٢</span>
+  <span class="stars" id="stars">☆☆</span>
+</div>
+
+<div class="certwrap hide" id="cw">
+  <h2 style="font-size:17px;color:var(--gold2);margin:20px 0 8px">شهادة إتمام السورة</h2>
+  <div class="namebox">
+    <input id="nm" type="text" placeholder="اكتب اسم الطفل" maxlength="24" value="">
+  </div>
+  <div class="cert" id="cert">
+    <div class="k">شهادة إتمام</div>
+    <div class="su">سورة الفيل</div>
+    <div class="to">تُمنح هذه الشهادة إلى</div>
+    <div><span class="nm" id="cn">اسم الطفل</span></div>
+    <div class="bd">لإتمامه سماع وتفسير سورة الفيل<br>من سلسلة «تفسير سور القرآن للأطفال»</div>
+    <div class="st" id="cst">★★</div>
+    <div class="dt" id="cdt"></div>
+    <div class="br">بصائر — صدقة جارية عن د/أسماء سنبل<br>Eng /Mahmoud Sonbol</div>
+  </div>
+  <div class="acts">
+    <button class="pri" id="printbtn">طباعة / حفظ PDF</button>
+    <button id="sharebtn">مشاركة</button>
+  </div>
+  <div class="hint">على الموبايل: «طباعة» بتفتح «حفظ كـ PDF». و«مشاركة» بتبعت صورة الشهادة.</div>
+</div>
+
+</main>
+<footer>
+صدقة جارية عن <b>د/أسماء سنبل</b>
+<div class="sig">Eng /Mahmoud Sonbol</div>
+</footer>
+<script>
+(function(){
+  var solved={q1:false,q2:false};
+  var AR=['٠','١','٢'];
+  function stars(){
+    var n=(solved.q1?1:0)+(solved.q2?1:0);
+    document.getElementById('cnt').textContent=AR[n];
+    document.getElementById('stars').textContent=(n>=1?'★':'☆')+(n>=2?'★':'☆');
+    return n;
+  }
+  document.querySelectorAll('.q').forEach(function(box){
+    var id=box.id;
+    box.querySelectorAll('.opt').forEach(function(b){
+      b.addEventListener('click',function(){
+        var fb=box.querySelector('.fb');
+        if(b.getAttribute('data-ok')==='1'){
+          box.querySelectorAll('.opt').forEach(function(x){x.classList.remove('no')});
+          b.classList.add('ok');
+          fb.className='fb ok';
+          fb.textContent='صح ✔ نجمة ليك';
+          solved[id]=true;
+          stars();
+          if(solved.q1&&solved.q2){
+            document.getElementById('cw').classList.remove('hide');
+            document.getElementById('cw').scrollIntoView({behavior:'smooth',block:'start'});
+          }
+        }else{
+          b.classList.add('no');
+          fb.className='fb no';
+          fb.textContent='مش صح — جرّب تاني';
+        }
+      });
+    });
+  });
+  var nm=document.getElementById('nm'), cn=document.getElementById('cn');
+  nm.addEventListener('input',function(){cn.textContent=nm.value.trim()||'اسم الطفل'});
+  var d=new Date(), g='', h='';
+  try{g=new Intl.DateTimeFormat('ar-EG',{day:'numeric',month:'long',year:'numeric'}).format(d)}catch(e){g=d.toLocaleDateString()}
+  try{h=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(d)}catch(e){h=''}
+  document.getElementById('cdt').textContent=h?(h+' هـ — '+g+'م'):g;
+  document.getElementById('printbtn').addEventListener('click',function(){window.print()});
+  document.getElementById('sharebtn').addEventListener('click',function(){
+    if(navigator.share){navigator.share({title:'شهادة إتمام سورة الفيل',text:'شهادة إتمام سورة الفيل — بصائر',url:location.href}).catch(function(){})}
+    else{alert('مشاركة الصورة: اطبعها PDF أو خد سكرين شوت وابعتها.')}
+  });
+})();
+</script>
+</body>
+</html>
