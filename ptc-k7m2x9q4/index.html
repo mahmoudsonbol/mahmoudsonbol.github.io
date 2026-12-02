@@ -4,7 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>SONBOL PTC</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PTC">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0A0A0C">
+<title>PTC</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 :root{
@@ -2325,7 +2333,7 @@ function viewAbout(){
     '<button class="btn ghost" onclick="openRestore()">استرجاع نسخة</button>' +
     '<button class="btn ghost" onclick="push({t:\'log\'})">سجل التعديلات (' + ((OV.log || []).length) + ')</button>' +
     (editsCount() ? '<button class="btn ghost" onclick="resetAll()">إلغاء كل التعديلات والرجوع للشيت</button>' : '') +
-    '<p style="color:#7B7361;margin-top:12px">النسخة 3.0 أونلاين</p>' +
+    '<p style="color:#7B7361;margin-top:12px">النسخة 3.1 أونلاين</p>' +
     '</div>';
 }
 
@@ -3802,5 +3810,6 @@ function sbStatusHtml(){
   document.addEventListener('visibilitychange', function(){ if (!document.hidden) sbSync(); });
 })();
 </script>
+<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 </body>
 </html>
