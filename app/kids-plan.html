@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>خطة الطفل | بصائر</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#0b0b0b;--card:#141414;--card2:#191919;--line:#2a2a2a;--gold:#d4af37;--gold2:#b8933d;--txt:#f3e6c4;--dim:#a99f86}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,"Segoe UI",Tahoma,"Noto Kufi Arabic",sans-serif;line-height:1.65;padding-bottom:30px}
+header{position:sticky;top:0;z-index:9;background:linear-gradient(180deg,#0c0c0c,#000);border-bottom:1px solid var(--line);padding:12px 14px;display:flex;align-items:center;gap:10px}
+header a{width:36px;height:36px;border:1px solid var(--line);border-radius:10px;display:grid;place-items:center;color:var(--gold);text-decoration:none;background:var(--card);flex:0 0 auto}
+header .t b{display:block;font-size:17px;color:var(--gold)}
+header .t span{display:block;font-size:11.5px;color:var(--dim)}
+main{max-width:560px;margin:0 auto;padding:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+.hero{background:linear-gradient(170deg,#1d1808,#121008);border:1px solid var(--gold);border-radius:20px;padding:16px;margin-bottom:14px}
+.hero .who{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.hero .av{width:48px;height:48px;border-radius:16px;background:#d4af3714;border:1px solid #d4af3755;display:grid;place-items:center;color:var(--gold);font-weight:800}
+.hero b{color:var(--gold);font-size:1.05rem}
+.hero span{display:block;font-size:.72rem;color:var(--dim)}
+.stars{font-size:1.25rem;letter-spacing:1px;color:var(--gold);margin:6px 0 2px;word-break:break-all;line-height:1.5}
+.prog{height:8px;border-radius:99px;background:#242424;overflow:hidden;margin:8px 0 4px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,#8a6f1f,var(--gold))}
+.mut{color:var(--dim);font-size:.72rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--gold);color:#141005;border:0;border-radius:14px;padding:13px 18px;font:800 .9rem/1 system-ui,Tahoma,sans-serif;cursor:pointer;font-family:inherit;width:100%;text-decoration:none}
+.btn.ghost{background:transparent;border:1px solid #d4af3766;color:var(--gold)}
+.btn.sm{padding:9px 12px;font-size:.78rem;width:auto}
+.row{display:flex;gap:8px;margin-top:10px}
+.row .btn{width:auto;flex:1}
+.cur{border:1px solid #d4af3777;background:linear-gradient(170deg,#1a1709,#121008)}
+.cur h2{margin:0 0 4px;font-size:1.05rem;color:var(--gold)}
+.badge{display:inline-block;font-size:.66rem;border-radius:99px;padding:2px 9px;border:1px solid #d4af3755;color:var(--gold)}
+.badge.rev{border-color:#e0a04a;color:#e0a04a}
+.badge.done{border-color:#4caf6a;color:#7ee787}
+.list{margin:0;padding:0;list-style:none}
+.list li{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px dashed #242424;font-size:.86rem}
+.list li:last-child{border-bottom:0}
+.list .num{width:28px;height:28px;border-radius:9px;background:#d4af3712;border:1px solid #d4af3733;display:grid;place-items:center;font-size:.7rem;color:var(--gold);flex:0 0 auto}
+.list .nm{flex:1;min-width:0}
+.list .st{font-size:.68rem;color:var(--dim);flex:0 0 auto}
+h3.sec{font-size:.9rem;color:var(--gold);margin:18px 4px 8px}
+input[type=text],input[type=password],input[type=tel]{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:12px;color:var(--txt);padding:12px;font-family:inherit;font-size:15px;margin-bottom:6px}
+label.f{display:block;font-size:.72rem;color:var(--dim);margin:8px 2px 4px}
+.lock{text-align:center;padding:22px 14px}
+.lock .ic{font-size:2rem;margin-bottom:6px}
+canvas{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);background:#000;display:block;margin:10px 0}
+.hide{display:none}
+footer{margin:22px 14px 0;padding-top:14px;border-top:1px solid var(--line);text-align:center;color:var(--dim);font-size:.75rem}
+footer b{color:var(--gold)}
+</style>
+</head>
+<body>
+<header>
+  <a href="hub.html" aria-label="رجوع">‹</a>
+  <div class="t"><b>خطة الطفل</b><span>سورة كل أسبوع · بالراجع من الناس للفاتحة</span></div>
+</header>
+<main>
+  <div id="v-child"></div>
+  <div id="v-parent" class="hide"></div>
+  <div id="v-cert" class="hide"></div>
+</main>
+<footer>صدقة جارية عن د/أسماء سنبل<br><b>Eng /Mahmoud Sonbol</b></footer>
+<script>var DATA={"atfal":[{"n":"النبأ","tg":"https://t.me/tafsir_atfal/52","p":3},{"n":"النازعات","tg":"https://t.me/tafsir_atfal/55","p":3},{"n":"عبس","tg":"https://t.me/tafsir_atfal/58","p":3},{"n":"التكوير","tg":"https://t.me/tafsir_atfal/61","p":2},{"n":"الانفطار","tg":"https://t.me/tafsir_atfal/63","p":1},{"n":"المطففين","tg":"https://t.me/tafsir_atfal/64","p":3},{"n":"الانشقاق","tg":"https://t.me/tafsir_atfal/67","p":2},{"n":"البروج","tg":"https://t.me/tafsir_atfal/69","p":2},{"n":"الطارق","tg":"https://t.me/tafsir_atfal/71","p":1},{"n":"الأعلى","tg":"https://t.me/tafsir_atfal/72","p":1},{"n":"الغاشية","tg":"https://t.me/tafsir_atfal/73","p":1},{"n":"الفجر","tg":"https://t.me/tafsir_atfal/74","p":2},{"n":"البلد","tg":"https://t.me/tafsir_atfal/76","p":1},{"n":"الشمس","tg":"https://t.me/tafsir_atfal/77","p":1},{"n":"الليل","tg":"https://t.me/tafsir_atfal/78","p":1},{"n":"الضحى","tg":"https://t.me/tafsir_atfal/79","p":1},{"n":"الشرح","tg":"https://t.me/tafsir_atfal/80","p":1},{"n":"التين","tg":"https://t.me/tafsir_atfal/81","p":1},{"n":"العلق","tg":"https://t.me/tafsir_atfal/82","p":1},{"n":"القدر","tg":"https://t.me/tafsir_atfal/83","p":1},{"n":"البينة","tg":"https://t.me/tafsir_atfal/84","p":1},{"n":"الزلزلة","tg":"https://t.me/tafsir_atfal/85","p":1},{"n":"العاديات","tg":"https://t.me/tafsir_atfal/86","p":1},{"n":"القارعة","tg":"https://t.me/tafsir_atfal/87","p":1},{"n":"التكاثر","tg":"https://t.me/tafsir_atfal/88","p":1},{"n":"العصر","tg":"https://t.me/tafsir_atfal/89","p":1},{"n":"الهمزة","tg":"https://t.me/tafsir_atfal/90","p":1},{"n":"الفيل","tg":"https://t.me/tafsir_atfal/91","p":1},{"n":"قريش","tg":"https://t.me/tafsir_atfal/92","p":1},{"n":"الماعون","tg":"https://t.me/tafsir_atfal/93","p":1},{"n":"الكوثر","tg":"https://t.me/tafsir_atfal/94","p":1},{"n":"الكافرون","tg":"https://t.me/tafsir_atfal/95","p":1},{"n":"النصر","tg":"https://t.me/tafsir_atfal/96","p":1},{"n":"المسد","tg":"https://t.me/tafsir_atfal/97","p":1},{"n":"الإخلاص","tg":"https://t.me/tafsir_atfal/98","p":1},{"n":"الفلق","tg":"https://t.me/tafsir_atfal/99","p":1},{"n":"الناس","tg":"https://t.me/tafsir_atfal/100","p":1},{"n":"الملك","tg":"https://t.me/tafsir_atfal/101","p":3},{"n":"القلم","tg":"https://t.me/tafsir_atfal/104","p":4},{"n":"الحاقة","tg":"https://t.me/tafsir_atfal/108","p":3},{"n":"المعارج","tg":"https://t.me/tafsir_atfal/111","p":2},{"n":"نوح","tg":"https://t.me/tafsir_atfal/113","p":2},{"n":"الجن","tg":"https://t.me/tafsir_atfal/115","p":2},{"n":"المزمل","tg":"https://t.me/tafsir_atfal/117","p":2},{"n":"المدثر","tg":"https://t.me/tafsir_atfal/119","p":3},{"n":"القيامة","tg":"https://t.me/tafsir_atfal/122","p":3},{"n":"الإنسان","tg":"https://t.me/tafsir_atfal/125","p":3},{"n":"المرسلات","tg":"https://t.me/tafsir_atfal/128","p":3},{"n":"المجادلة","tg":"https://t.me/tafsir_atfal/131","p":6},{"n":"الحشر","tg":"https://t.me/tafsir_atfal/137","p":6},{"n":"الممتحنة","tg":"https://t.me/tafsir_atfal/143","p":5},{"n":"الصف","tg":"https://t.me/tafsir_atfal/150","p":3},{"n":"الجمعة","tg":"https://t.me/tafsir_atfal/153","p":2},{"n":"المنافقون","tg":"https://t.me/tafsir_atfal/155","p":2},{"n":"التغابن","tg":"https://t.me/tafsir_atfal/157","p":3},{"n":"الطلاق","tg":"https://t.me/tafsir_atfal/160","p":3},{"n":"التحريم","tg":"https://t.me/tafsir_atfal/163","p":3},{"n":"الحديد","tg":"https://t.me/tafsir_atfal/166","p":4},{"n":"الرحمن","tg":"https://t.me/tafsir_atfal/170","p":4},{"n":"الواقعة","tg":"https://t.me/tafsir_atfal/174","p":4},{"n":"القمر","tg":"https://t.me/tafsir_atfal/178","p":3},{"n":"النجم","tg":"https://t.me/tafsir_atfal/181","p":3},{"n":"الطور","tg":"https://t.me/tafsir_atfal/184","p":3},{"n":"الذاريات","tg":"https://t.me/tafsir_atfal/187","p":3},{"n":"ق","tg":"https://t.me/tafsir_atfal/190","p":3},{"n":"الحجرات","tg":"https://t.me/tafsir_atfal/193","p":2},{"n":"الفتح","tg":"https://t.me/tafsir_atfal/195","p":3},{"n":"محمد","tg":"https://t.me/tafsir_atfal/198","p":4},{"n":"الأحقاف","tg":"https://t.me/tafsir_atfal/202","p":4},{"n":"الجاثية","tg":"https://t.me/tafsir_atfal/206","p":4},{"n":"الدخان","tg":"https://t.me/tafsir_atfal/210","p":4},{"n":"الزخرف","tg":"https://t.me/tafsir_atfal/214","p":5},{"n":"الشورى","tg":"https://t.me/tafsir_atfal/219","p":4},{"n":"فصلت","tg":"https://t.me/tafsir_atfal/223","p":3},{"n":"لقمان","tg":"https://t.me/tafsir_atfal/226","p":3},{"n":"السجدة","tg":"https://t.me/tafsir_atfal/229","p":2},{"n":"الروم","tg":"https://t.me/tafsir_atfal/231","p":4},{"n":"العنكبوت","tg":"https://t.me/tafsir_atfal/235","p":4},{"n":"البقرة","tg":"https://t.me/tafsir_atfal/241","p":28},{"n":"القصص","tg":"https://t.me/tafsir_atfal/271","p":7},{"n":"النمل","tg":"https://t.me/tafsir_atfal/278","p":7},{"n":"الشعراء","tg":"https://t.me/tafsir_atfal/285","p":13},{"n":"الفرقان","tg":"https://t.me/tafsir_atfal/298","p":7},{"n":"النور","tg":"https://t.me/tafsir_atfal/305","p":7},{"n":"المؤمنون","tg":"https://t.me/tafsir_atfal/312","p":7},{"n":"الحج","tg":"https://t.me/tafsir_atfal/321","p":7},{"n":"الأنبياء","tg":"https://t.me/tafsir_atfal/328","p":2}],"sn":["ٱلْفَاتِحَةِ","البَقَرَةِ","آلِ عِمۡرَانَ","النِّسَاءِ","المَائـِدَةِ","الأَنۡعَامِ","الأَعۡرَافِ","الأَنفَالِ","التَّوۡبَةِ","يُونُسَ","هُودٍ","يُوسُفَ","الرَّعۡدِ","إِبۡرَاهِيمَ","الحِجۡرِ","النَّحۡلِ","الإِسۡرَاءِ","الكَهۡفِ","مَرۡيَمَ","طه","الأَنبِيَاءِ","الحَجِّ","المُؤۡمِنُونَ","النُّورِ","الفُرۡقَانِ","الشُّعَرَاءِ","النَّمۡلِ","القَصَصِ","العَنكَبُوتِ","الرُّومِ","لُقۡمَانَ","السَّجۡدَةِ","الأَحۡزَابِ","سَبَإٍ","فَاطِرٍ","يسٓ","الصَّافَّاتِ","صٓ","الزُّمَرِ","غَافِرٍ","فُصِّلَتۡ","الشُّورَىٰ","الزُّخۡرُفِ","الدُّخَانِ","الجَاثِيَةِ","الأَحۡقَافِ","مُحَمَّدٍ","الفَتۡحِ","الحُجُرَاتِ","قٓ","الذَّارِيَاتِ","الطُّورِ","النَّجۡمِ","القَمَرِ","الرَّحۡمَٰن","الوَاقِعَةِ","الحَدِيدِ","المُجَادلَةِ","الحَشۡرِ","المُمۡتَحنَةِ","الصَّفِّ","الجُمُعَةِ","المُنَافِقُونَ","التَّغَابُنِ","الطَّلَاقِ","التَّحۡرِيمِ","المُلۡكِ","القَلَمِ","الحَاقَّةِ","المَعَارِجِ","نُوحٍ","الجِنِّ","المُزَّمِّلِ","المُدَّثِّرِ","القِيَامَةِ","الإِنسَانِ","المُرۡسَلَاتِ","النَّبَإِ","النَّازِعَاتِ","عَبَسَ","التَّكۡوِيرِ","الانفِطَارِ","المُطَفِّفِينَ","الانشِقَاقِ","البُرُوجِ","الطَّارِقِ","الأَعۡلَىٰ","الغَاشِيَةِ","الفَجۡرِ","البَلَدِ","الشَّمۡسِ","اللَّيۡلِ","الضُّحَىٰ","الشَّرۡحِ","التِّينِ","العَلَقِ","القَدۡرِ","البَيِّنَةِ","الزَّلۡزَلَةِ","العَادِيَاتِ","القَارِعَةِ","التَّكَاثُرِ","العَصۡرِ","الهُمَزَةِ","الفِيلِ","قُرَيۡشٍ","المَاعُونِ","الكَوۡثَرِ","الكَافِرُونَ","النَّصۡرِ","المَسَدِ","الإِخۡلَاصِ","الفَلَقِ","النَّاسِ"],"nums":{"النبأ":78,"النازعات":79,"عبس":80,"التكوير":81,"الانفطار":82,"المطففين":83,"الانشقاق":84,"البروج":85,"الطارق":86,"الأعلى":87,"الغاشية":88,"الفجر":89,"البلد":90,"الشمس":91,"الليل":92,"الضحى":93,"الشرح":94,"التين":95,"العلق":96,"القدر":97,"البينة":98,"الزلزلة":99,"العاديات":100,"القارعة":101,"التكاثر":102,"العصر":103,"الهمزة":104,"الفيل":105,"قريش":106,"الماعون":107,"الكوثر":108,"الكافرون":109,"النصر":110,"المسد":111,"الإخلاص":112,"الفلق":113,"الناس":114,"الملك":67,"القلم":68,"الحاقة":69,"المعارج":70,"نوح":71,"الجن":72,"المزمل":73,"المدثر":74,"القيامة":75,"الإنسان":76,"المرسلات":77,"المجادلة":58,"الحشر":59,"الممتحنة":60,"الصف":61,"الجمعة":62,"المنافقون":63,"التغابن":64,"الطلاق":65,"التحريم":66,"الحديد":57,"الرحمن":55,"الواقعة":56,"القمر":54,"النجم":53,"الطور":52,"الذاريات":51,"ق":50,"الحجرات":49,"الفتح":48,"محمد":47,"الأحقاف":46,"الجاثية":45,"الدخان":44,"الزخرف":43,"الشورى":42,"فصلت":41,"لقمان":31,"السجدة":32,"الروم":30,"العنكبوت":29,"البقرة":2,"القصص":28,"النمل":27,"الشعراء":26,"الفرقان":25,"النور":24,"المؤمنون":23,"الحج":22,"الأنبياء":21}};</script>
+<script>
+(function(){
+'use strict';
+var KEY='kp_v1';
+var AR='٠١٢٣٤٥٦٧٨٩';
+function ar(n){return String(n).replace(/[0-9]/g,function(d){return AR[+d]})}
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||null}catch(e){return null}}
+function save(s){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+function pad(n){return (n<10?'0':'')+n}
+function ymd(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function today(){return ymd(new Date())}
+function tomorrow(){var d=new Date();d.setDate(d.getDate()+1);return ymd(d)}
+function norm(s){return String(s||'').replace(/[\u064B-\u0652\u0670\u0640\u06D6-\u06ED]/g,'').replace(/[\u0671\u0623\u0625\u0622]/g,'\u0627').replace(/\s+/g,'').trim()}
+function numOf(nm){return (DATA.nums&&DATA.nums[nm])||0}
+var LIST=(function(){
+  var a=DATA.atfal.map(function(x){return {name:x.n,tg:x.tg,parts:x.p,n:numOf(x.n)}});
+  a.sort(function(x,y){function k(z){var n=z.n||0;return n===1?-1:n}return k(y)-k(x)});
+  return a;
+})();
+function state(){
+  var s=load();
+  if(!s||s.v!==1){s={v:1,name:'',pin:'',items:{},stars:0,started:today()};save(s)}
+  return s;
+}
+function surahState(s,i){return s.items[i]||{st:'new',due:''}}
+function currentIndex(s){for(var i=0;i<LIST.length;i++){if(surahState(s,i).st!=='done')return i}return -1}
+function doneCount(s){var c=0;for(var k in s.items){if(s.items[k]&&s.items[k].st==='done')c++}return c}
+function renderChild(){
+  var s=state(),i=currentIndex(s),done=doneCount(s),tot=LIST.length;
+  var h='<div class="hero"><div class="who"><div class="av">'+esc((s.name||'؟').slice(0,1))+'</div><div><b>'+esc(s.name||'يا بطل')+'</b><span>خطة السور · سورة كل أسبوع</span></div></div>';
+  h+='<div class="stars">'+(s.stars?new Array(Math.min(s.stars,40)+1).join('⭐'):'⭐')+'</div>';
+  h+='<div class="prog"><i style="width:'+Math.round(done/tot*100)+'%"></i></div>';
+  h+='<div class="mut">خلّصت '+ar(done)+' سورة من '+ar(tot)+' · عندك '+ar(s.stars)+' نجمة</div></div>';
+  if(i<0){h+='<div class="card cur"><h2>خلّصت كل السور</h2><div class="mut">ما شاء الله! اختار سورة من تحت تراجعها مع الأب.</div></div>'}
+  else{
+    var it=surahState(s,i);
+    h+='<div class="card cur"><h2>سورة '+esc(LIST[i].name)+'</h2>';
+    h+='<div class="mut">'+(it.st==='review'?('محتاج مراجعة — '+(it.due&&it.due<=today()?'النهارده':'بكرة')):'سورة الأسبوع')+' · '+ar(LIST[i].parts)+' جزء</div>';
+    if(LIST[i].tg)h+='<div class="row"><a class="btn" href="'+esc(LIST[i].tg)+'" target="_blank" rel="noopener">▶ كمّل الحكاية</a></div>';
+    h+='<div class="mut" style="margin-top:8px">لما تخلّص، قول للأب أو المحفظ يعلّم عليها.</div></div>';
+  }
+  h+='<button class="btn ghost" type="button" id="btnParent">🔒 شاشة الأب / المحفظ</button>';
+  h+='<h3 class="sec">الخطة كلها <span class="mut">(بالراجع من الناس للفاتحة)</span></h3><ul class="list">';
+  LIST.forEach(function(x,idx){
+    var st=surahState(s,idx),t='',cls='';
+    if(st.st==='done'){t='تمام ✓';cls='done'}
+    else if(st.st==='review'){t=(st.due&&st.due<=today())?'مراجعة النهارده':'مراجعة بكرة';cls='rev'}
+    else if(idx===i){t='دلوقتي'}
+    else{t='—'}
+    h+='<li><span class="num">'+ar(x.n||idx+1)+'</span><span class="nm">سورة '+esc(x.name)+'</span><span class="badge '+cls+'">'+t+'</span></li>';
+  });
+  h+='</ul>';
+  $('v-child').innerHTML=h;
+  $('btnParent').onclick=openParent;
+}
+function openParent(){var s=state();$('v-parent').classList.remove('hide');if(!s.pin)renderPinSetup();else renderLock()}
+function closeParent(){$('v-parent').classList.add('hide');$('v-parent').innerHTML='';$('v-cert').classList.add('hide');$('v-cert').innerHTML='';renderChild()}
+function renderPinSetup(){
+  $('v-parent').innerHTML='<div class="card lock"><div class="ic">🔒</div><b>قفل أبوي</b><div class="mut" style="margin:6px 0 12px">اكتب رقم سري من ٤ أرقام، الأب أو المحفظ بس اللي يعرفه.</div>'
+   +'<input id="p1" type="tel" inputmode="numeric" maxlength="4" placeholder="الرقم السري">'
+   +'<label class="f">اسم الطفل</label><input id="pname" type="text" placeholder="اسم الطفل" value="'+esc(state().name)+'">'
+   +'<div class="row"><button class="btn" id="ok">حفظ</button><button class="btn ghost" id="cancel">إلغاء</button></div></div>';
+  $('ok').onclick=function(){
+    var v=($('p1').value||'').replace(/\D/g,'');
+    if(v.length<4){alert('اكتب ٤ أرقام');return}
+    var s=state();s.pin=v;s.name=($('pname').value||'').trim();save(s);
+    $('v-parent').classList.add('hide');renderChild();
+  };
+  $('cancel').onclick=closeParent;
+}
+function renderLock(){
+  $('v-parent').innerHTML='<div class="card lock"><div class="ic">🔒</div><b>شاشة الأب / المحفظ</b><div class="mut" style="margin:6px 0 12px">اكتب الرقم السري عشان تعدّل تقدم الطفل.</div>'
+   +'<input id="p1" type="tel" inputmode="numeric" maxlength="4" placeholder="الرقم السري">'
+   +'<div class="row"><button class="btn" id="ok">دخول</button><button class="btn ghost" id="cancel">رجوع</button></div></div>';
+  $('ok').onclick=function(){
+    var s=state(),v=($('p1').value||'').replace(/\D/g,'');
+    if(v!==s.pin){$('p1').value='';$('p1').placeholder='الرقم غلط — جرّب تاني';return}
+    renderParent();
+  };
+  $('cancel').onclick=closeParent;
+}
+function renderParent(){
+  var s=state(),i=currentIndex(s),done=doneCount(s);
+  var h='<div class="card"><b>متابعة '+esc(s.name||'الطفل')+'</b><div class="mut">خلّص '+ar(done)+' سورة · '+ar(s.stars)+' نجمة</div>'
+   +'<div class="prog"><i style="width:'+Math.round(done/LIST.length*100)+'%"></i></div></div>';
+  if(i>=0){
+    var it=surahState(s,i);
+    h+='<div class="card cur"><h2>سورة '+esc(LIST[i].name)+'</h2><div class="mut">'+(it.st==='review'?'محتاج مراجعة':'سورة الأسبوع')+' · '+ar(LIST[i].parts)+' جزء</div>'
+     +'<div class="row"><button class="btn" data-ok="1">✓ تمام</button><button class="btn ghost" data-rev="1">محتاج مراجعة بكرة</button></div></div>';
+  } else {
+    h+='<div class="card"><b>خلّص الخطة كلها</b><div class="mut">تقدر تعمل شهادة لأي سورة من تحت.</div></div>';
+  }
+  h+='<h3 class="sec">كل السور</h3><ul class="list">';
+  LIST.forEach(function(x,idx){
+    var st=surahState(s,idx),t=(st.st==='done'?'تمام ✓':st.st==='review'?('مراجعة '+(st.due||'')):'—');
+    h+='<li><span class="num">'+ar(x.n||idx+1)+'</span><span class="nm">سورة '+esc(x.name)+'</span><span class="st">'+t+'</span>'
+      +'<button class="btn sm ghost" data-mark="'+idx+'">تعليم</button><button class="btn sm ghost" data-cert="'+idx+'">🏅</button></li>';
+  });
+  h+='</ul><div class="row"><button class="btn ghost" id="back">رجوع</button></div>';
+  $('v-parent').innerHTML=h;
+  var q=function(a){return $('v-parent').querySelectorAll(a)};
+  q('[data-ok]').forEach(function(b){b.onclick=function(){mark(i,'done')}});
+  q('[data-rev]').forEach(function(b){b.onclick=function(){mark(i,'review')}});
+  q('[data-mark]').forEach(function(b){b.onclick=function(){var idx=+b.getAttribute('data-mark');mark(idx,surahState(state(),idx).st==='done'?'new':'done')}});
+  q('[data-cert]').forEach(function(b){b.onclick=function(){openCert(+b.getAttribute('data-cert'))}});
+  $('back').onclick=closeParent;
+}
+function mark(idx,st){
+  var s=state(),cur=s.items[idx]||{};
+  if(st==='done'){s.items[idx]={st:'done',at:today()};if(cur.st!=='done')s.stars=(s.stars||0)+1}
+  else if(st==='review'){s.items[idx]={st:'review',due:tomorrow(),at:today()}}
+  else{delete s.items[idx]}
+  save(s);renderParent();
+}
+function hijri(d){try{return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(d)}catch(e){return ''}}
+function greg(d){try{return new Intl.DateTimeFormat('ar-EG',{day:'numeric',month:'long',year:'numeric'}).format(d)}catch(e){return d.toLocaleDateString()}}
+function openCert(idx){
+  var s=state(),x=LIST[idx]||LIST[0],d=new Date();
+  var h='<div class="card"><b>شهادة إتمام سورة '+esc(x.name)+'</b><div class="mut">باسم '+esc(s.name||'الطفل')+'</div>'
+   +'<canvas id="cv" width="1000" height="700"></canvas>'
+   +'<div class="row"><button class="btn" id="dl">تحميل الصورة</button><button class="btn ghost" id="sh">إرسال</button></div>'
+   +'<div class="row"><button class="btn ghost" id="cb">رجوع</button></div></div>';
+  $('v-cert').classList.remove('hide');$('v-cert').innerHTML=h;
+  drawCert($('cv'),s.name||'الطفل',x.name,hijri(d),greg(d));
+  $('cb').onclick=function(){$('v-cert').classList.add('hide');$('v-cert').innerHTML=''};
+  $('dl').onclick=function(){$('cv').toBlob(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='shahada-'+x.n+'.png';a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},3000)},'image/png')};
+  $('sh').onclick=function(){$('cv').toBlob(function(b){
+    var f=new File([b],'shahada.png',{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:'شهادة '+x.name}).catch(function(){})}
+    else{var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='shahada-'+x.n+'.png';a.click()}
+  },'image/png')};
+}
+function drawCert(cv,name,surah,hj,gr){
+  var g=cv.getContext('2d'),W=cv.width,H=cv.height;
+  g.fillStyle='#0b0b0b';g.fillRect(0,0,W,H);
+  var grd=g.createLinearGradient(0,0,W,H);grd.addColorStop(0,'#171208');grd.addColorStop(1,'#0b0b0b');
+  g.fillStyle=grd;g.fillRect(20,20,W-40,H-40);
+  g.strokeStyle='#d4af37';g.lineWidth=6;g.strokeRect(34,34,W-68,H-68);
+  g.strokeStyle='#8a6d1d';g.lineWidth=2;g.strokeRect(52,52,W-104,H-104);
+  g.textAlign='center';g.direction='rtl';
+  g.fillStyle='#d4af37';g.font='700 40px Tahoma, system-ui, sans-serif';g.fillText('شهادة إتمام',W/2,140);
+  g.fillStyle='#f3e6c4';g.font='700 58px Tahoma, system-ui, sans-serif';g.fillText(name,W/2,235);
+  g.fillStyle='#a99f86';g.font='400 28px Tahoma, system-ui, sans-serif';g.fillText('أتمّ بحمد الله سورة',W/2,300);
+  g.fillStyle='#d4af37';g.font='700 64px Tahoma, serif';g.fillText(surah,W/2,385);
+  g.fillStyle='#f3e6c4';g.font='400 26px Tahoma, system-ui, sans-serif';g.fillText('بصائر — صدقة جارية عن د/أسماء سنبل',W/2,470);
+  g.fillStyle='#a99f86';g.font='400 22px Tahoma, system-ui, sans-serif';g.fillText(hj,W/2,540);g.fillText(gr,W/2,578);
+  g.fillStyle='#d4af37';g.font='700 22px system-ui, Tahoma, sans-serif';g.fillText('Eng /Mahmoud Sonbol',W/2,640);
+}
+renderChild();
+window.kp={state:state,list:LIST,render:renderChild};
+})();
+</script>
+</body>
+</html>
