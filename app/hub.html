@@ -2361,6 +2361,8 @@ body.bkid main{padding-bottom:40px}
 #bhome{position:fixed;bottom:14px;left:14px;z-index:99991;width:46px;height:46px;border-radius:50%;border:1px solid #d4af3788;
   background:#141414cc;color:#d4af37;display:none;align-items:center;justify-content:center;font-size:19px;backdrop-filter:blur(6px)}
 body.bkid #bhome{display:flex}
+#bfull{position:fixed;bottom:78px;right:12px;z-index:99991;display:none;align-items:center;gap:6px;padding:10px 14px;border-radius:999px;border:1px solid #d4af3788;background:#141414e6;color:#d4af37;font:700 12px/1 system-ui,Tahoma,sans-serif;backdrop-filter:blur(6px);font-family:inherit}
+body.bfull #bfull{display:flex}
 </style>
 <div id="bgate" role="dialog" aria-modal="true" aria-label="اختيار وضع الاستخدام">
   <div class="bghead">
@@ -2370,6 +2372,7 @@ body.bkid #bhome{display:flex}
   <div class="wrap" id="bgbody"></div>
 </div>
 <button id="bhome" type="button" aria-label="الرئيسية">⌂</button>
+<button id="bfull" type="button">☰ الواجهة المختصرة</button>
 <script>
 (function(){
 'use strict';
@@ -2397,6 +2400,7 @@ function vChoose(){
    +'<div class="pick kid" data-bg="mode" data-v="kids"><div class="ic">'+ic(I.kid)+'</div><div><b>أطفال</b><span>حكايات وفيديوهات للأطفال بس</span></div><div class="go">‹</div></div>'
    +'<div class="pick" data-bg="mode" data-v="adults"><div class="ic">'+ic(I.adult)+'</div><div><b>كبار</b><span>القرآن والتفسير والقصص والبودكاست</span></div><div class="go">‹</div></div>'
    +'</div>'
+   +'<button class="srow" type="button" data-bg="full" style="margin-top:16px"><div class="n">☰</div><div class="t"><b>الأقسام كلها</b><span>التبويبات زي الأول: التفسير، القصص، الأطفال، البودكاست...</span></div><span class="cnt">الكل</span></button>'
    +'<p class="hint">الاختيار بيتحفظ على الجهاز، وتقدر تغيّره من زرار «تغيير» فوق.</p>';
 }
 function kidsStories(){
@@ -2464,6 +2468,7 @@ function vAdults(){
    +'<button class="big" type="button" data-bg="go" data-t="pod"><div class="ic">'+ic(I.ear)+'</div><b>اسمع</b><span>البودكاست</span></button>'
    +'<button class="big" type="button" data-bg="view" data-v="watch"><div class="ic">'+ic(I.play)+'</div><b>اتفرج</b><span>الفيديوهات</span></button>'
    +'</div>';
+  h+='<button class="srow" type="button" data-bg="full" style="margin-top:14px"><div class="n">☰</div><div class="t"><b>الأقسام كلها</b><span>التبويبات زي الأول: التفسير، القصص، الأطفال، البودكاست، الصلاة...</span></div><span class="cnt">الكل</span></button>';
   h+=contBlock();
   h+=latestBlock();
   h+='<p class="hint">كل الأقسام القديمة زي ما هي من تحت — التصميم ده بيختصر الطريق بس.</p>';
@@ -2502,7 +2507,8 @@ G.addEventListener('click',function(e){
   var a=el.getAttribute('data-bg');
   if(a==='mode'){setMode(el.getAttribute('data-v'));return}
   if(a==='view'){view=el.getAttribute('data-v');render();return}
-  if(a==='switch'){rm(K);document.body.classList.remove('bkid');openGate('choose');return}
+  if(a==='switch'){rm(K);rm('basaer_full');document.body.classList.remove('bkid','bfull');openGate('choose');return}
+  if(a==='full'){sv('basaer_full',1);document.body.classList.add('bfull');closeGate();try{window.show('home')}catch(x){}window.scrollTo(0,0);return}
   if(a==='go'){goTab(el.getAttribute('data-t'));return}
   if(a==='kidplay'){
     var tg=el.getAttribute('data-tg')||'';
@@ -2544,8 +2550,11 @@ function hifzLink(){
 }
 try{var _show0=window.show;window.show=function(t){_show0.apply(this,arguments);if(t==='hifz')setTimeout(hifzLink,90)}}catch(e){}
 setTimeout(hifzLink,1500);
-var m=ls(K,null);
-if(m==='kids'||m==='adults'){document.body.classList.toggle('bkid',m==='kids');openGate(m==='kids'?'kids':'adults')}
+var bf=document.getElementById('bfull');
+if(bf)bf.addEventListener('click',function(){rm('basaer_full');document.body.classList.remove('bfull');openGate('adults')});
+var m=ls(K,null),full=ls('basaer_full',0);
+if(full){document.body.classList.add('bfull');document.body.classList.toggle('bkid',false)}
+else if(m==='kids'||m==='adults'){document.body.classList.toggle('bkid',m==='kids');openGate(m==='kids'?'kids':'adults')}
 else{openGate('choose')}
 window.__bg={open:openGate,close:closeGate,mode:function(){return ls(K,null)},render:render};
 })();
