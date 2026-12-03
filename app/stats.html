@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>إحصائيات الزوار | بصائر</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#0b0b0b;--card:#141414;--line:#2a2a2a;--gold:#d4af37;--txt:#f3e6c4;--dim:#a99f86}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,"Segoe UI",Tahoma,"Noto Kufi Arabic",sans-serif;line-height:1.6;padding-bottom:30px}
+header{position:sticky;top:0;z-index:9;background:linear-gradient(180deg,#0c0c0c,#000);border-bottom:1px solid var(--line);padding:12px 14px;display:flex;align-items:center;gap:10px}
+header a{width:36px;height:36px;border:1px solid var(--line);border-radius:10px;display:grid;place-items:center;color:var(--gold);text-decoration:none;background:var(--card);flex:0 0 auto}
+header .t b{display:block;font-size:17px;color:var(--gold)}
+header .t span{display:block;font-size:11.5px;color:var(--dim)}
+main{max-width:560px;margin:0 auto;padding:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.kpi{background:linear-gradient(170deg,#1a1709,#121008);border:1px solid #d4af3766;border-radius:16px;padding:14px}
+.kpi b{display:block;font-size:1.7rem;color:var(--gold);line-height:1.2}
+.kpi span{font-size:.72rem;color:var(--dim)}
+h2{font-size:.9rem;color:var(--gold);margin:16px 4px 8px}
+table{width:100%;border-collapse:collapse;font-size:.82rem;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+th,td{padding:9px 10px;text-align:right;border-bottom:1px dashed #232323}
+th{color:var(--dim);font-weight:600;font-size:.72rem}
+tr:last-child td{border-bottom:0}
+td.n{color:var(--gold);font-weight:700;width:64px}
+.mut{color:var(--dim);font-size:.72rem;margin-top:10px;text-align:center}
+footer{margin:22px 14px 0;padding-top:14px;border-top:1px solid var(--line);text-align:center;color:var(--dim);font-size:.75rem}
+footer b{color:var(--gold)}
+</style>
+</head>
+<body>
+<header>
+  <a href="hub.html" aria-label="رجوع">‹</a>
+  <div class="t"><b>إحصائيات الزوار</b><span>عدد الفتحات والزوار الفريدين</span></div>
+</header>
+<main>
+  <div class="grid" id="kpis"></div>
+  <h2>لكل صفحة</h2>
+  <table id="pages"><thead><tr><th>الصفحة</th><th>فتحات</th><th>زوار</th></tr></thead><tbody></tbody></table>
+  <div class="mut" id="upd">بيحمّل…</div>
+  <div class="mut">العدّاد بيسجّل رقم عشوائي في المتصفح بس، من غير أي بيانات شخصية ولا IP.</div>
+</main>
+<footer>صدقة جارية عن د/أسماء سنبل<br><b>Eng /Mahmoud Sonbol</b></footer>
+<script>
+(function(){
+'use strict';
+var $=function(i){return document.getElementById(i)};
+var NAMES={hub:'الواجهة (hub)',home:'الواجهة (home)','kids-plan':'خطة الطفل','kids-videos':'فيديوهات الأطفال',hifz:'قسم الحفظ',shahada:'شهادة إتمام',halaqat:'الحلقات',offline:'صفحة الأوفلاين',mushaf:'المصحف',quran:'القرآن',podcast:'البودكاست','prophets-map':'خريطة الأنبياء','prophets-timeline':'خط الزمن','mushaf-pages':'صفحات المصحف','podcast-tafsir':'بودكاست التفسير','podcast-sira':'بودكاست السيرة'};
+function n(v){if(v==null||isNaN(v))return '—';return Number(v).toLocaleString('ar-EG')}
+function kpi(v,l){return '<div class="kpi"><b>'+n(v)+'</b><span>'+l+'</span></div>'}
+function paint(d){
+  var t=d.totals||{},pages=d.pages||[];
+  $('kpis').innerHTML=kpi(t.opens,'فتحة للتطبيق')+kpi(t.uniq,'زائر فريد')+kpi(t.today,'فتحة النهاردة')+kpi(t.todayUniq,'زائر جديد النهاردة');
+  var tb=$('pages').querySelector('tbody');tb.innerHTML='';
+  pages.sort(function(a,b){return (b.opens||0)-(a.opens||0)});
+  pages.forEach(function(p){
+    var tr=document.createElement('tr');
+    tr.innerHTML='<td>'+(NAMES[p.page]||p.page)+'</td><td class="n">'+n(p.opens)+'</td><td class="n">'+n(p.uniq)+'</td>';
+    tb.appendChild(tr);
+  });
+  $('upd').textContent=d.updated?('آخر تحديث: '+d.updated):'';
+}
+fetch('stats.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(paint).catch(function(){
+  $('upd').textContent='مش قادر أجيب الأرقام دلوقتي — جرّب تاني بعد شوية.';
+});
+})();
+</script>
+</body>
+</html>
