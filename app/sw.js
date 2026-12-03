@@ -1,13 +1,15 @@
 /* بصائر — service worker موحّد: الصفحات والنصوص والمصحف والقرآن والخطوط + وسائط محفوظة */
-const VERSION = 'v1';
+const VERSION = 'v2';
 const SHELL = 'qasas-shell-' + VERSION;
 const MEDIA = 'qasas-media-v1';
+const VIDEO = 'qasas-video-v1';
 const OFFLINE_PAGE = '/app/offline.html';
 const SHELL_FILES = [
   '/app/', '/app/index.html', '/app/hub.html', '/app/halaqat.html',
   '/app/mushaf-pages.html', '/app/mushaf.html', '/app/quran.html',
   '/app/podcast.html', '/app/podcast-tafsir.html', '/app/podcast-sira.html',
   '/app/offline.html', '/app/prophets-map.html', '/app/prophets-timeline.html',
+  '/app/kids-videos.html', '/app/kids-plan.html', '/app/hifz.html',
   '/app/data.json', '/app/feed-stories.xml', '/app/hub-bg.css',
   '/app/hub.webmanifest', '/app/manifest.webmanifest', '/app/player-manifest.json',
   '/app/player-192.png', '/app/player-512.png', '/app/player-maskable-512.png',
@@ -35,6 +37,34 @@ self.addEventListener('activate', e => {
 });
 
 function isMedia(url) { return /\.(mp3|m4a|ogg|opus|aac|wav)(\?|$)/i.test(url); }
+function isVideo(url) { return /\.(mp4|webm|m4v|mov)(\?|$)/i.test(url); }
+
+/* فيديو محفوظ: يتقدّم من الكاش، وندعم Range عشان المشاهدة والتقديم يشتغلوا أوفلاين */
+async function videoFirst(req) {
+  let hit = null;
+  try {
+    const c = await caches.open(VIDEO);
+    hit = await c.match(req, { ignoreSearch: true });
+  } catch (x) {}
+  if (!hit) return fetch(req);
+  const range = req.headers.get('range');
+  if (!range) return hit;
+  try {
+    const buf = await hit.arrayBuffer();
+    const m = /bytes=(\d*)-(\d*)/.exec(range) || [];
+    let start = m[1] ? parseInt(m[1], 10) : 0;
+    let end = m[2] ? parseInt(m[2], 10) : buf.byteLength - 1;
+    if (!(start >= 0)) start = 0;
+    if (!(end >= start) || end > buf.byteLength - 1) end = buf.byteLength - 1;
+    const chunk = buf.slice(start, end + 1);
+    return new Response(chunk, { status: 206, statusText: 'Partial Content', headers: {
+      'Content-Type': hit.headers.get('Content-Type') || 'video/mp4',
+      'Content-Range': 'bytes ' + start + '-' + end + '/' + buf.byteLength,
+      'Accept-Ranges': 'bytes',
+      'Content-Length': String(chunk.byteLength)
+    }});
+  } catch (x) { return hit; }
+}
 
 function keyFor(req) {
   try {
@@ -92,6 +122,7 @@ self.addEventListener('fetch', e => {
   let u;
   try { u = new URL(req.url); } catch (x) { return; }
 
+  if (isVideo(req.url)) { e.respondWith(videoFirst(req).catch(() => fetch(req))); return; }
   if (isMedia(req.url)) { e.respondWith(mediaFirst(req)); return; }
 
   if (req.mode === 'navigate') {
@@ -117,7 +148,9 @@ self.addEventListener('fetch', e => {
 self.addEventListener('message', e => {
   const d = e.data || {};
   const reply = (m) => { try { e.source && e.source.postMessage(m); } catch (x) {} };
-  if (d.type === 'CLEAR_MEDIA') {
+  if (d.type === 'CLEAR_VIDEO') {
+    e.waitUntil(caches.delete(VIDEO).then(() => reply({ type: 'CLEARED_VIDEO' })));
+  } else if (d.type === 'CLEAR_MEDIA') {
     e.waitUntil(caches.delete(MEDIA).then(() => reply({ type: 'CLEARED_MEDIA' })));
   } else if (d.type === 'CLEAR_ALL') {
     e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.indexOf('qasas-') === 0).map(k => caches.delete(k)))).then(() => reply({ type: 'CLEARED_ALL' })));
