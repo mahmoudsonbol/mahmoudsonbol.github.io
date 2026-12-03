@@ -2412,7 +2412,8 @@ function kidsVideos(){
   function nrm(s){return String(s||'').replace(/[\u064B-\u0652\u0670\u0653-\u0655\u0640\u06D6-\u06ED]/g,'').replace(/[\u0671\u0623\u0625\u0622]/g,'\u0627').replace(/\s+/g,'').trim()}
   function numOf(nm){var k=nrm(nm);for(var i=0;i<SN114.length;i++){if(nrm(SN114[i])===k)return i+1}return 0}
   d.forEach(function(x){x.__n=numOf(x.name)});
-  d.sort(function(a,b){return (b.__n||0)-(a.__n||0)});
+  function key(x){var n=x.__n||0;return n===1?-1:n}
+  d.sort(function(a,b){return key(b)-key(a)});
   return d.map(function(s,i){
     var p=(s.parts&&s.parts[0])||{}, tg=p.tg||'';
     return '<div class="krow part"><div class="ic">'+esc(i+1)+'</div><div style="flex:1;min-width:0"><b>سورة '+esc(s.name)+'</b><span>تفسير للأطفال · '+((s.parts||[]).length)+' جزء</span></div>'
@@ -2485,7 +2486,7 @@ function render(){
   if(view==='choose')B.innerHTML=vChoose();
   else if(view==='kids')B.innerHTML=vKids();
   else if(view==='kidslist')B.innerHTML='<button class="back" type="button" data-bg="view" data-v="kids">‹ رجوع</button><h2 class="sec">حكايات الأنبياء</h2>'+kidsStories();
-  else if(view==='kidsvideo')B.innerHTML='<button class="back" type="button" data-bg="view" data-v="kids">‹ رجوع</button><h2 class="sec">أشوف فيديو <small>من سورة الناس نازل لحد البقرة</small></h2>'+kidsVideos();
+  else if(view==='kidsvideo')B.innerHTML='<button class="back" type="button" data-bg="view" data-v="kids">‹ رجوع</button><h2 class="sec">أشوف فيديو <small>بالراجع من الناس للفاتحة</small></h2>'+kidsVideos();
   else if(view==='adults')B.innerHTML=vAdults();
   else if(view==='read')B.innerHTML=vRead();
   else if(view==='watch')B.innerHTML=vWatch();
