@@ -1239,7 +1239,7 @@ function renderKids(){
   if(D.atfal&&D.atfal.length){h+='<h2 style="margin-top:14px">تفسير سور القرآن للأطفال</h2><div class="note">سور قصيرة بتفسير مبسّط للأطفال. '+D.atfal.length+' سورة.</div><div class="links" style="margin-bottom:8px">'+lk('tg',CH.tafsir_atfal,'قناة تفسير الأطفال','tg')+'</div>';
     D.atfal.forEach(function(k){h+='<details><summary>سورة '+esc(k.name)+'<span class="c">'+k.parts.length+(k.parts.length>1?' أجزاء':' حلقة')+'</span></summary><div class="rows">';
       k.parts.forEach(function(pt){h+=addIdx('أطفال','تفسير الأطفال سورة '+k.name+' '+(pt.label||''),'<div class="row"><span class="n">'+esc(pt.label||'')+'</span><span class="links">'+plinks(pt)+'</span></div>')});
-      h+='</div>'+quizBlock('سورة '+k.name,2,'اختبر نفسك 🎯')+'</details>'});
+      h+='</div>'+quizBlock('سورة '+k.name,3,'اختبر نفسك 🎯')+'</details>'});
     h+='<h2 style="margin-top:14px">قصص الأنبياء للأطفال</h2>'}
   D.kids.forEach(function(k){
     h+='<details><summary>'+esc(k.name)+'<span class="c">'+k.parts.length+' ملف</span></summary><div class="rows">';
