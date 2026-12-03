@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-03 10:13 (توقيت القاهرة)",
+ "updated": "2026-12-03 13:13 (توقيت القاهرة)",
  "totals": {
-  "opens": 25,
+  "opens": 29,
   "uniq": 11,
-  "today": 25,
+  "today": 29,
   "todayUniq": 11
  },
  "pages": [
   {
    "page": "hub",
-   "opens": 8,
+   "opens": 12,
    "uniq": 5
   },
   {
@@ -29,18 +29,18 @@
   },
   {
    "page": "podcast-sira",
-   "opens": 5,
+   "opens": 6,
    "uniq": 5
+  },
+  {
+   "page": "stats",
+   "opens": 5,
+   "uniq": 4
   },
   {
    "page": "kids-tarteel",
    "opens": 4,
    "uniq": 2
-  },
-  {
-   "page": "stats",
-   "opens": 4,
-   "uniq": 4
   },
   {
    "page": "hifz",
