@@ -6,12 +6,17 @@
     var NS = 'basaer-sonbol';
     var p = (location.pathname.split('/').pop() || 'index').replace(/\.html?$/i, '') || 'index';
     if (p === 'index') p = 'home';
-    function hit(key) {
+    var q = [];
+    function hit(k) { q.push(k); }
+    function send() {
+      var k = q.shift();
+      if (!k) return;
       try {
-        fetch('https://abacus.jasoncameron.dev/hit/' + NS + '/' + key, {
+        fetch('https://abacus.jasoncameron.dev/hit/' + NS + '/' + k, {
           mode: 'no-cors', keepalive: true, cache: 'no-store'
         }).catch(function () {});
       } catch (e) {}
+      if (q.length) setTimeout(send, 320);
     }
     function go() {
       var d = new Date();
@@ -19,7 +24,6 @@
       hit('opens-all');
       hit('opens-' + p);
       hit('day-' + day + '-all');
-      hit('day-' + day + '-' + p);
       var seen = null;
       try { seen = localStorage.getItem('bx_seen'); } catch (e) {}
       if (!seen) {
@@ -29,6 +33,7 @@
         hit('uniqday-' + day);
         try { localStorage.setItem('bx_seen', '1'); } catch (e) {}
       }
+      send();
     }
     if (window.requestIdleCallback) { requestIdleCallback(go, { timeout: 3500 }); }
     else { setTimeout(go, 1500); }
