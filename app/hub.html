@@ -2435,22 +2435,40 @@ function vKids(){
   h+='</div><p class="hint">ده وضع الأطفال: كل اللي هنا محتوى أطفال بس.</p>';
   return h;
 }
+function progMini(){
+  var hd=ls('hub_heard',[]), IX=(window.INDEX||[]);
+  if(!IX.length) return '';
+  var sec=null;
+  if(hd.length){for(var i=0;i<IX.length;i++){if(IX[i].k===hd[0]){sec=IX[i].sec||null;break}}}
+  var tot=0,dn=0;
+  IX.forEach(function(x){if(sec&&(x.sec||'')!==sec)return;tot++;if(hd.indexOf(x.k)>=0)dn++});
+  if(!tot) return '';
+  var pct=Math.round(dn*100/tot);
+  return '<div class="card resume"><div class="top"><div><div class="ttl">'+esc(sec||'كل الأقسام')+'</div>'
+    +'<div class="sub">خلّصت '+dn+' من '+tot+' حلقة</div></div><span class="tag">'+pct+'%</span></div>'
+    +'<div class="bar2"><i style="width:'+Math.max(2,pct)+'%"></i></div>'
+    +'<div class="hint" style="margin:6px 2px 0">التقدم بيتحسب من علامة ○ / ✓ اللي بتعلّمها جنب كل حلقة.</div></div>';
+}
 function contBlock(){
+  var inner='';
   var p=ls('hub_pod',null);
   if(p&&p.src){
     var t=Math.floor((p.time||0)/60), s=('0'+Math.floor((p.time||0)%60)).slice(-2);
-    return '<h2 class="sec">كمّل من مكانك</h2><div class="card resume"><div class="top"><div><div class="ttl">'+esc(p.title||'بودكاست')+'</div><div class="sub">وقفت عند '+t+':'+s+'</div></div><span class="tag">بودكاست</span></div>'
+    inner+='<div class="card resume"><div class="top"><div><div class="ttl">'+esc(p.title||'بودكاست')+'</div><div class="sub">وقفت عند '+t+':'+s+'</div></div><span class="tag">بودكاست</span></div>'
       +'<div class="bar2"><i style="width:'+Math.min(96,Math.max(6,((p.time||0)/(p.dur||1800))*100))+'%"></i></div>'
       +'<button class="btn2" type="button" data-bg="podplay">▶ كمّل الاستماع</button></div>';
+  } else {
+    var m=ls('ms_last',null);
+    if(m&&m.s){
+      var nm='';
+      try{nm=(window.SN&&SN[m.s-1])||''}catch(e){}
+      inner+='<div class="card resume"><div class="top"><div><div class="ttl">المصحف المسموع'+(nm?' — سورة '+esc(nm):'')+'</div><div class="sub">وقفت عند الآية '+esc(m.a)+'</div></div><span class="tag">قرآن</span></div>'
+        +'<button class="btn2" type="button" data-bg="mushafgo" data-s="'+esc(m.s)+'">▶ كمّل من الآية</button></div>';
+    }
   }
-  var m=ls('ms_last',null);
-  if(m&&m.s){
-    var nm='';
-    try{nm=(window.SN&&SN[m.s-1])||''}catch(e){}
-    return '<h2 class="sec">كمّل من مكانك</h2><div class="card resume"><div class="top"><div><div class="ttl">المصحف المسموع'+(nm?' — سورة '+esc(nm):'')+'</div><div class="sub">وقفت عند الآية '+esc(m.a)+'</div></div><span class="tag">قرآن</span></div>'
-      +'<button class="btn2" type="button" data-bg="mushafgo" data-s="'+esc(m.s)+'">▶ كمّل من الآية</button></div>';
-  }
-  return '';
+  inner+=progMini();
+  if(!inner) return '';
+  return '<h2 class="sec">كمّل من مكانك</h2>'+inner;
 }
 function latestBlock(){
   var src=document.querySelectorAll('#t-home .new'), out='', n=0;
@@ -2504,6 +2522,16 @@ function openGate(v){view=v;G.classList.add('on');document.body.classList.add('b
 function closeGate(){G.classList.remove('on');document.body.classList.remove('bglock')}
 function setMode(m){sv(K,m);document.body.classList.toggle('bkid',m==='kids');openGate(m==='kids'?'kids':'adults')}
 function goTab(t){closeGate();try{window.show(t)}catch(e){}window.scrollTo(0,0)}
+/* لو الفهرس لسه بيتبني وقت الرندر، نعيد الرسم لما يوصل عشان شريط التقدم يظهر */
+(function ixWatch(){
+  var tries=0;
+  var t=setInterval(function(){
+    tries++;
+    var n=(window.INDEX||[]).length;
+    if(n>0){clearInterval(t);if(view==='adults'&&G.classList.contains('on'))render();return}
+    if(tries>40)clearInterval(t);
+  },500);
+})();
 G.addEventListener('click',function(e){
   var el=e.target.closest?e.target.closest('[data-bg]'):null;if(!el)return;
   var a=el.getAttribute('data-bg');
