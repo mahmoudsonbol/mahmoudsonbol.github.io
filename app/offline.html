@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الحفظ بدون نت — بصائر</title>
+<meta name="theme-color" content="#0b0b0b">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+  :root{--gold:#d4af37;--bg:#0b0b0b;--card:#141414;--line:#2a2a2a;--txt:#f3e6c4;--dim:#a99f86}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,"Segoe UI",Tahoma,sans-serif;line-height:1.7;padding:0 0 40px}
+  header{padding:18px 16px 10px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  header h1{margin:0;font-size:1.05rem;color:var(--gold)}
+  header a{color:var(--gold);text-decoration:none;font-size:.82rem;border:1px solid #d4af3755;padding:6px 10px;border-radius:10px}
+  main{padding:0 14px;max-width:640px;margin:0 auto}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0}
+  .card h2{margin:0 0 8px;font-size:.95rem;color:var(--gold)}
+  .bar{height:10px;border-radius:99px;background:#222;overflow:hidden;margin:10px 0 6px}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8a6f1f,var(--gold))}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dashed #262626}
+  .row:last-child{border-bottom:0}
+  .row .t{font-size:.86rem}
+  .row .s{font-size:.72rem;color:var(--dim)}
+  .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  button{font:700 .8rem/1 system-ui,Tahoma,sans-serif;padding:10px 13px;border-radius:11px;cursor:pointer;
+    background:transparent;border:1px solid #d4af3766;color:var(--gold)}
+  button:hover{background:#d4af3714}
+  button.danger{border-color:#e0574a66;color:#e8a29a}
+  button:disabled{opacity:.55;cursor:default}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:.75rem;padding:3px 9px;border-radius:99px;border:1px solid #d4af3755;color:var(--gold)}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--gold)}
+  .off .dot{background:#e0574a}
+  ul.plain{margin:6px 0 0;padding-inline-start:18px;font-size:.84rem;color:#e9dcc0}
+  ul.plain li{margin:4px 0}
+  footer{margin:26px 16px 0;padding-top:16px;border-top:1px solid var(--line);text-align:center;color:var(--dim);font-size:.8rem}
+  footer div{margin-top:6px;color:var(--gold);direction:ltr;font-weight:700}
+</style>
+</head>
+<body>
+<header>
+  <h1>الحفظ بدون نت</h1>
+  <a href="hub.html">← رجوع للتطبيق</a>
+</header>
+<main>
+  <div class="card">
+    <h2>الحالة</h2>
+    <div id="stat" class="pill on"><span class="dot"></span><span class="tx">متصل</span></div>
+    <div class="bar"><i id="bar"></i></div>
+    <div id="usage" class="s" style="font-size:.78rem;color:var(--dim)">بنحسب المساحة…</div>
+  </div>
+
+  <div class="card">
+    <h2>إيه اللي بيشتغل بدون نت</h2>
+    <ul class="plain">
+      <li>كل صفحات التطبيق: الرئيسية، التفسير، القصص، الأطفال، البودكاست، المصحف، القرآن، خريطة الأنبياء.</li>
+      <li>نصوص الحلقات والمصحف كامل (٦٠٤ صفحة) والتفسير — كلها محفوظة على الجهاز.</li>
+      <li>أي حلقة صوتية دُست عليها «حفظ بدون نت».</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>إيه اللي محتاج نت</h2>
+    <ul class="plain">
+      <li>فيديوهات تيليجرام — بتفتح في تطبيق تيليجرام زي ما هي.</li>
+      <li>الحلقات الصوتية اللي لسه متحفظتش.</li>
+      <li>التلاوات الصوتية للقرآن (بتتسمع ستريم) — إلا لو حفظتها بنفسك.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>المحفوظ على الجهاز <span id="cnt" style="color:var(--dim);font-weight:400"></span></h2>
+    <div id="list"><div class="s" style="font-size:.8rem;color:var(--dim)">مفيش حلقات محفوظة لسه. افتح صفحة بودكاست واضغط «حفظ بدون نت».</div></div>
+    <div class="btns">
+      <button id="clearMedia" class="danger">مسح كل الصوت المحفوظ</button>
+      <button id="clearAll" class="danger">مسح كل الكاش (إعادة تحميل من جديد)</button>
+    </div>
+  </div>
+</main>
+<footer>صدقة جارية عن د/أسماء سنبل
+  <div>Eng /Mahmoud Sonbol</div>
+</footer>
+<script src="offline.js" defer></script>
+<script>
+(function(){
+  function fmt(mb){ return window.qoff ? window.qoff.fmt(mb) : (mb.toFixed(0)+' ميجا'); }
+  function render(){
+    var st=document.getElementById('stat'), off=!navigator.onLine;
+    st.className='pill '+(off?'off':'on');
+    st.querySelector('.tx').textContent = off?'أوفلاين':'متصل';
+    if(!window.qoff) return;
+    window.qoff.usage().then(function(e){
+      var pct = e.quota? Math.min(100, (e.usage/e.quota)*100) : 0;
+      document.getElementById('bar').style.width = pct.toFixed(1)+'%';
+      document.getElementById('usage').textContent = 'مستخدم على الجهاز: ' + fmt(e.usage) + (e.quota? (' من ' + fmt(e.quota)) : '');
+    });
+    var items = window.qoff.list(), box=document.getElementById('list');
+    document.getElementById('cnt').textContent = items.length? ('('+items.length+' حلقة)') : '';
+    if(!items.length) return;
+    box.innerHTML='';
+    items.forEach(function(it){
+      var r=document.createElement('div'); r.className='row';
+      var d=document.createElement('div');
+      d.innerHTML='<div class="t">'+ (it.t|| it.url.split('/').pop()) +'</div><div class="s">'+ (it.s? it.s+' · ':'') + fmt(it.sz/1) +'</div>';
+      var b=document.createElement('button'); b.textContent='مسح';
+      b.onclick=function(){ b.disabled=true; window.qoff.remove(it.url).then(function(){ render(); }); };
+      var a=document.createElement('a'); a.href=it.url; a.textContent='▶'; a.style.cssText='color:var(--gold);text-decoration:none;font-size:1.1rem;margin-inline-start:8px';
+      var wrap=document.createElement('div'); wrap.style.display='flex'; wrap.style.alignItems='center'; wrap.appendChild(a); wrap.appendChild(b);
+      r.appendChild(d); r.appendChild(wrap); box.appendChild(r);
+    });
+  }
+  document.getElementById('clearMedia').onclick=function(){
+    if(!confirm('هيتم مسح كل الحلقات المحفوظة من الجهاز. متأكد؟')) return;
+    this.disabled=true; var b=this;
+    window.qoff.clearMedia().then(function(){ b.disabled=false; render(); });
+  };
+  document.getElementById('clearAll').onclick=function(){
+    if(!confirm('هيتم مسح كل حاجة محفوظة (صفحات وصوت). التطبيق هيحمّل من جديد لما يكون فيه نت. متأكد؟')) return;
+    var b=this; b.disabled=true;
+    if(navigator.serviceWorker && navigator.serviceWorker.controller){
+      navigator.serviceWorker.controller.postMessage({type:'CLEAR_ALL'});
+    }
+    caches.keys().then(function(ks){ return Promise.all(ks.map(function(k){ return caches.delete(k); })); })
+      .then(function(){ try{ localStorage.removeItem('qasas_saved_v1'); }catch(e){} b.disabled=false; render(); });
+  };
+  window.addEventListener('online', render); window.addEventListener('offline', render);
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', render); else render();
+})();
+</script>
+</body>
+</html>
