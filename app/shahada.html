@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>شهادة إتمام | بصائر</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#0b0b0b;--card:#141414;--card2:#191919;--line:#2a2a2a;--gold:#d4af37;--txt:#f3e6c4;--dim:#a99f86}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,"Segoe UI",Tahoma,"Noto Kufi Arabic",sans-serif;line-height:1.65;padding-bottom:30px}
+header{position:sticky;top:0;z-index:9;background:linear-gradient(180deg,#0c0c0c,#000);border-bottom:1px solid var(--line);padding:12px 14px;display:flex;align-items:center;gap:10px}
+header a{width:36px;height:36px;border:1px solid var(--line);border-radius:10px;display:grid;place-items:center;color:var(--gold);text-decoration:none;background:var(--card);flex:0 0 auto}
+header .t b{display:block;font-size:17px;color:var(--gold)}
+header .t span{display:block;font-size:11.5px;color:var(--dim)}
+main{max-width:560px;margin:0 auto;padding:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+label.f{display:block;font-size:.74rem;color:var(--dim);margin:10px 2px 4px}
+input[type=text],select{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:12px;color:var(--txt);padding:12px;font-family:inherit;font-size:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--gold);color:#141005;border:0;border-radius:14px;padding:13px 18px;font:800 .9rem/1 system-ui,Tahoma,sans-serif;cursor:pointer;font-family:inherit;width:100%}
+.btn.ghost{background:transparent;border:1px solid #d4af3766;color:var(--gold)}
+.row{display:flex;gap:8px;margin-top:10px}
+.row .btn{width:auto;flex:1}
+canvas{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);background:#000;display:block;margin:6px 0 2px}
+.mut{color:var(--dim);font-size:.74rem}
+h2.sec{font-size:.9rem;color:var(--gold);margin:6px 4px 8px}
+footer{margin:22px 14px 0;padding-top:14px;border-top:1px solid var(--line);text-align:center;color:var(--dim);font-size:.75rem}
+footer b{color:var(--gold)}
+</style>
+</head>
+<body>
+<header>
+  <a href="hub.html" aria-label="رجوع">‹</a>
+  <div class="t"><b>شهادة إتمام</b><span>سورة من التفسير أو سلسلة كاملة</span></div>
+</header>
+<main>
+  <div class="card">
+    <h2 class="sec">بيانات الشهادة</h2>
+    <label class="f">الاسم على الشهادة</label>
+    <input id="nm" type="text" placeholder="الاسم" autocomplete="name">
+    <label class="f">نوع الشهادة</label>
+    <select id="kind">
+      <option value="surah">إتمام سورة (التفسير)</option>
+      <option value="sira">إتمام سلسلة السيرة النبوية</option>
+      <option value="qisas">إتمام سلسلة قصص الأنبياء</option>
+    </select>
+    <div id="srow">
+      <label class="f">السورة</label>
+      <select id="sr"></select>
+    </div>
+  </div>
+  <div class="card">
+    <h2 class="sec">المعاينة</h2>
+    <canvas id="cv" width="1000" height="700"></canvas>
+    <div class="mut" id="hint">الشهادة بتتولّد صورة، تقدر تحمّلها أو تبعتها.</div>
+    <div class="row"><button class="btn" id="dl" type="button">تحميل الصورة</button><button class="btn ghost" id="sh" type="button">إرسال</button></div>
+  </div>
+</main>
+<footer>صدقة جارية عن د/أسماء سنبل<br><b>Eng /Mahmoud Sonbol</b></footer>
+<script>
+var SN=["الفاتحة","البقرة","آل عمران","النساء","المائدة","الأنعام","الأعراف","الأنفال","التوبة","يونس","هود","يوسف","الرعد","إبراهيم","الحجر","النحل","الإسراء","الكهف","مريم","طه","الأنبياء","الحج","المؤمنون","النور","الفرقان","الشعراء","النمل","القصص","العنكبوت","الروم","لقمان","السجدة","الأحزاب","سبأ","فاطر","يس","الصافات","ص","الزمر","غافر","فصلت","الشورى","الزخرف","الدخان","الجاثية","الأحقاف","محمد","الفتح","الحجرات","ق","الذاريات","الطور","النجم","القمر","الرحمن","الواقعة","الحديد","المجادلة","الحشر","الممتحنة","الصف","الجمعة","المنافقون","التغابن","الطلاق","التحريم","الملك","القلم","الحاقة","المعارج","نوح","الجن","المزمل","المدثر","القيامة","الإنسان","المرسلات","النبأ","النازعات","عبس","التكوير","الانفطار","المطففين","الانشقاق","البروج","الطارق","الأعلى","الغاشية","الفجر","البلد","الشمس","الليل","الضحى","الشرح","التين","العلق","القدر","البينة","الزلزلة","العاديات","القارعة","التكاثر","العصر","الهمزة","الفيل","قريش","الماعون","الكوثر","الكافرون","النصر","المسد","الإخلاص","الفلق","الناس"];
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?'':s)}
+var sel=$('sr');
+for(var i=0;i<SN.length;i++){var o=document.createElement('option');o.value=String(i+1);o.textContent=(i+1)+' — '+SN[i];sel.appendChild(o)}
+function hijri(d){try{return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(d)+' هـ'}catch(e){return ''}}
+function greg(d){try{return new Intl.DateTimeFormat('ar-EG',{day:'numeric',month:'long',year:'numeric'}).format(d)+' م'}catch(e){return ''}}
+function title(){
+  var k=$('kind').value;
+  if(k==='surah')return {l1:'أتمّ بحمد الله سورة',l2:SN[+sel.value-1]||''};
+  if(k==='sira')return {l1:'أتمّ بحمد الله',l2:'سلسلة السيرة النبوية'};
+  return {l1:'أتمّ بحمد الله',l2:'سلسلة قصص الأنبياء'};
+}
+function draw(){
+  var cv=$('cv'),g=cv.getContext('2d'),W=cv.width,H=cv.height,d=new Date();
+  var nm=($('nm').value||'').trim()||'—',t=title();
+  g.clearRect(0,0,W,H);
+  g.fillStyle='#0b0b0b';g.fillRect(0,0,W,H);
+  var grd=g.createLinearGradient(0,0,W,H);grd.addColorStop(0,'#171208');grd.addColorStop(1,'#0b0b0b');
+  g.fillStyle=grd;g.fillRect(20,20,W-40,H-40);
+  g.strokeStyle='#d4af37';g.lineWidth=6;g.strokeRect(34,34,W-68,H-68);
+  g.strokeStyle='#8a6d1d';g.lineWidth=2;g.strokeRect(52,52,W-104,H-104);
+  g.textAlign='center';g.direction='rtl';
+  g.fillStyle='#d4af37';g.font='700 40px Tahoma, system-ui, sans-serif';g.fillText('شهادة إتمام',W/2,140);
+  g.fillStyle='#f3e6c4';g.font='700 58px Tahoma, system-ui, sans-serif';g.fillText(nm,W/2,235);
+  g.fillStyle='#a99f86';g.font='400 28px Tahoma, system-ui, sans-serif';g.fillText(t.l1,W/2,300);
+  g.fillStyle='#d4af37';g.font='700 60px Tahoma, serif';g.fillText(t.l2,W/2,385);
+  g.fillStyle='#f3e6c4';g.font='400 26px Tahoma, system-ui, sans-serif';g.fillText('بصائر — صدقة جارية عن د/أسماء سنبل',W/2,470);
+  g.fillStyle='#a99f86';g.font='400 22px Tahoma, system-ui, sans-serif';g.fillText(hijri(d),W/2,540);g.fillText(greg(d),W/2,578);
+  g.fillStyle='#d4af37';g.font='700 22px system-ui, Tahoma, sans-serif';g.fillText('Eng /Mahmoud Sonbol',W/2,640);
+}
+function fileName(){var t=title();return 'shahada-'+(t.l2||'basaer').replace(/\s+/g,'-')+'.png'}
+function save(){ $('cv').toBlob(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fileName();document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},3000)},'image/png') }
+$('dl').onclick=save;
+$('sh').onclick=function(){
+  $('cv').toBlob(function(b){
+    var f=new File([b],fileName(),{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:'شهادة إتمام'}).catch(function(){save()})}
+    else save();
+  },'image/png');
+};
+$('kind').onchange=function(){ $('srow').style.display=($('kind').value==='surah')?'block':'none'; draw() };
+$('sr').onchange=draw; $('nm').oninput=draw;
+(function(){var s=null;try{s=localStorage.getItem('sh_name')}catch(e){}
+  if(s)$('nm').value=s;
+  $('nm').addEventListener('change',function(){try{localStorage.setItem('sh_name',$('nm').value)}catch(e){}});
+  var q=new URLSearchParams(location.search);
+  if(q.get('s')){$('sr').value=q.get('s')}
+  if(q.get('k')){$('kind').value=q.get('k');$('srow').style.display=(q.get('k')==='surah')?'block':'none'}
+  if(q.get('name')){$('nm').value=q.get('name')}
+  draw();
+})();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(){})}
+</script>
+</body>
+</html>
