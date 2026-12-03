@@ -49,12 +49,12 @@ footer b{color:var(--gold)}
 <body>
 <header>
   <a href="hub.html" aria-label="رجوع">‹</a>
-  <div class="t"><b>فيديوهات الأطفال</b><span>تنزّل مرة واحدة وتشتغل من غير نت</span></div>
+  <div class="t"><b>فيديوهات الأطفال</b><span>شغّل الحلقة هنا، ونزّلها لما تحب تشتغل من غير نت</span></div>
 </header>
 <main>
   <div class="hero">
-    <b>نزّل الحلقة مرة واحدة، وبعدها تشتغل من غير نت</b>
-    <div class="mut">الفيديو بيتحفظ جوه التطبيق مش في المعرض ولا التنزيلات، فمفيش نسخ مكرّرة على الفون. تقدر تمسح أي حلقة في أي وقت.</div>
+    <b>شغّل الحلقة على طول، أو نزّلها مرة واحدة وتشتغل من غير نت</b>
+    <div class="mut">تشغّل الحلقة هنا على طول من تيليجرام. ولما تنزّلها، بتتحفظ جوه التطبيق مش في المعرض ولا التنزيلات، فمفيش نسخ مكرّرة على الفون، وتقدر تمسح أي حلقة في أي وقت.</div>
     <div class="row"><span class="chip" id="net">بيانات</span><span class="chip" id="used">المساحة: —</span>
       <button class="btn ghost sm" id="clr" type="button">امسح المحفوظ</button></div>
   </div>
@@ -63,7 +63,8 @@ footer b{color:var(--gold)}
 </main>
 <footer>صدقة جارية عن د/أسماء سنبل<br><b>Eng /Mahmoud Sonbol</b></footer>
 <div id="player"><div class="bar"><button class="btn ghost sm" id="pclose" type="button">✕ قفل</button><div class="ttl" id="pttl"></div></div><video id="pv" controls playsinline preload="metadata"></video></div>
-<script>var MAN={"v":1,"updated":"2026-12-03","items":[]};</script>
+<script src="tgplay.js"></script>
+<script>var MAN={"v":1,"updated":"2026-12-03","items":[{"title":"سورة الناس","tg":"https://t.me/tafsir_atfal/100","src":"","size":0},{"title":"سورة الفلق","tg":"https://t.me/tafsir_atfal/99","src":"","size":0},{"title":"سورة الإخلاص","tg":"https://t.me/tafsir_atfal/98","src":"","size":0},{"title":"سورة النصر","tg":"https://t.me/tafsir_atfal/96","src":"","size":0},{"title":"سورة الكافرون","tg":"https://t.me/tafsir_atfal/95","src":"","size":0},{"title":"سورة الكوثر","tg":"https://t.me/tafsir_atfal/94","src":"","size":0}]};</script>
 <script>
 (function(){
 'use strict';
@@ -76,7 +77,7 @@ function render(){var h='';
   items.forEach(function(it,i){
     h+='<div class="vid" data-i="'+i+'" id="v'+i+'"><div class="top"><div class="n">'+(i+1)+'</div><div style="flex:1;min-width:0">'
       +'<div class="ttl">'+esc(it.title)+'</div><div class="sz">'+(it.size?fmt(it.size):'فيديو')+' · <span class="st">بيتحقق…</span></div></div></div>'
-      +'<div class="pb"><i></i></div><div class="row"></div></div>';
+      +'<div class="pb"><i></i></div><div class="row">'+(it.tg?'<a class="btn sm ghost" href="'+esc(it.tg)+'" target="_blank" rel="noopener">الحلقة على تيليجرام</a>':'')+'</div></div>';
   });
   $('list').innerHTML=h;
   $('empty').style.display=items.length?'none':'block';
@@ -89,13 +90,18 @@ async function paint(i){
   var c=await caches.open(CACHE);
   var hit=await c.match(key(it.src),{ignoreSearch:true});
   var st=box.querySelector('.st'),row=box.querySelector('.row');
+  var tgBtn=it.tg?'<a class="btn sm ghost" href="'+esc(it.tg)+'" target="_blank" rel="noopener">الحلقة على تيليجرام</a>':'';
   box.classList.toggle('off',!!hit);
   if(hit){st.innerHTML='<span class="badge ok">محفوظ ✓ تشتغل من غير نت</span>';
-    row.innerHTML='<button class="btn sm" data-play="'+i+'" type="button">▶ شغّل</button><button class="btn ghost sm" data-del="'+i+'" type="button">امسح</button>';
-  } else {
+    row.innerHTML='<button class="btn sm" data-play="'+i+'" type="button">▶ شغّل من الفون</button><button class="btn ghost sm" data-del="'+i+'" type="button">امسح</button>'+tgBtn;
+  } else if(it.src){
     st.innerHTML='<span class="badge">مش متنزّل</span>';
-    row.innerHTML='<button class="btn sm" data-dl="'+i+'" type="button">⬇ نزّل للتليفون</button>';
+    row.innerHTML='<button class="btn sm" data-dl="'+i+'" type="button">⬇ نزّل للتليفون</button>'+tgBtn;
+  } else {
+    st.innerHTML='<span class="badge">شغّلها من تيليجرام دلوقتي</span>';
+    row.innerHTML=tgBtn;
   }
+  try{if(window.qtgplay&&window.qtgplay.decorate)setTimeout(window.qtgplay.decorate,60)}catch(e){}
   est();
 }
 async function est(){
