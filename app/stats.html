@@ -51,7 +51,7 @@ function n(v){if(v==null||isNaN(v))return '—';return Number(v).toLocaleString(
 function kpi(v,l){return '<div class="kpi"><b>'+n(v)+'</b><span>'+l+'</span></div>'}
 function paint(d){
   var t=d.totals||{},pages=d.pages||[];
-  $('kpis').innerHTML=kpi(t.opens,'فتحة للتطبيق')+kpi(t.uniq,'زائر فريد')+kpi(t.today,'فتحة النهاردة')+kpi(t.todayUniq,'زائر جديد النهاردة');
+  $('kpis').innerHTML=kpi(t.opens,'فتحات التطبيق')+kpi(t.uniq,'زائر فريد')+kpi(t.today,'فتحات النهاردة')+kpi(t.todayUniq,'زائر جديد النهاردة');
   var tb=$('pages').querySelector('tbody');tb.innerHTML='';
   pages.sort(function(a,b){return (b.opens||0)-(a.opens||0)});
   pages.forEach(function(p){
