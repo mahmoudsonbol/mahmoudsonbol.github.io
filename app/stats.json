@@ -1,16 +1,16 @@
 {
- "updated": "2026-12-03 13:13 (توقيت القاهرة)",
+ "updated": "2026-12-03 16:17 (توقيت القاهرة)",
  "totals": {
-  "opens": 29,
-  "uniq": 11,
-  "today": 29,
-  "todayUniq": 11
+  "opens": 52,
+  "uniq": 20,
+  "today": 52,
+  "todayUniq": 20
  },
  "pages": [
   {
    "page": "hub",
-   "opens": 12,
-   "uniq": 5
+   "opens": 33,
+   "uniq": 14
   },
   {
    "page": "prophets-timeline",
@@ -39,7 +39,7 @@
   },
   {
    "page": "kids-tarteel",
-   "opens": 4,
+   "opens": 5,
    "uniq": 2
   },
   {
@@ -54,6 +54,11 @@
   },
   {
    "page": "kids-plan",
+   "opens": 1,
+   "uniq": 0
+  },
+  {
+   "page": "kids-videos",
    "opens": 1,
    "uniq": 0
   }
