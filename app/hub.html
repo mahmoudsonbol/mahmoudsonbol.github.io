@@ -2392,6 +2392,7 @@ var I={
  ear:'<path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
  play:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/>',
  star:'<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/>',
+ mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
  home:'<path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>'
 };
 function vChoose(){
@@ -2432,6 +2433,7 @@ function vKids(){
   h+='<button class="ktile" type="button" data-bg="view" data-v="kidslist"><div class="ic">'+ic(I.book)+'</div><div><b>حكايات الأنبياء</b><span>'+(nk?nk+' حكاية مصورة':'حكايات مصورة')+'</span></div></button>';
   h+='<button class="ktile" type="button" data-bg="view" data-v="kidsvideo"><div class="ic">'+ic(I.play)+'</div><div><b>أشوف فيديو</b><span>تفسير سور سهلة</span></div></button>';
   h+='<a class="ktile" href="kids-plan.html"><div class="ic">'+ic(I.star)+'</div><div><b>خطة الطفل</b><span>نجوم وشهادات لكل سورة</span></div></a>';
+  h+='<a class="ktile" href="kids-tarteel.html"><div class="ic">'+ic(I.mic)+'</div><div><b>صحّح تلاوتي</b><span>سجّل وهو يقولك الغلط</span></div></a>';
   h+='</div><p class="hint">ده وضع الأطفال: كل اللي هنا محتوى أطفال بس.</p>';
   return h;
 }
