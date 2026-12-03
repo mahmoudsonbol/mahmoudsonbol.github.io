@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>صحّح تلاوتي — بصائر</title>
+<style>
+:root{--bg:#0b0b0d;--card:#141418;--gold:#d4af37;--gold2:#f0d878;--ok:#3fbf7f;--bad:#e05a5a;--warn:#e0a13a;--tx:#f3ecd8}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#1b1b22,#0b0b0d 60%);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;padding:14px 12px 40px}
+header{text-align:center;margin:6px 0 14px}
+header h1{margin:0;font-size:26px;color:var(--gold2)}
+header p{margin:6px 0 0;color:#bdb49a;font-size:14px}
+.card{background:var(--card);border:1px solid #2a2a33;border-radius:16px;padding:14px;margin:0 0 12px}
+.card h2{margin:0 0 10px;font-size:17px;color:var(--gold)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+label{font-size:14px;color:#cfc6ad}
+select{flex:1;min-width:120px;background:#0e0e12;color:var(--tx);border:1px solid #34343f;border-radius:10px;padding:10px;font-size:15px}
+.ayah{margin-top:10px;background:#0e0e12;border:1px dashed #3a3a46;border-radius:12px;padding:12px;font-size:19px;line-height:2;font-family:"Amiri Quran","Scheherazade New",serif;text-align:center}
+.hint{margin:0 0 10px;color:#a99f86;font-size:13px;line-height:1.7}
+.bar{height:8px;background:#0e0e12;border-radius:6px;overflow:hidden;margin:6px 0 10px;border:1px solid #2a2a33}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .3s}
+.btn{width:100%;border:0;border-radius:14px;padding:16px;font-size:18px;font-weight:700;color:#12120f;background:linear-gradient(180deg,var(--gold2),var(--gold));cursor:pointer}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.rec{background:linear-gradient(180deg,#e06060,#c33);color:#fff;font-size:20px}
+.btn.rec.on{background:linear-gradient(180deg,#ff8080,#e04a4a);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.75}}
+.timer{text-align:center;font-size:15px;color:#a99f86;margin-top:8px}
+.score{font-size:44px;font-weight:800;text-align:center;color:var(--gold2);margin:4px 0 10px}
+.words{font-size:20px;line-height:2.4;text-align:center;font-family:"Amiri Quran","Scheherazade New",serif}
+.words span{margin:0 3px;padding:2px 4px;border-radius:6px}
+.w-ok{color:#e9e2cd}
+.w-bad{color:#fff;background:#7a2a2a}
+.w-miss{color:#8d8d8d;text-decoration:line-through}
+.extra{margin-top:12px;font-size:14px;color:var(--warn);text-align:center}
+details{margin-top:12px;color:#a99f86;font-size:14px}
+details div{margin-top:8px;color:#cfc6ad;line-height:1.9}
+.err{background:#3a1a1a;border:1px solid #6b2a2a;color:#ffd7d7;border-radius:12px;padding:12px;font-size:14px;line-height:1.7;margin:0 0 12px}
+footer{text-align:center;color:#8d8677;font-size:13px;margin-top:22px;line-height:1.9}
+footer b{color:var(--gold2)}
+a.back{display:inline-block;margin-bottom:10px;color:var(--gold);text-decoration:none;font-size:14px}
+</style>
+</head>
+<body>
+<a class="back" href="hub.html">‹ رجوع</a>
+<header>
+  <h1>صحّح تلاوتي</h1>
+  <p>سجّل تلاوتك، وهنقولك الكلمات اللي محتاجة مراجعة</p>
+</header>
+<div id="devWarn" class="err" hidden></div>
+<main>
+  <section class="card">
+    <h2>١) اختار السورة والآيات</h2>
+    <div class="row"><select id="surah" aria-label="السورة"></select></div>
+    <div class="row">
+      <label>من آية <select id="from" aria-label="من آية"></select></label>
+      <label>إلى آية <select id="to" aria-label="إلى آية"></select></label>
+    </div>
+    <div class="ayah" id="ayahText">…</div>
+  </section>
+
+  <section class="card">
+    <h2>٢) الموديل</h2>
+    <p class="hint" id="modelHint">محتاج تحمّل الموديل مرة واحدة (حوالي ١٠٢ ميجا). بعد كده بيشتغل من غير نت، وبيتحفظ في المتصفح.</p>
+    <div class="bar"><i id="bar"></i></div>
+    <button id="loadBtn" class="btn">حمّل الموديل</button>
+  </section>
+
+  <section class="card">
+    <h2>٣) سجّل تلاوتك</h2>
+    <p class="hint" id="recHint">اضغط «سجّل» واتلُ الآيات، وبعدين اضغط «وقف».</p>
+    <button id="recBtn" class="btn rec" disabled>● سجّل</button>
+    <div class="timer" id="timer">٠:٠٠</div>
+  </section>
+
+  <section class="card" id="resCard" hidden>
+    <h2>٤) النتيجة</h2>
+    <div class="score" id="score">—</div>
+    <div class="words" id="words"></div>
+    <div class="extra" id="extra"></div>
+    <details><summary>اللي الموديل سمعه</summary><div id="heard"></div></details>
+  </section>
+</main>
+<footer>صدقة جارية عن د/أسماء سنبل<br><b>Eng /Mahmoud Sonbol</b></footer>
+<script>
+var SURAHS=[[1, "الفاتحة", 7], [2, "البقرة", 286], [3, "آل عمران", 200], [4, "النساء", 176], [5, "المائدة", 120], [6, "الأنعام", 165], [7, "الأعراف", 206], [8, "الأنفال", 75], [9, "التوبة", 129], [10, "يونس", 109], [11, "هود", 123], [12, "يوسف", 111], [13, "الرعد", 43], [14, "إبراهيم", 52], [15, "الحجر", 99], [16, "النحل", 128], [17, "الإسراء", 111], [18, "الكهف", 110], [19, "مريم", 98], [20, "طه", 135], [21, "الأنبياء", 112], [22, "الحج", 78], [23, "المؤمنون", 118], [24, "النور", 64], [25, "الفرقان", 77], [26, "الشعراء", 227], [27, "النمل", 93], [28, "القصص", 88], [29, "العنكبوت", 69], [30, "الروم", 60], [31, "لقمان", 34], [32, "السجدة", 30], [33, "الأحزاب", 73], [34, "سبإ", 54], [35, "فاطر", 45], [36, "يس", 83], [37, "الصافات", 182], [38, "ص", 88], [39, "الزمر", 75], [40, "غافر", 85], [41, "فصلت", 54], [42, "الشورى", 53], [43, "الزخرف", 89], [44, "الدخان", 59], [45, "الجاثية", 37], [46, "الأحقاف", 35], [47, "محمد", 38], [48, "الفتح", 29], [49, "الحجرات", 18], [50, "ق", 45], [51, "الذاريات", 60], [52, "الطور", 49], [53, "النجم", 62], [54, "القمر", 55], [55, "الرحمن", 78], [56, "الواقعة", 96], [57, "الحديد", 29], [58, "المجادلة", 22], [59, "الحشر", 24], [60, "الممتحنة", 13], [61, "الصف", 14], [62, "الجمعة", 11], [63, "المنافقون", 11], [64, "التغابن", 18], [65, "الطلاق", 12], [66, "التحريم", 12], [67, "الملك", 30], [68, "القلم", 52], [69, "الحاقة", 52], [70, "المعارج", 44], [71, "نوح", 28], [72, "الجن", 28], [73, "المزمل", 20], [74, "المدثر", 56], [75, "القيامة", 40], [76, "الإنسان", 31], [77, "المرسلات", 50], [78, "النبإ", 40], [79, "النازعات", 46], [80, "عبس", 42], [81, "التكوير", 29], [82, "الانفطار", 19], [83, "المطففين", 36], [84, "الانشقاق", 25], [85, "البروج", 22], [86, "الطارق", 17], [87, "الأعلى", 19], [88, "الغاشية", 26], [89, "الفجر", 30], [90, "البلد", 20], [91, "الشمس", 15], [92, "الليل", 21], [93, "الضحى", 11], [94, "الشرح", 8], [95, "التين", 8], [96, "العلق", 19], [97, "القدر", 5], [98, "البينة", 8], [99, "الزلزلة", 8], [100, "العاديات", 11], [101, "القارعة", 11], [102, "التكاثر", 8], [103, "العصر", 3], [104, "الهمزة", 9], [105, "الفيل", 5], [106, "قريش", 4], [107, "الماعون", 7], [108, "الكوثر", 3], [109, "الكافرون", 6], [110, "النصر", 3], [111, "المسد", 5], [112, "الإخلاص", 4], [113, "الفلق", 5], [114, "الناس", 6]];
+(function(){
+  'use strict';
+  function $(id){return document.getElementById(id)}
+  var CDN='https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.5/dist/transformers.min.js';
+  var MODEL='Mustanad/whisper-base-ar-quran-onnx';
+  var asr=null, loading=false, ready=false;
+  var media=null, chunks=[], rec=null, t0=0, tick=null;
+  var ayahCache={}, curAyahs=[];
+
+  /* --- device check --- */
+  var dev = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder && window.WebAssembly && (window.AudioContext||window.webkitAudioContext));
+  if(!dev){
+    var w=$('devWarn'); w.hidden=false;
+    w.textContent='المتصفح ده مش مساعد للتسجيل أو تشغيل الموديل. جرّب Chrome أو Safari حديث على الموبايل.';
+    $('loadBtn').disabled=true;
+  }
+  if(navigator.deviceMemory && navigator.deviceMemory<2){
+    var w2=$('devWarn'); w2.hidden=false;
+    w2.textContent='الجهاز ده ذاكرته قليلة، والموديل ممكن يبقى بطيء أو يقف. جرّب على جهاز تاني لو قدرت.';
+  }
+
+  /* --- selects --- */
+  var selS=$('surah'), selF=$('from'), selT=$('to');
+  SURAHS.forEach(function(s){
+    var o=document.createElement('option'); o.value=s[0]; o.textContent=s[0]+' — '+s[1]; selS.appendChild(o);
+  });
+  selS.value='112';
+  function fillAyahSelects(){
+    var n=parseInt(selS.value,10), cnt=1;
+    for(var i=0;i<SURAHS.length;i++){if(SURAHS[i][0]===n){cnt=SURAHS[i][2];break}}
+    selF.innerHTML=''; selT.innerHTML='';
+    for(var a=1;a<=cnt;a++){
+      var o1=document.createElement('option'); o1.value=a; o1.textContent=a; selF.appendChild(o1);
+      var o2=document.createElement('option'); o2.value=a; o2.textContent=a; selT.appendChild(o2);
+    }
+    selF.value=1; selT.value=Math.min(cnt,4);
+    loadAyahs();
+  }
+  function loadAyahs(){
+    var n=parseInt(selS.value,10);
+    if(ayahCache[n]){renderAyahs(ayahCache[n]);return}
+    $('ayahText').textContent='…';
+    fetch('https://api.alquran.cloud/v1/surah/'+n+'/quran-uthmani').then(function(r){return r.json()}).then(function(j){
+      if(!j||!j.data||!j.data.ayahs){throw 0}
+      ayahCache[n]=j.data.ayahs; renderAyahs(j.data.ayahs);
+    }).catch(function(){
+      $('ayahText').textContent='مش قادر أجيب نص السورة دلوقتي. اتأكد من النت وجرّب تاني.';
+    });
+  }
+  function renderAyahs(list){
+    var a=parseInt(selF.value,10), b=parseInt(selT.value,10);
+    if(b<a){b=a;selT.value=a}
+    curAyahs=list.filter(function(x){return x.numberInSurah>=a&&x.numberInSurah<=b});
+    $('ayahText').textContent=curAyahs.map(function(x){return x.text}).join(' ۞ ');
+  }
+  selS.addEventListener('change',fillAyahSelects);
+  selF.addEventListener('change',function(){renderAyahs(ayahCache[parseInt(selS.value,10)]||[])});
+  selT.addEventListener('change',function(){renderAyahs(ayahCache[parseInt(selS.value,10)]||[])});
+
+  /* --- model --- */
+  function setBar(p){$('bar').style.width=Math.max(0,Math.min(100,p*100)).toFixed(0)+'%'}
+  function loadModel(){
+    if(loading||ready)return;
+    loading=true;
+    $('loadBtn').disabled=true;
+    $('loadBtn').textContent='بنحمّل…';
+    $('modelHint').textContent='بنحمّل الموديل، سيب الصفحة مفتوحة. أول مرة بس.';
+    import(CDN).then(function(mod){
+      var pipeline=mod.pipeline, env=mod.env;
+      try{env.allowLocalModels=false}catch(e){}
+      try{env.backends.onnx.wasm.numThreads=1}catch(e){}
+      return pipeline('automatic-speech-recognition',MODEL,{
+        dtype:'q8', device:'wasm',
+        progress_callback:function(p){
+          if(p&&p.status==='progress'&&p.total){setBar(p.loaded/p.total)}
+          else if(p&&p.status==='done'){setBar(1)}
+        }
+      });
+    }).then(function(pipe){
+      asr=pipe; ready=true; loading=false;
+      setBar(1);
+      $('loadBtn').textContent='الموديل جاهز ✓';
+      $('loadBtn').disabled=true;
+      $('modelHint').textContent='الموديل جاهز وبيشتغل على الجهاز، من غير ما الصوت يطلع من الموبايل.';
+      $('recBtn').disabled=false;
+      try{window.__tt={asr:asr,ready:true,transcribe:transcribe}}catch(e){}
+    }).catch(function(e){
+      loading=false;
+      $('loadBtn').disabled=false;
+      $('loadBtn').textContent='جرّب تحميل الموديل تاني';
+      $('modelHint').textContent='التحميل مكملش. اتأكد من النت (الموديل ١٠٢ ميجا) وجرّب تاني.';
+      setBar(0);
+    });
+  }
+  $('loadBtn').addEventListener('click',loadModel);
+
+  /* --- recording --- */
+  function fmt(ms){var s=Math.floor(ms/1000);return s<60?('٠:'+('0'+(s%60)).slice(-2)):(Math.floor(s/60)+':'+('0'+(s%60)).slice(-2))}
+  function pickMime(){
+    var c=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg;codecs=opus'];
+    for(var i=0;i<c.length;i++){if(window.MediaRecorder&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(c[i]))return c[i]}
+    return '';
+  }
+  function startRec(){
+    navigator.mediaDevices.getUserMedia({audio:true}).then(function(m){
+      media=m; chunks=[];
+      var mt=pickMime();
+      rec=mt?new MediaRecorder(m,{mimeType:mt}):new MediaRecorder(m);
+      rec.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
+      rec.onstop=function(){
+        try{media.getTracks().forEach(function(t){t.stop()})}catch(e){}
+        var blob=new Blob(chunks,{type:chunks[0]?chunks[0].type:'audio/webm'});
+        transcribe(blob);
+      };
+      rec.start();
+      t0=Date.now();
+      $('recBtn').classList.add('on');
+      $('recBtn').textContent='■ وقف';
+      tick=setInterval(function(){$('timer').textContent=fmt(Date.now()-t0)},250);
+    }).catch(function(){
+      $('recHint').textContent='مش قادر أوصل للميكروفون. لازم تسمح للموقع باستخدام الميكروفون.';
+    });
+  }
+  function stopRec(){
+    clearInterval(tick);
+    $('recBtn').classList.remove('on');
+    $('recBtn').textContent='● سجّل';
+    if(rec&&rec.state!=='inactive')rec.stop();
+  }
+  $('recBtn').addEventListener('click',function(){
+    if(rec&&rec.state==='recording'){stopRec()}else{startRec()}
+  });
+
+  /* --- audio -> 16k mono --- */
+  function to16k(blob){
+    return blob.arrayBuffer().then(function(buf){
+      var AC=window.AudioContext||window.webkitAudioContext;
+      var ac=new AC();
+      return ac.decodeAudioData(buf).then(function(ab){
+        var ch=ab.numberOfChannels, len=Math.ceil(ab.duration*16000);
+        var off=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,len,16000);
+        var src=off.createBufferSource(); src.buffer=ab; src.connect(off.destination); src.start();
+        return off.startRendering().then(function(res){
+          var d=res.getChannelData(0), out=new Float32Array(d.length);
+          out.set(d); try{ac.close()}catch(e){}
+          return out;
+        });
+      });
+    });
+  }
+
+  /* --- compare --- */
+  function arNum(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]})}
+  function norm(s){
+    return (s||'')
+      .replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,'')
+      .replace(/[\u0623\u0625\u0622\u0671]/g,'\u0627')
+      .replace(/\u0649/g,'\u064A').replace(/\u0629/g,'\u0647')
+      .replace(/\u0624/g,'\u0648').replace(/\u0626/g,'\u064A')
+      .replace(/[^\u0621-\u064A\s]/g,' ')
+      .replace(/\s+/g,' ').trim();
+  }
+  function align(exp,got){
+    var n=exp.length,m=got.length;
+    var dp=[],i,j;
+    for(i=0;i<=n;i++){dp.push(new Array(m+1).fill(0));dp[i][0]=i}
+    for(j=0;j<=m;j++){dp[0][j]=j}
+    for(i=1;i<=n;i++)for(j=1;j<=m;j++){
+      var c=exp[i-1]===got[j-1]?0:1;
+      dp[i][j]=Math.min(dp[i-1][j]+1,dp[i][j-1]+1,dp[i-1][j-1]+c);
+    }
+    var st=new Array(n).fill('miss'), extra=[];
+    i=n;j=m;
+    while(i>0||j>0){
+      if(i>0&&j>0&&exp[i-1]===got[j-1]&&dp[i][j]===dp[i-1][j-1]){st[i-1]='ok';i--;j--;continue}
+      if(i>0&&j>0&&dp[i][j]===dp[i-1][j-1]+1){st[i-1]='bad';i--;j--;continue}
+      if(i>0&&dp[i][j]===dp[i-1][j]+1){st[i-1]='miss';i--;continue}
+      if(j>0){extra.push(got[j-1]);j--;continue}
+      break;
+    }
+    return {status:st,extra:extra.reverse()};
+  }
+
+  /* --- transcribe --- */
+  function transcribe(blob){
+    if(!ready||!asr)return;
+    $('recHint').textContent='بنسمع التسجيل…';
+    $('recBtn').disabled=true;
+    to16k(blob).then(function(audio){
+      if(audio.length<16000*0.5){throw new Error('short')}
+      var LIMIT=16000*28, parts=[];
+      if(audio.length<=LIMIT){return asr(audio)}
+      for(var o=0;o<audio.length;o+=LIMIT){parts.push(audio.subarray(o,Math.min(o+LIMIT,audio.length)))}
+      return parts.reduce(function(pr,seg){
+        return pr.then(function(acc){
+          return asr(seg).then(function(r){acc.push((r&&r.text)||'');return acc});
+        });
+      },Promise.resolve([])).then(function(list){return {text:list.join(' ')}});
+    }).then(function(out){
+      var heard=(out&&out.text)||'';
+      showResult(heard);
+      $('recHint').textContent='خلصنا. تقدر تسجّل تاني.';
+      $('recBtn').disabled=false;
+    }).catch(function(e){
+      $('recHint').textContent=(e&&e.message==='short')?'التسجيل قصير جدًا — سجّل الآيات كاملة.':'حصلت مشكلة في التحليل. جرّب تسجّل تاني.';
+      $('recBtn').disabled=false;
+    });
+  }
+  function showResult(heard){
+    var expRaw=curAyahs.map(function(x){return x.text}).join(' ');
+    var expWords=expRaw.split(/\s+/).filter(Boolean);
+    var sn=parseInt(selS.value,10);
+    if(sn!==1&&curAyahs.length&&curAyahs[0].numberInSurah===1){
+      var p4=norm(expWords.slice(0,4).join(' '));
+      if(p4==='بسم الله الرحمن الرحيم'){expWords=expWords.slice(4)}
+    }
+    expRaw=expWords.join(' ');
+    var expN=norm(expRaw).split(' ').filter(Boolean);
+    var gotN=norm(heard).split(' ').filter(Boolean);
+    var r=align(expN,gotN);
+    var okN=0;
+    r.status.forEach(function(s){if(s==='ok')okN++});
+    var pct=expN.length?Math.round(okN/expN.length*100):0;
+    $('score').textContent=arNum(pct)+'٪';
+    var w=$('words'); w.innerHTML='';
+    expWords.forEach(function(word,idx){
+      var s=r.status[idx]||'miss';
+      var sp=document.createElement('span');
+      sp.textContent=word;
+      sp.className='w-'+s;
+      w.appendChild(sp);
+    });
+    $('extra').textContent=r.extra.length?('كلمات زيادة: '+r.extra.slice(0,12).join(' ')):'';
+    $('heard').textContent=heard||'(مسمعناش حاجة)';
+    $('resCard').hidden=false;
+  }
+
+  fillAyahSelects();
+})();
+</script>
+<script src="count.js" defer></script>
+</body>
+</html>
