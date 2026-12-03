@@ -2407,7 +2407,10 @@ function kidsStories(){
   }).join('') || '<div class="bgempty">محتوى الأطفال هيتحمّل أول ما تفتح الرئيسية.</div>';
 }
 function kidsVideos(){
-  var d=(window.D&&D.atfal)||[];
+  var d=((window.D&&D.atfal)||[]).slice();
+  function numOf(nm){try{var i=(window.SN||[]).indexOf(nm);return i>=0?i+1:0}catch(e){return 0}}
+  d.forEach(function(x){x.__n=numOf(x.name)});
+  d.sort(function(a,b){return (b.__n||0)-(a.__n||0)});
   return d.map(function(s,i){
     var p=(s.parts&&s.parts[0])||{}, tg=p.tg||'';
     return '<div class="krow part"><div class="ic">'+esc(i+1)+'</div><div style="flex:1;min-width:0"><b>سورة '+esc(s.name)+'</b><span>تفسير للأطفال · '+((s.parts||[]).length)+' جزء</span></div>'
@@ -2467,6 +2470,7 @@ function vRead(){
   return '<button class="back" type="button" data-bg="view" data-v="adults">‹ رجوع</button><h2 class="sec">اقرأ</h2>'
    +'<a class="srow" href="mushaf-pages.html"><div class="n">٦٠٤</div><div class="t"><b>المصحف — صفحات</b><span>مصحف المدينة ١٥ سطر</span></div><span class="cnt">قراءة</span></a>'
    +'<button class="srow" type="button" data-bg="go" data-t="mushaf"><div class="n">🎧</div><div class="t"><b>القرآن المسموع</b><span>آية بآية بأصوات القرّاء</span></div><span class="cnt">سماع</span></button>'
+   +'<a class="srow" href="hifz.html"><div class="n">🎯</div><div class="t"><b>قسم الحفظ</b><span>كرّر الآية، أخفِ النص، وسجّل صوتك</span></div><span class="cnt">حفظ</span></a>'
    +'<button class="srow" type="button" data-bg="go" data-t="tafsir"><div class="n">📖</div><div class="t"><b>التفسير</b><span>سورة سورة، حلقة حلقة</span></div><span class="cnt">حلقات</span></button>';
 }
 function vWatch(){
@@ -2479,7 +2483,7 @@ function render(){
   if(view==='choose')B.innerHTML=vChoose();
   else if(view==='kids')B.innerHTML=vKids();
   else if(view==='kidslist')B.innerHTML='<button class="back" type="button" data-bg="view" data-v="kids">‹ رجوع</button><h2 class="sec">حكايات الأنبياء</h2>'+kidsStories();
-  else if(view==='kidsvideo')B.innerHTML='<button class="back" type="button" data-bg="view" data-v="kids">‹ رجوع</button><h2 class="sec">أشوف فيديو <small>تفسير للأطفال</small></h2>'+kidsVideos();
+  else if(view==='kidsvideo')B.innerHTML='<button class="back" type="button" data-bg="view" data-v="kids">‹ رجوع</button><h2 class="sec">أشوف فيديو <small>من سورة الناس نازل لحد البقرة</small></h2>'+kidsVideos();
   else if(view==='adults')B.innerHTML=vAdults();
   else if(view==='read')B.innerHTML=vRead();
   else if(view==='watch')B.innerHTML=vWatch();
@@ -2526,6 +2530,17 @@ G.addEventListener('click',function(e){
 });
 var bh=document.getElementById('bhome');
 if(bh)bh.addEventListener('click',function(){openGate('kids')});
+function hifzLink(){
+  var el=document.getElementById('t-hifz');
+  if(!el||!el.innerHTML||el.querySelector('.bghz'))return;
+  var a=document.createElement('a');
+  a.className='bghz';a.href='hifz.html';
+  a.style.cssText='display:block;margin:0 0 12px;padding:14px;border-radius:14px;border:1px solid #d4af3788;background:#d4af3712;color:#d4af37;text-align:center;font-weight:700;text-decoration:none;font-size:.95rem;font-family:inherit';
+  a.textContent='🎯 قسم الحفظ التفاعلي — كرّر الآية وأخفِ النص وسجّل صوتك';
+  el.insertBefore(a,el.firstChild);
+}
+try{var _show0=window.show;window.show=function(t){_show0.apply(this,arguments);if(t==='hifz')setTimeout(hifzLink,90)}}catch(e){}
+setTimeout(hifzLink,1500);
 var m=ls(K,null);
 if(m==='kids'||m==='adults'){document.body.classList.toggle('bkid',m==='kids');openGate(m==='kids'?'kids':'adults')}
 else{openGate('choose')}
