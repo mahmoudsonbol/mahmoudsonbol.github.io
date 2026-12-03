@@ -1,16 +1,56 @@
 {
- "updated": "2026-12-03 07:18 (توقيت القاهرة)",
+ "updated": "2026-12-03 10:13 (توقيت القاهرة)",
  "totals": {
-  "opens": 4,
-  "uniq": 3,
-  "today": 4,
-  "todayUniq": 3
+  "opens": 25,
+  "uniq": 11,
+  "today": 25,
+  "todayUniq": 11
  },
  "pages": [
   {
    "page": "hub",
-   "opens": 3,
-   "uniq": 3
+   "opens": 8,
+   "uniq": 5
+  },
+  {
+   "page": "prophets-timeline",
+   "opens": 8,
+   "uniq": 8
+  },
+  {
+   "page": "mushaf-pages",
+   "opens": 7,
+   "uniq": 7
+  },
+  {
+   "page": "podcast-tafsir",
+   "opens": 6,
+   "uniq": 6
+  },
+  {
+   "page": "podcast-sira",
+   "opens": 5,
+   "uniq": 5
+  },
+  {
+   "page": "kids-tarteel",
+   "opens": 4,
+   "uniq": 2
+  },
+  {
+   "page": "stats",
+   "opens": 4,
+   "uniq": 4
+  },
+  {
+   "page": "hifz",
+   "opens": 2,
+   "uniq": 2
+  },
+  {
+   "page": "halaqat",
+   "opens": 2,
+   "uniq": 1
   },
   {
    "page": "kids-plan",
