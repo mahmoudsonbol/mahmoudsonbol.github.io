@@ -1,16 +1,16 @@
 {
- "updated": "2026-12-03 22:18 (توقيت القاهرة)",
+ "updated": "2026-12-04 01:16 (توقيت القاهرة)",
  "totals": {
-  "opens": 65,
-  "uniq": 21,
-  "today": 65,
-  "todayUniq": 21
+  "opens": 73,
+  "uniq": 27,
+  "today": 0,
+  "todayUniq": 0
  },
  "pages": [
   {
    "page": "hub",
-   "opens": 45,
-   "uniq": 15
+   "opens": 49,
+   "uniq": 19
   },
   {
    "page": "prophets-timeline",
@@ -33,6 +33,11 @@
    "uniq": 5
   },
   {
+   "page": "halaqat",
+   "opens": 5,
+   "uniq": 2
+  },
+  {
    "page": "stats",
    "opens": 5,
    "uniq": 4
@@ -43,25 +48,20 @@
    "uniq": 2
   },
   {
-   "page": "hifz",
-   "opens": 2,
-   "uniq": 2
-  },
-  {
-   "page": "halaqat",
-   "opens": 2,
-   "uniq": 1
-  },
-  {
    "page": "kids-plan",
    "opens": 2,
    "uniq": 0
   },
   {
    "page": "kids-videos",
-   "opens": 1,
-   "uniq": 0
+   "opens": 2,
+   "uniq": 1
+  },
+  {
+   "page": "hifz",
+   "opens": 2,
+   "uniq": 2
   }
  ],
- "day": "2026-12-03"
+ "day": "2026-12-04"
 }
