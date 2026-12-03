@@ -1,16 +1,16 @@
 {
- "updated": "2026-12-03 16:17 (توقيت القاهرة)",
+ "updated": "2026-12-03 19:15 (توقيت القاهرة)",
  "totals": {
-  "opens": 52,
-  "uniq": 20,
-  "today": 52,
-  "todayUniq": 20
+  "opens": 58,
+  "uniq": 21,
+  "today": 58,
+  "todayUniq": 21
  },
  "pages": [
   {
    "page": "hub",
-   "opens": 33,
-   "uniq": 14
+   "opens": 38,
+   "uniq": 15
   },
   {
    "page": "prophets-timeline",
@@ -54,7 +54,7 @@
   },
   {
    "page": "kids-plan",
-   "opens": 1,
+   "opens": 2,
    "uniq": 0
   },
   {
