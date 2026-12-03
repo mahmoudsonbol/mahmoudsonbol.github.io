@@ -1,11 +1,22 @@
 {
- "updated": "2026-12-03 06:57 (توقيت القاهرة)",
+ "updated": "2026-12-03 07:18 (توقيت القاهرة)",
  "totals": {
-  "opens": 0,
-  "uniq": 0,
-  "today": 0,
-  "todayUniq": 0
+  "opens": 4,
+  "uniq": 3,
+  "today": 4,
+  "todayUniq": 3
  },
- "pages": [],
+ "pages": [
+  {
+   "page": "hub",
+   "opens": 3,
+   "uniq": 3
+  },
+  {
+   "page": "kids-plan",
+   "opens": 1,
+   "uniq": 0
+  }
+ ],
  "day": "2026-12-03"
 }
