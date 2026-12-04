@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-04 19:24 (توقيت القاهرة)",
+ "updated": "2026-12-04 22:25 (توقيت القاهرة)",
  "totals": {
-  "opens": 97,
-  "uniq": 30,
-  "today": 24,
-  "todayUniq": 3
+  "opens": 105,
+  "uniq": 31,
+  "today": 32,
+  "todayUniq": 4
  },
  "pages": [
   {
    "page": "hub",
-   "opens": 64,
-   "uniq": 20
+   "opens": 68,
+   "uniq": 21
   },
   {
    "page": "halaqat",
-   "opens": 12,
+   "opens": 13,
    "uniq": 4
   },
   {
@@ -38,14 +38,14 @@
    "uniq": 5
   },
   {
+   "page": "kids-tarteel",
+   "opens": 6,
+   "uniq": 2
+  },
+  {
    "page": "stats",
    "opens": 5,
    "uniq": 4
-  },
-  {
-   "page": "kids-tarteel",
-   "opens": 5,
-   "uniq": 2
   },
   {
    "page": "kids-plan",
