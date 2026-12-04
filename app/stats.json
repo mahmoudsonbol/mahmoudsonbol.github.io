@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-04 13:20 (توقيت القاهرة)",
+ "updated": "2026-12-04 16:25 (توقيت القاهرة)",
  "totals": {
-  "opens": 84,
-  "uniq": 28,
-  "today": 11,
-  "todayUniq": 1
+  "opens": 92,
+  "uniq": 29,
+  "today": 19,
+  "todayUniq": 2
  },
  "pages": [
   {
    "page": "hub",
-   "opens": 56,
+   "opens": 61,
    "uniq": 19
   },
   {
    "page": "halaqat",
-   "opens": 9,
-   "uniq": 3
+   "opens": 12,
+   "uniq": 4
   },
   {
    "page": "prophets-timeline",
