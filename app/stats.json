@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-04 01:16 (توقيت القاهرة)",
+ "updated": "2026-12-04 07:18 (توقيت القاهرة)",
  "totals": {
-  "opens": 73,
-  "uniq": 27,
-  "today": 0,
-  "todayUniq": 0
+  "opens": 76,
+  "uniq": 28,
+  "today": 3,
+  "todayUniq": 1
  },
  "pages": [
   {
    "page": "hub",
-   "opens": 49,
+   "opens": 51,
    "uniq": 19
   },
   {
@@ -23,6 +23,11 @@
    "uniq": 7
   },
   {
+   "page": "halaqat",
+   "opens": 6,
+   "uniq": 3
+  },
+  {
    "page": "podcast-tafsir",
    "opens": 6,
    "uniq": 6
@@ -31,11 +36,6 @@
    "page": "podcast-sira",
    "opens": 6,
    "uniq": 5
-  },
-  {
-   "page": "halaqat",
-   "opens": 5,
-   "uniq": 2
   },
   {
    "page": "stats",
