@@ -1,16 +1,16 @@
 {
- "updated": "2026-12-04 16:25 (توقيت القاهرة)",
+ "updated": "2026-12-04 19:24 (توقيت القاهرة)",
  "totals": {
-  "opens": 92,
-  "uniq": 29,
-  "today": 19,
-  "todayUniq": 2
+  "opens": 97,
+  "uniq": 30,
+  "today": 24,
+  "todayUniq": 3
  },
  "pages": [
   {
    "page": "hub",
-   "opens": 61,
-   "uniq": 19
+   "opens": 64,
+   "uniq": 20
   },
   {
    "page": "halaqat",
@@ -49,12 +49,12 @@
   },
   {
    "page": "kids-plan",
-   "opens": 2,
+   "opens": 3,
    "uniq": 0
   },
   {
    "page": "kids-videos",
-   "opens": 2,
+   "opens": 3,
    "uniq": 1
   },
   {
