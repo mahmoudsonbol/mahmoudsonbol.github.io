@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-04 11:44 (توقيت القاهرة)",
+ "updated": "2026-12-04 13:20 (توقيت القاهرة)",
  "totals": {
-  "opens": 82,
+  "opens": 84,
   "uniq": 28,
-  "today": 9,
+  "today": 11,
   "todayUniq": 1
  },
  "pages": [
   {
    "page": "hub",
-   "opens": 55,
+   "opens": 56,
    "uniq": 19
   },
   {
    "page": "halaqat",
-   "opens": 8,
+   "opens": 9,
    "uniq": 3
   },
   {
