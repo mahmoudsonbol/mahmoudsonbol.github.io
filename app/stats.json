@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-04 07:18 (توقيت القاهرة)",
+ "updated": "2026-12-04 10:19 (توقيت القاهرة)",
  "totals": {
-  "opens": 76,
+  "opens": 79,
   "uniq": 28,
-  "today": 3,
+  "today": 6,
   "todayUniq": 1
  },
  "pages": [
   {
    "page": "hub",
-   "opens": 51,
+   "opens": 53,
    "uniq": 19
   },
   {
@@ -18,14 +18,14 @@
    "uniq": 8
   },
   {
+   "page": "halaqat",
+   "opens": 7,
+   "uniq": 3
+  },
+  {
    "page": "mushaf-pages",
    "opens": 7,
    "uniq": 7
-  },
-  {
-   "page": "halaqat",
-   "opens": 6,
-   "uniq": 3
   },
   {
    "page": "podcast-tafsir",
