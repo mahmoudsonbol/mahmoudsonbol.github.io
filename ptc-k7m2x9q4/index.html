@@ -3406,10 +3406,25 @@ function aiMatchProject(q) {
   });
   return best;
 }
+function aiProjNum(name) {
+  var m = String(name || '').match(/([0-9]+|[ivxIVX]+)\s*$/);
+  if (!m) return null;
+  var t = m[1];
+  if (/^[0-9]+$/.test(t)) return parseInt(t, 10);
+  var map = { i: 1, v: 5, x: 10 }, tot = 0, i;
+  t = t.toLowerCase();
+  for (i = 0; i < t.length; i++) { var v = map[t.charAt(i)] || 0, nx = map[t.charAt(i + 1)] || 0; tot += (v < nx ? -v : v); }
+  return tot || null;
+}
 function aiMatchType(q, project) {
   var ql = aiNorm(q);
+  var explicit = /(?:تايب|type)\s*0*\d+/.test(ql);
   var m = ql.match(/(?:تايب|type)\s*0*(\d+)/) || ql.match(/\b0*(\d{1,2})\b(?=[^\d]*$)/);
   if (!m) return null;
+  if (!explicit && project) {
+    var pn = aiProjNum(project);
+    if (pn !== null && pn === parseInt(m[1], 10)) return null;
+  }
   var num = String(parseInt(m[1], 10));
   var lr = localRows(), hit = null;
   Object.keys(lr).forEach(function (k) {
@@ -3438,7 +3453,7 @@ function aiGapAnswer(q) {
   var sorted = gaps.slice().sort(function (a, b) { return b.c - a.c; });
   var lines = sorted.slice(0, 10).map(function (g, i) {
     var e = rates[g.key] ? g.c * rates[g.key] / 1000 : null;
-    return (i + 1) + ') ' + (g.type ? g.type + ' — ' : '') + g.ar + ': ' + aiNum(g.c, 100) + ' م³' +
+    return (i + 1) + ') ' + (proj ? '' : (g.project + ' — ')) + (g.type ? g.type + ' — ' : '') + g.ar + ': ' + aiNum(g.c, 100) + ' م³' +
       (e !== null ? ' ≈ ' + aiNum(e, 100) + ' طن (تقديري)' : '');
   });
   var out = 'في ' + label + ' ناقص حصر الحديد في ' + gaps.length + ' بند' + (gaps.length > 10 ? ' (أول ١٠):' : ':') + '\n' + lines.join('\n');
@@ -3479,6 +3494,7 @@ function aiButton() {
   document.body.appendChild(b);
 }
 setTimeout(aiButton, 320);
+
 
 
 
