@@ -2904,6 +2904,129 @@ function render(keepFocus){
   else if (h.indexOf('pt=') === 0){ state.stack = [{t:'totals'},{t:'ptotals',p:h.slice(3)}]; }
   else if (h.indexOf('s=') === 0){ state.q = h.slice(2); state.stack = [{t:'search'}]; }
 })();
+
+/* ===== معدلات الحديد + التقدير + التنبيه (من حصرك، أوتوماتيك) ===== */
+var SRG={BASECOL:['GRCOL','FIRSTCOL','ROOFCOL'],GRCOL:['BASECOL','FIRSTCOL','ROOFCOL'],
+ FIRSTCOL:['GRCOL','BASECOL','ROOFCOL'],ROOFCOL:['FIRSTCOL','GRCOL','BASECOL'],
+ BASEFLOOR:['GRFLOOR','FIRSTFLOOR','ROOFFLOOR','SOG'],GRFLOOR:['BASEFLOOR','FIRSTFLOOR','ROOFFLOOR','SOG'],
+ FIRSTFLOOR:['GRFLOOR','BASEFLOOR','ROOFFLOOR','SOG'],ROOFFLOOR:['FIRSTFLOOR','GRFLOOR','BASEFLOOR','SOG'],
+ SOG:['BASEFLOOR','GRFLOOR','FIRSTFLOOR','ROOFFLOOR']};
+var SRGEN={RC:[90,130],BASECOL:[120,180],GRCOL:[120,180],FIRSTCOL:[120,180],ROOFCOL:[110,170],
+ BASEFLOOR:[90,130],GRFLOOR:[90,130],FIRSTFLOOR:[90,130],ROOFFLOOR:[90,130],SOG:[40,80]};
+function srPad(mn,mx){
+  var lo=Math.round(mn), hi=Math.round(mx), mid=(lo+hi)/2, p=Math.max(5,Math.round(mid*0.08));
+  if(hi-lo<p){ lo=Math.max(1,Math.round(mid-p)); hi=Math.round(mid+p); }
+  return [lo,hi];
+}
+function srAll(){
+  var by={};
+  ITEMS.forEach(function(it){ by[it.key]={key:it.key,ar:it.ar,c:0,s:0,units:[]}; });
+  ROWS.forEach(function(r){
+    var q=rowQ(r.n).q;
+    ITEMS.forEach(function(it){
+      var o=q[it.key]||{}, c=o.c||0, s=o.s||null;
+      if(!c||!s) return;
+      var g=by[it.key]; g.c+=c; g.s+=s; g.units.push(s*1000/c);
+    });
+  });
+  return by;
+}
+function srRates(){
+  var by=srAll(), out={};
+  ITEMS.forEach(function(it){
+    var k=it.key, m=by[k];
+    if(k==='PC'){ out[k]={lo:0,hi:0,skip:1,src:'na',ar:it.ar}; return; }
+    if(m.units.length){ var p=srPad(Math.min.apply(null,m.units),Math.max.apply(null,m.units));
+      out[k]={lo:p[0],hi:p[1],src:'own',units:m.units.length,ar:it.ar}; return; }
+    var g=SRG[k]||[];
+    for(var i=0;i<g.length;i++){ var s=by[g[i]];
+      if(s.units.length){ var q=srPad(Math.min.apply(null,s.units),Math.max.apply(null,s.units));
+        out[k]={lo:q[0],hi:q[1],src:'similar',from:s.ar,ar:it.ar}; return; } }
+    var d=SRGEN[k]||[0,0];
+    out[k]={lo:d[0],hi:d[1],src:'general',ar:it.ar};
+  });
+  return out;
+}
+function srState(R,rate){
+  if(!R||R.skip||!rate) return {k:'na',ar:'—',col:'#7C7666'};
+  if(rate>R.hi) return {k:'high',ar:'أعلى من النطاق',col:'#F0A79E'};
+  if(rate<R.lo) return {k:'low',ar:'أقل من النطاق',col:'#F0A79E'};
+  return {k:'ok',ar:'داخل النطاق',col:'#C9A94E'};
+}
+function srRow(q){
+  var R=srRates(), items=[], tc=0, act=0, est=0;
+  ITEMS.forEach(function(it){
+    var o=q[it.key]||{}, c=o.c||0, s=o.s||null, rr=R[it.key]||{};
+    if(!c && !s) return;
+    var row={key:it.key, ar:it.ar, c:c, s:s, rate:null, st:{k:'na',ar:'—',col:'#7C7666'}, est:null, src:rr.src, from:rr.from};
+    tc+=c;
+    if(s){ act+=s; row.rate=c?(s*1000/c):null; row.st=srState(rr,row.rate); }
+    else if(c && !rr.skip){ row.est=c*((rr.lo+rr.hi)/2)/1000; est+=row.est; row.st={k:'est',ar:'تقديري',col:'#E8C97A'}; }
+    items.push(row);
+  });
+  var total=act+est, kg=tc?(total*1000/tc):null;
+  return {items:items, tc:tc, act:act, est:est, total:total, kg:kg, vst:srState(R.RC,kg)};
+}
+function srCard(X,title){
+  var col=(X.vst.k==='ok')?'#C9A94E':(X.vst.k==='na'?'#7C7666':'#F0A79E');
+  return '<div class="qcard" style="margin-top:10px">'+
+    '<div class="lab">'+esc(title)+'</div>'+
+    '<div class="big">'+fmt(Math.round(X.total*10)/10)+'<small>طن</small></div>'+
+    '<div class="lab" style="margin-top:4px">محصور '+fmt(Math.round(X.act*10)/10)+' · تقديري '+fmt(Math.round(X.est*10)/10)+' · خرسانة '+fmt(X.tc)+' م³</div>'+
+    '<div class="lab" style="margin-top:4px;color:'+col+'">'+(X.kg!==null?fmt(Math.round(X.kg))+' كجم/م³':'—')+
+      ((X.vst.k==='high'||X.vst.k==='low')?(' · '+X.vst.ar):'')+'</div>'+
+    '<div class="acts"><button class="btn ghost" onclick="srRatesSheet()">المعدلات المستخدمة</button></div>'+
+  '</div>';
+}
+function srRatesSheet(){
+  var R=srRates();
+  var rows=ITEMS.filter(function(it){ return !R[it.key].skip; }).map(function(it){
+    var x=R[it.key], src=(x.src==='own'?('من حصرك · '+x.units+' وحدة'):(x.src==='similar'?('مشتق من بند مشابه: '+x.from):'نطاق عام'));
+    return '<div class="kv"><span>'+esc(it.ar)+'</span><span style="direction:ltr">'+x.lo+'–'+x.hi+'</span></div>'+
+      '<div class="psub" style="margin:-2px 0 6px;font-size:9px;color:'+(x.src==='similar'?'#E8C97A':'#7C7666')+'">'+esc(src)+'</div>';
+  }).join('');
+  openSheet('<div class="sh-title">معدلات الحديد</div>'+
+    '<div class="sh-sub">كجم حديد لكل م³ خرسانة. الأرقام بتتكوّن لوحدها من حصرك (Σ طن ÷ Σ م³ لكل بند)، والبند اللي ملهوش حصر بياخد أقرب بند مشابه. تقديرية للاسترشاد مش للتصميم.</div>'+
+    '<div class="about" style="padding:4px 0 0">'+rows+'</div>'+
+    '<div class="acts"><button class="btn ghost" onclick="closeSheet()">تم</button></div>');
+}
+function srVillaHTML(s){
+  var h=cur(); if(!h||h.t!=='villa') return s;
+  var v=null; (byProj[h.p]||[]).forEach(function(x){ if(x.id===h.id) v=x; });
+  if(!v) return s;
+  var n=resolveRow(v); if(!n) return s;
+  var X=srRow(rowQ(n).q);
+  X.items.forEach(function(it){
+    var re=new RegExp('(openItemSheet\\(\''+it.key+'\'\\)[\\s\\S]*?<td class="num dim">)([\\s\\S]*?)(</td>)');
+    s=s.replace(re,function(m,a,c){
+      var cell;
+      if(it.s){
+        cell=fmt(it.s)+'<span style="display:block;font-size:8px;color:'+it.st.col+'">'+
+          (it.rate!==null?fmt(Math.round(it.rate))+' كجم/م³ · ':'')+it.st.ar+'</span>';
+      } else {
+        cell='<span style="color:#E8C97A">'+fmt(Math.round(it.est*10)/10)+' تقديري</span>'+
+          '<span style="display:block;font-size:8px;color:#8A8264">'+
+          (it.src==='similar'?('من '+esc(it.from||'')):(it.src==='own'?'معدل من حصرك':'نطاق عام'))+'</span>';
+      }
+      return a+cell+'</td>';
+    });
+  });
+  return s.replace('<div class="tw">', srCard(X,'حديد الفيلا / التايب')+'<div class="tw">');
+}
+function srProjHTML(s){
+  var h=cur(); if(!h||h.t!=='ptotals') return s;
+  var q={}; ITEMS.forEach(function(it){ q[it.key]={c:0,s:0}; });
+  (byProj[h.p]||[]).forEach(function(v){
+    var r=villaRow(v); if(!r) return;
+    ITEMS.forEach(function(it){ q[it.key].c+=(r.q[it.key].c||0); q[it.key].s+=(r.q[it.key].s||0); });
+  });
+  var X=srRow(q);
+  return s.replace('<div class="tw">', srCard(X,'حديد المشروع')+'<div class="tw">');
+}
+var __srVilla=viewVilla; viewVilla=function(){ return srVillaHTML(__srVilla()); };
+var __srProj=viewPtotals; viewPtotals=function(){ return srProjHTML(__srProj()); };
+window.srRates=srRates; window.srRow=srRow; window.srRatesSheet=srRatesSheet;
+
 render();
 if (!window.__ONLINE) lkInit();
 </script>
