@@ -1347,6 +1347,129 @@ render();
 notifyDue(false);
 })();
 
+
+/* ===== معدلات تلقائية من حصرك (من غير أي خطوة يدوية) ===== */
+var RATEGRP={
+  BASECOL:['GRCOL','FIRSTCOL','ROOFCOL'], GRCOL:['BASECOL','FIRSTCOL','ROOFCOL'],
+  FIRSTCOL:['GRCOL','BASECOL','ROOFCOL'], ROOFCOL:['FIRSTCOL','GRCOL','BASECOL'],
+  BASEFLOOR:['GRFLOOR','FIRSTFLOOR','ROOFFLOOR','SOG'], GRFLOOR:['BASEFLOOR','FIRSTFLOOR','ROOFFLOOR','SOG'],
+  FIRSTFLOOR:['GRFLOOR','BASEFLOOR','ROOFFLOOR','SOG'], ROOFFLOOR:['FIRSTFLOOR','GRFLOOR','BASEFLOOR','SOG'],
+  SOG:['BASEFLOOR','GRFLOOR','FIRSTFLOOR','ROOFFLOOR']
+};
+function steelDataRaw(){
+  var D=parse(ls('sonbol_master_v1')); if(!D) return null;
+  var items=(D.meta&&D.meta.items)||[]; if(!items.length) return null;
+  var rows=D.qsRows||{}, OV=parse(ls('sonbol_ptc_v1'))||{}, orows=OV.rows||{};
+  var keys={}; Object.keys(rows).forEach(function(n){keys[n]=1}); Object.keys(orows).forEach(function(n){keys[n]=1});
+  var out=[];
+  Object.keys(keys).forEach(function(n){
+    var r=rows[n]||{}, q=r.q||{}, ov=orows[n]||{}, vq={}, tc=0, ts=0;
+    items.forEach(function(it){
+      var b=q[it.key]||{}, o=ov[it.key]||{};
+      var c=(o.c!==undefined&&o.c!==null)?o.c:(b.c!==undefined?b.c:null);
+      var st=(o.s!==undefined&&o.s!==null)?o.s:(b.s!==undefined?b.s:null);
+      vq[it.key]={c:c,s:st};
+      if(c) tc+=c;
+      if(st) ts+=st;
+    });
+    out.push({n:+n, project:r.project||'', type:r.type||'', basement:r.basement||'', q:vq, tc:tc, ts:ts});
+  });
+  out.sort(function(a,b){ if(a.project!==b.project) return a.project<b.project?-1:1; return a.n-b.n; });
+  return {items:items, rows:out};
+}
+var __SD=null, __SDK='__';
+function steelData(){
+  var k1=ls('sonbol_master_v1')||'', k2=ls('sonbol_ptc_v1')||'';
+  var h=0,i,j;
+  for(i=0;i<k1.length;i+=97) h=(h*31+k1.charCodeAt(i))|0;
+  for(j=0;j<k2.length;j+=97) h=(h*31+k2.charCodeAt(j))|0;
+  var key=k1.length+'|'+k2.length+'|'+h;
+  if(__SDK===key) return __SD;
+  __SDK=key; __SD=steelDataRaw(); return __SD;
+}
+function autoRates(){
+  var A=actualRates()||[], by={}, out={};
+  A.forEach(function(x){ by[x.key]=x; });
+  Object.keys(DEFAULT_RATES).forEach(function(k){
+    var d=DEFAULT_RATES[k];
+    if(d.skip){ out[k]={lo:0,hi:0,skip:1,src:'na'}; return; }
+    var m=by[k];
+    if(m&&m.units){ out[k]={lo:Math.round(m.min),hi:Math.round(m.max),src:'own',units:m.units}; return; }
+    var g=RATEGRP[k]||[];
+    for(var i=0;i<g.length;i++){ var s=by[g[i]]; if(s&&s.units){ out[k]={lo:Math.round(s.min),hi:Math.round(s.max),src:'similar',from:s.ar}; return; } }
+    out[k]={lo:d.lo,hi:d.hi,src:'general'};
+  });
+  return out;
+}
+function rates(){
+  var auto=autoRates(), r=(O.rates&&O.rates.items)||{}, out={};
+  Object.keys(DEFAULT_RATES).forEach(function(k){
+    var a=auto[k]||{lo:0,hi:0,skip:1}, o=r[k]||{};
+    var hasO=(o.lo!==undefined&&o.lo!==null&&o.lo!=='');
+    out[k]={lo:hasO?+o.lo:a.lo, hi:hasO?+o.hi:a.hi, skip:a.skip, src:hasO?'manual':a.src, from:a.from, units:a.units};
+  });
+  return out;
+}
+function rateSrcText(x){
+  if(!x) return '';
+  if(x.src==='own') return 'من حصرك'+(x.units?(' · '+x.units+' وحدة'):'');
+  if(x.src==='similar') return 'مشتق من بند مشابه: '+(x.from||'');
+  if(x.src==='manual') return 'تعديل يدوي منك';
+  if(x.src==='general') return 'نطاق عام (لسه مفيش حصر)';
+  return '';
+}
+function openRates(){
+  var R=rates();
+  var h='<h3>معدلات الحديد</h3><div class="pmeta">الأرقام بتتكوّن لوحدها من حصرك: مجموع الأطنان ÷ مجموع الم³ لكل بند. البند اللي ملهوش حصر بياخد أقرب بند مشابه من حصرك، واللي ملهوش مشابه بياخد نطاق عام. تعديلك اليدوي بيبقى هو الأول لو حبيت.</div>';
+  Object.keys(DEFAULT_RATES).forEach(function(k){
+    if(DEFAULT_RATES[k].skip) return;
+    var x=R[k];
+    var col=(x.src==='similar')?'#E8C97A':(x.src==='manual'?'#F0A79E':'var(--mut)');
+    h+='<div class="row2" style="margin-top:8px"><div><label>'+esc(ITEM_AR[k]||k)+' — من</label><input id="rl_'+k+'" type="number" inputmode="numeric" value="'+x.lo+'"></div>'+
+       '<div><label>إلى</label><input id="rh_'+k+'" type="number" inputmode="numeric" value="'+x.hi+'"></div></div>'+
+       '<div class="pmeta" style="color:'+col+'">'+esc(rateSrcText(x))+'</div>';
+  });
+  h+='<div class="acts"><button class="btn" onclick="setHollow()">الأسقف هوردي (80–120)</button></div>';
+  h+='<div class="acts"><button class="btn" onclick="closeSheet()">إلغاء</button><button class="btn" onclick="resetRates()">رجّع التلقائي</button><button class="btn gold" onclick="saveRates()">حفظ</button></div>';
+  sheet(h);
+}
+function itemRowsHTML(g){
+  var R=rates(), h='';
+  g.its.forEach(function(x){
+    var col=(x.state.k==='high'||x.state.k==='low')?'#F0A79E':(x.state.k==='est'?'#E8C97A':'var(--gold)');
+    var pp=[]; if(x.s) pp.push('<b>'+rnum(x.s)+' طن</b> محصور'); if(x.est) pp.push('<b>'+rnum(x.est)+' طن</b> تقديري');
+    var qty=pp.join(' + ');
+    var rr=R[x.key]||{}, note='';
+    if(!x.s){
+      if(rr.src==='similar') note=' · المعدل من بند مشابه: '+esc(rr.from||'');
+      else if(rr.src==='own') note=' · معدل من حصرك';
+      else note=' · نطاق عام';
+    }
+    h+='<div class="drow" style="margin-top:6px"><div class="dt"><span class="dname">'+esc(x.ar)+'</span>'+
+       '<span class="st" style="color:'+col+'">'+esc(x.state.ar)+'</span></div>'+
+       '<div class="imeta">'+rnum(x.c)+' م³ · '+qty+' · '+rint(x.rate)+' كجم/م³'+note+'</div></div>';
+  });
+  return h;
+}
+function ratesMine(){
+  var A=actualRates();
+  var h='<h3>معدلاتي من الحصر الفعلي</h3>';
+  h+='<div class="pmeta">دي أرقامك انت: مجموع أطنان الحديد ÷ مجموع م³ الخرسانة لكل بند، وأقل/أعلى/متوسط بين الوحدات. الصفحة بتستخدمها لوحدها — مفيش أي زرار لازم تدوسه.</div>';
+  if(!A||!A.length){ h+='<div class="empty" style="padding:14px 0">مفيش بنود عندها م³ وطن مع بعض. سجّل الحصر في PTC الأول.</div>'; sheet(h); return; }
+  h+='<div class="card" style="margin:8px 0"><table style="width:100%;border-collapse:collapse;font-size:11px"><tr><th style="text-align:right;padding:4px">البند</th><th>وحدات</th><th>م³</th><th>طن</th><th>المعدل</th><th>أقل</th><th>أعلى</th></tr>';
+  A.forEach(function(x){
+    h+='<tr><td style="text-align:right;padding:4px">'+esc(x.ar)+'</td><td style="text-align:center">'+x.units+'</td><td style="text-align:center">'+rnum(x.c)+'</td><td style="text-align:center">'+rnum(x.s)+'</td><td style="text-align:center;color:var(--gold)"><b>'+rint(x.rate)+'</b></td><td style="text-align:center">'+rint(x.min)+'</td><td style="text-align:center">'+rint(x.max)+'</td></tr>';
+  });
+  h+='</table></div>';
+  var R=rates(), sim=Object.keys(R).filter(function(k){ return R[k].src==='similar'; });
+  if(sim.length){
+    h+='<div class="pmeta">بنود ملهاش حصر عندك، خدت معدل أقرب بند مشابه: '+sim.map(function(k){ return esc(ITEM_AR[k]||k)+' ← '+esc(R[k].from||''); }).join(' · ')+'</div>';
+  }
+  var man=Object.keys((O.rates&&O.rates.items)||{});
+  h+='<div class="acts"><button class="btn" onclick="closeSheet()">إغلاق</button>'+(man.length?'<button class="btn" onclick="resetRates()">رجّع التلقائي</button>':'')+'</div>';
+  sheet(h);
+}
+window.autoRates=autoRates; window.rates=rates; window.openRates=openRates; window.itemRowsHTML=itemRowsHTML; window.ratesMine=ratesMine; window.steelData=steelData;
 </script>
 </body>
 </html>
