@@ -166,6 +166,9 @@ td.num .pen{color:var(--gold);font-size:9px;margin-inline-start:4px}
 .stt{font-size:9.5px;padding:3px 7px;border-radius:6px;border:1px solid #2B2720;color:#847E6D;white-space:nowrap}
 .stt.st1{border-color:#6B5620;color:#E8C97A;background:#1A1508}
 .stt.st2{border-color:#8A6F22;color:#171204;background:linear-gradient(145deg,#E9C766,#B8912C);font-weight:700}
+.donebtn{min-width:34px;min-height:34px;border-radius:9px;border:1px solid #2B2720;background:#1A1508;color:#8C8676;font-size:15px;font-weight:700;padding:0 6px;line-height:32px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.donebtn.on{background:#1F6B3B;border-color:#2E8B4E;color:#EAFFF0}
+.donebtn:active{transform:scale(.95)}
 .toast{position:fixed;bottom:74px;right:16px;left:16px;background:#1B1508;border:1px solid #6B5620;color:#F3D98A;
   font-size:11.5px;padding:10px 12px;border-radius:10px;text-align:center;z-index:60;opacity:0;transform:translateY(8px);
   transition:opacity .18s,transform .18s;pointer-events:none}
@@ -1445,6 +1448,19 @@ function saveExec(key){
   toast(nd ? 'اتحفظ — الطلب المستحق: حديد ' + nd.item.ar : 'اتحفظ الموقف');
 }
 
+function toggleDone(key){
+  if (!editOK('toggleDone', [key])) return;
+  var v = curVilla(); if (!v) return;
+  var k = vkey(v), cur = exItem(v, key) || {};
+  var wasDone = (cur.st === 'done');
+  var q = (cur.q === undefined) ? null : cur.q, d = cur.d || '';
+  OV.exec[k] = OV.exec[k] || {};
+  var before = OV.exec[k][key] || null;
+  OV.exec[k][key] = {st: wasDone ? 'none' : 'done', q: q, d: d};
+  pushLog({kind:'exec', p:v.project, vid:v.id, key:key, from:before, to:{st:OV.exec[k][key].st, q:q, d:d}});
+  saveOV(); render();
+  toast(wasDone ? 'اتشالت علامة «تم»' : 'اتعلّم «تم»');
+}
 /* ---------- views ---------- */
 function header(){
   var h = cur(), titles = {projects:'حصر كميات الفلل', search:'بحث', totals:'الإجماليات', missing:'المتابعة', log:'سجل التعديلات', about:'الإعدادات', ai:'المساعد'};
@@ -1579,7 +1595,7 @@ function viewVillaExec(v, r, n){
       '<div class="lab" style="margin-top:6px">المتبقي على البنود اللي لسه مخلصتش: ' + cemT(cv.rem) + ' طن</div>' +
       '<div class="acts"><button class="btn ghost" onclick="openCemSheet()">تفصيل الأسمنت</button></div></div>';
   }
-  s += '<div class="tw"><table><thead><tr><th>البند</th><th class="num">منفذ / إجمالي</th><th class="num">الحالة</th></tr></thead><tbody>';
+  s += '<div class="tw"><table><thead><tr><th>البند</th><th class="num">منفذ / إجمالي</th><th class="num">الحالة</th><th class="num">خلص</th></tr></thead><tbody>';
   ITEMS.forEach(function(it){
     var e = ex[it.key], tot = r ? r.q[it.key].c : null, st = e ? e.st : 'none';
     var na = naItem(v, it.key);
@@ -1590,7 +1606,8 @@ function viewVillaExec(v, r, n){
       (it.note ? '<span class="en" style="color:#8A8264">' + esc(it.note) + '</span>' : '') +
       (e && e.d ? '<span class="en" style="color:#8A8264">' + esc(e.d) + '</span>' : '') + '</td>' +
       '<td class="num" style="width:92px">' + fmt(qq) + ' / ' + fmt(tot) + '</td>' +
-      '<td class="num" style="width:66px"><span class="stt ' + ST[st].cls + '">' + ST[st].ar + '</span></td></tr>';
+      '<td class="num" style="width:66px"><span class="stt ' + ST[st].cls + '">' + ST[st].ar + '</span></td>' +
+      (na ? '<td class="num" style="width:46px"></td>' : '<td class="num" style="width:46px;padding:2px 0"><button type="button" class="donebtn' + (st === 'done' ? ' on' : '') + '" onclick="event.stopPropagation();toggleDone(\'' + it.key + '\')" aria-label="خلص">' + (st === 'done' ? '✓' : '✗') + '</button></td>') + '</tr>';
   });
   s += '</tbody></table></div>';
   var nd = nextDue(v);
