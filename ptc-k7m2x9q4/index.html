@@ -2965,7 +2965,8 @@ function srRow(q){
     items.push(row);
   });
   var total=act+est, kg=tc?(total*1000/tc):null;
-  return {items:items, tc:tc, act:act, est:est, total:total, kg:kg, vst:srState(R.RC,kg)};
+  var vst = (kg===null) ? {k:'na',ar:'',col:'#7C7666'} : (kg<80 ? {k:'low',ar:'أقل من النطاق العام (80–130 كجم/م³)',col:'#F0A79E'} : (kg>130 ? {k:'high',ar:'أعلى من النطاق العام (80–130 كجم/م³)',col:'#F0A79E'} : {k:'ok',ar:'',col:'#C9A94E'}));
+  return {items:items, tc:tc, act:act, est:est, total:total, kg:kg, vst:vst};
 }
 function srCard(X,title){
   var col=(X.vst.k==='ok')?'#C9A94E':(X.vst.k==='na'?'#7C7666':'#F0A79E');
@@ -3011,6 +3012,11 @@ function srVillaHTML(s){
     });
   });
   s=s.replace('<div class="tw">', srCard(X,'\u0625\u062c\u0645\u0627\u0644\u064a \u0627\u0644\u062d\u062f\u064a\u062f (\u0645\u062d\u0635\u0648\u0631 + \u062a\u0642\u062f\u064a\u0631\u064a)')+'<div class="tw">');
+  var nv=((OV.localRows||{})[n]||{}).villas||[];
+  var pre='';
+  if(nv.length>1) pre+='<div class="hint">الحصر ده سطر نوع واحد بيغطي '+nv.length+' فيلا في '+esc(h.p)+' ('+esc(nv.join(' · '))+') — الأرقام تحت لكل فيلا، وإجمالي المشروع بيجمع الفلل كلها.</div>';
+  pre+=srRateList(X);
+  if(pre) s=s.replace('<div class="tw">', pre+'<div class="tw">');
   if(!X.act){
     s=s.replace('<div class="tw">','<div class="hint" style="border-color:#6B5620;color:#E8C97A">\u0645\u0641\u064a\u0634 \u0623\u0637\u0646\u0627\u0646 \u062d\u062f\u064a\u062f \u0645\u062d\u0641\u0648\u0638\u0629 \u0641\u064a \u0628\u064a\u0627\u0646\u0627\u062a \u0627\u0644\u0641\u064a\u0644\u0627 \u062f\u064a \u2014 \u0639\u0645\u0648\u062f \u0627\u0644\u062d\u062f\u064a\u062f \u0641\u0627\u0636\u064a\u060c \u0648\u0627\u0644\u0639\u0645\u0648\u062f \u0627\u0644\u0644\u064a \u062c\u0646\u0628\u0647 \u062a\u0642\u062f\u064a\u0631\u064a.</div><div class="tw">');
   }
@@ -3030,6 +3036,50 @@ function srProjHTML(s){
 var __srVilla=viewVilla; viewVilla=function(){ return srVillaHTML(__srVilla()); };
 var __srProj=viewPtotals; viewPtotals=function(){ return srProjHTML(__srProj()); };
 window.srRates=srRates; window.srRow=srRow; window.srRatesSheet=srRatesSheet;
+
+/* ---- قراءة الحصر من localRows + rows (شكل النسخة الاحتياطية v6) ---- */
+function srPickLocal(v){
+  var lr=(OV.localRows||{}), best=null, bestSteel=false;
+  Object.keys(lr).forEach(function(nn){
+    var r=lr[nn]||{}; if(!r.q) return;
+    if(String(r.project)!==String(v.project)) return;
+    var ids=(r.villas||[]).map(String);
+    if(ids.indexOf(String(v.id))<0) return;
+    var steel=0; ITEMS.forEach(function(it){ var o=r.q[it.key]||{}; if(o.s) steel++; });
+    if(best===null || (steel && !bestSteel)){ best=+nn; bestSteel=!!steel; }
+  });
+  return best;
+}
+(function(){
+  var D2=window.__DATA__||{}, add=0;
+  OV.localRows=OV.localRows||{}; OV.rows=OV.rows||{};
+  if(D2.localRows) Object.keys(D2.localRows).forEach(function(nn){ if(!OV.localRows[nn]){ OV.localRows[nn]=D2.localRows[nn]; add++; } });
+  if(D2.rows) Object.keys(D2.rows).forEach(function(nn){ if(!OV.rows[nn]){ OV.rows[nn]=D2.rows[nn]; add++; } });
+  if(add){ materializeLocal(); materializeCopies(); saveOV(); }
+})();
+var __srResolve=resolveRow;
+resolveRow=function(v){
+  var n=__srResolve(v), m=srPickLocal(v);
+  if(m===null) return n;
+  if(n===null) return m;
+  if(+n===+m) return n;
+  var base=((QS[n]||{}).q)||{}, ov=(OV.rows[n]||{}), steel=0;
+  ITEMS.forEach(function(it){ var b=(base[it.key]||{}).s, o=ov[it.key]||{}, s=(o.s!==undefined)?o.s:b; if(s) steel++; });
+  return steel ? n : m;
+};
+function srRateList(X){
+  var R=srRates(), rows=[], bad=0;
+  X.items.forEach(function(it){
+    if(!it.s||!it.c) return;
+    var kg=Math.round(it.rate), flag=(it.st.k==='high'||it.st.k==='low');
+    if(flag) bad++;
+    rows.push('<div class="kv"><span>'+esc(it.ar)+(flag?(' <b style="color:#F0A79E">· '+it.st.ar+'</b>'):'')+'</span><span dir="ltr">'+kg+' كجم/م³</span></div>');
+  });
+  if(!rows.length) return '';
+  return '<div class="qcard" style="margin-top:10px"><div class="lab">معدل الحديد لكل بند (كجم/م³)</div>'+rows.join('')+
+    '<div class="lab" style="margin-top:6px;color:'+(bad?'#F0A79E':'#C9A94E')+'">'+(bad?('فيه '+bad+' بند برّه النطاق'):'كل البنود داخل النطاق')+'</div></div>';
+}
+
 
 render();
 if (!window.__ONLINE) lkInit();
