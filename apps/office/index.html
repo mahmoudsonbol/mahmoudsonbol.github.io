@@ -920,7 +920,7 @@ function headCard(g,title,sub,extra){
 }
 function renderSteel(root){
   var C=steelCalc();
-  var h='<div class="acts" style="justify-content:flex-start;margin-bottom:8px"><button class="btn" onclick="home()">‹ رجوع</button><button class="btn" onclick="openRates()">تعديل المعدلات</button></div>';
+  var h='<div class="acts" style="justify-content:flex-start;margin-bottom:8px"><button class="btn" onclick="home()">‹ رجوع</button><button class="btn" onclick="openRates()">تعديل المعدلات</button><button class="btn" onclick="ratesMine()">معدلاتي من الحصر</button></div>';
   h+='<h2 class="sec">معدلات الحديد <span class="badge">استرشادي</span></h2>';
   h+='<div class="pmeta" style="margin-bottom:8px">لو الحديد محصور: بنستخدمه ونقارنه بالنطاق. لو مش محصور: بنقدّره = م³ الخرسانة × وسط المعدل. الأرقام تقريبية للتقدير، مش للتصميم.</div>';
   if(!C||!C.projects.length){
@@ -955,6 +955,47 @@ function renderSteel(root){
   });
   h+='<div class="pmeta" style="margin:12px 0">النطاقات الحالية: '+Object.keys(DEFAULT_RATES).filter(function(k){return !DEFAULT_RATES[k].skip}).map(function(k){return ITEM_AR[k]+' '+rng(k)}).join(' · ')+'</div>';
   root.innerHTML=h;
+}
+
+/* ===== معدلاتي من الحصر الفعلي ===== */
+function actualRates(){
+  var d=steelData(); if(!d) return null;
+  var per={}, order=[];
+  d.items.forEach(function(x){ per[x.key]={key:x.key, ar:x.ar||ITEM_AR[x.key]||x.key, c:0, s:0, units:[]}; order.push(x.key); });
+  d.rows.forEach(function(r){
+    d.items.forEach(function(x){
+      var cell=r.q[x.key]||{}, c=cell.c||0, sv=cell.s||null;
+      if(!c||!sv) return;
+      var g=per[x.key]; g.c+=c; g.s+=sv; g.units.push(sv*1000/c);
+    });
+  });
+  var out=[];
+  order.forEach(function(k){
+    var g=per[k]; if(!g.units.length) return;
+    var mn=Math.min.apply(null,g.units), mx=Math.max.apply(null,g.units);
+    var avg=g.units.reduce(function(a,b){return a+b},0)/g.units.length;
+    out.push({key:k, ar:g.ar, c:g.c, s:g.s, units:g.units.length, rate:g.s*1000/g.c, min:mn, max:mx, avg:avg});
+  });
+  return out;
+}
+function ratesMine(){
+  var A=actualRates();
+  var h='<h3>معدلاتي من الحصر الفعلي</h3>';
+  h+='<div class="pmeta">بتتحسب من حصرك انت: مجموع أطنان الحديد \u00f7 مجموع م\u00b3 الخرسانة لكل بند. أقل/أعلى/متوسط بين الوحدات اللي عندها حصر.</div>';
+  if(!A||!A.length){ h+='<div class="empty" style="padding:14px 0">مفيش بنود عندها م\u00b3 وطن مع بعض. سجّل الحصر في PTC الأول.</div>'; sheet(h); return; }
+  h+='<div class="card" style="margin:8px 0"><table style="width:100%;border-collapse:collapse;font-size:11px"><tr><th style="text-align:right;padding:4px">البند</th><th>وحدات</th><th>م\u00b3</th><th>طن</th><th>المعدل</th><th>أقل</th><th>أعلى</th></tr>';
+  A.forEach(function(x){
+    h+='<tr><td style="text-align:right;padding:4px">'+esc(x.ar)+'</td><td style="text-align:center">'+x.units+'</td><td style="text-align:center">'+rnum(x.c)+'</td><td style="text-align:center">'+rnum(x.s)+'</td><td style="text-align:center;color:var(--gold)"><b>'+rint(x.rate)+'</b></td><td style="text-align:center">'+rint(x.min)+'</td><td style="text-align:center">'+rint(x.max)+'</td></tr>';
+  });
+  h+='</table></div>';
+  h+='<div class="pmeta">لو دوست «خدها كافتراضي»: نطاق كل بند يبقى من أقل معدل لأعلى معدل عندك. البنود اللي ملهاش حصر تفضل على النطاقات العامة.</div>';
+  h+='<div class="acts"><button class="btn" onclick="closeSheet()">إغلاق</button><button class="btn gold" onclick="useActualRates()">خدها كافتراضي</button></div>';
+  sheet(h);
+}
+function useActualRates(){
+  var A=actualRates()||[]; if(!A.length){ toast('مفيش معدلات محسوبة'); return; }
+  var items={}; A.forEach(function(x){ items[x.key]={lo:Math.round(x.min), hi:Math.round(x.max)}; });
+  O.rates={items:items}; saveO(); closeSheet(); render(); toast('المعدلات بقت من حصرك');
 }
 
 /* ================= مين يشوف إيه (اختياري — الافتراضي كله ظاهر) ================= */
@@ -1264,7 +1305,7 @@ window.addEventListener('resize',function(){
 });
 
 window.openProject=openProject; window.home=home; window.reloadData=reloadData;
-window.openSteel=openSteel; window.setSteelMode=setSteelMode; window.openRates=openRates; window.saveRates=saveRates; window.setHollow=setHollow; window.resetRates=resetRates; window.permSheet=permSheet; window.permAdd=permAdd; window.permToggle=permToggle; window.permDel=permDel; window.permLink=permLink; window.packViewFor=packViewFor; window.steelCalc=steelCalc;
+window.openSteel=openSteel; window.setSteelMode=setSteelMode; window.openRates=openRates; window.saveRates=saveRates; window.setHollow=setHollow; window.resetRates=resetRates; window.permSheet=permSheet; window.permAdd=permAdd; window.permToggle=permToggle; window.permDel=permDel; window.permLink=permLink; window.packViewFor=packViewFor; window.steelCalc=steelCalc; window.ratesMine=ratesMine; window.actualRates=actualRates; window.useActualRates=useActualRates;
 window.setStatus=setStatus; window.setReview=setReview; window.editDel=editDel; window.saveDel=saveDel;
 window.typeDoneAll=typeDoneAll; window.undoTypeDone=undoTypeDone; window.reviewType=reviewType; window.setReviewType=setReviewType;
 window.dueSoonSheet=dueSoonSheet; window.askNotify=askNotify; window.openWeek=openWeek; window.saveMe=saveMe;
