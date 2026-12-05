@@ -1305,49 +1305,7 @@ window.addEventListener('resize',function(){
 });
 
 window.openProject=openProject; window.home=home; window.reloadData=reloadData;
-window.openSteel=openSteel; window.setSteelMode=setSteelMode; window.openRates=openRates; window.saveRates=saveRates; window.setHollow=setHollow; window.resetRates=resetRates; window.permSheet=permSheet; window.permAdd=permAdd; window.permToggle=permToggle; window.permDel=permDel; window.permLink=permLink; window.packViewFor=packViewFor; window.steelCalc=steelCalc; window.ratesMine=ratesMine; window.actualRates=actualRates; window.useActualRates=useActualRates;
-window.setStatus=setStatus; window.setReview=setReview; window.editDel=editDel; window.saveDel=saveDel;
-window.typeDoneAll=typeDoneAll; window.undoTypeDone=undoTypeDone; window.reviewType=reviewType; window.setReviewType=setReviewType;
-window.dueSoonSheet=dueSoonSheet; window.askNotify=askNotify; window.openWeek=openWeek; window.saveMe=saveMe;
-window.copyReport=copyReport; window.dlReport=dlReport; window.shareSheet=shareSheet; window.copyShare=copyShare; window.packView=packView;
-window.notifyDue=notifyDue; window.renderBar=renderBar; window.autoRefresh=autoRefresh;
-window.addKind=addKind; window.saveKind=saveKind; window.delKind=delKind;
-window.setFlt=setFlt; window.onSearch=onSearch; window.closeSheet=closeSheet;
-window.openManual=openManual; window.manualType=manualType; window.manualVilla=manualVilla;
-window.saveManualType=saveManualType; window.saveManualVilla=saveManualVilla;
-window.exportCSV=exportCSV; window.backup=backup;
-
-/* ================= تحديث تلقائي ================= */
-var _autoT=null;
-function autoRefresh(reason){
-  if(VIEWONLY) return;
-  clearTimeout(_autoT);
-  _autoT=setTimeout(function(){
-    var beforeTypes=allTypes().length, beforeV=0;
-    allTypes().forEach(function(o){ beforeV+=o.t.villas.length; });
-    buildAll(); render();
-    var afterTypes=allTypes().length, afterV=0;
-    allTypes().forEach(function(o){ afterV+=o.t.villas.length; });
-    if(afterTypes!==beforeTypes||afterV!==beforeV){
-      toast('اتحدّث تلقائي — '+afterTypes+' تايب · '+afterV+' فيلا');
-    }
-  },250);
-}
-window.addEventListener('storage',function(e){
-  if(!e||!e.key) return;
-  if(e.key==='sonbol_ptc_v1'||e.key==='sonbol_master_v1') autoRefresh('storage');
-});
-document.addEventListener('visibilitychange',function(){ if(!document.hidden) autoRefresh('visible'); });
-window.addEventListener('focus',function(){ autoRefresh('focus'); });
-setInterval(function(){ if(!document.hidden) autoRefresh('poll'); }, 60000);
-
-loadO();
-if(!loadView()){ buildAll(); } else { recalcAll(); }
-render();
-notifyDue(false);
-})();
-
-
+window.openSteel=openSteel; window.setSteelMode=setSteelMode; window.openRates=openRates; window.saveRates=saveRates; window.setHollow=setHollow; window.resetRates=resetRates; window.permSheet=permSheet; window.permAdd=permAdd; window.permToggle=permToggle; window.permDel=permDel; window.permLink=permLink; window.packViewFor=packViewFor; 
 /* ===== معدلات تلقائية من حصرك (من غير أي خطوة يدوية) ===== */
 var RATEGRP={
   BASECOL:['GRCOL','FIRSTCOL','ROOFCOL'], GRCOL:['BASECOL','FIRSTCOL','ROOFCOL'],
@@ -1470,6 +1428,49 @@ function ratesMine(){
   sheet(h);
 }
 window.autoRates=autoRates; window.rates=rates; window.openRates=openRates; window.itemRowsHTML=itemRowsHTML; window.ratesMine=ratesMine; window.steelData=steelData;
+
+window.steelCalc=steelCalc; window.ratesMine=ratesMine; window.actualRates=actualRates; window.useActualRates=useActualRates;
+window.setStatus=setStatus; window.setReview=setReview; window.editDel=editDel; window.saveDel=saveDel;
+window.typeDoneAll=typeDoneAll; window.undoTypeDone=undoTypeDone; window.reviewType=reviewType; window.setReviewType=setReviewType;
+window.dueSoonSheet=dueSoonSheet; window.askNotify=askNotify; window.openWeek=openWeek; window.saveMe=saveMe;
+window.copyReport=copyReport; window.dlReport=dlReport; window.shareSheet=shareSheet; window.copyShare=copyShare; window.packView=packView;
+window.notifyDue=notifyDue; window.renderBar=renderBar; window.autoRefresh=autoRefresh;
+window.addKind=addKind; window.saveKind=saveKind; window.delKind=delKind;
+window.setFlt=setFlt; window.onSearch=onSearch; window.closeSheet=closeSheet;
+window.openManual=openManual; window.manualType=manualType; window.manualVilla=manualVilla;
+window.saveManualType=saveManualType; window.saveManualVilla=saveManualVilla;
+window.exportCSV=exportCSV; window.backup=backup;
+
+/* ================= تحديث تلقائي ================= */
+var _autoT=null;
+function autoRefresh(reason){
+  if(VIEWONLY) return;
+  clearTimeout(_autoT);
+  _autoT=setTimeout(function(){
+    var beforeTypes=allTypes().length, beforeV=0;
+    allTypes().forEach(function(o){ beforeV+=o.t.villas.length; });
+    buildAll(); render();
+    var afterTypes=allTypes().length, afterV=0;
+    allTypes().forEach(function(o){ afterV+=o.t.villas.length; });
+    if(afterTypes!==beforeTypes||afterV!==beforeV){
+      toast('اتحدّث تلقائي — '+afterTypes+' تايب · '+afterV+' فيلا');
+    }
+  },250);
+}
+window.addEventListener('storage',function(e){
+  if(!e||!e.key) return;
+  if(e.key==='sonbol_ptc_v1'||e.key==='sonbol_master_v1') autoRefresh('storage');
+});
+document.addEventListener('visibilitychange',function(){ if(!document.hidden) autoRefresh('visible'); });
+window.addEventListener('focus',function(){ autoRefresh('focus'); });
+setInterval(function(){ if(!document.hidden) autoRefresh('poll'); }, 60000);
+
+loadO();
+if(!loadView()){ buildAll(); } else { recalcAll(); }
+render();
+notifyDue(false);
+})();
+
 </script>
 </body>
 </html>
