@@ -64,7 +64,7 @@ footer a{color:var(--gold); text-decoration:none}
   <div class="sadaqa">صدقة جارية عن د/أسماء سنبل</div>
   <div class="sub">تفسير سورة البقرة وقصص الأنبياء - مرتبة برابط تيليجرام والدرايف ويوتيوب</div>
   <div class="chans" id="chans"></div>
-  <div style="margin-top:12px"><a href="hub.html" style="display:inline-block;background:#000;color:#d4af37;border:1px solid #d4af37;font-weight:700;padding:9px 18px;border-radius:22px;text-decoration:none;font-size:14px">★ التطبيق الأسود والذهبي</a> <a href="player.html" style="display:inline-block;background:var(--gold);color:#1a1205;font-weight:700;padding:9px 18px;border-radius:22px;text-decoration:none;font-size:14px">▶ مشغّل الحلقات بالترتيب (بدون نت)</a> <a href="podcast.html" style="display:inline-block;background:var(--gold);color:#1a1205;font-weight:700;padding:9px 18px;border-radius:22px;text-decoration:none;font-size:14px;margin-inline-start:8px">🎧 بودكاست</a> <a href="podcast-tafsir.html" style="display:inline-block;background:var(--gold);color:#1a1205;font-weight:700;padding:9px 18px;border-radius:22px;text-decoration:none;font-size:14px;margin-inline-start:8px">🎧 بودكاست التفسير</a></div>
+  <div style="margin-top:12px"><a href="hub.html" style="display:inline-block;background:#000;color:#d4af37;border:1px solid #d4af37;font-weight:700;padding:9px 18px;border-radius:22px;text-decoration:none;font-size:14px">★ التطبيق الأسود والذهبي</a> <a href="player.html" style="display:inline-block;background:var(--gold);color:#1a1205;font-weight:700;padding:9px 18px;border-radius:22px;text-decoration:none;font-size:14px">▶ مشغّل الحلقات بالترتيب (بدون نت)</a> <a href="podcast.html" style="display:inline-block;background:var(--gold);color:#1a1205;font-weight:700;padding:9px 18px;border-radius:22px;text-decoration:none;font-size:14px;margin-inline-start:8px">🎧 بودكاست</a> <a href="podcast-tafsir.html" style="display:inline-block;background:var(--gold);color:#1a1205;font-weight:700;padding:9px 18px;border-radius:22px;text-decoration:none;font-size:14px;margin-inline-start:8px">🎧 بودكاست التفسير</a> <a href="kids-videos.html" style="display:inline-block;background:#4fc3f7;color:#06202e;font-weight:700;padding:9px 18px;border-radius:22px;text-decoration:none;font-size:14px;margin-inline-start:8px">🎬 فيديوهات الأطفال — كل السور والأجزاء</a></div>
 </header>
 <div class="wrap">
   <input class="search" id="q" type="search" placeholder="ابحث عن نبي أو حلقة أو آية...">
@@ -77,6 +77,9 @@ footer a{color:var(--gold); text-decoration:none}
   <h2 class="sec">قصص الأنبياء للأطفال</h2>
   <div class="secnote">فيديوهات مرسومة بدون تجسيد + PDF مصور - <a href="https://t.me/qesasanbyaachild" target="_blank" rel="noopener" style="color:var(--gold2)">قناة تيليجرام</a></div>
   <div id="kids"></div>
+  <h2 class="sec">تفسير سور القرآن للأطفال</h2>
+  <div class="secnote">تفسير مبسّط لكل سور القرآن — <a href="https://t.me/tafsir_atfal" target="_blank" rel="noopener" style="color:var(--gold2)">قناة تيليجرام</a> · <a href="kids-videos.html" style="color:var(--gold2)">نفس المحتوى في صفحة فيديوهات الأطفال</a></div>
+  <div id="atfal"></div>
   <div class="updated" id="upd"></div>
 </div>
 <footer>
@@ -205,6 +208,25 @@ const D={"updated":"2026-12-04","channels":{"telegram":"https://t.me/qisas_anbiy
     for(const pt of p.parts){kq+='<div class="part" data-s="أطفال '+esc(p.name)+' '+esc(pt.label)+'"><span class="pn">'+esc(pt.label)+'</span><span>'+partLinks(pt,'قصة '+esc(p.name)+' — '+esc(pt.label))+'</span></div>';}
     kq+='</div></div></details>';}
     document.getElementById('kids').innerHTML=kq;}
+  // tafsir kids: every surah, newest parts first
+  if(D.atfal&&D.atfal.length){
+    const pnum=u=>{const m=String(u||'').match(/\/(\d+)\s*$/);return m?+m[1]:0};
+    const flat=[];D.atfal.forEach(s=>s.parts.forEach(p=>flat.push({s:s.name,p:p})));
+    flat.sort((a,b)=>pnum(b.p.tg)-pnum(a.p.tg));
+    let at='<div class="secnote">'+D.atfal.length+' سورة · '+flat.length+' جزء · الأحدث فوق</div>';
+    at+='<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px">';
+    flat.slice(0,8).forEach(x=>{if(!x.p.tg)return;
+      at+='<a class="lnk tg" href="'+esc(x.p.tg)+'" target="_blank" rel="noopener">'+esc(x.s)+' · '+esc(x.p.label||'')+'</a>';});
+    at+='</div>';
+    for(const s of D.atfal){
+      at+='<details class="prophet"><summary>سورة '+esc(s.name)+' <span class="cnt">'+s.parts.length+(s.parts.length>1?' أجزاء':' جزء')+'</span></summary><div class="ep"><div class="parts">';
+      for(const pt of s.parts){
+        at+='<div class="part" data-s="تفسير الأطفال سورة '+esc(s.name)+' '+esc(pt.label||'')+'"><span class="pn">'+esc(pt.label||'')+'</span><span>'+partLinks(pt,'تفسير الأطفال — سورة '+esc(s.name)+' — '+esc(pt.label||''))+'</span></div>';
+      }
+      at+='</div></div></details>';
+    }
+    document.getElementById('atfal').innerHTML=at;
+  }
 }
 document.getElementById('q').addEventListener('input', function(){
   const v=this.value.trim();
