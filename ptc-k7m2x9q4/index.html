@@ -419,6 +419,11 @@ html.dark .ofinp input,html.dark .ofsec input,html.dark .ofsec textarea{backgrou
 #sheet{z-index:80}
 #drwRoot:not(.on){pointer-events:none}
 
+/* ---- clear step badge on the office lock screens ---- */
+.ofstep{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.2px;color:#2F6F4F;
+  background:rgba(47,111,79,.10);border:1px solid rgba(47,111,79,.25);border-radius:20px;padding:3px 10px;margin-bottom:8px}
+html.dark .ofstep{color:#8FD3B0;background:rgba(143,211,176,.14);border-color:rgba(143,211,176,.30)}
+
 </style>
 </head>
 <body>
@@ -5657,7 +5662,7 @@ function ofKey(k){
   ofPaint(); ofErr('');
   if (OFBUF.buf.length === 4) setTimeout(ofSubmit, 110);
 }
-function ofHead(title, sub){ return '<div class="sh-title">' + title + '</div><div class="sh-sub">' + sub + '</div>'; }
+function ofHead(title, sub, step){ return (step ? '<div class="ofstep">' + step + '</div>' : '') + '<div class="sh-title">' + title + '</div><div class="sh-sub">' + sub + '</div>'; }
 function ofStart(){
   ofLoadRec();
   if (OFR && OF.open){ goTab('office'); return; }
@@ -5666,18 +5671,18 @@ function ofStart(){
 }
 function ofSetupStart(){
   OFMODE = 'setup1'; OFBUF = { buf: '' };
-  ofSheet(ofHead('متابعة المكتب الفني', 'التاب ده مقفول. حدّد ٤ أرقام تحفظها — بتتحفظ مشفّرة على الجهاز بس، ومش بتيجي في النسخة الاحتياطية.') + ofDots() + ofPad() +
+  ofSheet(ofHead('متابعة المكتب الفني', 'التاب ده مقفول. حدّد ٤ أرقام تحفظها — بتتحفظ مشفّرة على الجهاز بس، ومش بتيجي في النسخة الاحتياطية.', 'خطوة ١ من ٢ — اختار ٤ أرقام') + ofDots() + ofPad() +
     '<div class="acts" style="margin-top:12px"><button class="btn ghost" onclick="ofCancel()">إلغاء</button></div>');
 }
 function ofUnlockStart(){
   OFMODE = 'unlock'; OFBUF = { buf: '' };
-  ofSheet(ofHead('متابعة المكتب الفني', 'اكتب الـ٤ أرقام عشان تفتح التاب.') + ofDots() + ofPad() +
+  ofSheet(ofHead('متابعة المكتب الفني', 'اكتب الـ٤ أرقام عشان تفتح التاب.', 'اكتب أرقامك') + ofDots() + ofPad() +
     '<div class="acts" style="margin-top:12px"><button class="btn ghost" onclick="ofCancel()">إلغاء</button></div>');
 }
 function ofChgStart(){
   if (!OF.open){ toast('افتح التاب الأول'); return; }
   OFMODE = 'chg1'; OFBUF = { buf: '' };
-  ofSheet(ofHead('تغيير باسورد المكتب', 'اكتب الـ٤ أرقام الحالية الأول.') + ofDots() + ofPad() +
+  ofSheet(ofHead('تغيير باسورد المكتب', 'اكتب الـ٤ أرقام الحالية الأول.', 'خطوة ١ من ٣') + ofDots() + ofPad() +
     '<div class="acts" style="margin-top:12px"><button class="btn ghost" onclick="ofCancel()">إلغاء</button></div>');
 }
 function ofWipeStart(){
@@ -5703,14 +5708,14 @@ function ofSubmit(){
   OFBUF.buf = '';
   if (OFMODE === 'setup1'){
     OFBUF.p = v; OFMODE = 'setup2';
-    ofSheet(ofHead('تأكيد الأرقام', 'اكتب نفس الـ٤ أرقام تاني.') + ofDots() + ofPad() +
+    ofSheet(ofHead('تأكيد الأرقام', 'اكتب نفس الـ٤ أرقام تاني.', 'خطوة ٢ من ٢ — أكّد نفس الأرقام') + ofDots() + ofPad() +
       '<div class="acts" style="margin-top:12px"><button class="btn ghost" onclick="ofCancel()">إلغاء</button></div>');
     return;
   }
   if (OFMODE === 'setup2'){
     if (v !== OFBUF.p){
       OFMODE = 'setup1'; OFBUF = { buf: '' };
-      ofSheet(ofHead('الأرقام مش زي بعض', 'اكتب من الأول.') + ofDots() + ofPad() +
+      ofSheet(ofHead('الأرقام مش زي بعض', 'اكتب من الأول.', 'جرّب تاني') + ofDots() + ofPad() +
         '<div class="acts" style="margin-top:12px"><button class="btn ghost" onclick="ofCancel()">إلغاء</button></div>');
       return;
     }
@@ -5734,13 +5739,13 @@ function ofSubmit(){
   if (OFMODE === 'chg1'){
     if (!ofCheck(v)){ ofErr('الأرقام الحالية غلط'); ofPaint(); return; }
     OFMODE = 'chg2';
-    ofSheet(ofHead('الأرقام الجديدة', 'اكتب ٤ أرقام جديدة.') + ofDots() + ofPad() +
+    ofSheet(ofHead('الأرقام الجديدة', 'اكتب ٤ أرقام جديدة.', 'خطوة ٢ من ٣ — أرقام جديدة') + ofDots() + ofPad() +
       '<div class="acts" style="margin-top:12px"><button class="btn ghost" onclick="ofCancel()">إلغاء</button></div>');
     return;
   }
   if (OFMODE === 'chg2'){
     OFBUF.p = v; OFMODE = 'chg3';
-    ofSheet(ofHead('تأكيد الأرقام الجديدة', 'اكتبهم تاني.') + ofDots() + ofPad() +
+    ofSheet(ofHead('تأكيد الأرقام الجديدة', 'اكتبهم تاني.', 'خطوة ٣ من ٣ — أكّدهم') + ofDots() + ofPad() +
       '<div class="acts" style="margin-top:12px"><button class="btn ghost" onclick="ofCancel()">إلغاء</button></div>');
     return;
   }
