@@ -2992,27 +2992,31 @@ function srRatesSheet(){
 }
 function srVillaHTML(s){
   var h=cur(); if(!h||h.t!=='villa') return s;
+  s=s.replace('<span>\u0625\u062c\u0645\u0627\u0644\u064a \u0627\u0644\u062d\u062f\u064a\u062f</span>','<span>\u0625\u062c\u0645\u0627\u0644\u064a \u0627\u0644\u0645\u062d\u0635\u0648\u0631</span>');
+  if(s.indexOf('openItemSheet(')<0) return s;
   var v=null; (byProj[h.p]||[]).forEach(function(x){ if(x.id===h.id) v=x; });
   if(!v) return s;
   var n=resolveRow(v); if(!n) return s;
-  var X=srRow(rowQ(n).q); s=s.replace('<span>إجمالي الحديد</span>','<span>إجمالي المحصور</span>');
+  var X=srRow(rowQ(n).q);
+  s=s.replace('<th class="num">\u062d\u062f\u064a\u062f \u0637\u0646</th>','<th class="num">\u062d\u062f\u064a\u062f \u0637\u0646</th><th class="num">\u062d\u062f\u064a\u062f \u062a\u0642\u062f\u064a\u0631\u064a</th>');
   X.items.forEach(function(it){
-    var re=new RegExp('(openItemSheet\\(\''+it.key+'\'\\)[\\s\\S]*?<td class="num dim">)([\\s\\S]*?)(</td>)');
-    s=s.replace(re,function(m,a,c){
-      var cell;
-      if(it.s){
-        cell=fmt(it.s)+'<span style="display:block;font-size:8px;color:'+it.st.col+'">'+
-          (it.rate!==null?fmt(Math.round(it.rate))+' كجم/م³ · ':'')+it.st.ar+'</span>';
-      } else {
-        cell='<span style="color:#E8C97A">'+fmt(Math.round(it.est*10)/10)+' تقديري</span>'+
-          '<span style="display:block;font-size:8px;color:#8A8264">'+
-          (it.src==='similar'?('من '+esc(it.from||'')):(it.src==='own'?'معدل من حصرك':'نطاق عام'))+'</span>';
+    var re=new RegExp('(openItemSheet\\(\''+it.key+'\'\\)[\\s\\S]*?<td class="num dim">[\\s\\S]*?</td>)');
+    s=s.replace(re,function(m,whole){
+      var c2='\u2014';
+      if(!it.s && it.est){
+        var note=(it.src==='similar'?('\u0645\u0646 '+esc(it.from||'')):(it.src==='own'?'\u0645\u0639\u062f\u0644 \u0645\u0646 \u062d\u0635\u0631\u0643':'\u0646\u0637\u0627\u0642 \u0639\u0627\u0645'));
+        c2='<span style="color:#E8C97A">'+fmt(Math.round(it.est*10)/10)+'</span><span style="display:block;font-size:8px;color:#8A8264">'+note+'</span>';
       }
-      return a+cell+'</td>';
+      return whole+'<td class="num">'+c2+'</td>';
     });
   });
-  return s.replace('<div class="tw">', srCard(X,'إجمالي الحديد (محصور + تقديري)')+'<div class="tw">');
+  s=s.replace('<div class="tw">', srCard(X,'\u0625\u062c\u0645\u0627\u0644\u064a \u0627\u0644\u062d\u062f\u064a\u062f (\u0645\u062d\u0635\u0648\u0631 + \u062a\u0642\u062f\u064a\u0631\u064a)')+'<div class="tw">');
+  if(!X.act){
+    s=s.replace('<div class="tw">','<div class="hint" style="border-color:#6B5620;color:#E8C97A">\u0645\u0641\u064a\u0634 \u0623\u0637\u0646\u0627\u0646 \u062d\u062f\u064a\u062f \u0645\u062d\u0641\u0648\u0638\u0629 \u0641\u064a \u0628\u064a\u0627\u0646\u0627\u062a \u0627\u0644\u0641\u064a\u0644\u0627 \u062f\u064a \u2014 \u0639\u0645\u0648\u062f \u0627\u0644\u062d\u062f\u064a\u062f \u0641\u0627\u0636\u064a\u060c \u0648\u0627\u0644\u0639\u0645\u0648\u062f \u0627\u0644\u0644\u064a \u062c\u0646\u0628\u0647 \u062a\u0642\u062f\u064a\u0631\u064a.</div><div class="tw">');
+  }
+  return s;
 }
+
 function srProjHTML(s){
   var h=cur(); if(!h||h.t!=='ptotals') return s;
   var q={}; ITEMS.forEach(function(it){ q[it.key]={c:0,s:0}; });
