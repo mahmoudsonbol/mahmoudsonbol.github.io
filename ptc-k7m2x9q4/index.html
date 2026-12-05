@@ -5316,7 +5316,7 @@ function smMatch(r){
   if (SMF === 'conc') return !r.concOk;
   if (SMF === 'steel') return !r.steelOk;
   if (SMF === 'both') return !r.concOk && !r.steelOk;
-  return true;
+  return !r.concOk || !r.steelOk;
 }
 function smSet(f){ SMF = f; render(); }
 function smOpen(){ push({ t: 'short' }); }
@@ -5330,7 +5330,7 @@ function smLine(r){
 }
 function smView(){
   var rows = smRows();
-  var nAll = rows.length;
+  var nAll = rows.filter(function(r){ return !r.concOk || !r.steelOk; }).length;
   var nConc = rows.filter(function(r){ return !r.concOk; }).length;
   var nSteel = rows.filter(function(r){ return !r.steelOk; }).length;
   var nBoth = rows.filter(function(r){ return !r.concOk && !r.steelOk; }).length;
