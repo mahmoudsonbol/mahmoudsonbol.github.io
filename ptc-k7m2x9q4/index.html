@@ -11,33 +11,33 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="PTC">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#0A0A0C">
+<meta name="theme-color" content="#FFFFFF">
 <title>PTC</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 :root{
-  --bg:#0A0A0C; --surface:#131316; --surface2:#17171B; --line:#26231C; --line2:#332D1F;
-  --gold:#C9A227; --gold-l:#F3D98A; --gold-d:#8A6F22; --ink:#EDE9DF; --ink2:#B9B2A2; --mut:#847E6D; --mut2:#5F5A4D;
+  --bg:#FFFFFF; --surface:#FFFFFF; --surface2:#FAFAFA; --line:#E5E5E5; --line2:#E5E5E5;
+  --gold:#111111; --gold-l:#0A0A0A; --gold-d:#111111; --ink:#0A0A0A; --ink2:#4B4B4B; --mut:#6B6B6B; --mut2:#9A9A9A;
 }
 html,body{height:100%}
 body{background:var(--bg);color:var(--ink);font-family:'Noto Kufi Arabic','Noto Sans Arabic','Segoe UI',system-ui,sans-serif;
   display:flex;flex-direction:column;overflow:hidden;user-select:none}
-header{flex:0 0 auto;padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;background:linear-gradient(180deg,#111013,#0A0A0C);
+header{flex:0 0 auto;padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;background:#FFFFFF;
   border-bottom:1px solid var(--line);position:relative;z-index:5}
 .hrow{display:flex;align-items:center;gap:10px}
-.mark{width:34px;height:34px;border-radius:9px;background:linear-gradient(145deg,#E9C766,#B8912C);color:#141005;
+.mark{width:34px;height:34px;border-radius:9px;background:#111111;color:#FFFFFF;
   display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;flex:0 0 auto}
 .htitle{font-weight:800;font-size:15px;color:var(--gold-l);letter-spacing:.4px;line-height:1.2}
 .hsub{font-size:10.5px;color:var(--mut);margin-top:2px}
-.hname{font-size:8.5px;color:#7E7558;margin-top:3px;direction:ltr;text-align:right;letter-spacing:.4px}
+.hname{font-size:8.5px;color:#6B6B6B;margin-top:3px;direction:ltr;text-align:right;letter-spacing:.4px}
 .ibtn.lockbtn{width:auto;padding:0 9px;border-radius:14px;font-size:9px;font-weight:700;letter-spacing:.2px}
-.ibtn.lockbtn.on{background:#2A2210;border-color:#C9A227;color:#F3D98A}
+.ibtn.lockbtn.on{background:#F5F5F5;border-color:#111111;color:#0A0A0A}
 .ibtn{margin-inline-start:auto;width:32px;height:32px;border-radius:50%;border:1px solid var(--line2);color:var(--gold);
-  display:flex;align-items:center;justify-content:center;font-size:14px;background:#151410}
+  display:flex;align-items:center;justify-content:center;font-size:14px;background:#FFFFFF}
 main{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding-bottom:76px}
 .back{display:flex;align-items:center;gap:6px;color:var(--gold);font-size:11.5px;padding:10px 16px 2px}
 .back span{font-size:15px;line-height:1}
-.ptitle{font-weight:700;font-size:16px;padding:0 16px;color:#F0E9D8;line-height:1.5;word-break:break-word}
+.ptitle{font-weight:700;font-size:16px;padding:0 16px;color:#0A0A0A;line-height:1.5;word-break:break-word}
 .psub{font-size:10.5px;color:var(--mut);padding:2px 16px 0}
 .stats{display:flex;gap:8px;padding:12px 16px 4px}
 .stat{flex:1;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 9px}
@@ -45,8 +45,8 @@ main{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:
 .stat span{font-size:9.5px;color:var(--mut)}
 .pfrow{display:flex;gap:7px;overflow-x:auto;padding:10px 16px 2px;scrollbar-width:none}
 .pfrow::-webkit-scrollbar{display:none}
-.pfchip{flex:0 0 auto;font-size:10px;padding:7px 11px;border-radius:14px;border:1px solid var(--line2);color:#B9AE95;white-space:nowrap}
-.pfchip.on{background:#2A2210;border-color:#C9A227;color:#F3D98A;font-weight:700}
+.pfchip{flex:0 0 auto;font-size:10px;padding:7px 11px;border-radius:14px;border:1px solid var(--line2);color:#4B4B4B;white-space:nowrap}
+.pfchip.on{background:#F5F5F5;border-color:#111111;color:#0A0A0A;font-weight:700}
 .searchbox{margin:10px 16px 4px;background:var(--surface);border:1px solid var(--line);border-radius:11px;
   padding:9px 12px;display:flex;gap:8px;align-items:center}
 .searchbox input{flex:1;background:none;border:0;outline:0;color:var(--ink);font:inherit;font-size:12.5px;min-width:0}
@@ -57,124 +57,124 @@ main{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:
   display:flex;align-items:center;gap:8px;cursor:pointer}
 .pcard:active{background:var(--surface2)}
 .pmain{flex:1;min-width:0}
-.pname{font-size:13px;color:#EAE5D8;font-weight:600;line-height:1.45}
+.pname{font-size:13px;color:#0A0A0A;font-weight:600;line-height:1.45}
 .pmeta{font-size:10px;color:var(--mut);margin:3px 0 6px}
-.pbar{height:3px;background:#241F17;border-radius:2px;overflow:hidden}
-.pbar i{display:block;height:100%;background:linear-gradient(90deg,#A8801F,#EFD07C);border-radius:2px}
+.pbar{height:3px;background:#F0F0F0;border-radius:2px;overflow:hidden}
+.pbar i{display:block;height:100%;background:#111111;border-radius:2px}
 .chev{color:var(--gold);font-size:16px;flex:0 0 auto}
 .chips{display:flex;gap:7px;padding:10px 16px 8px;overflow-x:auto;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-.chip{font-size:11px;padding:5px 12px;border-radius:20px;border:1px solid var(--line2);color:var(--ink2);white-space:nowrap;background:#131210}
-.chip.on{background:linear-gradient(145deg,#E9C766,#B8912C);color:#171204;border-color:#E0BE62;font-weight:700}
+.chip{font-size:11px;padding:5px 12px;border-radius:20px;border:1px solid var(--line2);color:var(--ink2);white-space:nowrap;background:#FFFFFF}
+.chip.on{background:#111111;color:#FFFFFF;border-color:#111111;font-weight:700}
 .vgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:4px 14px}
 .tile{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 0 7px;text-align:center;
   position:relative;cursor:pointer}
 .tile:active{background:var(--surface2)}
-.tile.has{border-color:#3A3221;background:linear-gradient(180deg,#15130E,#101012)}
+.tile.has{border-color:#E5E5E5;background:#FAFAFA}
 .tile.has:after{content:'';position:absolute;top:6px;left:7px;width:5px;height:5px;border-radius:50%;
-  background:#E5C264;box-shadow:0 0 6px rgba(229,194,100,.8)}
-.tile.no:after{content:'';position:absolute;top:6px;left:7px;width:5px;height:5px;border-radius:50%;background:#3A3830}
-.tile.ed{border-color:#7A5F1C}
-.tid{font-weight:700;font-size:15px;color:#E8E2D2;line-height:1.3}
+  background:#111111;box-shadow:0 0 6px rgba(229,194,100,.8)}
+.tile.no:after{content:'';position:absolute;top:6px;left:7px;width:5px;height:5px;border-radius:50%;background:#E5E5E5}
+.tile.ed{border-color:#111111}
+.tid{font-weight:700;font-size:15px;color:#0A0A0A;line-height:1.3}
 .tile.has .tid{color:var(--gold-l)}
-.tty{font-size:9px;color:#6F6A5B;margin-top:2px}
+.tty{font-size:9px;color:#9A9A9A;margin-top:2px}
 .badges{display:flex;gap:6px;padding:8px 16px 2px;flex-wrap:wrap;align-items:center}
-.bdg{font-size:10px;padding:4px 9px;border-radius:7px;background:#17150F;border:1px solid #322B1D;color:#C9B788}
-.bdg.gold{background:#241C08;border-color:#6B5620;color:#EFD07C}
-.bdg.dim{color:var(--mut);border-color:#262218}
-.bdg.act{background:#1B1508;border-color:#6B5620;color:#F3D98A;cursor:pointer}
-.qcard{margin:10px 16px;background:linear-gradient(150deg,#1A1509,#12110E);border:1px solid #3E3320;border-radius:14px;padding:12px 14px}
-.qcard .lab{font-size:10.5px;color:#9A8F73}
+.bdg{font-size:10px;padding:4px 9px;border-radius:7px;background:#F5F5F5;border:1px solid #E5E5E5;color:#4B4B4B}
+.bdg.gold{background:#F5F5F5;border-color:#111111;color:#111111}
+.bdg.dim{color:var(--mut);border-color:#E5E5E5}
+.bdg.act{background:#F5F5F5;border-color:#111111;color:#0A0A0A;cursor:pointer}
+.qcard{margin:10px 16px;background:#FFFFFF;border:1px solid #E5E5E5;border-radius:14px;padding:12px 14px}
+.qcard .lab{font-size:10.5px;color:#6B6B6B}
 .qcard .big{font-weight:800;font-size:27px;color:var(--gold-l);margin-top:2px;direction:ltr;text-align:right;
   font-variant-numeric:tabular-nums;line-height:1.25}
-.qcard .big small{font-size:12px;color:#A2926B;font-weight:600;margin:0 0 0 6px}
+.qcard .big small{font-size:12px;color:#6B6B6B;font-weight:600;margin:0 0 0 6px}
 table{width:100%;border-collapse:collapse;table-layout:fixed}
 .tw{padding:2px 16px 0}
 thead th{font-size:9px;color:var(--mut);font-weight:600;padding:0 0 5px;text-align:right}
 thead th.num{text-align:left}
-tbody tr{border-top:1px solid #1D1B16}
+tbody tr{border-top:1px solid #EDEDED}
 tbody td{padding:4px 0;vertical-align:middle}
 tbody tr.tap{cursor:pointer}
-tbody tr.tap:active{background:#141310}
-.iname .ar{font-size:11px;color:#E4DECD;display:block;line-height:1.4}
-.iname .en{font-size:8px;color:#6C6759;display:block;direction:ltr;text-align:right;line-height:1.3;letter-spacing:.3px}
-.iname .bar{display:block;height:2px;background:#1E1B15;border-radius:2px;margin-top:3px}
-.iname .bar i{display:block;height:100%;background:linear-gradient(90deg,#8A6F22,#D9B75C);border-radius:2px}
-td.num{font-size:12.5px;color:#EFE7D2;text-align:left;direction:ltr;font-variant-numeric:tabular-nums;width:64px}
-td.num.dim{color:#6E6857;width:52px;font-size:11.5px}
+tbody tr.tap:active{background:#FFFFFF}
+.iname .ar{font-size:11px;color:#0A0A0A;display:block;line-height:1.4}
+.iname .en{font-size:8px;color:#8A8A8A;display:block;direction:ltr;text-align:right;line-height:1.3;letter-spacing:.3px}
+.iname .bar{display:block;height:2px;background:#FAFAFA;border-radius:2px;margin-top:3px}
+.iname .bar i{display:block;height:100%;background:#111111;border-radius:2px}
+td.num{font-size:12.5px;color:#333333;text-align:left;direction:ltr;font-variant-numeric:tabular-nums;width:64px}
+td.num.dim{color:#8A8A8A;width:52px;font-size:11.5px}
 td.num .pen{color:var(--gold);font-size:9px;margin-inline-start:4px}
-.tfoot{display:flex;justify-content:space-between;align-items:baseline;margin:8px 16px 0;padding-top:8px;border-top:1px solid #3A3221}
-.tfoot span{font-size:10.5px;color:#9A927E}
+.tfoot{display:flex;justify-content:space-between;align-items:baseline;margin:8px 16px 0;padding-top:8px;border-top:1px solid #E5E5E5}
+.tfoot span{font-size:10.5px;color:#6B6B6B}
 .tfoot b{color:var(--gold-l);font-size:15px;font-weight:700;direction:ltr;font-variant-numeric:tabular-nums}
-.hint{margin:10px 16px 0;font-size:9.5px;color:#7B7361;line-height:1.7;background:var(--surface);border:1px solid var(--line);
+.hint{margin:10px 16px 0;font-size:9.5px;color:#6B6B6B;line-height:1.7;background:var(--surface);border:1px solid var(--line);
   border-radius:9px;padding:8px 10px}
-.empty{margin:16px;padding:18px 14px;border:1px dashed #332D1F;border-radius:12px;text-align:center;color:var(--ink2);font-size:12px;line-height:1.9}
+.empty{margin:16px;padding:18px 14px;border:1px dashed #E5E5E5;border-radius:12px;text-align:center;color:var(--ink2);font-size:12px;line-height:1.9}
 .empty b{color:var(--gold-l);display:block;font-size:13.5px;margin-bottom:4px}
 .nav{position:fixed;bottom:0;left:0;right:0;height:calc(58px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);
-  background:#0E0E10;border-top:1px solid #201D17;display:flex;align-items:center;justify-content:space-around;z-index:9}
-.nav div{text-align:center;font-size:9.5px;color:#6B6555;flex:1;padding:6px 0;cursor:pointer}
+  background:#FFFFFF;border-top:1px solid #FAFAFA;display:flex;align-items:center;justify-content:space-around;z-index:9}
+.nav div{text-align:center;font-size:9.5px;color:#8A8A8A;flex:1;padding:6px 0;cursor:pointer}
 .nav .ic{font-size:15px;display:block;margin-bottom:2px;line-height:1}
 .nav .on{color:var(--gold-l)}
-.res{display:flex;align-items:center;gap:9px;padding:10px 16px;border-bottom:1px solid #191712;cursor:pointer}
+.res{display:flex;align-items:center;gap:9px;padding:10px 16px;border-bottom:1px solid #FAFAFA;cursor:pointer}
 .res:active{background:var(--surface)}
 .res .rn{font-weight:700;font-size:14px;color:var(--gold-l);min-width:44px;direction:ltr;text-align:center}
 .res .rm{flex:1;min-width:0}
-.res .rp{font-size:12px;color:#E4DECD;line-height:1.5;word-break:break-word}
+.res .rp{font-size:12px;color:#0A0A0A;line-height:1.5;word-break:break-word}
 .res .rs{font-size:9.5px;color:var(--mut);margin-top:2px}
-.dot{width:6px;height:6px;border-radius:50%;background:#E5C264;flex:0 0 auto}
-.dot.g{background:#3A3830}
+.dot{width:6px;height:6px;border-radius:50%;background:#111111;flex:0 0 auto}
+.dot.g{background:#E5E5E5}
 .about{padding:4px 16px 20px;font-size:11.5px;color:var(--ink2);line-height:2}
 .about h3{font-size:12px;color:var(--gold-l);margin:14px 0 4px;font-weight:700}
-.about .kv{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #191712;padding:6px 0;font-size:11px}
-.about .kv span:last-child{color:#DED7C6}
-.btn{display:block;width:100%;margin-top:14px;padding:11px;border-radius:11px;border:1px solid #6B5620;
-  background:#1B1508;color:#F3D98A;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
-.btn.ghost{background:#131210;border-color:var(--line2);color:var(--ink2);font-weight:600}
+.about .kv{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #FAFAFA;padding:6px 0;font-size:11px}
+.about .kv span:last-child{color:#4B4B4B}
+.btn{display:block;width:100%;margin-top:14px;padding:11px;border-radius:11px;border:1px solid #111111;
+  background:#F5F5F5;color:#0A0A0A;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.btn.ghost{background:#FFFFFF;border-color:var(--line2);color:var(--ink2);font-weight:600}
 .sheet{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-end;z-index:40}
 .sheet.open{display:flex}
-.sheet .card{width:100%;background:#111113;border-top:1px solid #3A3221;border-radius:16px 16px 0 0;
+.sheet .card{width:100%;background:#FFFFFF;border-top:1px solid #E5E5E5;border-radius:16px 16px 0 0;
   padding:14px 16px calc(16px + env(safe-area-inset-bottom));max-height:88%;overflow-y:auto}
-.sh-title{font-size:13px;color:#F0E9D8;font-weight:700}
+.sh-title{font-size:13px;color:#0A0A0A;font-weight:700}
 .sh-sub{font-size:10px;color:var(--mut);margin-top:4px;line-height:1.7}
 .field{display:flex;gap:8px;margin-top:12px}
 .field label{flex:1;font-size:10px;color:var(--mut)}
-.field input{width:100%;margin-top:4px;background:#0C0C0E;border:1px solid var(--line2);border-radius:9px;
+.field input{width:100%;margin-top:4px;background:#FFFFFF;border:1px solid var(--line2);border-radius:9px;
   padding:10px;color:var(--ink);font:inherit;font-size:14px;direction:ltr;text-align:left;outline:0}
 .field input:focus{border-color:var(--gold-d)}
 .tlist{margin-top:10px;max-height:46vh;overflow-y:auto}
 .vlist{margin-top:6px;max-height:26vh;overflow-y:auto}
-.trow{display:flex;align-items:center;gap:8px;padding:10px 10px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;background:#0E0E10;cursor:pointer}
-.trow.on{border-color:#6B5620;background:#1A1508}
-.trow .tt{flex:1;font-size:12.5px;color:#EAE5D8}
+.trow{display:flex;align-items:center;gap:8px;padding:10px 10px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;background:#FFFFFF;cursor:pointer}
+.trow.on{border-color:#111111;background:#FFFFFF}
+.trow .tt{flex:1;font-size:12.5px;color:#0A0A0A}
 .trow .tn{font-size:9.5px;color:var(--mut)}
 .acts{display:flex;gap:8px;margin-top:14px}
 .acts .btn{margin-top:0}
 .seg{display:flex;gap:6px;padding:8px 16px 2px}
 .seg div{flex:1;text-align:center;font-size:11.5px;padding:7px 0;border-radius:9px;border:1px solid var(--line2);
-  color:var(--ink2);background:#131210}
-.seg div.on{background:linear-gradient(145deg,#E9C766,#B8912C);color:#171204;font-weight:700;border-color:#E0BE62}
-.mrow{display:flex;align-items:center;gap:10px;padding:11px 16px;border-bottom:1px solid #191712;cursor:pointer}
+  color:var(--ink2);background:#FFFFFF}
+.seg div.on{background:#111111;color:#FFFFFF;font-weight:700;border-color:#111111}
+.mrow{display:flex;align-items:center;gap:10px;padding:11px 16px;border-bottom:1px solid #FAFAFA;cursor:pointer}
 .mrow:active{background:var(--surface)}
-.mrow .mn{flex:1;font-size:12.5px;color:#E4DECD;line-height:1.5;word-break:break-word}
-.mrow .mc{font-size:12px;color:#F3D98A;font-weight:700;direction:ltr}
+.mrow .mn{flex:1;font-size:12.5px;color:#0A0A0A;line-height:1.5;word-break:break-word}
+.mrow .mc{font-size:12px;color:#0A0A0A;font-weight:700;direction:ltr}
 .mrow .mx{font-size:9.5px;color:var(--mut)}
-.logrow{border-bottom:1px solid #191712;padding:9px 16px}
-.logrow .lt{font-size:11.5px;color:#E4DECD;line-height:1.6}
+.logrow{border-bottom:1px solid #FAFAFA;padding:9px 16px}
+.logrow .lt{font-size:11.5px;color:#0A0A0A;line-height:1.6}
 .logrow .ld{font-size:9.5px;color:var(--mut);margin-top:2px;direction:ltr;text-align:right}
-.logrow .lb{margin-top:6px;font-size:10px;color:#F3D98A;border:1px solid #6B5620;background:#1B1508;
+.logrow .lb{margin-top:6px;font-size:10px;color:#0A0A0A;border:1px solid #111111;background:#F5F5F5;
   border-radius:7px;padding:4px 10px;display:inline-block}
-.stt{font-size:9.5px;padding:3px 7px;border-radius:6px;border:1px solid #2B2720;color:#847E6D;white-space:nowrap}
-.stt.st1{border-color:#6B5620;color:#E8C97A;background:#1A1508}
-.stt.st2{border-color:#8A6F22;color:#171204;background:linear-gradient(145deg,#E9C766,#B8912C);font-weight:700}
-.toast{position:fixed;bottom:74px;right:16px;left:16px;background:#1B1508;border:1px solid #6B5620;color:#F3D98A;
+.stt{font-size:9.5px;padding:3px 7px;border-radius:6px;border:1px solid #FAFAFA;color:#6B6B6B;white-space:nowrap}
+.stt.st1{border-color:#111111;color:#111111;background:#FFFFFF}
+.stt.st2{border-color:#111111;color:#FFFFFF;background:#111111;font-weight:700}
+.toast{position:fixed;bottom:74px;right:16px;left:16px;background:#F5F5F5;border:1px solid #111111;color:#0A0A0A;
   font-size:11.5px;padding:10px 12px;border-radius:10px;text-align:center;z-index:60;opacity:0;transform:translateY(8px);
   transition:opacity .18s,transform .18s;pointer-events:none}
 .toast.show{opacity:1;transform:none}
-.stage{font-size:13.5px;color:#F3D98A;font-weight:700;line-height:1.5;margin-top:4px}
-.stage.dim{color:#8A8264;font-weight:600}
-.hist{display:flex;gap:8px;padding:5px 0;border-bottom:1px solid #221E16;font-size:10.5px}
+.stage{font-size:13.5px;color:#0A0A0A;font-weight:700;line-height:1.5;margin-top:4px}
+.stage.dim{color:#6B6B6B;font-weight:600}
+.hist{display:flex;gap:8px;padding:5px 0;border-bottom:1px solid #FAFAFA;font-size:10.5px}
 .hist:last-child{border-bottom:0}
-.hist .hd{color:#C9A94E;direction:ltr;flex:0 0 auto}
+.hist .hd{color:#B45309;direction:ltr;flex:0 0 auto}
 /* ---------- wide screens (Windows / Mac browser) ---------- */
 @media (min-width:820px){
   body{overflow:auto;user-select:text}
@@ -187,7 +187,7 @@ td.num .pen{color:var(--gold);font-size:9px;margin-inline-start:4px}
   .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
   main{order:3}
   .nav{order:2;position:sticky;top:0;bottom:auto;height:auto;padding:0;justify-content:center;gap:4px;
-    border-top:0;border-bottom:1px solid #201D17;background:#0E0E10;z-index:19}
+    border-top:0;border-bottom:1px solid #FAFAFA;background:#FFFFFF;z-index:19}
   .nav div{flex:0 0 auto;min-width:140px;display:flex;align-items:center;justify-content:center;gap:7px;
     padding:11px 16px;font-size:12.5px}
   .nav .ic{display:inline;margin:0;font-size:14px}
@@ -231,7 +231,7 @@ td.num .pen{color:var(--gold);font-size:9px;margin-inline-start:4px}
   .stage{font-size:15px}
   .hist{font-size:11px}
   .sheet{align-items:center;justify-content:center;padding:24px}
-  .sheet .card{max-width:760px;border-radius:16px;border:1px solid #3A3221;max-height:86vh;
+  .sheet .card{max-width:760px;border-radius:16px;border:1px solid #E5E5E5;max-height:86vh;
     padding:18px 20px 20px}
   .sh-title{font-size:15px}
   .sh-sub{font-size:11px}
@@ -242,29 +242,29 @@ td.num .pen{color:var(--gold);font-size:9px;margin-inline-start:4px}
   .res,.mrow,.logrow{padding:11px 0}
   .logrow .lt{font-size:12px}
 }
-.hist .hp{color:#CFC8B6;flex:1}
+.hist .hp{color:#4B4B4B;flex:1}
 
 /* ---------- app lock ---------- */
-#lock{position:fixed;inset:0;z-index:9000;background:#0A0A0C;display:none;flex-direction:column;
+#lock{position:fixed;inset:0;z-index:9000;background:#FFFFFF;display:none;flex-direction:column;
   align-items:center;justify-content:center;padding:26px;direction:rtl}
 #lock.on{display:flex}
-#lock .lklogo{width:64px;height:64px;border-radius:18px;background:linear-gradient(160deg,#C9A227,#8A6E14);
-  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:26px;color:#0A0A0C;margin-bottom:16px}
-#lock .lkt{font-size:15px;color:#F3D98A;font-weight:700}
-#lock .lks{font-size:10.5px;color:#8C846F;margin-top:6px;text-align:center;line-height:1.9;max-width:280px}
+#lock .lklogo{width:64px;height:64px;border-radius:18px;background:#111111;
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:26px;color:#FFFFFF;margin-bottom:16px}
+#lock .lkt{font-size:15px;color:#0A0A0A;font-weight:700}
+#lock .lks{font-size:10.5px;color:#6B6B6B;margin-top:6px;text-align:center;line-height:1.9;max-width:280px}
 .lkdots{display:flex;gap:14px;justify-content:center;margin:22px 0 4px}
-.lkdots .dot{width:14px;height:14px;border-radius:50%;border:1.5px solid #6B6249;background:transparent}
-.lkdots .dot.f{background:#C9A227;border-color:#C9A227}
-.lkerr{color:#E2703A;font-size:10.5px;min-height:15px;margin-top:6px;text-align:center;line-height:1.6}
+.lkdots .dot{width:14px;height:14px;border-radius:50%;border:1.5px solid #8A8A8A;background:transparent}
+.lkdots .dot.f{background:#111111;border-color:#111111}
+.lkerr{color:#DC2626;font-size:10.5px;min-height:15px;margin-top:6px;text-align:center;line-height:1.6}
 .lkpad{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%;max-width:296px;margin:10px auto 0;direction:ltr}
-.lkpad .pk{background:#121214;border:1px solid #2A2620;border-radius:14px;color:#EDE6D6;font-size:20px;
+.lkpad .pk{background:#FFFFFF;border:1px solid #FAFAFA;border-radius:14px;color:#333333;font-size:20px;
   font-weight:700;padding:15px 0;cursor:pointer;font-family:inherit}
-.lkpad .pk:active{background:#1C1A16;border-color:#C9A227}
+.lkpad .pk:active{background:#FAFAFA;border-color:#111111}
 .lkpad .pk.blank{background:transparent;border:0;pointer-events:none}
-.lkpad .pk.del{font-size:17px;color:#B9AE95}
+.lkpad .pk.del{font-size:17px;color:#4B4B4B}
 #lock .lkfoot{margin-top:18px;display:flex;flex-direction:column;gap:10px;align-items:center;width:100%;max-width:296px}
 #lock .lkfoot .btn{margin:0;width:100%}
-#lock .lkforgot{background:none;border:0;color:#8C846F;font-size:10.5px;text-decoration:underline;
+#lock .lkforgot{background:none;border:0;color:#6B6B6B;font-size:10.5px;text-decoration:underline;
   cursor:pointer;font-family:inherit;padding:6px}
 </style>
 </head>
@@ -1010,7 +1010,7 @@ function lkSubmit(){
     if (wasFirst) setTimeout(function(){
       openSheet('<div class="sh-title">الباسورد اتحفظ</div>' +
         '<div class="sh-sub">من دلوقتي التطبيق بيفتح <b>عرض فقط</b>. أي تعديل (إضافة حصر، نقل حصر، تعديل كميات، موقف، استيراد، استرجاع نسخة) بيطلب الباسورد، والتعديل بيقفل لوحده بعد ' + EDIT_MIN + ' دقايق.</div>' +
-        '<div class="hint" style="border-color:#6B5620">الباسورد ده مش بيتحفظ في النسخة الاحتياطية ومفيش طريقة نرجّعه. خد نسخة احتياطية من الإعدادات قبل ما تبعت التطبيق لأي حد.</div>' +
+        '<div class="hint" style="border-color:#111111">الباسورد ده مش بيتحفظ في النسخة الاحتياطية ومفيش طريقة نرجّعه. خد نسخة احتياطية من الإعدادات قبل ما تبعت التطبيق لأي حد.</div>' +
         '<div class="acts" style="margin-top:12px"><button class="btn" onclick="closeSheet()">تمام</button></div>');
     }, 400);
     return;
@@ -1334,12 +1334,12 @@ function openCemSheet(){
     '<div class="tw"><table><thead><tr><th>البند</th><th class="num">م³</th><th class="num">كجم/م³</th><th class="num">طن</th></tr></thead><tbody>';
   c.list.forEach(function(x){
     h += '<tr><td class="iname"><span class="ar">' + esc(x.ar) + '</span>' +
-      (x.done ? '<span class="en" style="color:#8A8264">تم</span>' : '') + '</td>' +
+      (x.done ? '<span class="en" style="color:#6B6B6B">تم</span>' : '') + '</td>' +
       '<td class="num">' + fmt(x.vol) + '</td><td class="num dim">' + x.r[0] + '/' + x.r[1] + '</td>' +
       '<td class="num">' + fmtT(x.mn) + ' – ' + fmtT(x.mx) + '</td></tr>';
   });
-  h += '<tr style="font-weight:700;color:#F3D98A"><td>الإجمالي</td><td class="num"></td><td class="num"></td><td class="num">' + cemT(c.tot) + '</td></tr>' +
-    '<tr style="font-weight:700;color:#F3D98A"><td>المتبقي</td><td class="num"></td><td class="num"></td><td class="num">' + cemT(c.rem) + '</td></tr>' +
+  h += '<tr style="font-weight:700;color:#0A0A0A"><td>الإجمالي</td><td class="num"></td><td class="num"></td><td class="num">' + cemT(c.tot) + '</td></tr>' +
+    '<tr style="font-weight:700;color:#0A0A0A"><td>المتبقي</td><td class="num"></td><td class="num"></td><td class="num">' + cemT(c.rem) + '</td></tr>' +
     '</tbody></table></div>' +
     '<div class="hint" style="margin:8px 0 0">المتبقي = البنود اللي لسه ما خلصتش كاملة (الجاري محسوب بالكمية كاملة).</div>' +
     '<div class="acts"><button class="btn ghost" onclick="closeSheet()">تم</button></div>';
@@ -1469,17 +1469,65 @@ function villaTile(v){
 function openProject(name){ push({t:'project', p:name}); }
 function openVilla(p, id){ push({t:'villa', p:p, id:id}); }
 
+function tdInline(){
+  var d = tdData();
+  var h = '<div class="tdc"><div class="t"><h3>شغل النهاردة</h3>' +
+    (d.count ? '<span class="pill">' + d.count + ' بند ناقص حصر</span>' : '<span class="pill" style="background:#F2FBF4;color:#15803D;border-color:#CFE8D5">كله محصور</span>') +
+    '</div><div class="sub">محسوب من بيانات التطبيق · ' + esc(d.project || 'كل المشاريع') + '</div>';
+  if (!d.count) {
+    h += '<div class="ok">مفيش بنود ناقصة حصر حديد' + (d.project ? ' في ' + esc(d.project) : '') + ' — كل بنود الخرسانة عندها حديد محصور ✓</div>';
+  } else {
+    d.top.forEach(function (g) {
+      h += '<div class="it"><span class="tp">' + esc(g.type || '—') + '</span><span>' + esc(g.ar) + '</span><span class="v">' + aiNum(g.c, 100) + ' م³</span></div>';
+    });
+    if (d.count > d.top.length) h += '<div class="sub">و' + (d.count - d.top.length) + ' بند كمان.</div>';
+    if (d.estN) h += '<div class="est">التقديري ' + aiNum(d.est, 100) + ' طن (تقديري — ' + d.estN + ' من ' + d.count + ' بند عندهم معدل)</div>';
+  }
+  if (d.otherProjects > 0) h += '<div class="sub">وفيه ' + d.otherProjects + ' مشروع تاني فيهم تايبات ناقصة.</div>';
+  h += '<div class="cp"><div class="tx" id="tdcTxt">' + esc(tdCopyText(d)) + '</div><button type="button" id="tdcCopy">انسخ النص</button></div></div>';
+  return h;
+}
+function tdcBind(){
+  var b = document.getElementById('tdcCopy');
+  if (!b) return;
+  b.onclick = function () {
+    var t = document.getElementById('tdcTxt');
+    var txt = t ? t.textContent : '';
+    var done = function () { toast('اتنسخ ✓'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(done, function () {}); }
+    else { done(); }
+  };
+}
 function viewProjects(){
   var nv = D.villas.length, nq = 0;
   D.villas.forEach(function(v){ if (villaRow(v)) nq++; });
   var exq = 0, tot = 0, late = 0, staged = 0;
   D.projects.forEach(function(p){ var pe = projExec(p.name); exq += pe.exq; tot += pe.tot; late += pe.late; staged += pe.staged; });
   var opct = tot ? Math.round(100 * exq / tot) : 0;
-  var s = '<div class="stats"><div class="stat"><b>' + D.projects.length + '</b><span>مشروع</span></div>' +
+  var s = '';
+  s += tdInline();
+  s += '<div class="actrow"><button type="button" onclick="aiOpen()">مساعد SONBOL</button>' +
+    '<button type="button" class="ghost" onclick="var b=document.getElementById(\'dxfBtn\'); if(b) b.click();">استورد DXF</button></div>';
+  s += '<div class="sec-h">المشاريع</div>';
+  s += '<div class="searchbox"><span class="ic">⌕</span><input id="pq" placeholder="دور على مشروع أو رقم فيلا…" oninput="quickSearch(this.value)"></div>';
+  s += '<div class="list">';
+  D.projects.forEach(function(p){ s += projCard(p); });
+  s += '</div>';
+  var miss = 0; D.villas.forEach(function(v){ if (!villaRow(v)) miss++; });
+  if (miss) s += '<div class="mrow" onclick="goTab(\'missing\')"><div class="mn">فلل لسه ملهاش حصر</div>' +
+    '<div class="mc">' + miss + '</div><div class="chev">‹</div></div>';
+  s += '<div class="sec-h">أدوات وتفاصيل</div>';
+  s += '<div class="stats"><div class="stat"><b>' + D.projects.length + '</b><span>مشروع</span></div>' +
     '<div class="stat"><b>' + nv + '</b><span>فيلا</span></div>' +
-    '<div class="stat"><b>' + nq + '</b><span>فيها حصر</span></div></div>' +
-    (window.sbStatusHtml ? sbStatusHtml() : '') +
-    '<div class="qtools">' +
+    '<div class="stat"><b>' + nq + '</b><span>فيها حصر</span></div></div>';
+  s += (window.sbStatusHtml ? sbStatusHtml() : '');
+  s += '<div class="qcard"><div class="lab">إنجاز الخرسانة على كل المشاريع — محدّث ' + fmtDate(EXEC_ASOF) + '</div>' +
+    '<div class="big">' + opct + '<small>%</small></div>' +
+    '<div class="pbar" style="margin-top:8px;height:4px"><i style="width:' + opct + '%"></i></div>' +
+    '<div class="lab" style="margin-top:6px">' + staged + ' فيلا بموقف مسجل · ' + late + ' متأخرة عن الجدول</div>' +
+    '<div class="lab" style="margin-top:4px">أسمنت كل المشاريع ' + cemT(cemAll().tot) + ' طن · المتبقي ' + cemT(cemAll().rem) + ' طن</div>' +
+    '<div class="acts"><button class="btn ghost" style="margin-top:8px" onclick="exportOverview()">تصدير الملخص (Excel / PDF)</button></div></div>';
+  s += '<div class="qtools">' +
     '<button class="big" onclick="ordOpen()"><span class="ti">▤</span><b>طلبية حديد</b><small>اختار الفلل والبنود وطلّع Excel</small></button>' +
     '<button class="big" onclick="qsOpen()"><span class="ti">⇪</span><b>استيراد حصر</b><small>شيت خرسانة / حديد لنوع</small></button>' +
     '<button onclick="ordHistory()"><b>طلبياتي</b><small>' + ((OV.orders || []).length ? (OV.orders || []).length + ' طلبية مسجلة' : 'مفيش طلبيات لسه') + '</small></button>' +
@@ -1490,20 +1538,7 @@ function viewProjects(){
     '<button onclick="openRestore()"><b>استرجاع نسخة</b><small>الصق نسخة قديمة</small></button>' +
     '<button onclick="goTab(\'search\')"><b>بحث</b><small>مشروع أو فيلا</small></button>' +
     '<button onclick="goTab(\'about\')"><b>الإعدادات</b><small>الباسورد والتفاصيل</small></button>' +
-    '</div>' +
-    '<div class="qcard"><div class="lab">إنجاز الخرسانة على كل المشاريع — محدّث ' + fmtDate(EXEC_ASOF) + '</div>' +
-    '<div class="big">' + opct + '<small>%</small></div>' +
-    '<div class="pbar" style="margin-top:8px;height:4px"><i style="width:' + opct + '%"></i></div>' +
-    '<div class="lab" style="margin-top:6px">' + staged + ' فيلا بموقف مسجل · ' + late + ' متأخرة عن الجدول</div>' +
-    '<div class="lab" style="margin-top:4px">أسمنت كل المشاريع ' + cemT(cemAll().tot) + ' طن · المتبقي ' + cemT(cemAll().rem) + ' طن</div>' +
-    '<div class="acts"><button class="btn ghost" style="margin-top:8px" onclick="exportOverview()">تصدير الملخص (Excel / PDF)</button></div></div>' +
-    '<div class="searchbox"><span class="ic">⌕</span><input id="pq" placeholder="دور على مشروع أو رقم فيلا…" oninput="quickSearch(this.value)"></div>' +
-    '<div class="list">';
-  D.projects.forEach(function(p){ s += projCard(p); });
-  s += '</div>';
-  var miss = 0; D.villas.forEach(function(v){ if (!villaRow(v)) miss++; });
-  if (miss) s += '<div class="mrow" onclick="goTab(\'missing\')"><div class="mn">فلل لسه ملهاش حصر</div>' +
-    '<div class="mc">' + miss + '</div><div class="chev">‹</div></div>';
+    '</div>';
   if (editsCount()) s += '<div class="hint">فيه تعديلات محفوظة على التطبيق (' + editsCount() + '). التفاصيل في «عن التطبيق».</div>';
   return s;
 }
@@ -1540,11 +1575,11 @@ function viewVillaExec(v, r, n){
   var s = '';
   var lp = villaLate(v);
   if (lp){
-    s += '<div class="qcard" style="border-color:#8A6F22"><div class="lab">متأخرة عن الجدول</div>' +
+    s += '<div class="qcard" style="border-color:#111111"><div class="lab">متأخرة عن الجدول</div>' +
       '<div class="stage">تاريخ التسليم في الجدول ' + fmtDate(lp) + ' ولسه مخلصتش</div></div>';
   }
   if (stg){
-    s += '<div class="qcard" style="border-color:#6B5620"><div class="lab">من شيت الموقف — ' + fmtDate(stg.d) + '</div>' +
+    s += '<div class="qcard" style="border-color:#111111"><div class="lab">من شيت الموقف — ' + fmtDate(stg.d) + '</div>' +
       '<div class="stage">' + (stg.phrase ? esc(stg.phrase) : 'بنود متعلمة من الشيك ليست') + '</div>';
     if (ch.length){
       var last = ch[ch.length - 1];
@@ -1560,7 +1595,7 @@ function viewVillaExec(v, r, n){
     '<div class="big">' + fmt(t.exq) + '<small>م³ من ' + fmt(t.total) + '</small></div>' +
     '<div class="pbar" style="margin-top:8px;height:4px"><i style="width:' + pct + '%"></i></div>' +
     '<div class="lab" style="margin-top:6px">' + pct + '% · ' + t.doneN + ' بند تم من ' + ITEMS.length + '</div>' +
-    '<div class="lab" style="margin-top:4px;color:#8A8264">بند «تم» = إجمالي البند، وبند «جاري» = الكمية اللي تكتبها</div></div>';
+    '<div class="lab" style="margin-top:4px;color:#6B6B6B">بند «تم» = إجمالي البند، وبند «جاري» = الكمية اللي تكتبها</div></div>';
   var cv = cemVilla(v);
   if (cv && cv.tot){
     s += '<div class="qcard"><div class="lab">الأسمنت المطلوب للفيلا</div>' +
@@ -1576,16 +1611,16 @@ function viewVillaExec(v, r, n){
     var qq = (e && e.q !== null && e.q !== undefined) ? e.q : (st === 'done' ? tot : null);
     s += '<tr' + (na ? '' : ' class="tap" onclick="openExecSheet(\'' + it.key + '\')"') + '>' +
       '<td class="iname"><span class="ar">' + esc(it.ar) + '</span><span class="en">' + esc(it.en) + '</span>' +
-      (it.note ? '<span class="en" style="color:#8A8264">' + esc(it.note) + '</span>' : '') +
-      (e && e.d ? '<span class="en" style="color:#8A8264">' + esc(e.d) + '</span>' : '') + '</td>' +
+      (it.note ? '<span class="en" style="color:#6B6B6B">' + esc(it.note) + '</span>' : '') +
+      (e && e.d ? '<span class="en" style="color:#6B6B6B">' + esc(e.d) + '</span>' : '') + '</td>' +
       '<td class="num" style="width:92px">' + fmt(qq) + ' / ' + fmt(tot) + '</td>' +
       '<td class="num" style="width:66px"><span class="stt ' + ST[st].cls + '">' + ST[st].ar + '</span></td></tr>';
   });
   s += '</tbody></table></div>';
   var nd = nextDue(v);
   if (nd){
-    s += '<div class="qcard" style="border-color:#6B5620"><div class="lab">' + (nd.prog ? 'البند الجاري' : 'الطلب المستحق') + '</div>' +
-      '<div style="font-size:13.5px;color:#F3D98A;font-weight:700;margin-top:3px">' + (nd.prog ? '' : 'حديد ') + esc(nd.item.ar) + '</div>' +
+    s += '<div class="qcard" style="border-color:#111111"><div class="lab">' + (nd.prog ? 'البند الجاري' : 'الطلب المستحق') + '</div>' +
+      '<div style="font-size:13.5px;color:#0A0A0A;font-weight:700;margin-top:3px">' + (nd.prog ? '' : 'حديد ') + esc(nd.item.ar) + '</div>' +
       '<div class="lab" style="margin-top:4px">' + (nd.steel ? fmt(nd.steel) + ' طن' : 'الكمية مش متسجلة في الشيت — اكتبها من الحصر') + '</div>' +
       (nd.prog ? '' : '<div class="acts"><button class="btn" onclick="exportOrders(\'' + qs1(v.project) + '\',\'' + esc(v.id) + '\')">تصدير الطلبية</button></div>') +
       '</div>';
@@ -1595,7 +1630,7 @@ function viewVillaExec(v, r, n){
   var oo = outOfOrder(v);
   if (oo.length){
     var names = oo.map(function(k){ var it = seqItem(k); return it ? it.ar : k; });
-    s += '<div class="hint" style="border-color:#6B5620">بنود اتعملت بره الترتيب: ' + names.map(esc).join(' · ') + '</div>';
+    s += '<div class="hint" style="border-color:#111111">بنود اتعملت بره الترتيب: ' + names.map(esc).join(' · ') + '</div>';
   }
   if (hist.length > 1){
     s += '<div class="qcard"><div class="lab">سجل الموقف</div>';
@@ -1659,7 +1694,7 @@ function viewVilla(){
     var o = r.q[it.key], w = maxc && o.c ? Math.round(100 * o.c / maxc) : 0;
     s += '<tr class="tap" onclick="openItemSheet(\'' + it.key + '\')">' +
       '<td class="iname"><span class="ar">' + esc(it.ar) + '</span><span class="en">' + esc(it.en) + '</span>' +
-      (it.note ? '<span class="en" style="color:#8A8264">' + esc(it.note) + '</span>' : '') +
+      (it.note ? '<span class="en" style="color:#6B6B6B">' + esc(it.note) + '</span>' : '') +
       '<span class="bar"><i style="width:' + w + '%"></i></span></td>' +
       '<td class="num">' + fmt(o.c) + '<span class="pen">✎</span></td>' +
       '<td class="num dim">' + (STEEL ? fmt(o.s) : ((o.s === 0) ? (Number(o.c) > 0 ? fmt(o.s) : '—') : (o.s ? fmt(o.s) : '—'))) + '</td></tr>';
@@ -1669,10 +1704,10 @@ function viewVilla(){
   var same = (byProj[h.p] || []).filter(function(x){ return resolveRow(x) === n; }).length;
   if (isCopyRow(n)){
     s += '<div class="acts" style="padding:0 16px"><button class="btn ghost" style="margin-top:0" onclick="delCopyQs()">امسح الحصر المنقول</button></div>' +
-      '<div class="hint" style="border-color:#6B5620">الحصر ده منقول من فيلا ' + esc((QS[n] || {}).from || '') + '، ومش سطر في الشيت. لو عدّلت بند هنا بيتغير للفيلا دي بس.</div>';
+      '<div class="hint" style="border-color:#111111">الحصر ده منقول من فيلا ' + esc((QS[n] || {}).from || '') + '، ومش سطر في الشيت. لو عدّلت بند هنا بيتغير للفيلا دي بس.</div>';
   } else if (isLocalRow(n)){
     s += '<div class="acts" style="padding:0 16px"><button class="btn ghost" style="margin-top:0" onclick="delLocalQs()">امسح الحصر اللي ضفته للنوع ده</button></div>' +
-      '<div class="hint" style="border-color:#6B5620">الحصر ده مضاف من التطبيق مش من الشيت — بيتطبق على ' + ((OV.localRows[n] || {}).villas || []).length + ' فيلا من النوع ' + esc(vType(v)) + ' في ' + esc(h.p) + '.</div>';
+      '<div class="hint" style="border-color:#111111">الحصر ده مضاف من التطبيق مش من الشيت — بيتطبق على ' + ((OV.localRows[n] || {}).villas || []).length + ' فيلا من النوع ' + esc(vType(v)) + ' في ' + esc(h.p) + '.</div>';
   }
   s += '<div class="hint">اضغط على أي بند عشان تضيف أو تعدّل الخرسانة والحديد. ' +
     (same > 1 ? 'التعديل بيتطبق على سطر النوع، يعني على ' + same + ' فلل في المشروع.' : 'التعديل بيتطبق على سطر النوع بتاع الفيلا دي.') +
@@ -1762,13 +1797,13 @@ function openAddQsSheet(){
   var html = '<div class="sh-title">إضافة حصر للنوع ' + esc(t) + '</div>' +
     '<div class="sh-sub">' + esc(v.project) + ' · ' + esc(b) + '<br>' +
     'اكتب خرسانة كل بند (م³) والحديد لو عندك، واختار الفلل اللي تاخد الحصر. بيتحفظ على الجهاز.</div>' +
-    '<div class="lab" style="font-size:10.5px;color:#9A8F73;margin-top:10px">فلل نفس النوع في المشروع (' + mates.length + ') — ' +
+    '<div class="lab" style="font-size:10.5px;color:#6B6B6B;margin-top:10px">فلل نفس النوع في المشروع (' + mates.length + ') — ' +
       '<span class="bdg act" style="font-size:9px" onclick="toggleAllVillas(true)">الكل</span> ' +
       '<span class="bdg act" style="font-size:9px" onclick="toggleAllVillas(false)">بدون</span>' +
-      '<span id="vcnt" style="color:#C9A227;font-weight:700"> ' + mates.length + '/' + mates.length + '</span></div>' +
+      '<span id="vcnt" style="color:#111111;font-weight:700"> ' + mates.length + '/' + mates.length + '</span></div>' +
     '<div class="tlist vlist">';
   mates.forEach(function(x){
-    html += '<label class="trow" style="cursor:pointer"><input type="checkbox" id="vchk_' + esc(x.id) + '" checked onchange="villaCount()" style="width:16px;height:16px;accent-color:#C9A227">' +
+    html += '<label class="trow" style="cursor:pointer"><input type="checkbox" id="vchk_' + esc(x.id) + '" checked onchange="villaCount()" style="width:16px;height:16px;accent-color:#111111">' +
       '<span class="tt" style="font-size:12px">فيلا ' + esc(x.id) + '</span>' +
       '<span class="tn">' + esc(vType(x)) + '</span></label>';
   });
@@ -1777,11 +1812,11 @@ function openAddQsSheet(){
   ITEMS.forEach(function(it){
     var na = naItem(v, it.key);
     html += '<tr><td class="iname"><span class="ar">' + esc(it.ar) + '</span><span class="en">' + esc(it.en) + '</span>' +
-      (na ? '<span class="en" style="color:#8A8264">مش موجود في النوع ده</span>' : '') + '</td>' +
+      (na ? '<span class="en" style="color:#6B6B6B">مش موجود في النوع ده</span>' : '') + '</td>' +
       '<td class="num" style="width:96px"><input id="qc_' + it.key + '" inputmode="decimal"' + (na ? ' disabled' : '') +
-        ' style="width:84px;background:#0C0C0E;border:1px solid #332D1F;border-radius:8px;padding:7px;color:#EDE9DF;font:inherit;font-size:13px;direction:ltr;text-align:left"></td>' +
+        ' style="width:84px;background:#FFFFFF;border:1px solid #E5E5E5;border-radius:8px;padding:7px;color:#0A0A0A;font:inherit;font-size:13px;direction:ltr;text-align:left"></td>' +
       '<td class="num" style="width:80px"><input id="qs_' + it.key + '" inputmode="decimal"' + (na ? ' disabled' : '') +
-        ' style="width:70px;background:#0C0C0E;border:1px solid #332D1F;border-radius:8px;padding:7px;color:#EDE9DF;font:inherit;font-size:13px;direction:ltr;text-align:left"></td></tr>';
+        ' style="width:70px;background:#FFFFFF;border:1px solid #E5E5E5;border-radius:8px;padding:7px;color:#0A0A0A;font:inherit;font-size:13px;direction:ltr;text-align:left"></td></tr>';
   });
   html += '</tbody></table></div>' +
     '<div class="acts"><button class="btn" onclick="saveAddQs()">حفظ الحصر</button>' +
@@ -1836,22 +1871,22 @@ function openCopyQsSheet(){
   var h = '<div class="sh-title">ملء الفلل اللي ملهاش حصر</div>' +
     '<div class="sh-sub">' + esc(v.project) + ' · ' + esc(vType(v)) + ' · ' + esc(vBase(v)) + '<br>' +
     'الحصر هيتنقل من فلل نفس النوع والبدروم اللي عندها حصر، على الفلل اللي تختارها بس. مش بيغيّر الشيت.</div>' +
-    '<div class="lab" style="font-size:10.5px;color:#9A8F73;margin-top:12px">منقول من</div>' +
+    '<div class="lab" style="font-size:10.5px;color:#6B6B6B;margin-top:12px">منقول من</div>' +
     '<div class="tlist" style="max-height:22vh;margin-top:6px">';
   src.forEach(function(o, i){
     h += '<label class="trow" style="cursor:pointer"><input type="radio" name="cpsrc" id="cpsrc_' + i + '"' + (i === 0 ? ' checked' : '') +
-      ' onchange="cpSrcPick(' + i + ')" style="width:16px;height:16px;accent-color:#C9A227">' +
+      ' onchange="cpSrcPick(' + i + ')" style="width:16px;height:16px;accent-color:#111111">' +
       '<span class="tt" style="font-size:12px">فيلا ' + esc(o.villa.id) + '</span>' +
       '<span class="tn">' + fmt(o.totalC) + ' م³' + (o.steelKnown ? ' · ' + fmt(o.totalS) + ' طن' : '') + '</span></label>';
   });
   h += '</div>' +
-    '<div class="lab" style="font-size:10.5px;color:#9A8F73;margin-top:12px">الفلل اللي هتاخد الحصر (' + tg.length + ') — ' +
+    '<div class="lab" style="font-size:10.5px;color:#6B6B6B;margin-top:12px">الفلل اللي هتاخد الحصر (' + tg.length + ') — ' +
       '<span class="bdg act" style="font-size:9px" onclick="toggleAllCopy(true)">الكل</span> ' +
       '<span class="bdg act" style="font-size:9px" onclick="toggleAllCopy(false)">بدون</span>' +
-      '<span id="ccnt" style="color:#C9A227;font-weight:700"> ' + tg.length + '/' + tg.length + '</span></div>' +
+      '<span id="ccnt" style="color:#111111;font-weight:700"> ' + tg.length + '/' + tg.length + '</span></div>' +
     '<div class="tlist vlist">';
   tg.forEach(function(x){
-    h += '<label class="trow" style="cursor:pointer"><input type="checkbox" id="cchk_' + esc(x.id) + '" checked onchange="copyCount()" style="width:16px;height:16px;accent-color:#C9A227">' +
+    h += '<label class="trow" style="cursor:pointer"><input type="checkbox" id="cchk_' + esc(x.id) + '" checked onchange="copyCount()" style="width:16px;height:16px;accent-color:#111111">' +
       '<span class="tt" style="font-size:12px">فيلا ' + esc(x.id) + '</span>' +
       '<span class="tn">' + esc(vType(x)) + '</span></label>';
   });
@@ -2050,8 +2085,8 @@ function viewOrders(){
       '<div class="pname">' + esc(o.ar) + ' — حديد</div>' +
       '<div class="pmeta">' + esc(o.project) + ' · فيلا ' + esc(o.villa) + ' · ' + esc(o.type) + (o.date ? ' · ' + o.date : '') +
       (o.cem ? '<br>أسمنت ' + cemT(o.cem) + ' طن' : '') + '</div></div>' +
-      '<div style="text-align:left;direction:ltr"><div style="font-size:13px;color:#F3D98A;font-weight:700">' +
-      (o.steel ? fmt(o.steel) : '—') + '</div><div style="font-size:8.5px;color:#7C7666">طن</div></div></div>';
+      '<div style="text-align:left;direction:ltr"><div style="font-size:13px;color:#0A0A0A;font-weight:700">' +
+      (o.steel ? fmt(o.steel) : '—') + '</div><div style="font-size:8.5px;color:#6B6B6B">طن</div></div></div>';
   });
   return s + '</div>';
 }
@@ -2073,7 +2108,7 @@ function viewExecDash(){
       '<div class="pmeta">' + (r.staged ? 'إنجاز ' + r.pct + '% · ' + r.staged + ' بموقف · ' + r.fin + ' خلصت' + (r.late ? ' · ' + r.late + ' متأخرة' : '') : 'مفيش شيت موقف') +
       (r.cem ? ' · أسمنت ' + cemT(r.cem) + ' طن' : '') + '</div>' +
       '<div class="pbar"><i style="width:' + r.pct + '%"></i></div></div>' +
-      '<div style="text-align:left;direction:ltr"><div style="font-size:13px;color:#F3D98A;font-weight:700">' + r.pct + '%</div></div></div>';
+      '<div style="text-align:left;direction:ltr"><div style="font-size:13px;color:#0A0A0A;font-weight:700">' + r.pct + '%</div></div></div>';
   });
   return s + '</div>';
 }
@@ -2128,8 +2163,8 @@ function viewPexec(){
   var pct = totAll ? Math.round(100 * exTot / totAll) : 0;
   var s = '<div class="back" onclick="back()"><span>›</span> ' + esc(h.p) + '</div>' +
     '<div class="ptitle">الموقف التنفيذي</div>' +
-    '<div class="ptitle" style="font-size:13px;color:#F3D98A;margin-top:-2px">' + esc(h.p) + '</div>' +
-    '<div class="psub" style="padding-bottom:6px;color:#9A8F73">' + execAsOfText() + '</div>' +
+    '<div class="ptitle" style="font-size:13px;color:#0A0A0A;margin-top:-2px">' + esc(h.p) + '</div>' +
+    '<div class="psub" style="padding-bottom:6px;color:#6B6B6B">' + execAsOfText() + '</div>' +
     '<div class="qcard"><div class="lab">المنفذ من إجمالي المشروع</div>' +
     '<div class="big">' + fmt(exTot) + '<small>م³ من ' + fmt(totAll) + '</small></div>' +
     '<div class="pbar" style="margin-top:8px;height:4px"><i style="width:' + pct + '%"></i></div>' +
@@ -2157,15 +2192,15 @@ function viewPexec(){
     '<div class="kv"><span>خلصت خرسانة</span><span>' + finished + '</span></div>' +
     '<div class="kv"><span>شيتات الموقف</span><span>' + (execReportsText() || '—') + '</span></div></div>';
   s += '<div class="hint">المنفذ محسوب من الموقف التنفيذي اللي جاي من الشيتات أو اللي سجلته لكل فيلا. البنود اللي لسه ملهاش موقف بتحسب صفر.</div>';
-  if (!projCovered(h.p)) s += '<div class="hint" style="border-color:#6B5620">المشروع ده مفيش له شيت موقف — كل فلله معتبرة لسه مبدأتش.</div>';
+  if (!projCovered(h.p)) s += '<div class="hint" style="border-color:#111111">المشروع ده مفيش له شيت موقف — كل فلله معتبرة لسه مبدأتش.</div>';
   var lates = vs.filter(function(v){ return !!villaLate(v); });
   if (lates.length){
-    s += '<div class="qcard" style="border-color:#8A6F22"><div class="lab">متأخرة عن الجدول (' + lates.length + ')</div>';
+    s += '<div class="qcard" style="border-color:#111111"><div class="lab">متأخرة عن الجدول (' + lates.length + ')</div>';
     lates.forEach(function(v){
       s += '<div class="hist"><span class="hd">' + fmtDate(villaLate(v)) + '</span><span class="hp">فيلا ' + esc(v.id) +
         ' — ' + esc((EXEC_STAGE[vkey(v)] || {}).phrase || '') + '</span></div>';
     });
-    s += '<div class="lab" style="margin-top:6px;color:#8A8264">التاريخ ده تاريخ التسليم في عمود الجدول الزمني بالشيت، والفيلا لسه مخلصتش.</div></div>';
+    s += '<div class="lab" style="margin-top:6px;color:#6B6B6B">التاريخ ده تاريخ التسليم في عمود الجدول الزمني بالشيت، والفيلا لسه مخلصتش.</div></div>';
   }
   return s;
 }
@@ -2234,9 +2269,9 @@ function viewTotals(){
     s += '<div class="pcard" onclick="push({t:\'ptotals\',p:\'' + qs1(p.name) + '\'})">' +
       '<div class="pmain"><div class="pname">' + esc(p.name) + '</div>' +
       '<div class="pmeta">' + st.nVillas + ' فيلا · ' + st.nQs + ' فيها حصر</div></div>' +
-      '<div style="text-align:left;direction:ltr"><div style="font-size:13px;color:#F3D98A;font-weight:700">' +
-      (st.totalC ? fmt(st.totalC) : '—') + '</div><div style="font-size:8.5px;color:#7C7666">م³</div>' +
-      '<div style="font-size:8.5px;color:#C9A94E">' + cemT(cemProject(p.name).tot) + ' طن أسمنت</div></div>' +
+      '<div style="text-align:left;direction:ltr"><div style="font-size:13px;color:#0A0A0A;font-weight:700">' +
+      (st.totalC ? fmt(st.totalC) : '—') + '</div><div style="font-size:8.5px;color:#6B6B6B">م³</div>' +
+      '<div style="font-size:8.5px;color:#B45309">' + cemT(cemProject(p.name).tot) + ' طن أسمنت</div></div>' +
       '<div class="chev">‹</div></div>';
   });
   return s + '</div>';
@@ -2250,8 +2285,8 @@ function viewTotalsType(){
     s += '<div class="pcard" onclick="openTypeTotals(\'' + qs1(t.type) + '\')"><div class="pmain">' +
       '<div class="pname">' + esc(t.type) + '</div>' +
       '<div class="pmeta">' + t.n + ' فيلا · ' + t.nq + ' فيها حصر</div></div>' +
-      '<div style="text-align:left;direction:ltr"><div style="font-size:13px;color:#F3D98A;font-weight:700">' +
-      (t.c ? fmt(t.c) : '—') + '</div><div style="font-size:8.5px;color:#7C7666">م³</div></div>' +
+      '<div style="text-align:left;direction:ltr"><div style="font-size:13px;color:#0A0A0A;font-weight:700">' +
+      (t.c ? fmt(t.c) : '—') + '</div><div style="font-size:8.5px;color:#6B6B6B">م³</div></div>' +
       '<div class="chev">‹</div></div>';
   });
   return s + '</div>';
@@ -2335,7 +2370,7 @@ function viewAbout(){
     '<button class="btn ghost" onclick="openRestore()">استرجاع نسخة</button>' +
     '<button class="btn ghost" onclick="push({t:\'log\'})">سجل التعديلات (' + ((OV.log || []).length) + ')</button>' +
     (editsCount() ? '<button class="btn ghost" onclick="resetAll()">إلغاء كل التعديلات والرجوع للشيت</button>' : '') +
-    '<p style="color:#7B7361;margin-top:12px">النسخة 3.1 أونلاين</p>' +
+    '<p style="color:#6B6B6B;margin-top:12px">النسخة 3.1 أونلاين</p>' +
     '</div>';
 }
 
@@ -2343,7 +2378,7 @@ function lockBlock(){
   if (window.__ONLINE) return '<p>الدخول بإيميل وباسورد. صلاحية التعديل لحساب المحرر بس، والباقي مشاهدة.</p>';
   if (!lkOn()) return '<p>لسه مفيش باسورد تعديل. حدّده عشان تقدر تعدّل جوه التطبيق.</p>' +
     '<button class="btn" onclick="lkSetStart()">حدّد باسورد التعديل (4 أرقام)</button>';
-  return '<p><b style="color:#C9A227">باسورد التعديل محفوظ</b> — أي حد يفتح التطبيق بيشوف بس، وأي تعديل بيطلب الباسورد، والتعديل بيقفل لوحده بعد ' + EDIT_MIN + ' دقايق أو أول ما تسيب التطبيق.</p>' +
+  return '<p><b style="color:#111111">باسورد التعديل محفوظ</b> — أي حد يفتح التطبيق بيشوف بس، وأي تعديل بيطلب الباسورد، والتعديل بيقفل لوحده بعد ' + EDIT_MIN + ' دقايق أو أول ما تسيب التطبيق.</p>' +
     '<div class="kv"><span>قفل عند الفتح</span><span><button class="bdg act" onclick="lkLockToggle()">' + (LK.lock ? 'شغال — اقفله' : 'مقفول — شغّله') + '</button></span></div>' +
     (LK.lock
       ? '<div class="kv"><span>فتح بالبصمة</span><span>' + (lkBioAvail()
@@ -2436,7 +2471,7 @@ function impConfirmChecklist(wb, fname){
   opts.sort(function(a, b){ return b.hit - a.hit; });
   var html = '<div class="sh-title">شيك ليست — تأكيد الاستيراد</div>' +
     '<div class="sh-sub">' + esc(fname) + '<br>' + one.order.length + ' فيلا في الشيت. اختار المشروع وتاريخ الشيت.</div>' +
-    '<div class="field"><label>المشروع<select id="impp" style="width:100%;margin-top:4px;background:#0C0C0E;border:1px solid #332D1F;border-radius:9px;padding:10px;color:#EDE9DF;font:inherit;font-size:12px">';
+    '<div class="field"><label>المشروع<select id="impp" style="width:100%;margin-top:4px;background:#FFFFFF;border:1px solid #E5E5E5;border-radius:9px;padding:10px;color:#0A0A0A;font:inherit;font-size:12px">';
   opts.forEach(function(o){
     html += '<option value="' + esc(o.p) + '"' + (o.p === best ? ' selected' : '') + '>' + esc(o.p) + ' (' + o.hit + ' فيلا مطابقة)</option>';
   });
@@ -2527,12 +2562,12 @@ function backupNow(){
   try { navigator.clipboard.writeText(txt); toast('اتنقلت للحافظة'); return; } catch(e){}
   try { if (navigator.share){ navigator.share({title:'SONBOL PTC backup', text:txt}); return; } } catch(e){}
   openSheet('<div class="sh-title">نسخة احتياطية</div><div class="sh-sub">انسخ النص ده واحفظه</div>' +
-    '<textarea id="bk" style="width:100%;height:220px;margin-top:10px;background:#0C0C0E;border:1px solid #332D1F;border-radius:9px;color:#EDE9DF;font-size:10px;padding:8px;direction:ltr">' + esc(txt) + '</textarea>' +
+    '<textarea id="bk" style="width:100%;height:220px;margin-top:10px;background:#FFFFFF;border:1px solid #E5E5E5;border-radius:9px;color:#0A0A0A;font-size:10px;padding:8px;direction:ltr">' + esc(txt) + '</textarea>' +
     '<div class="acts"><button class="btn ghost" onclick="closeSheet()">تم</button></div>');
 }
 function openRestore(){
   openSheet('<div class="sh-title">استرجاع نسخة</div><div class="sh-sub">الصق نص النسخة الاحتياطية هنا. هيحل محل التعديلات الحالية.</div>' +
-    '<textarea id="rs" style="width:100%;height:200px;margin-top:10px;background:#0C0C0E;border:1px solid #332D1F;border-radius:9px;color:#EDE9DF;font-size:10px;padding:8px;direction:ltr" placeholder="{...}"></textarea>' +
+    '<textarea id="rs" style="width:100%;height:200px;margin-top:10px;background:#FFFFFF;border:1px solid #E5E5E5;border-radius:9px;color:#0A0A0A;font-size:10px;padding:8px;direction:ltr" placeholder="{...}"></textarea>' +
     '<div class="acts"><button class="btn" onclick="doRestore()">استرجاع</button>' +
     '<button class="btn ghost" onclick="closeSheet()">إلغاء</button></div>');
 }
@@ -2706,16 +2741,16 @@ function saveXlsx(name, rows){
   } catch(e){ toast('التصدير مش متاح'); }
 }
 function printCss(){
-  return 'body{font-family:"Noto Kufi Arabic","Noto Sans Arabic",sans-serif;color:#111;padding:18px;direction:rtl}' +
-    'h1{font-size:19px;color:#8A6F22;margin:0 0 2px}' +
-    'h2{font-size:13px;margin:10px 0 2px;color:#222}' +
-    '.meta{font-size:10.5px;color:#555;margin-bottom:10px}' +
+  return 'body{font-family:"Noto Kufi Arabic","Noto Sans Arabic",sans-serif;color:#FFFFFF;padding:18px;direction:rtl}' +
+    'h1{font-size:19px;color:#111111;margin:0 0 2px}' +
+    'h2{font-size:13px;margin:10px 0 2px;color:#F2F2F2}' +
+    '.meta{font-size:10.5px;color:#B0B0B0;margin-bottom:10px}' +
     'table{width:100%;border-collapse:collapse;font-size:10.5px}' +
-    'th{background:#1A1509;color:#F3D98A;padding:5px 4px;text-align:right;font-size:9.5px}' +
-    'td{border-bottom:1px solid #ddd;padding:4px;text-align:right}' +
+    'th{background:#FFFFFF;color:#0A0A0A;padding:5px 4px;text-align:right;font-size:9.5px}' +
+    'td{border-bottom:1px solid #D9D9D9;padding:4px;text-align:right}' +
     'td.n{direction:ltr;text-align:left;font-variant-numeric:tabular-nums}' +
-    '.tot{font-weight:700;background:#F7F1DE}' +
-    '.foot{margin-top:14px;font-size:9px;color:#777;display:flex;justify-content:space-between}';
+    '.tot{font-weight:700;background:#0A0A0A}' +
+    '.foot{margin-top:14px;font-size:9px;color:#9A9A9A;display:flex;justify-content:space-between}';
 }
 function printVillaHtml(p, id){
   var v = null; (byProj[p] || []).forEach(function(x){ if (x.id === id) v = x; });
@@ -2730,7 +2765,7 @@ function printVillaHtml(p, id){
   h += '<table><thead><tr><th>البند</th><th>خرسانة م³</th><th>حديد طن</th><th>كجم أسمنت/م³</th><th>أسمنت طن</th></tr></thead><tbody>';
   ITEMS.forEach(function(it){
     var o = r.q[it.key], cc = cemOf(it.key, o.c);
-    h += '<tr><td>' + esc(it.ar) + ' <span style="color:#888;font-size:8.5px">' + esc(it.en) + '</span></td>' +
+    h += '<tr><td>' + esc(it.ar) + ' <span style="color:#8A8A8A;font-size:8.5px">' + esc(it.en) + '</span></td>' +
       '<td class="n">' + fmt(o.c) + '</td><td class="n">' + ((o.s === 0) ? (Number(o.c) > 0 ? fmt(o.s) : '—') : (o.s ? fmt(o.s) : '—')) + '</td>' +
       '<td class="n">' + (cc ? (cc.r[0] + '/' + cc.r[1]) : '—') + '</td><td class="n">' + cemT(cc) + '</td></tr>';
   });
@@ -2950,32 +2985,32 @@ function srRates(){
   return out;
 }
 function srState(R,rate){
-  if(!R||R.skip||!rate) return {k:'na',ar:'—',col:'#7C7666'};
-  if(rate>R.hi) return {k:'high',ar:'أعلى من النطاق',col:'#F0A79E'};
-  if(rate<R.lo) return {k:'low',ar:'أقل من النطاق',col:'#F0A79E'};
-  return {k:'ok',ar:'داخل النطاق',col:'#C9A94E'};
+  if(!R||R.skip||!rate) return {k:'na',ar:'—',col:'#6B6B6B'};
+  if(rate>R.hi) return {k:'high',ar:'أعلى من النطاق',col:'#DC2626'};
+  if(rate<R.lo) return {k:'low',ar:'أقل من النطاق',col:'#DC2626'};
+  return {k:'ok',ar:'داخل النطاق',col:'#B45309'};
 }
 function srNum(x){ return (x===null||x===undefined||x==='') ? null : (isFinite(Number(x)) ? Number(x) : null); }
 function srRow(q){
   var R=srRates(), items=[], tc=0, act=0, est=0, kn=0;
   ITEMS.forEach(function(it){
     var o=q[it.key]||{}, c=srNum(o.c)||0, s=srNum(o.s), rr=R[it.key]||{};
-    var row={key:it.key, ar:it.ar, c:c, s:s, rate:null, st:{k:'na',ar:'—',col:'#7C7666'}, est:null, src:rr.src, from:rr.from};
+    var row={key:it.key, ar:it.ar, c:c, s:s, rate:null, st:{k:'na',ar:'—',col:'#6B6B6B'}, est:null, src:rr.src, from:rr.from};
     tc+=c;
     if(s!==null && (c || s)){
       kn=1; act+=s;
-      if(s===0){ row.st={k:'zero',ar:'صفر محصور',col:'#8A8264'}; }
+      if(s===0){ row.st={k:'zero',ar:'صفر محصور',col:'#6B6B6B'}; }
       else { row.rate=c?(s*1000/c):null; row.st=srState(rr,row.rate); }
     }
-    else if(s===null && c && !rr.skip){ row.est=c*((rr.lo+rr.hi)/2)/1000; est+=row.est; row.st={k:'est',ar:'تقديري',col:'#E8C97A'}; }
+    else if(s===null && c && !rr.skip){ row.est=c*((rr.lo+rr.hi)/2)/1000; est+=row.est; row.st={k:'est',ar:'تقديري',col:'#111111'}; }
     items.push(row);
   });
   var total=act+est, kg=tc?(total*1000/tc):null;
-  var vst = (kg===null) ? {k:'na',ar:'',col:'#7C7666'} : (kg<80 ? {k:'low',ar:'أقل من النطاق العام (80–130 كجم/م³)',col:'#F0A79E'} : (kg>130 ? {k:'high',ar:'أعلى من النطاق العام (80–130 كجم/م³)',col:'#F0A79E'} : {k:'ok',ar:'',col:'#C9A94E'}));
+  var vst = (kg===null) ? {k:'na',ar:'',col:'#6B6B6B'} : (kg<80 ? {k:'low',ar:'أقل من النطاق العام (80–130 كجم/م³)',col:'#DC2626'} : (kg>130 ? {k:'high',ar:'أعلى من النطاق العام (80–130 كجم/م³)',col:'#DC2626'} : {k:'ok',ar:'',col:'#B45309'}));
   return {items:items, tc:tc, act:act, est:est, total:total, kg:kg, known:!!kn, vst:vst};
 }
 function srCard(X,title){
-  var col=(X.vst.k==='ok')?'#C9A94E':(X.vst.k==='na'?'#7C7666':'#F0A79E');
+  var col=(X.vst.k==='ok')?'#B45309':(X.vst.k==='na'?'#6B6B6B':'#DC2626');
   return '<div class="qcard" style="margin-top:10px">'+
     '<div class="lab">'+esc(title)+'</div>'+
     '<div class="big">'+fmt(Math.round(X.total*10)/10)+'<small>طن</small></div>'+
@@ -2990,7 +3025,7 @@ function srRatesSheet(){
   var rows=ITEMS.filter(function(it){ return !R[it.key].skip; }).map(function(it){
     var x=R[it.key], src=(x.src==='own'?('من حصرك · '+x.units+' وحدة'):(x.src==='similar'?('مشتق من بند مشابه: '+x.from):'نطاق عام'));
     return '<div class="kv"><span>'+esc(it.ar)+'</span><span style="direction:ltr">'+x.lo+'–'+x.hi+'</span></div>'+
-      '<div class="psub" style="margin:-2px 0 6px;font-size:9px;color:'+(x.src==='similar'?'#E8C97A':'#7C7666')+'">'+esc(src)+'</div>';
+      '<div class="psub" style="margin:-2px 0 6px;font-size:9px;color:'+(x.src==='similar'?'#111111':'#6B6B6B')+'">'+esc(src)+'</div>';
   }).join('');
   openSheet('<div class="sh-title">معدلات الحديد</div>'+
     '<div class="sh-sub">كجم حديد لكل م³ خرسانة. الأرقام بتتكوّن لوحدها من حصرك (Σ طن ÷ Σ م³ لكل بند)، والبند اللي ملهوش حصر بياخد أقرب بند مشابه. تقديرية للاسترشاد مش للتصميم.</div>'+
@@ -3010,10 +3045,10 @@ function srVillaHTML(s){
     var re=new RegExp('(openItemSheet\\(\''+it.key+'\'\\)[\\s\\S]*?<td class="num dim">[\\s\\S]*?</td>)');
     s=s.replace(re,function(m,whole){
       var c2='\u2014';
-      if(it.s===0 && it.c){ c2='<span style="color:#8A8264">\u0660 \u0645\u062d\u0635\u0648\u0631</span>'; }
+      if(it.s===0 && it.c){ c2='<span style="color:#6B6B6B">\u0660 \u0645\u062d\u0635\u0648\u0631</span>'; }
       else if(it.s===null && it.est){
         var note=(it.src==='similar'?('\u0645\u0646 '+esc(it.from||'')):(it.src==='own'?'\u0645\u0639\u062f\u0644 \u0645\u0646 \u062d\u0635\u0631\u0643':'\u0646\u0637\u0627\u0642 \u0639\u0627\u0645'));
-        c2='<span style="color:#E8C97A">'+fmt(Math.round(it.est*10)/10)+'</span><span style="display:block;font-size:8px;color:#8A8264">'+note+'</span>';
+        c2='<span style="color:#111111">'+fmt(Math.round(it.est*10)/10)+'</span><span style="display:block;font-size:8px;color:#6B6B6B">'+note+'</span>';
       }
       return whole+'<td class="num">'+c2+'</td>';
     });
@@ -3025,7 +3060,7 @@ function srVillaHTML(s){
   pre+=srRateList(X);
   if(pre) s=s.replace('<div class="tw">', pre+'<div class="tw">');
   if(!X.known){
-    s=s.replace('<div class="tw">','<div class="hint" style="border-color:#6B5620;color:#E8C97A">\u0645\u0641\u064a\u0634 \u0623\u0637\u0646\u0627\u0646 \u062d\u062f\u064a\u062f \u0645\u062d\u0641\u0648\u0638\u0629 \u0641\u064a \u0628\u064a\u0627\u0646\u0627\u062a \u0627\u0644\u0641\u064a\u0644\u0627 \u062f\u064a \u2014 \u0639\u0645\u0648\u062f \u0627\u0644\u062d\u062f\u064a\u062f \u0641\u0627\u0636\u064a\u060c \u0648\u0627\u0644\u0639\u0645\u0648\u062f \u0627\u0644\u0644\u064a \u062c\u0646\u0628\u0647 \u062a\u0642\u062f\u064a\u0631\u064a.</div><div class="tw">');
+    s=s.replace('<div class="tw">','<div class="hint" style="border-color:#111111;color:#111111">\u0645\u0641\u064a\u0634 \u0623\u0637\u0646\u0627\u0646 \u062d\u062f\u064a\u062f \u0645\u062d\u0641\u0648\u0638\u0629 \u0641\u064a \u0628\u064a\u0627\u0646\u0627\u062a \u0627\u0644\u0641\u064a\u0644\u0627 \u062f\u064a \u2014 \u0639\u0645\u0648\u062f \u0627\u0644\u062d\u062f\u064a\u062f \u0641\u0627\u0636\u064a\u060c \u0648\u0627\u0644\u0639\u0645\u0648\u062f \u0627\u0644\u0644\u064a \u062c\u0646\u0628\u0647 \u062a\u0642\u062f\u064a\u0631\u064a.</div><div class="tw">');
   }
   return s;
 }
@@ -3081,11 +3116,11 @@ function srRateList(X){
     if(!it.s||!it.c) return;
     var kg=Math.round(it.rate), flag=(it.st.k==='high'||it.st.k==='low');
     if(flag) bad++;
-    rows.push('<div class="kv"><span>'+esc(it.ar)+(flag?(' <b style="color:#F0A79E">· '+it.st.ar+'</b>'):'')+'</span><span dir="ltr">'+kg+' كجم/م³</span></div>');
+    rows.push('<div class="kv"><span>'+esc(it.ar)+(flag?(' <b style="color:#DC2626">· '+it.st.ar+'</b>'):'')+'</span><span dir="ltr">'+kg+' كجم/م³</span></div>');
   });
   if(!rows.length) return '';
   return '<div class="qcard" style="margin-top:10px"><div class="lab">معدل الحديد لكل بند (كجم/م³)</div>'+rows.join('')+
-    '<div class="lab" style="margin-top:6px;color:'+(bad?'#F0A79E':'#C9A94E')+'">'+(bad?('فيه '+bad+' بند برّه النطاق'):'كل البنود داخل النطاق')+'</div></div>';
+    '<div class="lab" style="margin-top:6px;color:'+(bad?'#DC2626':'#B45309')+'">'+(bad?('فيه '+bad+' بند برّه النطاق'):'كل البنود داخل النطاق')+'</div></div>';
 }
 
 
@@ -3106,7 +3141,7 @@ function dxfButton(){
   if (document.getElementById('dxfBtn')) return;
   var b=document.createElement('button');
   b.id='dxfBtn'; b.type='button'; b.textContent='⬆ استورد DXF';
-  b.style.cssText='position:fixed;bottom:86px;left:12px;z-index:9000;background:#d4af37;color:#141414;border:0;border-radius:22px;padding:10px 16px;font-weight:700;font-family:inherit;font-size:13px;box-shadow:0 4px 14px #0008';
+  b.style.cssText='position:fixed;bottom:86px;left:12px;z-index:9000;background:#111111;color:#FFFFFF;border:0;border-radius:22px;padding:10px 16px;font-weight:700;font-family:inherit;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.08)';
   b.onclick=function(){
     var f=document.getElementById('dxfFile');
     if(!f){ f=document.createElement('input'); f.type='file'; f.id='dxfFile'; f.accept='.dxf,text/plain'; f.style.display='none';
@@ -3147,11 +3182,11 @@ function dxfReview(res){
     h+='<div style="display:block;width:100%;margin:10px 0"><div style="font-size:12px;margin-bottom:4px">'+esc(c.label)+' <span style="opacity:.7">('+c.n+' ماركة · '+(c.kg/1000).toFixed(3)+' طن)</span></div><select class="dxfMap" data-k="'+esc(k)+'" style="display:block;width:100%;box-sizing:border-box">'+dxfItemOpts(d)+'</select></div>';
   });
   h+='</div>';
-  h+='<div class="field"><label>الصفوف ('+res.rows.length+')</label><div style="max-height:230px;overflow:auto;border:1px solid #2a2415;border-radius:10px"><table style="width:100%;font-size:10.5px;border-collapse:collapse"><thead><tr style="position:sticky;top:0;background:#121212"><th>#</th><th>العنصر</th><th>الدور</th><th>قطر</th><th>عدد</th><th>طول</th><th>كجم</th></tr></thead><tbody>';
+  h+='<div class="field"><label>الصفوف ('+res.rows.length+')</label><div style="max-height:230px;overflow:auto;border:1px solid #E5E5E5;border-radius:10px"><table style="width:100%;font-size:10.5px;border-collapse:collapse"><thead><tr style="position:sticky;top:0;background:#FFFFFF"><th>#</th><th>العنصر</th><th>الدور</th><th>قطر</th><th>عدد</th><th>طول</th><th>كجم</th></tr></thead><tbody>';
   res.rows.forEach(function(r,i){ h+='<tr><td>'+r.mark+'</td><td>'+esc(r.element)+'</td><td>'+esc(r.floor)+'</td><td>'+r.dia+'</td><td>'+r.totalCount+'</td><td>'+r.lengthMm+'</td><td>'+r.weightKg+'</td></tr>'; });
   h+='</tbody></table></div></div>';
   if(res.notes&&res.notes.length){ h+='<div class="field"><label>تنبيهات</label><ul style="font-size:11.5px;line-height:1.7;padding-inline-start:18px;margin:0">'+res.notes.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul></div>'; }
-  h+='<div style="display:flex;gap:8px;margin-top:10px"><button type="button" id="dxfGo" style="flex:1;background:#d4af37;color:#141414;border:0;border-radius:12px;padding:11px;font-weight:700;font-family:inherit">املأ الحصر</button><button type="button" id="dxfNo" style="flex:1;background:#222;color:#eee;border:1px solid #444;border-radius:12px;padding:11px;font-family:inherit">إلغاء</button></div>';
+  h+='<div style="display:flex;gap:8px;margin-top:10px"><button type="button" id="dxfGo" style="flex:1;background:#111111;color:#FFFFFF;border:0;border-radius:12px;padding:11px;font-weight:700;font-family:inherit">املأ الحصر</button><button type="button" id="dxfNo" style="flex:1;background:#F2F2F2;color:#111111;border:1px solid #D9D9D9;border-radius:12px;padding:11px;font-family:inherit">إلغاء</button></div>';
   openSheet(h);
   document.getElementById('dxfNo').onclick=function(){ closeSheet(); };
   document.getElementById('dxfGo').onclick=function(){
@@ -3255,8 +3290,8 @@ function aiBubble(who, txt, act) {
   var mine = who === 'me';
   return '<div style="display:flex;justify-content:' + (mine ? 'flex-start' : 'flex-end') + ';margin:6px 0">' +
     '<div style="max-width:86%;padding:8px 11px;border-radius:12px;font-size:12.5px;line-height:1.7;white-space:pre-wrap;' +
-    (mine ? 'background:#d4af37;color:#141414' : 'background:#1c1c1c;color:#f3ecd8;border:1px solid #2a2415') + '">' + aiFmt(txt) +
-    (act === 'dxf' ? '<div style="margin-top:8px"><button type="button" onclick="window.__aiDxfOpen&&window.__aiDxfOpen()" style="background:#d4af37;color:#141414;border:0;border-radius:12px;padding:8px 14px;font-weight:700;font-family:inherit;font-size:12px">⬆ استورد DXF</button></div>' : '') +
+    (mine ? 'background:#111111;color:#FFFFFF' : 'background:#F2F2F2;color:#0A0A0A;border:1px solid #E5E5E5') + '">' + aiFmt(txt) +
+    (act === 'dxf' ? '<div style="margin-top:8px"><button type="button" onclick="window.__aiDxfOpen&&window.__aiDxfOpen()" style="background:#111111;color:#FFFFFF;border:0;border-radius:12px;padding:8px 14px;font-weight:700;font-family:inherit;font-size:12px">⬆ استورد DXF</button></div>' : '') +
     '</div></div>';
 }
 function aiRender() {
@@ -3278,15 +3313,15 @@ function aiOut(e) {
 function aiOpen() {
   var h = '<div style="position:relative;padding-right:46px">' +
     '<div class="sh-title" style="margin:0">مساعد SONBOL PTC</div>' +
-    '<button type="button" id="aiX" aria-label="قفل" style="position:absolute;top:-4px;right:0;width:34px;height:34px;border-radius:50%;background:#1c1c1c;color:#f3ecd8;border:1px solid #3a3428;font-size:16px;line-height:1;cursor:pointer">✕</button></div>' +
+    '<button type="button" id="aiX" aria-label="قفل" style="position:absolute;top:-4px;right:0;width:34px;height:34px;border-radius:50%;background:#F2F2F2;color:#0A0A0A;border:1px solid #E5E5E5;font-size:16px;line-height:1;cursor:pointer">✕</button></div>' +
     '<div class="sh-sub">بيقرا بيانات التطبيق (المشاريع · التايبس · الحصر · المعدلات) ويجاوب منها. التقديرات بتتكتب «تقديري».</div>' +
-    '<div id="aiMsgs" style="max-height:300px;overflow:auto;border:1px solid #2a2415;border-radius:10px;padding:8px;margin-bottom:8px"></div>' +
+    '<div id="aiMsgs" style="max-height:300px;overflow:auto;border:1px solid #E5E5E5;border-radius:10px;padding:8px;margin-bottom:8px"></div>' +
     '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">' +
     '<button type="button" class="aiChip" data-q="كام حديد المشروع ده؟">كام حديد المشروع ده؟</button>' +
     '<button type="button" class="aiChip" data-q="قدّر البنود اللي لسه مش محصورة من معدلاتي">قدّر الناقص</button>' +
     '<button type="button" class="aiChip" data-q="اشرح فرق حصر الـDXF عن الحصر اليدوي">فرق الـDXF</button></div>' +
-    '<div style="display:flex;gap:6px"><input id="aiQ" placeholder="اكتب سؤالك…" style="flex:1;padding:10px;border-radius:10px;border:1px solid #2a2415;background:#0f0f0f;color:#f3ecd8;font-family:inherit">' +
-    '<button type="button" id="aiSend" style="background:#d4af37;color:#141414;border:0;border-radius:10px;padding:10px 14px;font-weight:700;font-family:inherit">اسأل</button></div>';
+    '<div style="display:flex;gap:6px"><input id="aiQ" placeholder="اكتب سؤالك…" style="flex:1;padding:10px;border-radius:10px;border:1px solid #E5E5E5;background:#FAFAFA;color:#0A0A0A;font-family:inherit">' +
+    '<button type="button" id="aiSend" style="background:#111111;color:#FFFFFF;border:0;border-radius:10px;padding:10px 14px;font-weight:700;font-family:inherit">اسأل</button></div>';
   openSheet(h);
   aiRender();
   var xb = document.getElementById('aiX');
@@ -3299,7 +3334,7 @@ function aiOpen() {
   document.getElementById('aiQ').addEventListener('keydown', function (e) { if (e.key === 'Enter') aiAsk(this.value); });
   [].forEach.call(document.querySelectorAll('.aiChip'), function (b) {
     b.onclick = function () { aiAsk(b.getAttribute('data-q')); };
-    b.style.cssText = 'background:#1c1c1c;color:#d4af37;border:1px solid #2a2415;border-radius:14px;padding:6px 10px;font-size:11.5px;font-family:inherit';
+    b.style.cssText = 'background:#F2F2F2;color:#111111;border:1px solid #E5E5E5;border-radius:14px;padding:6px 10px;font-size:11.5px;font-family:inherit';
   });
 }
 function aiScope() {
@@ -3489,7 +3524,7 @@ function aiButton() {
   if (document.getElementById('aiBtn')) return;
   var b = document.createElement('button');
   b.id = 'aiBtn'; b.type = 'button'; b.textContent = '🤖 مساعد';
-  b.style.cssText = 'position:fixed;bottom:140px;left:12px;z-index:9000;background:#141414;color:#d4af37;border:1px solid #d4af37;border-radius:22px;padding:10px 16px;font-weight:700;font-family:inherit;font-size:13px;box-shadow:0 4px 14px #0008';
+  b.style.cssText = 'position:fixed;bottom:140px;left:12px;z-index:9000;background:#FFFFFF;color:#111111;border:1px solid #111111;border-radius:22px;padding:10px 16px;font-weight:700;font-family:inherit;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.08)';
   b.onclick = aiOpen;
   document.body.appendChild(b);
 }
@@ -3561,30 +3596,30 @@ function tdCard() {
   var d = tdData();
   var h = '<div style="position:relative;padding-right:46px">' +
     '<div class="sh-title" style="margin:0">شغل النهاردة</div>' +
-    '<button type="button" id="tdX" aria-label="قفل" style="position:absolute;top:-4px;right:0;width:34px;height:34px;border-radius:50%;background:#1c1c1c;color:#f3ecd8;border:1px solid #3a3428;font-size:16px;line-height:1;cursor:pointer">✕</button></div>' +
+    '<button type="button" id="tdX" aria-label="قفل" style="position:absolute;top:-4px;right:0;width:34px;height:34px;border-radius:50%;background:#F2F2F2;color:#0A0A0A;border:1px solid #E5E5E5;font-size:16px;line-height:1;cursor:pointer">✕</button></div>' +
     '<div class="sh-sub">محسوب من بيانات التطبيق نفسها · بيتحدّث لوحده</div>';
   if (!d.count) {
-    h += '<div style="padding:14px;border:1px solid #24421f;background:#101a10;border-radius:12px;font-size:13px;color:#9ecf8f">' +
+    h += '<div style="padding:14px;border:1px solid #CFE8D5;background:#F2FBF4;border-radius:12px;font-size:13px;color:#15803D">' +
       'مفيش بنود ناقصة حصر حديد' + (d.project ? ' في ' + esc(d.project) : '') + ' — كل بنود الخرسانة عندها حديد محصور ✓</div>';
   } else {
-    h += '<div style="padding:12px;border:1px solid #7a5a12;background:#241a0c;border-radius:12px">' +
-      '<div style="font-size:13px;font-weight:700;color:#f3ecd8">عندك ' + d.count + ' بند ناقصة حصر حديد في ' + esc(d.project || 'المشاريع') + '</div>' +
-      '<ul style="margin:8px 0 0;padding-inline-start:18px;font-size:12px;line-height:1.8;color:#d9d2bf">';
+    h += '<div style="padding:12px;border:1px solid #F5C99B;background:#FEF6EE;border-radius:12px">' +
+      '<div style="font-size:13px;font-weight:700;color:#0A0A0A">عندك ' + d.count + ' بند ناقصة حصر حديد في ' + esc(d.project || 'المشاريع') + '</div>' +
+      '<ul style="margin:8px 0 0;padding-inline-start:18px;font-size:12px;line-height:1.8;color:#333333">';
     d.top.forEach(function (g) {
       h += '<li>' + esc((g.type ? g.type + ' — ' : '') + g.ar) + ': <b>' + aiNum(g.c, 100) + ' م³</b></li>';
     });
     h += '</ul>';
-    if (d.count > d.top.length) h += '<div style="font-size:11px;color:#9d947a;margin-top:6px">و' + (d.count - d.top.length) + ' بند كمان.</div>';
-    if (d.estN) h += '<div style="font-size:11.5px;color:#d4af37;margin-top:6px">التقديري ' + aiNum(d.est, 100) + ' طن (تقديري — ' + d.estN + ' من ' + d.count + ' بند عندهم معدل)</div>';
+    if (d.count > d.top.length) h += '<div style="font-size:11px;color:#6B6B6B;margin-top:6px">و' + (d.count - d.top.length) + ' بند كمان.</div>';
+    if (d.estN) h += '<div style="font-size:11.5px;color:#111111;margin-top:6px">التقديري ' + aiNum(d.est, 100) + ' طن (تقديري — ' + d.estN + ' من ' + d.count + ' بند عندهم معدل)</div>';
     h += '</div>';
   }
   if (d.otherProjects > 0) {
-    h += '<div style="margin-top:8px;font-size:11.5px;color:#9d947a">وفيه ' + d.otherProjects + ' مشروع تاني فيهم تايبات ناقصة.</div>';
+    h += '<div style="margin-top:8px;font-size:11.5px;color:#6B6B6B">وفيه ' + d.otherProjects + ' مشروع تاني فيهم تايبات ناقصة.</div>';
   }
-  h += '<div style="margin-top:12px"><div style="font-size:11.5px;color:#9d947a;margin-bottom:6px">نص جاهز للنسخ</div>' +
-    '<textarea id="tdTxt" readonly style="width:100%;box-sizing:border-box;min-height:76px;background:#0f0f0f;color:#f3ecd8;border:1px solid #2a2415;border-radius:10px;padding:9px;font-family:inherit;font-size:12px;line-height:1.7">' + esc(tdCopyText(d)) + '</textarea>' +
-    '<div style="display:flex;gap:8px;margin-top:8px"><button type="button" id="tdCopy" style="flex:1;background:#d4af37;color:#141414;border:0;border-radius:12px;padding:11px;font-weight:700;font-family:inherit">انسخ النص</button>' +
-    '<button type="button" id="tdClose" style="flex:1;background:#222;color:#eee;border:1px solid #444;border-radius:12px;padding:11px;font-family:inherit">قفل</button></div></div>';
+  h += '<div style="margin-top:12px"><div style="font-size:11.5px;color:#6B6B6B;margin-bottom:6px">نص جاهز للنسخ</div>' +
+    '<textarea id="tdTxt" readonly style="width:100%;box-sizing:border-box;min-height:76px;background:#FAFAFA;color:#0A0A0A;border:1px solid #E5E5E5;border-radius:10px;padding:9px;font-family:inherit;font-size:12px;line-height:1.7">' + esc(tdCopyText(d)) + '</textarea>' +
+    '<div style="display:flex;gap:8px;margin-top:8px"><button type="button" id="tdCopy" style="flex:1;background:#111111;color:#FFFFFF;border:0;border-radius:12px;padding:11px;font-weight:700;font-family:inherit">انسخ النص</button>' +
+    '<button type="button" id="tdClose" style="flex:1;background:#F2F2F2;color:#111111;border:1px solid #D9D9D9;border-radius:12px;padding:11px;font-family:inherit">قفل</button></div></div>';
   return h;
 }
 function tdOpen() {
@@ -3606,23 +3641,22 @@ function tdButton() {
   if (!b) {
     b = document.createElement('button');
     b.id = 'tdBtn'; b.type = 'button';
-    b.style.cssText = 'position:fixed;bottom:194px;left:12px;z-index:9000;background:#141414;color:#f3ecd8;border:1px solid #6b5620;border-radius:22px;padding:10px 16px;font-weight:700;font-family:inherit;font-size:13px;box-shadow:0 4px 14px #0008';
+    b.style.cssText = 'position:fixed;bottom:194px;left:12px;z-index:9000;background:#FFFFFF;color:#0A0A0A;border:1px solid #111111;border-radius:22px;padding:10px 16px;font-weight:700;font-family:inherit;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.08)';
     b.onclick = tdOpen;
     document.body.appendChild(b);
   }
   var d = tdData();
   b.textContent = '📋 شغل النهاردة' + (d.count ? ' (' + d.count + ')' : '');
-  b.style.color = d.count ? '#f0b429' : '#f3ecd8';
-  b.style.borderColor = d.count ? '#a07d18' : '#6b5620';
+  b.style.color = d.count ? '#111111' : '#0A0A0A';
+  b.style.borderColor = d.count ? '#111111' : '#111111';
 }
 (function () {
   var _r = render;
   render = function () {
     var out = _r.apply(this, arguments);
-    try { tdButton(); } catch (e) {}
+    try { tdcBind(); } catch (e) {}
     return out;
   };
-  setTimeout(tdButton, 500);
 })();
 
 if (!window.__ONLINE) lkInit();
@@ -3863,21 +3897,21 @@ async function qiPick(inp){
 }
 function qiShow(){
   var h = '<div class="sh-title">معاينة الاستيراد</div><div style="max-height:62vh;overflow:auto">', okN = 0;
-  QI.parsed.forEach(function(p){ if (!p.kind || (!QI.sel && !p.ident)){ h += '<div class="kv" style="color:#E07A6A"><span>' + esc(p.fname) + '</span><span>' + esc(p.errs.join(' · ')) + '</span></div>'; } });
+  QI.parsed.forEach(function(p){ if (!p.kind || (!QI.sel && !p.ident)){ h += '<div class="kv" style="color:#DC2626"><span>' + esc(p.fname) + '</span><span>' + esc(p.errs.join(' · ')) + '</span></div>'; } });
   QI.groups.forEach(function(g){
     var bad = g.errs.length;
     if (!bad) okN++;
-    h += '<div style="margin-top:12px;padding:8px;border:1px solid ' + (bad ? '#7A3A30' : '#6B5620') + ';border-radius:9px">' +
+    h += '<div style="margin-top:12px;padding:8px;border:1px solid ' + (bad ? '#FEE2E2' : '#111111') + ';border-radius:9px">' +
       '<div class="sh-title">' + esc(g.ident.type) + ' · ' + esc(g.project || g.ident.project) + ' · فلل ' + esc(g.ident.plots.join(', ')) + '</div>' +
       '<div class="sh-sub">' + (g.concrete ? 'خرسانة ✓ ' : 'خرسانة ✗ ') + (g.steel ? 'حديد ✓ ' : 'حديد ✗ ') + (g.base ? '· ' + esc(g.base) : '') + '<br>' + g.files.map(esc).join('<br>') + '</div>';
-    g.errs.forEach(function(e){ h += '<div style="color:#E07A6A;font-size:11px;margin-top:4px">✗ ' + esc(e) + '</div>'; });
-    g.warns.forEach(function(e){ h += '<div style="color:#D9B24A;font-size:11px;margin-top:4px">! ' + esc(e) + '</div>'; });
+    g.errs.forEach(function(e){ h += '<div style="color:#DC2626;font-size:11px;margin-top:4px">✗ ' + esc(e) + '</div>'; });
+    g.warns.forEach(function(e){ h += '<div style="color:#111111;font-size:11px;margin-top:4px">! ' + esc(e) + '</div>'; });
     if (!bad){
-      h += '<table style="width:100%;font-size:10.5px;margin-top:6px;border-collapse:collapse;direction:ltr"><tr style="color:#7B7361"><td>item</td><td>m³ قبل</td><td>m³ بعد</td><td>طن قبل</td><td>طن بعد</td></tr>';
+      h += '<table style="width:100%;font-size:10.5px;margin-top:6px;border-collapse:collapse;direction:ltr"><tr style="color:#6B6B6B"><td>item</td><td>m³ قبل</td><td>m³ بعد</td><td>طن قبل</td><td>طن بعد</td></tr>';
       ITEMS.forEach(function(x){
         var o = g.old ? g.old.q[x.key] : {c:null, s:null}, n = g.q[x.key];
         var dc = (o.c || 0) !== (n.c || 0), ds = (o.s || 0) !== (n.s || 0);
-        h += '<tr><td>' + esc(x.en) + '</td><td>' + fmt(o.c) + '</td><td style="color:' + (dc ? '#D9B24A' : 'inherit') + '">' + fmt(n.c) + '</td><td>' + fmt(o.s) + '</td><td style="color:' + (ds ? '#D9B24A' : 'inherit') + '">' + fmt(n.s) + '</td></tr>';
+        h += '<tr><td>' + esc(x.en) + '</td><td>' + fmt(o.c) + '</td><td style="color:' + (dc ? '#111111' : 'inherit') + '">' + fmt(n.c) + '</td><td>' + fmt(o.s) + '</td><td style="color:' + (ds ? '#111111' : 'inherit') + '">' + fmt(n.s) + '</td></tr>';
       });
       h += '<tr style="font-weight:700"><td>Total</td><td>' + fmt(g.old ? g.old.totalC : 0) + '</td><td>' + fmt(g.tc) + '</td><td>' + fmt(g.old ? g.old.totalS : 0) + '</td><td>' + fmt(g.ts) + '</td></tr></table>' +
         '<div class="sh-sub">هيتسجل على ' + g.vills.length + ' فيلا: ' + esc(g.vills.map(function(v){ return v.id; }).join(', ')) + '</div>';
@@ -3952,12 +3986,12 @@ function qsShow(){
   var S = QI.sel, vs = (S.p && S.t && S.b) ? qsVills() : [];
   if (S.ids === null) S.ids = vs.map(function(v){ return String(v.id); });
   var h = '<div class="sh-title">استيراد حصر لنوع</div><div class="sh-sub">اختار المشروع والنوع والبدروم، وبعدها الشيتات. الكميات هتتحط على كل فلل النوع ده.</div>' +
-    '<div class="field"><label>المشروع<select id="qs_p" onchange="qsChange(\'p\')" style="width:100%;margin-top:4px;background:#0C0C0E;color:#EDE9DF;border:1px solid #332D1F;border-radius:9px;padding:8px">' + qsOpts(qsProjects(), S.p, 'اختار المشروع') + '</select></label></div>';
-  if (S.p) h += '<div class="field"><label>النوع<select id="qs_t" onchange="qsChange(\'t\')" style="width:100%;margin-top:4px;background:#0C0C0E;color:#EDE9DF;border:1px solid #332D1F;border-radius:9px;padding:8px">' + qsOpts(qsTypes(S.p), S.t, 'اختار النوع') + '</select></label></div>';
-  if (S.p && S.t) h += '<div class="field"><label>البدروم<select id="qs_b" onchange="qsChange(\'b\')" style="width:100%;margin-top:4px;background:#0C0C0E;color:#EDE9DF;border:1px solid #332D1F;border-radius:9px;padding:8px">' + qsOpts(qsBases(S.p, S.t), S.b, 'اختار') + '</select></label></div>';
+    '<div class="field"><label>المشروع<select id="qs_p" onchange="qsChange(\'p\')" style="width:100%;margin-top:4px;background:#FFFFFF;color:#0A0A0A;border:1px solid #E5E5E5;border-radius:9px;padding:8px">' + qsOpts(qsProjects(), S.p, 'اختار المشروع') + '</select></label></div>';
+  if (S.p) h += '<div class="field"><label>النوع<select id="qs_t" onchange="qsChange(\'t\')" style="width:100%;margin-top:4px;background:#FFFFFF;color:#0A0A0A;border:1px solid #E5E5E5;border-radius:9px;padding:8px">' + qsOpts(qsTypes(S.p), S.t, 'اختار النوع') + '</select></label></div>';
+  if (S.p && S.t) h += '<div class="field"><label>البدروم<select id="qs_b" onchange="qsChange(\'b\')" style="width:100%;margin-top:4px;background:#FFFFFF;color:#0A0A0A;border:1px solid #E5E5E5;border-radius:9px;padding:8px">' + qsOpts(qsBases(S.p, S.t), S.b, 'اختار') + '</select></label></div>';
   if (vs.length){
     h += '<div class="sh-sub" style="margin-top:10px">الفلل (' + vs.length + ') — شيل العلامة عن اللي مش داخلة:</div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">' +
-      vs.map(function(v){ var id = String(v.id); return '<label style="font-size:11px;border:1px solid #332D1F;border-radius:8px;padding:4px 8px"><input type="checkbox" ' + (S.ids.indexOf(id) >= 0 ? 'checked ' : '') + 'onchange="qsTog(\'' + qs1(id) + '\',this.checked)"> ' + esc(id) + '</label>'; }).join('') + '</div>';
+      vs.map(function(v){ var id = String(v.id); return '<label style="font-size:11px;border:1px solid #E5E5E5;border-radius:8px;padding:4px 8px"><input type="checkbox" ' + (S.ids.indexOf(id) >= 0 ? 'checked ' : '') + 'onchange="qsTog(\'' + qs1(id) + '\',this.checked)"> ' + esc(id) + '</label>'; }).join('') + '</div>';
   }
   var ready = vs.length && S.ids.length;
   h += '<div class="acts">' + (ready ? '<button class="btn" onclick="el(\'qif\').click()">اختار شيت الخرسانة و/أو الحديد</button>' : '') +
@@ -4007,7 +4041,7 @@ function qiListHtml(){
   var h = '<p style="margin-top:12px">الحصر المضاف من التطبيق (امسحه يرجّع الفلل لرقم الشيت الأصلي):</p>';
   ks.forEach(function(k){
     var r = lr[k];
-    h += '<div class="kv"><span>' + esc(r.project) + ' · ' + esc(r.type) + ' · ' + esc(r.basement) + '<br><span style="font-size:10px;color:#7B7361">فلل ' + esc((r.villas || []).join(', ')) + ' · ' + fmt(r.totalC) + ' م³ · ' + fmt(r.totalS) + ' طن' + (OV.rows[k] ? ' · معدّل يدوي' : '') + '</span></span>' +
+    h += '<div class="kv"><span>' + esc(r.project) + ' · ' + esc(r.type) + ' · ' + esc(r.basement) + '<br><span style="font-size:10px;color:#6B6B6B">فلل ' + esc((r.villas || []).join(', ')) + ' · ' + fmt(r.totalC) + ' م³ · ' + fmt(r.totalS) + ' طن' + (OV.rows[k] ? ' · معدّل يدوي' : '') + '</span></span>' +
       '<span><button class="bdg act" onclick="qiDel(' + k + ')">امسح</button></span></div>';
   });
   return h;
@@ -4110,31 +4144,31 @@ function ordCompute(){
   return {blocks:blocks, w:w, len:len, dl:dl, grand:calc(grand), nLines:blocks.reduce(function(a, B){ return a + B.rows.length; }, 0)};
 }
 function ordTbl(C){
-  var h = '<table style="width:100%;font-size:11px;margin-top:6px;border-collapse:collapse;direction:ltr"><tr style="color:#7B7361"><td>Ø</td><td>net kg</td><td>order kg</td><td>kg/bar</td><td>bars</td></tr>';
+  var h = '<table style="width:100%;font-size:11px;margin-top:6px;border-collapse:collapse;direction:ltr"><tr style="color:#6B6B6B"><td>Ø</td><td>net kg</td><td>order kg</td><td>kg/bar</td><td>bars</td></tr>';
   C.rows.forEach(function(r){ h += '<tr><td>' + r.d + '</td><td>' + fmt(Math.round(r.net * 10) / 10) + '</td><td>' + fmt(Math.round(r.ord * 10) / 10) + '</td><td>' + fmt(Math.round(r.kpb * 100) / 100) + '</td><td><b>' + r.bars + '</b></td></tr>'; });
   return h + '<tr style="font-weight:700"><td>Total</td><td>' + fmt(Math.round(C.tn * 10) / 10) + '</td><td>' + fmt(Math.round(C.to * 10) / 10) + '</td><td></td><td>' + C.tb + '</td></tr></table>';
 }
 function ordShow(){
   var R = ordCompute();
-  var sel = 'width:100%;margin-top:4px;background:#0C0C0E;color:#EDE9DF;border:1px solid #332D1F;border-radius:9px;padding:8px';
+  var sel = 'width:100%;margin-top:4px;background:#FFFFFF;color:#0A0A0A;border:1px solid #E5E5E5;border-radius:9px;padding:8px';
   var h = '<div class="sh-title">طلبية حديد</div><div class="sh-sub">لكل مشروع: اختار المشروع واكتب أرقام الفلل (مثلا 1,2,5-8) والتطبيق يعرف النوع والبدروم لوحده، وبعدها اختار البنود. تقدر تضيف أكتر من مشروع في نفس الطلبية.</div>' +
-    '<div style="margin-top:10px;padding:8px;border:1px solid #B8923A;border-radius:10px;background:#241D0B"><div class="field" style="margin-top:0"><label style="color:#E7C766">نسبة الهالك % (تتغير لكل طلبية)<input id="ord_w" inputmode="decimal" value="' + R.w + '" onchange="ordUpd()"></label><label>طول السيخ (م)<input id="ord_l" inputmode="decimal" value="' + R.len + '" onchange="ordUpd()"></label></div><div class="sh-sub">الهالك بيتضاف على الصافي في «بالطلب» وعدد الأسياخ وفي الإكسل. الافتراضي من شيت الحديد.</div></div><div style="max-height:56vh;overflow:auto">';
+    '<div style="margin-top:10px;padding:8px;border:1px solid #111111;border-radius:10px;background:#F5F5F5"><div class="field" style="margin-top:0"><label style="color:#111111">نسبة الهالك % (تتغير لكل طلبية)<input id="ord_w" inputmode="decimal" value="' + R.w + '" onchange="ordUpd()"></label><label>طول السيخ (م)<input id="ord_l" inputmode="decimal" value="' + R.len + '" onchange="ordUpd()"></label></div><div class="sh-sub">الهالك بيتضاف على الصافي في «بالطلب» وعدد الأسياخ وفي الإكسل. الافتراضي من شيت الحديد.</div></div><div style="max-height:56vh;overflow:auto">';
   ORD.blocks.forEach(function(b, i){
     var P = ordParse(b), B = R.blocks[i];
-    h += '<div style="margin-top:12px;padding:8px;border:1px solid #6B5620;border-radius:9px">' +
+    h += '<div style="margin-top:12px;padding:8px;border:1px solid #111111;border-radius:9px">' +
       '<div class="field"><label>المشروع<select id="ord_p_' + i + '" onchange="ordUpd()" style="' + sel + '"><option value="">اختار</option>' +
       qsProjects().map(function(x){ return '<option value="' + esc(x) + '"' + (x === b.p ? ' selected' : '') + '>' + esc(x) + '</option>'; }).join('') + '</select></label></div>' +
       '<div class="field"><label>أرقام الفلل<input id="ord_v_' + i + '" value="' + esc(b.txt) + '" placeholder="1,2,5-8" onchange="ordUpd()" style="direction:ltr"></label></div>';
     if (b.p && P.vs.length) h += '<div class="sh-sub">' + P.vs.map(function(v){ return esc(v.id) + ' · ' + esc(vType(v)) + ' · ' + (qiU(vBase(v)) === 'WITH BASEMENT' ? 'بدروم' : (qiU(vBase(v)) === 'WITHOUT BASEMENT' ? 'بدون' : esc(vBase(v)))); }).join('<br>') + '</div>';
-    if (P.unknown.length) h += '<div style="color:#E07A6A;font-size:11px">✗ مش موجودة في المشروع: ' + esc(P.unknown.join(', ')) + '</div>';
+    if (P.unknown.length) h += '<div style="color:#DC2626;font-size:11px">✗ مش موجودة في المشروع: ' + esc(P.unknown.join(', ')) + '</div>';
     if (b.p && P.vs.length){
-      h += '<div class="sh-sub" style="margin-top:8px">البنود: <a onclick="ordAllItems(' + i + ',true)" style="color:#D9B24A">الكل</a> · <a onclick="ordAllItems(' + i + ',false)" style="color:#D9B24A">ولا واحد</a></div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">' +
-        ordItems().map(function(x){ return '<label style="font-size:11px;border:1px solid #332D1F;border-radius:8px;padding:4px 8px"><input type="checkbox" ' + (b.items.indexOf(x.key) >= 0 ? 'checked ' : '') + 'onchange="ordTogItem(' + i + ',\'' + x.key + '\',this.checked)"> ' + esc(x.ar) + '</label>'; }).join('') + '</div>';
-      if (B.missing.length) h += '<div style="color:#E07A6A;font-size:11px;margin-top:6px">✗ مفيش تفاصيل مقاسات للفلل: ' + esc(B.missing.join(', ')) + ' (استورد شيت الحديد ليها)</div>';
-      if (B.edited.length) h += '<div style="color:#D9B24A;font-size:11px;margin-top:6px">! بنود طنها معدّل يدوي (المقاسات من الشيت): ' + esc(B.edited.join(', ')) + '</div>';
-      if (B.skipped) h += '<div style="color:#D9B24A;font-size:11px;margin-top:6px">! ' + B.skipped + ' بند مكرر جوه الطلبية دي اتحسب مرة واحدة</div>';
+      h += '<div class="sh-sub" style="margin-top:8px">البنود: <a onclick="ordAllItems(' + i + ',true)" style="color:#111111">الكل</a> · <a onclick="ordAllItems(' + i + ',false)" style="color:#111111">ولا واحد</a></div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">' +
+        ordItems().map(function(x){ return '<label style="font-size:11px;border:1px solid #E5E5E5;border-radius:8px;padding:4px 8px"><input type="checkbox" ' + (b.items.indexOf(x.key) >= 0 ? 'checked ' : '') + 'onchange="ordTogItem(' + i + ',\'' + x.key + '\',this.checked)"> ' + esc(x.ar) + '</label>'; }).join('') + '</div>';
+      if (B.missing.length) h += '<div style="color:#DC2626;font-size:11px;margin-top:6px">✗ مفيش تفاصيل مقاسات للفلل: ' + esc(B.missing.join(', ')) + ' (استورد شيت الحديد ليها)</div>';
+      if (B.edited.length) h += '<div style="color:#111111;font-size:11px;margin-top:6px">! بنود طنها معدّل يدوي (المقاسات من الشيت): ' + esc(B.edited.join(', ')) + '</div>';
+      if (B.skipped) h += '<div style="color:#111111;font-size:11px;margin-top:6px">! ' + B.skipped + ' بند مكرر جوه الطلبية دي اتحسب مرة واحدة</div>';
       var dups = B.rows.filter(function(r){ return r.prev; });
-      dups.forEach(function(r){ h += '<div style="background:#4A3D12;color:#F5D77A;font-size:11px;margin-top:4px;padding:4px 6px;border-radius:6px">⚠ فيلا ' + esc(r.v) + ' · ' + esc(ordItemEn(r.item)) + ' اتطلب قبل كده في «' + esc(r.prev.name) + '» ' + ordDate(r.prev.ts) + '</div>'; });
+      dups.forEach(function(r){ h += '<div style="background:#E5E5E5;color:#111111;font-size:11px;margin-top:4px;padding:4px 6px;border-radius:6px">⚠ فيلا ' + esc(r.v) + ' · ' + esc(ordItemEn(r.item)) + ' اتطلب قبل كده في «' + esc(r.prev.name) + '» ' + ordDate(r.prev.ts) + '</div>'; });
       if (B.calc.rows.length) h += ordTbl(B.calc);
     }
     h += '<div class="acts"><button class="btn ghost" onclick="ordDelBlock(' + i + ')">شيل المشروع ده</button></div></div>';
@@ -4163,7 +4197,7 @@ function ordCopy(){
   ordRead(); var t = ordText(ordCompute());
   try { if (window.NativeApp && NativeApp.share){ NativeApp.share(t, 'طلبية حديد'); return; } } catch(e){}
   try { navigator.clipboard.writeText(t); toast('اتنسخ'); return; } catch(e){}
-  openSheet('<div class="sh-title">طلبية حديد</div><textarea style="width:100%;height:220px;margin-top:10px;background:#0C0C0E;border:1px solid #332D1F;border-radius:9px;color:#EDE9DF;font-size:11px;padding:8px">' + esc(t) + '</textarea><div class="acts"><button class="btn ghost" onclick="ordShow()">رجوع</button></div>');
+  openSheet('<div class="sh-title">طلبية حديد</div><textarea style="width:100%;height:220px;margin-top:10px;background:#FFFFFF;border:1px solid #E5E5E5;border-radius:9px;color:#0A0A0A;font-size:11px;padding:8px">' + esc(t) + '</textarea><div class="acts"><button class="btn ghost" onclick="ordShow()">رجوع</button></div>');
 }
 function ordRowsXlsx(R){
   var Y = function(v){ return {v:v, s:1}; }, Bd = function(v){ return {v:v, s:2}; }, H = function(v){ return {v:v, s:3}; };
@@ -4212,7 +4246,7 @@ function ordListHtml(){
   if (!L.length) return '';
   var h = '<p style="margin-top:12px">طلبيات الحديد المسجلة:</p>';
   L.slice().reverse().forEach(function(o){
-    h += '<div class="kv"><span>' + esc(o.name) + '<br><span style="font-size:10px;color:#7B7361">' + ordDate(o.ts) + ' · ' + o.lines.length + ' بند · ' + fmt(o.tons) + ' طن</span></span><span><button class="bdg act" onclick="ordDelRec(\'' + o.id + '\')">امسح</button></span></div>';
+    h += '<div class="kv"><span>' + esc(o.name) + '<br><span style="font-size:10px;color:#6B6B6B">' + ordDate(o.ts) + ' · ' + o.lines.length + ' بند · ' + fmt(o.tons) + ' طن</span></span><span><button class="bdg act" onclick="ordDelRec(\'' + o.id + '\')">امسح</button></span></div>';
   });
   return h;
 }
@@ -4255,16 +4289,16 @@ function xlsxBytes(rows){
 </script>
 <style>
 .qtools{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 16px 4px}
-.qtools button{display:block;text-align:right;background:#15130E;border:1px solid #6B5620;border-radius:13px;padding:12px;color:#EDE9DF;font-family:inherit;cursor:pointer}
-.qtools button.big{background:#241D0B;border-color:#B8923A}
-.qtools .ti{font-size:22px;display:block;margin-bottom:4px;color:#D9B24A}
+.qtools button{display:block;text-align:right;background:#FAFAFA;border:1px solid #111111;border-radius:13px;padding:12px;color:#0A0A0A;font-family:inherit;cursor:pointer}
+.qtools button.big{background:#F5F5F5;border-color:#111111}
+.qtools .ti{font-size:22px;display:block;margin-bottom:4px;color:#111111}
 .qtools button.big{padding:14px 12px}
 .qtools button:not(.big){padding:9px 12px}
 .qtools button:not(.big) small{font-size:9.5px}
 .fnav{position:fixed;left:10px;bottom:calc(70px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;z-index:30}
-.fnav button{width:42px;height:42px;border-radius:21px;border:1px solid #6B5620;background:rgba(21,19,14,.92);color:#E7C766;font-size:18px;font-family:inherit;cursor:pointer;line-height:1}
-.qtools b{display:block;font-size:13.5px;color:#F0E9D8}
-.qtools small{display:block;font-size:10px;color:#9C9380;margin-top:3px;line-height:1.5}
+.fnav button{width:42px;height:42px;border-radius:21px;border:1px solid #111111;background:rgba(21,19,14,.92);color:#111111;font-size:18px;font-family:inherit;cursor:pointer;line-height:1}
+.qtools b{display:block;font-size:13.5px;color:#0A0A0A}
+.qtools small{display:block;font-size:10px;color:#6B6B6B;margin-top:3px;line-height:1.5}
 </style>
 <script>
 function ordHistory(){
@@ -4286,21 +4320,21 @@ function fnBack(){
 }
 </script>
 <style>
-#sbgate{position:fixed;inset:0;z-index:100;background:#0A0A0C;display:none;align-items:center;justify-content:center;padding:20px;overflow:auto}
+#sbgate{position:fixed;inset:0;z-index:100;background:#FFFFFF;display:none;align-items:center;justify-content:center;padding:20px;overflow:auto}
 #sbgate.on{display:flex}
 #sbgate .box{width:100%;max-width:340px;text-align:center}
-#sbgate h1{font-size:22px;color:#E7C766;margin:0 0 4px}
-#sbgate p{font-size:12px;color:#9C9380;line-height:1.7;margin:6px 0}
-#sbgate input{width:100%;margin-top:10px;background:#0C0C0E;border:1px solid #332D1F;border-radius:10px;color:#EDE9DF;font-size:15px;padding:12px;direction:ltr;text-align:left;box-sizing:border-box}
-#sbgate button{display:block;width:100%;margin-top:14px;padding:12px;border-radius:11px;border:1px solid #6B5620;background:#241D0B;color:#F0E9D8;font-size:14px;font-family:inherit;cursor:pointer}
-#sbgate button.g{background:none;color:#9C9380;border-color:#332D1F}
-#sbgate .er{color:#E07A6A;font-size:12px;margin-top:10px;min-height:16px}
-.sbbar{margin:10px 16px 0;padding:9px 12px;border:1px solid #332D1F;border-radius:12px;background:#12110D;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;color:#9C9380}
-.sbbar b{color:#EDE9DF;font-size:12px;direction:ltr;display:inline-block}
-.sbbar button{background:none;border:1px solid #6B5620;color:#E7C766;border-radius:8px;padding:5px 9px;font-family:inherit;font-size:11px;margin-inline-start:4px;cursor:pointer}
-.sbbar.warn{border-color:#B8923A;background:#241D0B}
-.sbup{margin:10px 16px 0;padding:12px;border:1px solid #B8923A;border-radius:12px;background:#241D0B;font-size:12px;color:#EDE9DF;line-height:1.7}
-.sbup button{display:block;width:100%;margin-top:8px;padding:11px;border-radius:10px;border:1px solid #B8923A;background:#3A2E0E;color:#F5D77A;font-family:inherit;font-size:13px;cursor:pointer}
+#sbgate h1{font-size:22px;color:#111111;margin:0 0 4px}
+#sbgate p{font-size:12px;color:#6B6B6B;line-height:1.7;margin:6px 0}
+#sbgate input{width:100%;margin-top:10px;background:#FFFFFF;border:1px solid #E5E5E5;border-radius:10px;color:#0A0A0A;font-size:15px;padding:12px;direction:ltr;text-align:left;box-sizing:border-box}
+#sbgate button{display:block;width:100%;margin-top:14px;padding:12px;border-radius:11px;border:1px solid #111111;background:#F5F5F5;color:#0A0A0A;font-size:14px;font-family:inherit;cursor:pointer}
+#sbgate button.g{background:none;color:#6B6B6B;border-color:#E5E5E5}
+#sbgate .er{color:#DC2626;font-size:12px;margin-top:10px;min-height:16px}
+.sbbar{margin:10px 16px 0;padding:9px 12px;border:1px solid #E5E5E5;border-radius:12px;background:#FFFFFF;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;color:#6B6B6B}
+.sbbar b{color:#0A0A0A;font-size:12px;direction:ltr;display:inline-block}
+.sbbar button{background:none;border:1px solid #111111;color:#111111;border-radius:8px;padding:5px 9px;font-family:inherit;font-size:11px;margin-inline-start:4px;cursor:pointer}
+.sbbar.warn{border-color:#111111;background:#F5F5F5}
+.sbup{margin:10px 16px 0;padding:12px;border:1px solid #111111;border-radius:12px;background:#F5F5F5;font-size:12px;color:#0A0A0A;line-height:1.7}
+.sbup button{display:block;width:100%;margin-top:8px;padding:11px;border-radius:10px;border:1px solid #111111;background:#E5E5E5;color:#111111;font-family:inherit;font-size:13px;cursor:pointer}
 </style>
 <div id="sbgate"><div class="box" id="sbbox"></div></div>
 <script>
@@ -4515,7 +4549,7 @@ function sbStatusHtml(){
     (SB.pending ? '<button onclick="location.reload()">فيه تحديث، دوس</button>' : '') +
     '<button onclick="sbSync(true)">مزامنة</button><button onclick="sbLogout()">خروج</button></div></div>';
   if (window.__EMBEDDED) h += '<div class="sbup"><b>ملف الإعداد (أول مرة)</b><br>لو عندك نسخة احتياطية من التطبيق القديم رجّعها الأول من «استرجاع نسخة». بعدها ارفع كل حاجة للأونلاين.' +
-    (IS_EDITOR ? '<button onclick="sbUploadAll()">رفع البيانات للأونلاين</button>' : '<br><span style="color:#E07A6A">لازم تدخل بحساب المحرر عشان ترفع.</span>') + '</div>';
+    (IS_EDITOR ? '<button onclick="sbUploadAll()">رفع البيانات للأونلاين</button>' : '<br><span style="color:#DC2626">لازم تدخل بحساب المحرر عشان ترفع.</span>') + '</div>';
   return h;
 }
 (function(){
@@ -4533,3 +4567,91 @@ function sbStatusHtml(){
 <script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 </body>
 </html>
+
+<style>
+/* ===== minimal white theme overrides ===== */
+:root{--bg:#FFFFFF;--surface:#FFFFFF;--surface2:#FAFAFA;--line:#EDEDED;--line2:#E5E5E5;
+  --ink:#0A0A0A;--ink2:#4B4B4B;--mut:#6B6B6B;--mut2:#9A9A9A;--pri:#111111;--pri-ink:#FFFFFF;}
+body{background:#FFFFFF;color:#0A0A0A}
+header{background:#FFFFFF;border-bottom:1px solid #EDEDED;box-shadow:none}
+.mark{background:#111111;color:#FFFFFF}
+.htitle{color:#0A0A0A;font-weight:800}
+.hsub,.hname{color:#8A8A8A}
+.ibtn{background:#FFFFFF;border:1px solid #E5E5E5;color:#111111}
+.ibtn.lockbtn.on{background:#111111;border-color:#111111;color:#FFFFFF}
+.stat,.pcard,.tile,.qcard,.bdg,.chip,.pfchip,.searchbox,.mrow,.hint,.qtools button,.sheet,.nav{box-shadow:none}
+.stat{border:1px solid #EDEDED;background:#FFFFFF}
+.stat b{color:#0A0A0A;font-variant-numeric:tabular-nums}
+.stat span{color:#8A8A8A}
+.pcard{border:1px solid #EDEDED;background:#FFFFFF}
+.pcard:active,.tile:active{background:#F7F7F7}
+.pname{color:#0A0A0A;font-weight:700}
+.pmeta{color:#8A8A8A}
+.pbar{background:#F0F0F0}
+.pbar i{background:#111111}
+.chev,.back,.searchbox .ic{color:#111111}
+.chip{background:#FFFFFF;border:1px solid #E5E5E5;color:#4B4B4B}
+.chip.on{background:#111111;color:#FFFFFF;border-color:#111111;font-weight:700}
+.pfchip{background:#FFFFFF;border:1px solid #E5E5E5;color:#4B4B4B}
+.pfchip.on{background:#111111;border-color:#111111;color:#FFFFFF}
+.tile{border:1px solid #EDEDED;background:#FFFFFF}
+.tile.has{border-color:#111111;background:#FFFFFF}
+.tile.has:after{background:#111111;box-shadow:none}
+.tile.no:after{background:#D9D9D9}
+.tile.ed{border-color:#B45309}
+.tid{color:#0A0A0A;font-variant-numeric:tabular-nums}
+.tile.has .tid{color:#111111;font-weight:800}
+.tty{color:#8A8A8A}
+.bdg{background:#FAFAFA;border:1px solid #E5E5E5;color:#4B4B4B}
+.bdg.gold{background:#111111;border-color:#111111;color:#FFFFFF}
+.bdg.act{background:#111111;border-color:#111111;color:#FFFFFF}
+.qcard{background:#FFFFFF;border:1px solid #E5E5E5}
+.qcard .lab{color:#8A8A8A}
+.qcard .big{color:#0A0A0A}
+.qcard .big small{color:#8A8A8A}
+thead th{color:#8A8A8A}
+tbody tr{border-top:1px solid #EDEDED}
+.tw,.list,.vgrid{padding-inline:14px}
+.qtools button{background:#FFFFFF;border:1px solid #E5E5E5;color:#0A0A0A}
+.qtools button .ti{color:#111111}
+.qtools button small{color:#8A8A8A}
+.nav{background:#FFFFFF;border-top:1px solid #EDEDED}
+.sheet{background:#FFFFFF;border:1px solid #E5E5E5}
+input,textarea,select{color:#0A0A0A;background:#FAFAFA;border:1px solid #E5E5E5}
+.sec-h{font-size:12px;font-weight:800;color:#8A8A8A;letter-spacing:.2px;padding:14px 16px 6px}
+.tdc{margin:12px 14px 4px;background:#FFFFFF;border:1px solid #111111;border-radius:14px;padding:12px 14px}
+.tdc .t{display:flex;align-items:center;gap:8px}
+.tdc h3{margin:0;font-size:14px;font-weight:800;color:#0A0A0A}
+.tdc .pill{margin-inline-start:auto;background:#FEF2F2;color:#DC2626;border:1px solid #F5B5B5;border-radius:999px;padding:3px 9px;font-size:11px;font-weight:800}
+.tdc .sub{font-size:11px;color:#8A8A8A;margin-top:3px}
+.tdc .it{display:flex;align-items:center;gap:8px;border:1px solid #EDEDED;border-radius:10px;padding:7px 9px;margin-top:6px;font-size:12px}
+.tdc .it .tp{font-size:10.5px;font-weight:700;background:#F5F5F5;border:1px solid #E5E5E5;border-radius:6px;padding:1px 6px;color:#111111}
+.tdc .it .v{margin-inline-start:auto;font-weight:800;font-variant-numeric:tabular-nums}
+.tdc .est{font-size:11.5px;color:#B45309;font-weight:700;margin-top:8px}
+.tdc .cp{display:flex;gap:8px;margin-top:10px}
+.tdc .cp .tx{flex:1;background:#FAFAFA;border:1px solid #EDEDED;border-radius:10px;padding:8px 10px;font-size:11px;color:#4B4B4B;line-height:1.7;max-height:66px;overflow:hidden}
+.tdc .cp button{background:#111111;color:#FFFFFF;border:0;border-radius:10px;padding:9px 13px;font-weight:800;font-family:inherit;font-size:12px;white-space:nowrap}
+.back{padding:9px 14px 0;font-size:11.5px;color:#8A8A8A}
+.ptitle{padding:4px 14px 0;font-size:15px;line-height:1.45;color:#0A0A0A;font-weight:800}
+.psub{padding:2px 14px 8px;font-size:10.5px;color:#8A8A8A}
+.chips{padding:6px 14px 8px}
+.qcard .big,.big{font-variant-numeric:tabular-nums}
+.actrow{display:flex;gap:8px;padding:10px 14px 0}
+.actrow button{flex:1;background:#111111;color:#FFFFFF;border:0;border-radius:12px;padding:11px;font-family:inherit;font-weight:800;font-size:12.5px}
+.actrow button.ghost{background:#FFFFFF;color:#111111;border:1px solid #E5E5E5}
+#aiBtn,#dxfBtn{display:none !important}
+.fnav{left:8px;bottom:calc(66px + env(safe-area-inset-bottom))}
+.fnav button{width:38px;height:38px;border-radius:19px;border:1px solid #E5E5E5;background:rgba(255,255,255,.94);color:#111111;font-size:16px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.qtools{grid-template-columns:1fr 1fr;gap:8px;margin:10px 14px 4px}
+.qtools button,.qtools button.big{background:#FFFFFF !important;border:1px solid #EDEDED !important;color:#0A0A0A !important;border-radius:12px}
+.qtools .ti{color:#111111 !important}
+.qtools b{color:#0A0A0A !important;font-size:13px}
+.qtools small{color:#8A8A8A !important}
+.toast{background:#111111;border:1px solid #111111;color:#FFFFFF}
+.sheet .card{background:#FFFFFF}
+.sh-title{color:#0A0A0A}
+.sh-sub{color:#8A8A8A}
+#sbgate{background:#FFFFFF}
+#sbgate h1{color:#0A0A0A}
+.tdc .ok{background:#F2FBF4;border:1px solid #CFE8D5;color:#15803D;border-radius:12px;padding:12px;font-size:12.5px;margin-top:8px}
+</style>
