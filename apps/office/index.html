@@ -1038,6 +1038,12 @@ function steelData(){
   if(__SDK===key) return __SD;
   __SDK=key; __SD=steelDataRaw(); return __SD;
 }
+function padRng(mn,mx){
+  var lo=Math.round(mn), hi=Math.round(mx), mid=(lo+hi)/2;
+  var p=Math.max(5, Math.round(mid*0.08));
+  if(hi-lo<p){ lo=Math.max(1,Math.round(mid-p)); hi=Math.round(mid+p); }
+  return [lo,hi];
+}
 function autoRates(){
   var A=actualRates()||[], by={}, out={};
   A.forEach(function(x){ by[x.key]=x; });
@@ -1045,9 +1051,9 @@ function autoRates(){
     var d=DEFAULT_RATES[k];
     if(d.skip){ out[k]={lo:0,hi:0,skip:1,src:'na'}; return; }
     var m=by[k];
-    if(m&&m.units){ out[k]={lo:Math.round(m.min),hi:Math.round(m.max),src:'own',units:m.units}; return; }
+    if(m&&m.units){ var p=padRng(m.min,m.max); out[k]={lo:p[0],hi:p[1],src:'own',units:m.units}; return; }
     var g=RATEGRP[k]||[];
-    for(var i=0;i<g.length;i++){ var s=by[g[i]]; if(s&&s.units){ out[k]={lo:Math.round(s.min),hi:Math.round(s.max),src:'similar',from:s.ar}; return; } }
+    for(var i=0;i<g.length;i++){ var s=by[g[i]]; if(s&&s.units){ var q=padRng(s.min,s.max); out[k]={lo:q[0],hi:q[1],src:'similar',from:s.ar}; return; } }
     out[k]={lo:d.lo,hi:d.hi,src:'general'};
   });
   return out;
