@@ -3198,24 +3198,37 @@ function dxfReview(res){
 }
 function dxfApply(res,map){
   var v=curVilla(); var n=resolveRow(v); if(!v||!n){ toast('مفيش سطر حصر'); return; }
-  var byItem={};
-  res.rows.forEach(function(r){ var k=map[r.group+'|'+r.floor]; if(!k) return; byItem[k]=(byItem[k]||0)+r.weightKg; });
-  var applied=[], skipped=[], before={}, after={};
+  var byItem={}, marks={}, unmapped=0, unmappedKg=0;
+  res.rows.forEach(function(r){
+    var k=map[r.group+'|'+r.floor];
+    if(!k){ unmapped++; unmappedKg+=r.weightKg||0; return; }
+    byItem[k]=(byItem[k]||0)+r.weightKg; marks[k]=(marks[k]||0)+1;
+  });
+  var applied=[], updated=[], skipped=[], before={}, after={}, partial={};
   Object.keys(byItem).forEach(function(k){
     var cur=rowQ(n).q[k]||{c:null,s:null};
-    if(cur.s!==null&&cur.s!==undefined&&cur.s!==''){ skipped.push(k); return; }
     var t=Math.round(byItem[k])/1000; t=Math.round(t*1000)/1000;
+    var prev=(cur.s===null||cur.s===undefined||cur.s==='')?null:Number(cur.s);
+    if(prev!==null&&!(t>prev+1e-9)){ skipped.push(k); return; }
     OV.rows[n]=OV.rows[n]||{}; OV.rows[n][k]={c:(cur.c===undefined?null:cur.c), s:t};
     pushLog({kind:'item', p:v.project, vid:v.id, n:n, key:k, from:{c:cur.c, s:cur.s}, to:{c:cur.c, s:t}, src:'dxf'});
-    before[k]=(cur.s===undefined?null:cur.s); after[k]=t; applied.push(k);
+    before[k]=(cur.s===undefined?null:cur.s); after[k]=t;
+    if(prev!==null) updated.push(k); else applied.push(k);
+    if(unmapped) partial[k]=1;
   });
   OV.dxf = OV.dxf || {};
   var rec = OV.dxf[n] || { prev:{}, dxf:{} };
-  applied.forEach(function(k){ rec.prev[k]=before[k]; rec.dxf[k]=after[k]; });
+  rec.prev=rec.prev||{}; rec.dxf=rec.dxf||{};
+  applied.concat(updated).forEach(function(k){ rec.prev[k]=before[k]; rec.dxf[k]=after[k]; });
+  rec.marks=marks; rec.partial=partial; rec.unmapped=unmapped; rec.unmappedKg=Math.round(unmappedKg);
   rec.at = Date.now(); rec.villa = v.id; rec.project = v.project; rec.rows = res.rows.length; rec.totalKg = res.grandTotalKg;
   OV.dxf[n] = rec;
   saveOV(); closeSheet(); render();
-  toast('اتملأ '+applied.length+' بند'+(skipped.length?' · اتساب '+skipped.length+' فيه إدخال يدوي':''));
+  var msg='اتملأ '+applied.length+' بند';
+  if(updated.length) msg+=' · اتحدّث '+updated.length;
+  if(skipped.length) msg+=' · اتساب '+skipped.length+' (نفس القيمة أو أكبر)';
+  if(unmapped) msg+=' · '+unmapped+' ماركة مش مربوطة = حصر جزئي';
+  toast(msg);
 }
 setTimeout(dxfButton,300);
 
@@ -3348,9 +3361,15 @@ function aiScope() {
   if (h.p) return { project: h.p, label: 'المشروع المفتوح ' + h.p };
   return null;
 }
+function aiAllRows() {
+  var keys = {}, i, lr = localRows();
+  for (i in QS) { if (Object.prototype.hasOwnProperty.call(QS, i) && QS[i]) keys[i] = QS[i]; }
+  for (i in lr) { if (Object.prototype.hasOwnProperty.call(lr, i) && !keys[i]) keys[i] = lr[i]; }
+  return keys;
+}
 function aiRates() {
   var sums = {}, cs = {};
-  Object.keys(localRows()).forEach(function (k) {
+  Object.keys(aiAllRows()).forEach(function (k) {
     var rq = rowQ(+k);
     ITEMS.forEach(function (it) {
       var o = rq.q[it.key];
@@ -3361,10 +3380,19 @@ function aiRates() {
   ITEMS.forEach(function (it) { if (sums[it.key]) out[it.key] = Math.round(sums[it.key] * 1000 / cs[it.key]); });
   return out;
 }
+function aiSteelPartial(n, key) {
+  var d = (OV.dxf || {})[n];
+  if (!d) return false;
+  if (d.partial && d.partial[key]) return true;
+  if (d.marks && d.applied && d.marks[key] && d.applied[key] !== undefined && d.applied[key] < d.marks[key]) return true;
+  return false;
+}
 function aiGapList(project, onlyType) {
-  var res = [], lr = localRows();
-  Object.keys(lr).forEach(function (k) {
-    var r = lr[k];
+  var res = [], keys = {}, i, lr = localRows();
+  for (i in QS) { if (Object.prototype.hasOwnProperty.call(QS, i)) keys[i] = QS[i]; }
+  for (i in lr) { if (Object.prototype.hasOwnProperty.call(lr, i) && !keys[i]) keys[i] = lr[i]; }
+  Object.keys(keys).forEach(function (k) {
+    var r = keys[k];
     if (project && r.project !== project) return;
     if (onlyType && (r.type || '') !== onlyType) return;
     var rq = rowQ(+k);
@@ -3372,7 +3400,9 @@ function aiGapList(project, onlyType) {
       if (it.key === 'PC' || /^PC$/i.test(it.en || '')) return;
       var o = rq.q[it.key] || {};
       var c = Number(o.c) || 0;
-      if (c > 0 && (o.s === null || o.s === undefined || o.s === '')) res.push({ project: r.project, type: r.type || '', base: r.basement || '', ar: it.ar, c: c, key: it.key });
+      var empty = (o.s === null || o.s === undefined || o.s === '');
+      var part = aiSteelPartial(k, it.key);
+      if (c > 0 && (empty || part)) res.push({ project: r.project, type: r.type || '', base: r.basement || '', ar: it.ar, c: c, key: it.key, partial: (!empty && part), s: o.s });
     });
   });
   return res;
@@ -3549,6 +3579,7 @@ setTimeout(aiButton, 320);
  */
 function tdProjectsWithGaps() {
   var lr = localRows(), byProj = {}, i;
+  for (i in QS) { if (Object.prototype.hasOwnProperty.call(QS, i) && QS[i]) byProj[QS[i].project] = 1; }
   for (i in lr) { if (Object.prototype.hasOwnProperty.call(lr, i)) byProj[lr[i].project] = 1; }
   var out = [];
   for (var p in byProj) {
@@ -3606,7 +3637,8 @@ function tdCard() {
       '<div style="font-size:13px;font-weight:700;color:#0A0A0A">عندك ' + d.count + ' بند ناقصة حصر حديد في ' + esc(d.project || 'المشاريع') + '</div>' +
       '<ul style="margin:8px 0 0;padding-inline-start:18px;font-size:12px;line-height:1.8;color:#333333">';
     d.top.forEach(function (g) {
-      h += '<li>' + esc((g.type ? g.type + ' — ' : '') + g.ar) + ': <b>' + aiNum(g.c, 100) + ' م³</b></li>';
+      h += '<li>' + esc((g.type ? g.type + ' — ' : '') + g.ar) + ': <b>' + aiNum(g.c, 100) + ' م³</b>' +
+        (g.partial ? ' <span style="color:#f0b429;font-weight:700">· جزئي</span>' : '') + '</li>';
     });
     h += '</ul>';
     if (d.count > d.top.length) h += '<div style="font-size:11px;color:#6B6B6B;margin-top:6px">و' + (d.count - d.top.length) + ' بند كمان.</div>';
@@ -3615,6 +3647,10 @@ function tdCard() {
   }
   if (d.otherProjects > 0) {
     h += '<div style="margin-top:8px;font-size:11.5px;color:#6B6B6B">وفيه ' + d.otherProjects + ' مشروع تاني فيهم تايبات ناقصة.</div>';
+  }
+  var noRow = 0; D.villas.forEach(function (v) { if (!resolveRow(v)) noRow++; });
+  if (noRow) {
+    h += '<div style="margin-top:6px;font-size:11.5px;color:#8A8A8A">و' + noRow + ' فيلا لسه ملهاش صف حصر أصلاً — مش داخلة في العد.</div>';
   }
   h += '<div style="margin-top:12px"><div style="font-size:11.5px;color:#6B6B6B;margin-bottom:6px">نص جاهز للنسخ</div>' +
     '<textarea id="tdTxt" readonly style="width:100%;box-sizing:border-box;min-height:76px;background:#FAFAFA;color:#0A0A0A;border:1px solid #E5E5E5;border-radius:10px;padding:9px;font-family:inherit;font-size:12px;line-height:1.7">' + esc(tdCopyText(d)) + '</textarea>' +
