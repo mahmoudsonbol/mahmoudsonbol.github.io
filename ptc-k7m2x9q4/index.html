@@ -3165,19 +3165,25 @@ function dxfApply(res,map){
   var v=curVilla(); var n=resolveRow(v); if(!v||!n){ toast('مفيش سطر حصر'); return; }
   var byItem={};
   res.rows.forEach(function(r){ var k=map[r.group+'|'+r.floor]; if(!k) return; byItem[k]=(byItem[k]||0)+r.weightKg; });
-  var applied=[], skipped=[];
+  var applied=[], skipped=[], before={}, after={};
   Object.keys(byItem).forEach(function(k){
     var cur=rowQ(n).q[k]||{c:null,s:null};
     if(cur.s!==null&&cur.s!==undefined&&cur.s!==''){ skipped.push(k); return; }
     var t=Math.round(byItem[k])/1000; t=Math.round(t*1000)/1000;
     OV.rows[n]=OV.rows[n]||{}; OV.rows[n][k]={c:(cur.c===undefined?null:cur.c), s:t};
-    pushLog({kind:'item', p:v.project, vid:v.id, n:n, key:k, from:{c:cur.c, s:cur.s}, to:{c:cur.c, s:t}});
-    applied.push(k);
+    pushLog({kind:'item', p:v.project, vid:v.id, n:n, key:k, from:{c:cur.c, s:cur.s}, to:{c:cur.c, s:t}, src:'dxf'});
+    before[k]=(cur.s===undefined?null:cur.s); after[k]=t; applied.push(k);
   });
+  OV.dxf = OV.dxf || {};
+  var rec = OV.dxf[n] || { prev:{}, dxf:{} };
+  applied.forEach(function(k){ rec.prev[k]=before[k]; rec.dxf[k]=after[k]; });
+  rec.at = Date.now(); rec.villa = v.id; rec.project = v.project; rec.rows = res.rows.length; rec.totalKg = res.grandTotalKg;
+  OV.dxf[n] = rec;
   saveOV(); closeSheet(); render();
   toast('اتملأ '+applied.length+' بند'+(skipped.length?' · اتساب '+skipped.length+' فيه إدخال يدوي':''));
 }
 setTimeout(dxfButton,300);
+
 
 /* ================= PTC AI assistant ================= */
 var AI_URL = window.__AI_URL || 'https://ptc-ai.mahmoudsonbol356.workers.dev/';
@@ -3244,15 +3250,17 @@ function aiFmt(t) {
   h = h.replace(/^\s*[-*]\s+/gm, '• ');
   return h;
 }
-function aiBubble(who, txt) {
+function aiBubble(who, txt, act) {
   var mine = who === 'me';
   return '<div style="display:flex;justify-content:' + (mine ? 'flex-start' : 'flex-end') + ';margin:6px 0">' +
     '<div style="max-width:86%;padding:8px 11px;border-radius:12px;font-size:12.5px;line-height:1.7;white-space:pre-wrap;' +
-    (mine ? 'background:#d4af37;color:#141414' : 'background:#1c1c1c;color:#f3ecd8;border:1px solid #2a2415') + '">' + aiFmt(txt) + '</div></div>';
+    (mine ? 'background:#d4af37;color:#141414' : 'background:#1c1c1c;color:#f3ecd8;border:1px solid #2a2415') + '">' + aiFmt(txt) +
+    (act === 'dxf' ? '<div style="margin-top:8px"><button type="button" onclick="window.__aiDxfOpen&&window.__aiDxfOpen()" style="background:#d4af37;color:#141414;border:0;border-radius:12px;padding:8px 14px;font-weight:700;font-family:inherit;font-size:12px">⬆ استورد DXF</button></div>' : '') +
+    '</div></div>';
 }
 function aiRender() {
   var box = document.getElementById('aiMsgs'); if (!box) return;
-  box.innerHTML = AI_MSGS.length ? AI_MSGS.map(function (m) { return aiBubble(m.who, m.txt); }).join('')
+  box.innerHTML = AI_MSGS.length ? AI_MSGS.map(function (m) { return aiBubble(m.who, m.txt, m.act); }).join('')
     : '<div style="font-size:12px;opacity:.7;line-height:1.8">اسأل عن أي مشروع أو تايب: «كام حديد سان سكوير ٢؟» · «قدّر البنود اللي مش محصورة» · «اشرح فرق حصر الـDXF».</div>';
   box.scrollTop = box.scrollHeight;
 }
@@ -3333,13 +3341,55 @@ function aiGapList(project, onlyType) {
   });
   return res;
 }
+window.__aiDxfOpen = function () {
+  var b = document.getElementById('dxfBtn');
+  if (b) { try { closeSheet(); } catch (e) {} setTimeout(function () { b.click(); }, 120); }
+};
+function aiDxfCompare() {
+  var sc = null; try { sc = aiScope(); } catch (e) {}
+  if (!sc) return null;
+  var n = null; try { var v = curVilla(); if (v) n = resolveRow(v); } catch (e) {}
+  var dxf = OV.dxf || {}, rec = null;
+  if (n !== null && dxf[n]) rec = dxf[n];
+  if (!rec && sc.project) {
+    Object.keys(dxf).forEach(function (k) {
+      var lr = localRows()[k];
+      if (!rec && lr && lr.project === sc.project) rec = dxf[k];
+    });
+  }
+  if (!rec) {
+    return { txt: 'مفيش حصر DXF محفوظ لـ' + sc.label + '. استورده من الزرار اللي تحت وارجع اسألني تاني.', act: 'dxf' };
+  }
+  var dTot = 0, pTot = 0, pN = 0, big = null;
+  Object.keys(rec.dxf).forEach(function (k) {
+    var d = Number(rec.dxf[k]) || 0;
+    var p = (rec.prev[k] === null || rec.prev[k] === undefined) ? null : Number(rec.prev[k]);
+    dTot += d;
+    if (p !== null) { pTot += p; pN++; }
+    var diff = d - (p === null ? 0 : p);
+    if (p !== null && (!big || Math.abs(diff) > Math.abs(big.diff))) big = { k: k, diff: diff, d: d, p: p };
+  });
+  if (!pN) {
+    return { txt: 'عندك حصر DXF محفوظ لـ' + sc.label + ' (' + aiNum(dTot, 1000) + ' طن) بس مفيش حصر يدوي اتقارن بيه — كل البنود جت من الرسم.', act: null };
+  }
+  var diffTot = dTot - pTot;
+  var pct = pTot ? Math.round(diffTot / pTot * 1000) / 10 : null;
+  var arOf = function (k) { var f = ITEMS.filter(function (x) { return x.key === k; })[0]; return f ? f.ar : k; };
+  var out = 'في ' + sc.label + ': حصر DXF ' + aiNum(dTot, 1000) + ' طن مقابل اليدوي ' + aiNum(pTot, 1000) + ' طن — فرق ' +
+    (diffTot >= 0 ? '+' : '−') + aiNum(Math.abs(diffTot), 1000) + ' طن' + (pct !== null ? ' (' + (diffTot >= 0 ? '+' : '−') + Math.abs(pct) + '%)' : '') + '.';
+  if (big) {
+    out += '\nأكبر اختلاف: ' + arOf(big.k) + ' ' + (big.diff >= 0 ? '+' : '−') + aiNum(Math.abs(big.diff), 1000) + ' طن (DXF ' + aiNum(big.d, 1000) + ' / يدوي ' + aiNum(big.p, 1000) + ').';
+  }
+  return { txt: out, act: null };
+}
 function aiTryLocal(q) {
   var ql = aiNorm(q);
+  if (/فرق|مقارن|dxf|الرسم|دي اكس/.test(ql)) { var cmp = aiDxfCompare(); if (cmp) return cmp; }
   if (!/ناقص|فاضل|لسه|محتاج.*حصر|احصر|أحصر|مش محصور|ايه اللي|إيه اللي/.test(ql)) return null;
   var sc = aiScope();
   if (!sc) return null;
   var list = aiGapList(sc.project, sc.type);
-  if (!list.length) return 'مفيش بنود ناقصة في ' + sc.label + ' — كل بنود الخرسانة عندها حديد محصور.';
+  if (!list.length) return { txt: 'مفيش بنود ناقصة في ' + sc.label + ' — كل بنود الخرسانة عندها حديد محصور.', act: null };
   var rates = aiRates(), est = 0, estN = 0;
   list.forEach(function (g) { if (rates[g.key]) { est += g.c * rates[g.key] / 1000; estN++; } });
   var lines = list.slice(0, 10).map(function (g, i) {
@@ -3350,14 +3400,14 @@ function aiTryLocal(q) {
   var out = 'في ' + sc.label + ' ناقص حصر الحديد في ' + list.length + ' بند' + (list.length > 10 ? ' (أول ١٠):' : ':') + '\n' + lines.join('\n');
   if (list.length > 10) out += '\nو' + (list.length - 10) + ' بند كمان.';
   if (estN) out += '\nإجمالي الناقص التقديري: ' + aiNum(est, 100) + ' طن (تقديري — ' + estN + ' من ' + list.length + ' بند عندهم معدل)';
-  return out;
+  return { txt: out, act: null };
 }
 function aiAsk(q) {
   q = String(q || '').trim(); if (!q) return;
   var inp = document.getElementById('aiQ'); if (inp) inp.value = '';
   AI_MSGS.push({ who: 'me', txt: q }); aiRender();
   var local = aiTryLocal(q);
-  if (local) { AI_MSGS.push({ who: 'ai', txt: local }); aiRender(); return; }
+  if (local) { AI_MSGS.push({ who: 'ai', txt: local.txt, act: local.act }); aiRender(); return; }
   AI_MSGS.push({ who: 'ai', txt: 'بيفكر…' }); aiRender();
   var url = AI_URL || window.__AI_URL || '';
   if (!url) { AI_MSGS[AI_MSGS.length - 1].txt = 'المساعد لسه مش متوصل بالسيرفر: محتاج الـWorker يترفع ويتحط فيه مفتاح Gemini، وبعدها اللينك يتحط في التطبيق.'; aiRender(); return; }
@@ -3378,6 +3428,7 @@ function aiButton() {
   document.body.appendChild(b);
 }
 setTimeout(aiButton, 320);
+
 
 
 
