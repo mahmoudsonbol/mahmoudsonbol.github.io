@@ -274,6 +274,7 @@ td.num .pen{color:var(--gold);font-size:9px;margin-inline-start:4px}
 <nav class="nav" id="nav"></nav>
 <div class="sheet" id="sheet"><div class="card" id="sheetcard"></div></div>
 <div class="toast" id="toast"></div>
+<script src="dxf-takeoff.js"></script>
 <script>(function(){var c=null;try{c=JSON.parse(localStorage.getItem('sonbol_master_v1')||'null')}catch(e){}window.__ONLINE=true;window.__HAS_CACHE=!!(c&&c.villas&&c.villas.length);window.__DATA__=c||{meta:{"source": "", "preparedBy": "", "extracted": "", "items": [{"key": "PC", "ar": "خرسانة عادية", "en": "PC"}, {"key": "RC", "ar": "خرسانة مسلحة", "en": "RC"}, {"key": "BASECOL", "ar": "أعمدة وسلم البدروم", "en": "BASE COL"}, {"key": "SOG", "ar": "بلاطة الأرضية (الدكة)", "en": "SOG"}, {"key": "BASEFLOOR", "ar": "سقف البدروم", "en": "BASE FLOOR", "note": "مع قلبة السلم الثالثة"}, {"key": "GRCOL", "ar": "أعمدة وسلم الأرضي", "en": "GR COL"}, {"key": "GRFLOOR", "ar": "سقف الأرضي", "en": "GR FLOOR", "note": "مع قلبة السلم الثالثة"}, {"key": "FIRSTCOL", "ar": "أعمدة وسلم الدور الأول", "en": "FIRST COL"}, {"key": "FIRSTFLOOR", "ar": "سقف الدور الأول", "en": "FIRST FLOOR", "note": "مع قلبة السلم الثالثة"}, {"key": "ROOFCOL", "ar": "أعمدة وسلم السطح", "en": "ROOF COL"}, {"key": "ROOFFLOOR", "ar": "سقف السطح", "en": "ROOF FLOOR", "note": "مع قلبة السلم الثالثة"}], "steelEntered": false},projects:[],villas:[],qsRows:{},exec:{}};})();</script>
 <script>/* Minimal XLSX reader for the SONBOL PTC in-app import.
    Depends on DecompressionStream('deflate-raw') (Chrome/Edge 103+, Android WebView 103+).
@@ -3089,6 +3090,95 @@ function srRateList(X){
 
 
 render();
+/* ================= DXF steel import ================= */
+var DXFDEF = {
+  'عمود|BASEMENT':'BASECOL','عمود|GROUND':'GRCOL','عمود|FIRST':'FIRSTCOL','عمود|ROOF':'ROOFCOL',
+  'سقف|BASEMENT':'BASEFLOOR','سقف|GROUND':'GRFLOOR','سقف|FIRST':'FIRSTFLOOR','سقف|ROOF':'ROOFFLOOR',
+  'كمرة|GROUND':'GRFLOOR','كمرة|FIRST':'FIRSTFLOOR',
+  'قاعدة|FOUNDATION':'','كمرة|FOUNDATION':'','كمرة|?':'','عمود|ALL LEVELS':'','سقف|?':'','عمود|?':''
+};
+function dxfItemOpts(sel){
+  var o='<option value="">— اختر البند —</option>';
+  ITEMS.forEach(function(it){ o+='<option value="'+it.key+'"'+(sel===it.key?' selected':'')+'>'+esc(it.ar)+'</option>'; });
+  return o;
+}
+function dxfButton(){
+  if (document.getElementById('dxfBtn')) return;
+  var b=document.createElement('button');
+  b.id='dxfBtn'; b.type='button'; b.textContent='⬆ استورد DXF';
+  b.style.cssText='position:fixed;bottom:86px;left:12px;z-index:9000;background:#d4af37;color:#141414;border:0;border-radius:22px;padding:10px 16px;font-weight:700;font-family:inherit;font-size:13px;box-shadow:0 4px 14px #0008';
+  b.onclick=function(){
+    var f=document.getElementById('dxfFile');
+    if(!f){ f=document.createElement('input'); f.type='file'; f.id='dxfFile'; f.accept='.dxf,text/plain'; f.style.display='none';
+      f.onchange=function(){ if(f.files&&f.files[0]) dxfRun(f.files[0]); f.value=''; };
+      document.body.appendChild(f); }
+    f.click();
+  };
+  document.body.appendChild(b);
+}
+function dxfRun(file){
+  var v=curVilla(); if(!v){ toast('افتح تايب/فيلا الأول'); return; }
+  toast('بيقرا الملف…');
+  var rd=new FileReader();
+  rd.onload=function(){
+    var buf=rd.result;
+    if(!(window.DxfTakeoff&&DxfTakeoff.runInWorker)){ toast('موديول DXF مش محمّل'); return; }
+    DxfTakeoff.runInWorker(buf,function(p){ toast(p==='read'?'بيقرا الرسم…':'بيحسب الحصر…'); })
+      .then(function(res){ dxfReview(res); })
+      .catch(function(e){ toast('فشل قراءة الملف: '+e.message); });
+  };
+  rd.onerror=function(){ toast('مش قادر يقرا الملف'); };
+  rd.readAsArrayBuffer(file);
+}
+function dxfReview(res){
+  var v=curVilla(), n=resolveRow(v);
+  var combos={}, order=[];
+  res.rows.forEach(function(r){
+    var k=r.group+'|'+r.floor;
+    if(!combos[k]){ combos[k]={kg:0,n:0,label:r.group+' · '+r.floor}; order.push(k); }
+    combos[k].kg+=r.weightKg; combos[k].n++;
+  });
+  var h='<div class="sh-title">مراجعة حصر الـDXF</div>';
+  h+='<div class="sh-sub">'+esc(vType(v))+' · '+esc(vBase(v))+' · سطر النوع '+n+'<br>'+
+     res.rows.length+' صف · الإجمالي <b>'+(res.grandTotalKg/1000).toFixed(3)+' طن</b>'+
+     ' · النطاق '+ (res.rangeKg.low/1000).toFixed(2)+'–'+(res.rangeKg.high/1000).toFixed(2)+' طن</div>';
+  h+='<div class="field" style="display:block"><label>وزّع الإجماليات على بنود الحصر</label>';
+  order.forEach(function(k){ var c=combos[k]; var d=DXFDEF[k]||'';
+    h+='<div style="display:block;width:100%;margin:10px 0"><div style="font-size:12px;margin-bottom:4px">'+esc(c.label)+' <span style="opacity:.7">('+c.n+' ماركة · '+(c.kg/1000).toFixed(3)+' طن)</span></div><select class="dxfMap" data-k="'+esc(k)+'" style="display:block;width:100%;box-sizing:border-box">'+dxfItemOpts(d)+'</select></div>';
+  });
+  h+='</div>';
+  h+='<div class="field"><label>الصفوف ('+res.rows.length+')</label><div style="max-height:230px;overflow:auto;border:1px solid #2a2415;border-radius:10px"><table style="width:100%;font-size:10.5px;border-collapse:collapse"><thead><tr style="position:sticky;top:0;background:#121212"><th>#</th><th>العنصر</th><th>الدور</th><th>قطر</th><th>عدد</th><th>طول</th><th>كجم</th></tr></thead><tbody>';
+  res.rows.forEach(function(r,i){ h+='<tr><td>'+r.mark+'</td><td>'+esc(r.element)+'</td><td>'+esc(r.floor)+'</td><td>'+r.dia+'</td><td>'+r.totalCount+'</td><td>'+r.lengthMm+'</td><td>'+r.weightKg+'</td></tr>'; });
+  h+='</tbody></table></div></div>';
+  if(res.notes&&res.notes.length){ h+='<div class="field"><label>تنبيهات</label><ul style="font-size:11.5px;line-height:1.7;padding-inline-start:18px;margin:0">'+res.notes.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul></div>'; }
+  h+='<div style="display:flex;gap:8px;margin-top:10px"><button type="button" id="dxfGo" style="flex:1;background:#d4af37;color:#141414;border:0;border-radius:12px;padding:11px;font-weight:700;font-family:inherit">املأ الحصر</button><button type="button" id="dxfNo" style="flex:1;background:#222;color:#eee;border:1px solid #444;border-radius:12px;padding:11px;font-family:inherit">إلغاء</button></div>';
+  openSheet(h);
+  document.getElementById('dxfNo').onclick=function(){ closeSheet(); };
+  document.getElementById('dxfGo').onclick=function(){
+    var map={}; var miss=0;
+    [].forEach.call(document.querySelectorAll('.dxfMap'),function(s){ if(!s.value) miss++; map[s.getAttribute('data-k')]=s.value; });
+    if(miss){ toast('اختار بند لكل مجموعة الأول'); return; }
+    dxfApply(res,map);
+  };
+}
+function dxfApply(res,map){
+  var v=curVilla(); var n=resolveRow(v); if(!v||!n){ toast('مفيش سطر حصر'); return; }
+  var byItem={};
+  res.rows.forEach(function(r){ var k=map[r.group+'|'+r.floor]; if(!k) return; byItem[k]=(byItem[k]||0)+r.weightKg; });
+  var applied=[], skipped=[];
+  Object.keys(byItem).forEach(function(k){
+    var cur=rowQ(n).q[k]||{c:null,s:null};
+    if(cur.s!==null&&cur.s!==undefined&&cur.s!==''){ skipped.push(k); return; }
+    var t=Math.round(byItem[k])/1000; t=Math.round(t*1000)/1000;
+    OV.rows[n]=OV.rows[n]||{}; OV.rows[n][k]={c:(cur.c===undefined?null:cur.c), s:t};
+    pushLog({kind:'item', p:v.project, vid:v.id, n:n, key:k, from:{c:cur.c, s:cur.s}, to:{c:cur.c, s:t}});
+    applied.push(k);
+  });
+  saveOV(); closeSheet(); render();
+  toast('اتملأ '+applied.length+' بند'+(skipped.length?' · اتساب '+skipped.length+' فيه إدخال يدوي':''));
+}
+setTimeout(dxfButton,300);
+
 if (!window.__ONLINE) lkInit();
 </script>
 <script>
