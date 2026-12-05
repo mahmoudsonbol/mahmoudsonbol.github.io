@@ -90,6 +90,27 @@ textarea{min-height:64px;resize:vertical}
 .toast.show{opacity:1}
 .ft{text-align:center;color:var(--mut);font-size:10.5px;padding:18px 0 12px}
 .ft b{color:var(--gold)}
+@media(min-width:900px){
+.wrap{max-width:1100px;margin:0 auto;padding:18px 24px 44px}
+.stats{grid-template-columns:repeat(5,1fr);gap:10px}
+.stats.four{grid-template-columns:repeat(4,1fr)}
+.stats.two{grid-template-columns:1fr 1fr}
+.srch{position:sticky;top:66px;z-index:15;background:var(--bg);padding:10px 0 6px}
+.qbox{width:100%;background:var(--card2);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:12px 14px;font-size:14px;font-family:inherit;min-height:48px}
+.tbl{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);margin-top:10px}
+.tr{display:grid;grid-template-columns:1.05fr 1.25fr 1.15fr 1.35fr .75fr 1fr .6fr 1.5fr;gap:10px;padding:10px 12px;border-top:1px solid var(--line);align-items:center;font-size:12px;line-height:1.5}
+.tr:first-child{border-top:0}
+.th{background:#141208;color:var(--mut);font-size:11px;font-weight:700;padding:9px 12px}
+.tr:hover{background:#1B1810}
+.tr .sub{color:var(--mut);font-size:10.5px;margin-top:2px}
+.acts3{display:flex;gap:6px;align-items:center}
+.mini{min-height:34px;padding:0 10px;font-size:11px;border-radius:9px;background:var(--card2);border:1px solid var(--line);color:var(--ink);font-family:inherit;width:auto}
+.mini.gold{background:linear-gradient(145deg,var(--gold),var(--gold2));color:#141208;border:0;font-weight:800}
+.hd h1{font-size:17px}
+.needgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
+.needgrid .need{padding:8px 0}
+.needgrid .need:nth-child(2){border-top:0}
+}
 </style>
 </head>
 <body>
@@ -110,6 +131,7 @@ var REVIEW={none:{ar:'لسه ما راجعتهاش',cls:''},ok:{ar:'مقبول',
 var BASE={na:'',yes:'ببدروم',no:'من غير بدروم'};
 var O={done:{},rv:{},log:[],custom:{types:[],villas:[]}};
 var M=null, VIEW={t:'home',pid:null}, BUILT=null;
+var SEARCH={q:'',pr:'',st:'',rv:''}, DESK=(window.innerWidth>=900);
 
 function ls(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
 function lsSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
@@ -427,7 +449,7 @@ function render(){
   if(VIEW.t==='project') return renderProject(root);
   renderHome(root);
 }
-function renderHome(root){
+function renderHomeMobile(root){
   var ts=allTypes(), villas=0, late=0, wait=0;
   ts.forEach(function(o){ villas+=o.t.villas.length; if(o.t.late) late++; if(!o.t.allDone) wait++; });
   var nd=needs(), ds=dayStats();
@@ -477,7 +499,7 @@ function renderHome(root){
   h+='<div style="text-align:center;margin:16px 0 4px"><button class="btn" style="font-size:11px;min-height:38px" onclick="openManual()">إضافة يدوية (استثناء)</button></div>';
   root.innerHTML=h;
 }
-function renderProject(root){
+function renderProjectMobile(root){
   var p=projById(VIEW.pid);
   if(!p){ VIEW={t:'home',pid:null}; return render(); }
   var l=0,w=0; p.types.forEach(function(t){ if(t.late) l++; if(!t.allDone) w++; });
@@ -534,6 +556,137 @@ function typeCard(p,t){
      (done?'شيل علامة التايب':'خلص التايب كله')+'</button></div></div>';
   return h;
 }
+
+/* ===== سطح المكتب ===== */
+function typeCurrent(t){
+  for(var i=0;i<t.items.length;i++){ if(effItem(t,t.items[i])!=='done') return t.items[i]; }
+  return null;
+}
+function matchSearch(p,t){
+  if(SEARCH.pr&&p.name!==SEARCH.pr) return false;
+  if(SEARCH.st==='late'){ if(!t.late) return false; }
+  else if(SEARCH.st){ var cur=typeCurrent(t); var s=cur?(cur.st||'none'):'done'; if(s!==SEARCH.st) return false; }
+  if(SEARCH.rv){ if(!t.items.some(function(x){ return rvItem(t,x)===SEARCH.rv; })) return false; }
+  var qq=(SEARCH.q||'').trim().toLowerCase();
+  if(!qq) return true;
+  var hay=[p.name,t.name,BASE[t.base]||'',
+    t.villas.map(function(v){return v.num+' '+(v.name||'')}).join(' '),
+    t.items.map(function(x){return x.ar}).join(' ')].join(' ').toLowerCase();
+  return hay.indexOf(qq)>=0;
+}
+function chipS(k,v,label){
+  var on=(SEARCH[k]||'')===v;
+  return '<span class="chip'+(on?' on':'')+'" onclick="setFlt(\''+k+'\',\''+q(v)+'\')">'+esc(label)+'</span>';
+}
+function setFlt(k,v){ SEARCH[k]=v; render(); }
+function onSearch(v){ SEARCH.q=v; var el=document.getElementById('tblbox'); if(el) el.innerHTML=tableHTML(window.__TP||null); }
+function searchBar(){
+  return '<div class="srch"><input class="qbox" id="qbox" placeholder="ابحث: مشروع، تايب، رقم/اسم فيلا، بند…" value="'+esc(SEARCH.q)+'" oninput="onSearch(this.value)"></div>';
+}
+function fltChips(){
+  var projs=M?M.projects.map(function(p){return p.name}):[];
+  var h='<div class="chips">'+chipS('pr','','كل المشاريع')+projs.map(function(n){return chipS('pr',n,n)}).join('')+'</div>';
+  h+='<div class="chips">'+chipS('st','','كل الحالات')+chipS('st','none','لم يبدأ')+chipS('st','prog','جاري')+chipS('st','done','تم')+chipS('st','late','متأخر')+'</div>';
+  h+='<div class="chips">'+chipS('rv','','كل المراجعات')+Object.keys(REVIEW).map(function(k){return chipS('rv',k,REVIEW[k].ar)}).join('')+'</div>';
+  return h;
+}
+function tableHTML(onlyProj){
+  window.__TP=onlyProj||null;
+  var rows=[];
+  allTypes().forEach(function(o){
+    if(onlyProj&&o.p.name!==onlyProj) return;
+    if(!matchSearch(o.p,o.t)) return;
+    rows.push(o);
+  });
+  if(!rows.length) return '<div class="tbl"><div class="empty">مفيش نتايج</div></div>';
+  var h='<div class="tbl"><div class="tr th"><span>المشروع</span><span>التايب</span><span>الفلل</span><span>البند الحالي</span><span>الموقف</span><span>المراجعة</span><span>متأخر</span><span>إجراء</span></div>';
+  rows.forEach(function(o){
+    var p=o.p,t=o.t,cur=typeCurrent(t),rv=typeReview(t);
+    var stAr=cur?((cur.st==='prog')?'جاري':'لم يبدأ'):'تم';
+    var stCls=cur?(cur.st==='prog'?'prog':''):'done';
+    var lateD=t.late?daysBetween(t.due,today()):0;
+    var vs=t.villas.map(function(v){return v.num+(v.name?(' '+v.name):'')}).join('، ');
+    if(vs.length>44) vs=vs.slice(0,44)+'…';
+    h+='<div class="tr">'+
+      '<span><b>'+esc(p.name)+'</b></span>'+
+      '<span>'+esc(t.name)+(BASE[t.base]?' · '+BASE[t.base]:'')+(t.custom?' <span style="font-size:9px;color:var(--mut)">(يدوي)</span>':'')+'</span>'+
+      '<span>'+t.villas.length+' فيلا<div class="sub">'+esc(vs)+'</div></span>'+
+      '<span>'+(cur?esc(cur.ar):'—')+'<div class="sub">'+(cur?cur.dn+' من '+cur.app+' فيلا تمت':'التايب خلص')+'</div></span>'+
+      '<span><span class="st '+(t.late?'late':stCls)+'">'+(t.late?'متأخر':stAr)+'</span></span>'+
+      '<span><span class="rv '+rv.cls+'">'+esc(rv.ar)+'</span></span>'+
+      '<span>'+(t.late?('<b style="color:#F0A79E">'+lateD+' يوم</b>'):'—')+'</span>'+
+      '<span class="acts3">'+
+        (cur?'<button class="mini gold" onclick="toggleDone(\''+q(t.id)+'\',\''+cur.key+'\')">خلص</button>':'')+
+        (cur?'<select class="mini" onchange="setReview(\''+q(t.id)+'\',\''+cur.key+'\',this.value)">'+
+          Object.keys(REVIEW).map(function(k){return '<option value="'+k+'"'+(rvItem(t,cur)===k?' selected':'')+'>'+REVIEW[k].ar+'</option>'}).join('')+'</select>':'')+
+      '</span></div>';
+  });
+  return h+'</div>';
+}
+function todayHTML(ds){
+  return '<div class="card today"><div class="prow"><div><div class="pname">اتحرك النهاردة: '+ds.moved+' بند</div>'+
+    '<div class="pmeta">خلصوا النهاردة: '+ds.done+' · آخر ٧ أيام: '+ds.week+' بند اتحرك</div></div>'+
+    '<div class="pc">'+ds.pct+'%</div></div>'+
+    '<div class="pbar"><i style="width:'+Math.min(100,ds.pct)+'%"></i></div>'+
+    '<div class="pmeta" style="margin-top:6px">نسبة تقدم اليوم = اللي خلص النهاردة ÷ إجمالي البنود ('+ds.items+')</div></div>';
+}
+function needsHTML(nd,lim){
+  if(!nd.length) return '<div class="card"><div class="empty" style="padding:14px 0">مفيش حاجة مستعجلة دلوقتي</div></div>';
+  var h='<div class="card"><div class="needgrid">';
+  nd.slice(0,lim).forEach(function(x){
+    h+='<div class="need" onclick="openProject(\''+q(x.p.id)+'\')">'+
+      '<div class="ntop"><span class="nwhy '+x.cls+'">'+esc(x.why)+'</span>'+
+      '<span style="font-size:10px;color:var(--mut)">'+esc(x.x.ar)+'</span></div>'+
+      '<div class="nname">'+esc(x.p.name)+' · '+esc(x.t.name)+'</div>'+
+      '<div class="nmeta">'+(x.pl?'خطة: '+esc(x.pl):'بدون خطة')+' · '+x.x.dn+' من '+x.x.app+' فيلا</div></div>';
+  });
+  if(nd.length>lim) h+='<div class="pmeta" style="text-align:center;padding-top:8px">+ '+(nd.length-lim)+' كمان</div>';
+  return h+'</div></div>';
+}
+function renderHome(root){
+  if(!DESK) return renderHomeMobile(root);
+  var ts=allTypes(), villas=0, late=0, wait=0;
+  ts.forEach(function(o){ villas+=o.t.villas.length; if(o.t.late) late++; if(!o.t.allDone) wait++; });
+  var nd=needs(), ds=dayStats();
+  var h='<div class="stats">'+
+    '<div class="stat"><b>'+(M?M.projects.length:0)+'</b><span>مشروع</span></div>'+
+    '<div class="stat"><b>'+ts.length+'</b><span>تايب</span></div>'+
+    '<div class="stat"><b>'+villas+'</b><span>فيلا</span></div>'+
+    '<div class="stat"><b style="color:'+(late?'#F0A79E':'var(--gold)')+'">'+late+'</b><span>تايب متأخر</span></div>'+
+    '<div class="stat"><b style="color:'+(wait?'#E8C97A':'var(--gold)')+'">'+wait+'</b><span>تايب لسه مخلصش</span></div></div>';
+  h+=todayHTML(ds);
+  h+='<h2 class="sec">المطلوب دلوقتي <span class="badge">'+nd.length+'</span></h2>'+needsHTML(nd,6);
+  h+=searchBar()+fltChips();
+  h+='<div id="tblbox">'+tableHTML(null)+'</div>';
+  h+='<div class="pmeta" style="text-align:center;margin-top:10px">'+
+     (BUILT==='ptc'?('الموقف التنفيذي من PTC'+(M.asOf?(' — محدّث '+esc(M.asOf)):'')):'مفيش PTC على المتصفح ده — بيعرض آخر نسخة محفوظة')+'</div>';
+  h+='<div style="text-align:center;margin:14px 0 4px"><button class="btn" style="font-size:11px;min-height:36px" onclick="openManual()">إضافة يدوية (استثناء)</button></div>';
+  root.innerHTML=h;
+}
+function renderProject(root){
+  if(!DESK) return renderProjectMobile(root);
+  var p=projById(VIEW.pid);
+  if(!p){ VIEW={t:'home',pid:null}; return render(); }
+  var l=0,w=0; p.types.forEach(function(t){ if(t.late) l++; if(!t.allDone) w++; });
+  var h='<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">'+
+    '<button class="btn" style="min-height:38px;padding:0 12px" onclick="home()">‹ رجوع</button>'+
+    '<div style="font-size:17px;font-weight:800">'+esc(p.name)+'</div>'+
+    '<div class="pc" style="margin-inline-start:auto">'+p.pct+'%</div></div>'+
+    '<div class="stats four">'+
+    '<div class="stat"><b>'+p.types.length+'</b><span>تايب</span></div>'+
+    '<div class="stat"><b>'+p.villas+'</b><span>فيلا</span></div>'+
+    '<div class="stat"><b style="color:'+(l?'#F0A79E':'var(--gold)')+'">'+l+'</b><span>تايب متأخر</span></div>'+
+    '<div class="stat"><b style="color:'+(w?'#E8C97A':'var(--gold)')+'">'+w+'</b><span>لسه مخلصش</span></div></div>';
+  h+=searchBar()+fltChips();
+  h+='<div id="tblbox">'+tableHTML(p.name)+'</div>';
+  root.innerHTML=h;
+}
+var _rz=null;
+window.addEventListener('resize',function(){
+  clearTimeout(_rz);
+  _rz=setTimeout(function(){ var d=window.innerWidth>=900; if(d!==DESK){ DESK=d; render(); } },150);
+});
+
 function home(){ VIEW={t:'home',pid:null}; render(); }
 function openProject(id){ VIEW={t:'project',pid:id}; render(); }
 function reloadData(){
@@ -572,7 +725,7 @@ function backup(){
 window.openProject=openProject; window.home=home; window.reloadData=reloadData;
 window.toggleDone=toggleDone; window.toggleType=toggleType; window.setReview=setReview;
 window.exportCSV=exportCSV; window.backup=backup;
-window.openManual=openManual; window.manualType=manualType; window.manualVilla=manualVilla;
+window.setFlt=setFlt; window.onSearch=onSearch; window.openManual=openManual; window.manualType=manualType; window.manualVilla=manualVilla;
 window.saveManualType=saveManualType; window.saveManualVilla=saveManualVilla; window.closeSheet=closeSheet;
 
 loadO();
