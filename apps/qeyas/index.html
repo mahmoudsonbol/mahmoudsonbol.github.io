@@ -1,0 +1,48 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>قياس</title>
+</head>
+<body class="night"><div id="app"></div>
+<script>
+(function(){
+  var BASE='https://mahmoudsonbol.github.io/apps/qeyas/';
+  var V='?v='+Date.now();
+  var FILES=['util.js','sensors.js','viewer.js','measure.js','report.js','app.js'];
+  var decided=false;
+
+  function useLocal(){
+    if(decided) return; decided=true;
+    var l=document.createElement('link'); l.rel='stylesheet'; l.href='style.css'; document.head.appendChild(l);
+    var i=0;
+    (function next(){
+      if(i>=FILES.length) return;
+      var s=document.createElement('script'); s.src=FILES[i++];
+      s.onload=next; s.onerror=next; document.body.appendChild(s);
+    })();
+  }
+
+  function useRemote(){
+    if(decided) return; decided=true;
+    var l=document.createElement('link'); l.rel='stylesheet'; l.href=BASE+'style.css'+V;
+    l.onerror=function(){ var m=document.createElement('link'); m.rel='stylesheet'; m.href='style.css'; document.head.appendChild(m); };
+    document.head.appendChild(l);
+    var i=0;
+    (function next(){
+      if(i>=FILES.length) return;
+      var f=FILES[i++], s=document.createElement('script');
+      s.src=BASE+f+V;
+      s.onerror=function(){ var t=document.createElement('script'); t.src=f; t.onload=next; t.onerror=next; document.body.appendChild(t); };
+      s.onload=next;
+      document.body.appendChild(s);
+    })();
+  }
+
+  var p=document.createElement('script');
+  p.src=BASE+'ping.js'+V;
+  p.onload=useRemote;
+  p.onerror=useLocal;
+  document.body.appendChild(p);
+  setTimeout(function(){ if(!decided) useLocal(); }, 2500);
+})();
+</script>
+</body></html>
