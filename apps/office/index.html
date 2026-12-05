@@ -34,10 +34,10 @@ h2.sec .badge{background:var(--bad);color:#fff;border-radius:8px;font-size:10px;
 .pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold2),var(--gold))}
 .acts2{display:flex;gap:8px;margin:10px 0 2px}
 .acts2 .btn{flex:1;min-height:44px;font-size:12px}
-.acts2 .btn.gold{flex:1.1}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .chip{font-size:10.5px;padding:3px 8px;border-radius:8px;border:1px solid var(--line);color:var(--mut);background:var(--card2)}
 .chip.on{background:var(--gold);color:#141208;border-color:var(--gold);font-weight:700}
+.chip.done{background:#14301E;border-color:var(--ok);color:#9BE8B4;font-weight:700}
 .need{border-top:1px solid var(--line);padding:9px 0}
 .need:first-child{border-top:0;padding-top:2px}
 .ntop{display:flex;justify-content:space-between;gap:8px;align-items:center}
@@ -48,14 +48,13 @@ h2.sec .badge{background:var(--bad);color:#fff;border-radius:8px;font-size:10px;
 .nwhy.rv{border-color:var(--warn);color:#E8C97A;background:#1A1508}
 .nname{font-size:12.5px;font-weight:600;margin-top:3px}
 .nmeta{font-size:10.5px;color:var(--mut);margin-top:2px}
-.vrow{display:flex;align-items:center;gap:7px;padding:6px 0;border-top:1px solid #221E15}
+.vrow{display:flex;align-items:center;gap:7px;padding:5px 0;border-top:1px solid #221E15}
 .vrow:first-child{border-top:0}
 .vnum{font-size:10.5px;color:#141208;background:var(--gold2);border-radius:6px;padding:1px 6px;font-weight:800;min-width:26px;text-align:center}
 .vname{font-size:12px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .vst{font-size:9.5px;padding:2px 6px;border-radius:6px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}
 .vst.done{border-color:var(--ok);color:#8FE0A8;background:#0F1F14}
-.vbtn{background:none;border:1px solid var(--line);color:var(--mut);border-radius:7px;font-size:12px;padding:3px 7px;line-height:1;min-height:0}
-.vbtn.del{color:#F0A79E;border-color:#4A2A26}
+.vst.prog{border-color:var(--warn);color:#E8C97A}
 .item{border-top:1px solid var(--line);padding:9px 0}
 .item:first-child{border-top:0;padding-top:6px}
 .itop{display:flex;justify-content:space-between;gap:8px;align-items:center}
@@ -70,13 +69,13 @@ h2.sec .badge{background:var(--bad);color:#fff;border-radius:8px;font-size:10px;
 .rv.rv-rej{border-color:var(--bad);color:#F0A79E;background:#1F0F0D}
 .iname{font-size:12.5px;margin-top:4px;font-weight:600}
 .imeta{font-size:10.5px;color:var(--mut);margin-top:2px}
-.inote{font-size:10.5px;color:#A9A28F;margin-top:3px}
 .tacts{display:flex;gap:8px;margin-top:10px}
 .tacts .btn{flex:1;min-height:40px;font-size:11.5px}
 .btn{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:12px;min-height:46px;padding:0 12px;font-size:12px;font-weight:700}
 .btn:active{transform:scale(.97)}
 .btn.gold{background:linear-gradient(145deg,var(--gold),var(--gold2));color:#141208;border:0}
 .btn.wide{width:100%}
+.empty{text-align:center;color:var(--mut);font-size:12.5px;padding:26px 10px;line-height:1.7}
 .sheet{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55);display:none}
 .sheet.show{display:block}
 .sheet .box{position:absolute;inset-inline:0;bottom:0;background:var(--card);border-top:1px solid var(--line);border-radius:18px 18px 0 0;padding:14px 14px 18px;max-height:92vh;overflow:auto}
@@ -87,8 +86,6 @@ textarea{min-height:64px;resize:vertical}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .acts{display:flex;gap:9px;margin-top:16px}
 .acts .btn{flex:1;min-height:50px}
-.acts .btn.danger{border-color:var(--bad);color:#F0A79E}
-.empty{text-align:center;color:var(--mut);font-size:12.5px;padding:26px 10px}
 .toast{position:fixed;inset-inline:0;bottom:96px;margin:auto;width:max-content;max-width:90%;background:#221E14;border:1px solid var(--gold2);color:var(--gold);padding:9px 14px;border-radius:12px;font-size:12px;opacity:0;transition:.2s;z-index:60}
 .toast.show{opacity:1}
 .ft{text-align:center;color:var(--mut);font-size:10.5px;padding:18px 0 12px}
@@ -98,7 +95,7 @@ textarea{min-height:64px;resize:vertical}
 <body>
 <div class="hd">
   <h1>SONBOL OFFICE <span style="color:var(--gold)">·</span> المكتب الفني</h1>
-  <div class="sub" id="sub">مشروع ← تايب ← فلل — حصر · شوب دروينج</div>
+  <div class="sub" id="sub">مشروع ← تايب ← فلل · من PTC — دوس «خلص» بس</div>
 </div>
 <div class="wrap" id="root"></div>
 <div class="sheet" id="sheet"><div class="box" id="sheetbox"></div></div>
@@ -107,524 +104,482 @@ textarea{min-height:64px;resize:vertical}
 <script>
 (function(){
 'use strict';
-var KEY='sonbol_office_v1';
-var KINDS=['حصر','شوب دروينج'];
-var STATUS={none:{ar:'لم يبدأ',cls:''},prog:{ar:'جاري',cls:'prog'},done:{ar:'تم',cls:'done'}};
+var OKEY='sonbol_office_v1', CKEY='sonbol_office_cache_v1';
+var STATUS={none:{ar:'لم يبدأ',cls:''},prog:{ar:'جاري',cls:'prog'},done:{ar:'تم',cls:'done'},na:{ar:'مش موجود',cls:''}};
 var REVIEW={none:{ar:'لسه ما راجعتهاش',cls:''},ok:{ar:'مقبول',cls:'rv-ok'},chg:{ar:'تعديلات مطلوبة',cls:'rv-chg'},rej:{ar:'مرفوض',cls:'rv-rej'}};
-var BASE={na:{ar:'غير محدد'},yes:{ar:'ببدروم'},no:{ar:'من غير بدروم'}};
-var S={projects:[],log:[],filter:{st:'',rv:''},view:{t:'home',pid:null},edit:null};
+var BASE={na:'',yes:'ببدروم',no:'من غير بدروم'};
+var O={done:{},rv:{},log:[],custom:{types:[],villas:[]}};
+var M=null, VIEW={t:'home',pid:null}, BUILT=null;
 
 function ls(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
 function lsSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
-function uid(){ return 'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
+function parse(s){ try{ return JSON.parse(s||'null')||null; }catch(e){ return null; } }
 function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]}); }
+function q(s){ return esc(s).replace(/'/g,''); }
 function pad(n){ return String(n).padStart(2,'0'); }
 function nowISO(){ return new Date().toISOString(); }
 function today(){ var d=new Date(); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
 function dayKey(iso){ if(!iso) return ''; var d=new Date(iso); if(isNaN(d)) return ''; return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
-function daysLeft(d){ if(!d) return null; var t=new Date(d+'T00:00:00'), n=new Date(today()+'T00:00:00'); return Math.round((t-n)/86400000); }
-function isLate(it){ if(!it.due) return false; if(it.status==='done') return false; return daysLeft(it.due)<0; }
-function RVget(it){ return REVIEW[it.rv||'none']||REVIEW.none; }
+function daysBetween(a,b){ if(!a||!b) return 0; return Math.round((new Date(b+'T00:00:00')-new Date(a+'T00:00:00'))/86400000); }
 function toast(m){ var t=document.getElementById('toast'); t.textContent=m; t.className='toast show'; setTimeout(function(){t.className='toast';},1800); }
 
-function load(){
-  var raw=null;
-  try{ if(window.NativeStore&&NativeStore.get) raw=NativeStore.get('office'); }catch(e){}
-  if(!raw) raw=ls(KEY);
-  var d={}; try{ d=JSON.parse(raw||'{}')||{}; }catch(e){ d={}; }
-  S.projects=d.projects||[];
-  S.log=d.log||[];
-  S.projects.forEach(function(p){
-    p.types=p.types||[];
-    if(p.items&&p.items.length){
-      var t0=p.types.filter(function(t){return t.name==='عام'})[0];
-      if(!t0){ t0={id:uid(),name:'عام',base:'na',villas:[],items:[]}; p.types.push(t0); }
-      t0.items=t0.items.concat(p.items);
-    }
-    delete p.items;
-    p.types.forEach(function(t){
-      t.items=t.items||[]; t.base=t.base||'na';
-      if(!t.villas||!t.villas.length){
-        var n=parseInt(t.nv,10)||0, vs=[];
-        for(var i=1;i<=n;i++) vs.push({id:uid(),num:String(i),name:''});
-        t.villas=vs;
-      }
-      delete t.nv;
-      t.villas.forEach(function(v){ v.num=String(v.num==null?'':v.num); v.name=v.name||''; });
-    });
-  });
+/* ===== الأوفرلاي ===== */
+function loadO(){
+  var d=parse(ls(OKEY))||{};
+  O={done:d.done||{},rv:d.rv||{},log:d.log||[],custom:d.custom||{types:[],villas:[]}};
+  O.custom.types=O.custom.types||[]; O.custom.villas=O.custom.villas||[];
 }
-function save(){
-  var s=JSON.stringify({updated:nowISO(),projects:S.projects,log:S.log.slice(-800)});
-  try{ if(window.NativeStore&&NativeStore.set) NativeStore.set('office',s); }catch(e){}
-  lsSet(KEY,s);
+function saveO(){
+  lsSet(OKEY,JSON.stringify({v:3,updated:nowISO(),done:O.done,rv:O.rv,log:O.log.slice(-800),custom:O.custom}));
 }
-function logAdd(e){ e.ts=nowISO(); S.log.push(e); if(S.log.length>800) S.log=S.log.slice(-800); }
+function logAdd(e){ e.ts=nowISO(); O.log.push(e); if(O.log.length>800) O.log=O.log.slice(-800); }
 
-function nVillas(t){ return t.villas.length; }
-function tPct(t){ if(!t.items.length) return 0; var d=t.items.filter(function(i){return i.status==='done'}).length; return Math.round(100*d/t.items.length); }
-function pPct(p){ var w=0,s=0; p.types.forEach(function(t){ var k=Math.max(1,nVillas(t)); w+=k; s+=k*tPct(t); }); return w?Math.round(s/w):0; }
-function tLate(t){ return t.items.filter(isLate).length; }
-function tWait(t){ return t.items.filter(function(i){ return (i.rv||'none')==='none' && i.status!=='none'; }).length; }
-function tDone(t){ return t.items.length>0 && t.items.every(function(i){return i.status==='done'}); }
-function tReview(t){
-  var its=t.items; if(!its.length) return {ar:'—',cls:''};
-  if(its.some(function(i){return (i.rv||'none')==='rej'})) return {ar:'التايب مرفوض',cls:'rv-rej'};
-  if(its.some(function(i){return (i.rv||'none')==='chg'})) return {ar:'تعديلات مطلوبة',cls:'rv-chg'};
-  if(tWait(t)) return {ar:'مستني مراجعة',cls:''};
-  if(its.every(function(i){return (i.rv||'none')==='ok'})) return {ar:'مقبول',cls:'rv-ok'};
-  return {ar:'مراجعة جزئية',cls:''};
-}
-function allTypes(){
-  var out=[]; S.projects.forEach(function(p){ p.types.forEach(function(t){ out.push({p:p,t:t}); }); });
-  return out;
-}
-function typeMatch(t){
-  var f=S.filter, its=t.items;
-  if(f.st==='late'){ if(!tLate(t)) return false; }
-  else if(f.st){ if(!its.some(function(i){return i.status===f.st})) return false; }
-  if(f.rv){ if(!its.some(function(i){ var r=i.rv||'none'; if(r!==f.rv) return false; if(r==='none'&&i.status==='none') return false; return true; })) return false; }
-  return true;
-}
-
-/* ===== المطلوب دلوقتي ===== */
-function needs(){
-  var out=[];
-  S.projects.forEach(function(p){ p.types.forEach(function(t){
-    t.items.forEach(function(it,idx){
-      var dl=it.due?daysLeft(it.due):null;
-      var base={p:p,t:t,it:it};
-      if(it.status!=='done'&&dl!==null&&dl<0){ base.rank=0; base.days=-dl; base.why='متأخر '+(-dl)+' يوم'; base.cls='late'; out.push(base); return; }
-      if(it.status!=='done'&&dl===0){ base.rank=1; base.days=0; base.why='معاده النهاردة'; base.cls='today'; out.push(base); return; }
-      if(it.status==='none'&&idx>0&&t.items[idx-1].status==='done'){ base.rank=2; base.days=0; base.why='جاهز يبدأ'; base.cls='ready'; out.push(base); return; }
-      if(it.status!=='none'&&it.status!=='done'&&(it.rv||'none')==='none'){ base.rank=3; base.days=0; base.why='مستني مراجعة تصميم'; base.cls='rv'; out.push(base); return; }
-      if(it.status!=='done'&&!it.owner){ base.rank=4; base.days=0; base.why='مستني مهندس (بدون مسؤول)'; base.cls=''; out.push(base); return; }
-    });
-  }); });
-  out.sort(function(a,b){ if(a.rank!==b.rank) return a.rank-b.rank; return b.days-a.days; });
-  return out;
-}
-/* ===== النهاردة ===== */
-function dayStats(){
-  var t0=today();
-  var d7=new Date(); d7.setDate(d7.getDate()-6); var w0=d7.getFullYear()+'-'+pad(d7.getMonth()+1)+'-'+pad(d7.getDate());
-  var moved={}, doneSet={}, moved7={}, items=0;
-  S.projects.forEach(function(p){ p.types.forEach(function(t){ items+=t.items.length; }); });
-  S.log.forEach(function(e){
-    if(!e||!e.ts) return;
-    var k=e.pid+'|'+e.tid+'|'+e.iid, dk=dayKey(e.ts);
-    if(e.what!=='st'&&e.what!=='rv') return;
-    if(dk>=w0) moved7[k]=1;
-    if(dk!==t0) return;
-    moved[k]=1;
-    if(e.what==='st'&&e.to==='done') doneSet[k]=1;
-  });
-  var movedN=Object.keys(moved).length, doneN=Object.keys(doneSet).length;
-  return {items:items,movedN:movedN,doneN:doneN,pct:items?Math.round(100*doneN/items):0,week:Object.keys(moved7).length};
-}
-
-/* ===== استيراد التايبس والفلل من PTC ===== */
-function ptcData(){
-  var m={}, o={};
-  try{ m=JSON.parse(ls('sonbol_master_v1')||'{}')||{}; }catch(e){ m={}; }
-  try{ o=JSON.parse(ls('sonbol_ptc_v1')||'{}')||{}; }catch(e){ o={}; }
-  var ovv=o.villas||{}, villas=m.villas||[], projs=m.projects||[], log=o.log||[];
-  function norm(s){ return String(s==null?'':s).replace(/\s+/g,' ').trim().toUpperCase(); }
-  function baseOf(b){
-    var u=norm(b);
+/* ===== البناء من PTC ===== */
+function buildFromPTC(){
+  var D=parse(ls('sonbol_master_v1'));
+  if(!D||!D.villas||!D.villas.length) return null;
+  var OV=parse(ls('sonbol_ptc_v1'))||{};
+  var items=(D.meta&&D.meta.items)||[];
+  if(!items.length) return null;
+  var baseExec=(D.exec&&D.exec.items)||{}, planMap=(D.exec&&D.exec.plan)||{}, asOf=(D.exec&&D.exec.asOf)||null;
+  var ovv=OV.villas||{}, ove=OV.exec||{}, imp=(OV.imp&&OV.imp.data)||{}, impPlan=(OV.imp&&OV.imp.plan)||{};
+  function up(s){ return String(s==null?'':s).replace(/\s+/g,' ').trim(); }
+  function baseCode(b){
+    var u=up(b).toUpperCase();
     if(u==='WITHOUT BASEMENT') return 'no';
     if(u==='WITH BASEMENT') return 'yes';
     if(u.indexOf('بدون')>=0) return 'no';
     if(u.indexOf('بدروم')>=0) return 'yes';
     return 'na';
   }
-  var rows=[];
-  villas.forEach(function(v){
+  function vkey(v){ return v.project+'|'+v.id; }
+  function exOf(v){
+    var k=vkey(v), out={}, x, it;
+    var b=baseExec[k]||{}; for(x in b) out[x]=b[x];
+    var im=imp[k]||{}; Object.keys(im).sort().forEach(function(d){
+      var e=im[d]; if(!e||!e.items) return;
+      for(it in e.items) out[it]={st:e.items[it],q:null,d:d};
+    });
+    var o=ove[k]||{}; for(x in o){ if(o[x]===null||o[x]===undefined) delete out[x]; else out[x]=o[x]; }
+    return out;
+  }
+  function planOf(v){ return impPlan[vkey(v)]||planMap[vkey(v)]||null; }
+  function isNa(base,key){ if(key!=='BASECOL'&&key!=='BASEFLOOR') return false; return base==='no'; }
+  var byProj={}, order=[];
+  D.villas.forEach(function(v){
     if(!v||!v.project) return;
-    var ov=ovv[v.project+'|'+v.id]||{};
-    var ty=String(ov.type||v.type||'').replace(/\s+/g,' ').trim();
-    if(!ty) return;
-    rows.push({project:String(v.project).trim(),type:ty,base:baseOf(ov.basement||v.basement),
-      num:String(v.id==null?'':v.id), name:String(v.name||v.villa||v.code||'')});
+    var ov=ovv[vkey(v)]||{};
+    var type=up(ov.type||v.type); if(!type) return;
+    var base=baseCode(ov.basement||v.basement);
+    if(order.indexOf(v.project)<0) order.push(v.project);
+    var p=byProj[v.project]=byProj[v.project]||{name:v.project,types:{},torder:[]};
+    var tk=type+'|'+base;
+    var t=p.types[tk]=p.types[tk]||{id:v.project+'|'+type+'|'+base,name:type,base:base,villas:[],items:[]};
+    if(p.torder.indexOf(tk)<0) p.torder.push(tk);
+    var ex=exOf(v), pl=planOf(v), doneN=0, appN=0;
+    items.forEach(function(it){ if(isNa(base,it.key)) return; appN++; var e=ex[it.key]; if(e&&e.st==='done') doneN++; });
+    t.villas.push({id:String(v.id),num:String(v.id),name:up(v.name||v.villa||''),ex:ex,plan:pl,
+      doneN:doneN,appN:appN,pct:appN?Math.round(100*doneN/appN):0,done:appN>0&&doneN>=appN});
   });
-  return {rows:rows,projs:projs,log:log};
-}
-function importPTC(){
-  var d=ptcData(), rows=d.rows;
-  var newP=0,newT=0,newV=0;
-  function proj(name){
-    var p=S.projects.filter(function(x){return x.name===name})[0];
-    if(!p){ p={id:uid(),name:name,types:[],src:'ptc'}; S.projects.push(p); newP++; }
-    return p;
-  }
-  rows.forEach(function(r){
-    var p=proj(r.project);
-    var tname=r.type+(r.base==='yes'?' · ببدروم':(r.base==='no'?' · من غير بدروم':''));
-    var t=p.types.filter(function(x){return x.name===tname})[0];
-    if(!t){ t={id:uid(),name:tname,base:r.base,villas:[],items:[],chg:nowISO()}; p.types.push(t); newT++; }
-    var ex=t.villas.filter(function(v){ return v.num===r.num||(v.name&&v.name===r.name&&r.name); })[0];
-    if(ex){ if(!ex.name&&r.name) ex.name=r.name; }
-    else { t.villas.push({id:uid(),num:r.num,name:r.name}); newV++; }
+  var projects=[];
+  order.forEach(function(pn){
+    var p=byProj[pn], types=[];
+    p.torder.forEach(function(tk){
+      var t=p.types[tk];
+      t.villas.sort(function(a,b){ var x=parseInt(a.num,10),y=parseInt(b.num,10); if(!isNaN(x)&&!isNaN(y)) return x-y; return a.num<b.num?-1:1; });
+      items.forEach(function(it){
+        var app=0,dn=0,pn2=0,has=false;
+        t.villas.forEach(function(v){
+          if(isNa(t.base,it.key)) return;
+          app++; var e=v.ex[it.key];
+          if(e){ has=true; if(e.st==='done') dn++; else if(e.st==='prog') pn2++; }
+        });
+        if(!app) return;
+        var st=dn>=app?'done':((dn||pn2)?'prog':'none');
+        t.items.push({key:it.key,ar:it.ar||it.key,en:it.en||'',app:app,dn:dn,prog:pn2,st:st,plan:null,any:has});
+      });
+      types.push(t);
+    });
+    projects.push({name:p.name,types:types,villas:0,pct:0,late:0,id:p.name});
   });
-  if(!rows.length){
-    (d.projs||[]).forEach(function(n){ if(n) proj(String(n)); });
-    (d.log||[]).forEach(function(x){ if(x&&x.p) proj(String(x.p)); });
-  }
-  save();
-  return {ok:rows.length||newP,newP:newP,newT:newT,newV:newV,rows:rows.length};
+  return {builtAt:nowISO(),asOf:asOf,items:items.map(function(x){return {key:x.key,ar:x.ar||x.key}}),projects:projects};
 }
-window.__officeImport=function(){
-  var r=importPTC();
-  if(!r.ok){ toast('مفيش بيانات PTC في المتصفح ده'); return; }
-  toast('PTC: +'+r.newP+' مشروع · +'+r.newT+' تايب · +'+r.newV+' فيلا');
-  render();
-};
+
+/* ===== الإضافات اليدوية (استثناء) ===== */
+function applyCustom(m){
+  var c=O.custom||{types:[],villas:[]};
+  (c.types||[]).forEach(function(ct){
+    var p=m.projects.filter(function(x){return x.name===ct.project})[0];
+    if(!p){ p={name:ct.project,types:[],villas:0,pct:0,late:0,id:ct.project}; m.projects.push(p); }
+    var tid=ct.project+'|'+ct.name+'|'+ct.base;
+    var t=p.types.filter(function(x){return x.id===tid})[0];
+    if(!t){ t={id:tid,name:ct.name,base:ct.base,villas:[],items:[],custom:true}; p.types.push(t); }
+    (ct.villas||[]).forEach(function(v){
+      if(t.villas.some(function(x){return x.num===v.num})) return;
+      t.villas.push({id:'cv'+v.num,num:v.num,name:v.name||'',ex:{},plan:null,doneN:0,appN:0,pct:0,done:false,custom:true});
+    });
+    (ct.items||[]).forEach(function(it){
+      if(t.items.some(function(x){return x.key===it.key})) return;
+      t.items.push({key:it.key,ar:it.ar,en:'',app:Math.max(1,t.villas.length),dn:0,prog:0,st:'none',plan:null,any:false,custom:true});
+    });
+  });
+  (c.villas||[]).forEach(function(cv){
+    var p=m.projects.filter(function(x){return x.name===cv.project})[0]; if(!p) return;
+    var t=p.types.filter(function(x){return x.id===cv.typeId})[0]; if(!t) return;
+    if(t.villas.some(function(x){return x.num===cv.num})) return;
+    t.villas.push({id:'cv'+cv.num,num:cv.num,name:cv.name||'',ex:{},plan:null,doneN:0,appN:0,pct:0,done:false,custom:true});
+    t.items.forEach(function(x){ if(!x.custom) x.app++; });
+  });
+}
+function recalcType(t){
+  t.due=null; t.villas.forEach(function(v){ if(v.plan&&!v.done&&(!t.due||v.plan<t.due)) t.due=v.plan; });
+  var doneI=0, late=0;
+  var isLate=t.due&&t.due<today();
+  t.items.forEach(function(x){
+    var eff=(O.done[t.id+'|'+x.key]||x.st==='done')?'done':'no';
+    if(eff==='done') doneI++;
+    else if(isLate) late++;
+  });
+  t.pct=t.items.length?Math.round(100*doneI/t.items.length):0;
+  t.allDone=t.items.length>0&&doneI===t.items.length;
+  t.late=late;
+}
+function recalcAll(m){
+  m.projects.forEach(function(p){
+    p.types.forEach(recalcType);
+    var w=0,s=0,dl=0,nv=0;
+    p.types.forEach(function(t){ var k=Math.max(1,t.villas.length); w+=k; s+=k*t.pct; nv+=t.villas.length; if(t.late) dl++; });
+    p.pct=w?Math.round(s/w):0; p.late=dl; p.villas=nv;
+  });
+}
+function buildAll(){
+  var fresh=buildFromPTC(), cache=parse(ls(CKEY)), model=null, snap=null;
+  if(fresh){
+    snap={};
+    fresh.projects.forEach(function(p){ p.types.forEach(function(t){ t.items.forEach(function(x){ snap[t.id+'|'+x.key]=x.st; }); }); });
+    var prev=(cache&&cache.snap)||null;
+    if(prev){
+      Object.keys(snap).forEach(function(k){
+        if(prev[k]&&prev[k]!==snap[k]){
+          var parts=k.split('|');
+          logAdd({what:'ptc',pid:parts[0],tid:parts[1]+'|'+parts[2],iid:parts.slice(3).join('|'),from:prev[k],to:snap[k]});
+        }
+      });
+    }
+    model=fresh; BUILT='ptc';
+  } else if(cache&&cache.projects&&cache.projects.length){
+    model={builtAt:cache.builtAt,asOf:cache.asOf,items:cache.items||[],projects:cache.projects};
+    BUILT='cache';
+  } else {
+    model={builtAt:nowISO(),asOf:null,items:[],projects:[]};
+    BUILT=null;
+  }
+  applyCustom(model);
+  recalcAll(model);
+  M=model;
+  if(fresh){
+    model.snap=snap;
+    lsSet(CKEY,JSON.stringify({builtAt:model.builtAt,asOf:model.asOf,items:model.items,projects:model.projects,snap:snap}));
+    saveO();
+  }
+}
+
+/* ===== الحالة ===== */
+function effItem(t,x){ return O.done[t.id+'|'+x.key]?'done':x.st; }
+function rvItem(t,x){ var r=O.rv[t.id+'|'+x.key]; return (r&&r.rv)||'none'; }
+function typeReview(t){
+  var rs=t.items.map(function(x){return rvItem(t,x)});
+  if(rs.indexOf('rej')>=0) return {ar:'مرفوض',cls:'rv-rej'};
+  if(rs.indexOf('chg')>=0) return {ar:'تعديلات مطلوبة',cls:'rv-chg'};
+  if(t.items.length&&rs.every(function(r){return r==='ok'})) return {ar:'مقبول',cls:'rv-ok'};
+  if(rs.some(function(r){return r==='ok'})) return {ar:'مراجعة جزئية',cls:''};
+  return {ar:'لسه ما راجعتهاش',cls:''};
+}
+function allTypes(){
+  var out=[]; if(!M) return out;
+  M.projects.forEach(function(p){ p.types.forEach(function(t){ out.push({p:p,t:t}); }); });
+  return out;
+}
+function projById(id){ return M?M.projects.filter(function(p){return p.id===id})[0]:null; }
+function typeById(tid){ var out=null; allTypes().forEach(function(o){ if(o.t.id===tid) out=o.t; }); return out; }
+function lkey(t){ return t.id.split('|').slice(1).join('|'); }
+
+/* ===== المطلوب دلوقتي: البند الحالي لكل تايب ===== */
+function needs(){
+  var out=[], td=today();
+  allTypes().forEach(function(o){
+    var p=o.p, t=o.t;
+    var cur=null, curIdx=-1;
+    for(var i=0;i<t.items.length;i++){ if(effItem(t,t.items[i])!=='done'){ cur=t.items[i]; curIdx=i; break; } }
+    if(cur){
+      var plan=t.due||cur.plan;
+      var base={p:p,t:t,x:cur,pl:plan};
+      if(plan&&plan<td){ base.rank=0; base.days=daysBetween(plan,td); base.why='متأخر '+base.days+' يوم'; base.cls='late'; out.push(base); }
+      else if(plan===td){ base.rank=1; base.days=0; base.why='معاده النهاردة'; base.cls='today'; out.push(base); }
+      else if(curIdx>0&&effItem(t,cur)==='none'&&cur.dn===0&&cur.prog===0){ base.rank=2; base.days=0; base.why='جاهز يبدأ'; base.cls='ready'; out.push(base); }
+    }
+    var rvPicked=null;
+    t.items.forEach(function(x){
+      if(rvPicked) return;
+      if(effItem(t,x)==='done'&&rvItem(t,x)==='none') rvPicked=x;
+    });
+    if(rvPicked){ out.push({p:p,t:t,x:rvPicked,rank:3,days:0,why:'مستني مراجعة تصميم',cls:'rv'}); }
+  });
+  out.sort(function(a,b){ if(a.rank!==b.rank) return a.rank-b.rank; return b.days-a.days; });
+  return out;
+}
+function dayStats(){
+  var t0=today(), d7=new Date(); d7.setDate(d7.getDate()-6);
+  var w0=d7.getFullYear()+'-'+pad(d7.getMonth()+1)+'-'+pad(d7.getDate());
+  var moved={},doneSet={},week={},items=0;
+  allTypes().forEach(function(o){ items+=o.t.items.length; });
+  O.log.forEach(function(e){
+    if(!e||!e.ts) return;
+    if(e.what!=='st'&&e.what!=='rv'&&e.what!=='ptc') return;
+    var k=e.tid+'|'+e.iid, dk=dayKey(e.ts);
+    if(dk>=w0) week[k]=1;
+    if(dk!==t0) return;
+    moved[k]=1;
+    if((e.what==='st'||e.what==='ptc')&&e.to==='done') doneSet[k]=1;
+  });
+  var mn=Object.keys(moved).length, dn=Object.keys(doneSet).length;
+  return {items:items,moved:mn,done:dn,pct:items?Math.round(100*dn/items):0,week:Object.keys(week).length};
+}
+
+/* ===== خلص + مراجعة ===== */
+function toggleDone(tid,ik){
+  var t=typeById(tid); if(!t) return;
+  var k=t.id+'|'+ik, was=!!O.done[k];
+  var eff=(t.items.filter(function(x){return x.key===ik})[0]||{}).st||'none';
+  if(was){ delete O.done[k]; logAdd({what:'st',pid:t.id.split('|')[0],tid:lkey(t),iid:ik,from:'done',to:eff}); }
+  else { O.done[k]=nowISO(); logAdd({what:'st',pid:t.id.split('|')[0],tid:lkey(t),iid:ik,from:eff,to:'done'}); }
+  saveO(); recalcAll(M); render(); toast(was?'اتشال علامة خلص':'اتعلّم خلص');
+}
+function toggleType(tid){
+  var t=typeById(tid); if(!t) return;
+  var allDone=t.items.every(function(x){ return O.done[t.id+'|'+x.key]; });
+  t.items.forEach(function(x){ var k=t.id+'|'+x.key; if(allDone) delete O.done[k]; else O.done[k]=nowISO(); });
+  logAdd({what:'st',pid:t.id.split('|')[0],tid:lkey(t),iid:'*',from:allDone?'done':'',to:allDone?'':'done'});
+  saveO(); recalcAll(M); render(); toast(allDone?'اتشالت علامة التايب':'التايب اتعلّم خلص');
+}
+function setReview(tid,ik,rv){
+  var t=typeById(tid); if(!t) return;
+  var k=t.id+'|'+ik, from=(O.rv[k]&&O.rv[k].rv)||'none';
+  if(rv==='none') delete O.rv[k]; else O.rv[k]={rv:rv,at:nowISO()};
+  logAdd({what:'rv',pid:t.id.split('|')[0],tid:lkey(t),iid:ik,from:from,to:rv});
+  saveO(); render(); toast('المراجعة: '+REVIEW[rv].ar);
+}
+
+/* ===== شيت الإضافة اليدوية (استثناء) ===== */
+function sheet(html){ document.getElementById('sheetbox').innerHTML=html; document.getElementById('sheet').className='sheet show'; }
+function closeSheet(){ document.getElementById('sheet').className='sheet'; }
+function openManual(){
+  sheet('<h3>إضافة يدوية (استثناء)</h3>'+
+    '<div class="pmeta">الأصل إن كل حاجة جاية من PTC. استخدم ده لو فيه تايب أو فيلا مش موجودة هناك.</div>'+
+    '<div class="acts"><button class="btn gold" onclick="manualType()">تايب جديد</button>'+
+    '<button class="btn" onclick="manualVilla()">فيلا جديدة</button></div>'+
+    '<div class="acts"><button class="btn" onclick="closeSheet()">إغلاق</button></div>');
+}
+function manualType(){
+  var projs=M?M.projects.map(function(p){return p.name}):[];
+  sheet('<h3>تايب مش في PTC</h3>'+
+    '<label>المشروع</label><input id="m_proj" list="dl_proj" placeholder="اسم المشروع"><datalist id="dl_proj">'+
+      projs.map(function(n){return '<option value="'+esc(n)+'">'}).join('')+'</datalist>'+
+    '<label>اسم التايب</label><input id="m_name" placeholder="مثال: فيلا بدروم">'+
+    '<label>البدروم</label><select id="m_base"><option value="yes">ببدروم</option><option value="no">من غير بدروم</option><option value="na">غير محدد</option></select>'+
+    '<label>بنود الشغل (كل بند في سطر)</label><textarea id="m_items" placeholder="حصر&#10;شوب دروينج"></textarea>'+
+    '<label>الفلل (رقم أو اسم في كل سطر — اختياري)</label><textarea id="m_villas" placeholder="12&#10;13"></textarea>'+
+    '<div class="acts"><button class="btn" onclick="openManual()">رجوع</button><button class="btn gold" onclick="saveManualType()">حفظ</button></div>');
+}
+function saveManualType(){
+  var proj=(document.getElementById('m_proj').value||'').trim();
+  var name=(document.getElementById('m_name').value||'').trim();
+  if(!proj||!name){ toast('اكتب المشروع واسم التايب'); return; }
+  var base=document.getElementById('m_base').value||'na';
+  var its=(document.getElementById('m_items').value||'').split('\n').map(function(s){return s.trim()}).filter(Boolean);
+  var vs=(document.getElementById('m_villas').value||'').split('\n').map(function(s){return s.trim()}).filter(Boolean);
+  O.custom.types.push({id:'ct'+Date.now().toString(36),project:proj,name:name,base:base,
+    items:its.map(function(t,i){return {key:'C'+(i+1),ar:t}}),
+    villas:vs.map(function(v){ return {num:v,name:''} })});
+  saveO(); buildAll(); render(); closeSheet(); toast('اتضاف التايب اليدوي');
+}
+function manualVilla(){
+  var opts=[];
+  allTypes().forEach(function(o){ opts.push({id:o.t.id,label:o.p.name+' · '+o.t.name}); });
+  sheet('<h3>فيلا مش في PTC</h3>'+
+    '<label>التايب</label><select id="m_tid">'+opts.map(function(x){return '<option value="'+esc(x.id)+'">'+esc(x.label)+'</option>'}).join('')+'</select>'+
+    '<div class="row2"><div><label>الرقم</label><input id="m_num" placeholder="12"></div>'+
+    '<div><label>الاسم / الكود</label><input id="m_vname" placeholder="A-12"></div></div>'+
+    '<div class="acts"><button class="btn" onclick="openManual()">رجوع</button><button class="btn gold" onclick="saveManualVilla()">حفظ</button></div>');
+}
+function saveManualVilla(){
+  var tid=document.getElementById('m_tid').value;
+  var num=(document.getElementById('m_num').value||'').trim();
+  var name=(document.getElementById('m_vname').value||'').trim();
+  var t=typeById(tid); if(!t||(!num&&!name)){ toast('اختار التايب واكتب رقم أو اسم'); return; }
+  O.custom.villas.push({id:'cv'+Date.now().toString(36),project:t.id.split('|')[0],typeId:t.id,num:num,name:name});
+  saveO(); buildAll(); render(); closeSheet(); toast('اتضافت الفيلا');
+}
 
 /* ===== الشاشات ===== */
 function render(){
   var root=document.getElementById('root');
-  if(S.view.t==='project') return renderProject(root);
+  if(VIEW.t==='project') return renderProject(root);
   renderHome(root);
-}
-function chipF(k,v,label){
-  var on=(S.filter[k]||'')===v;
-  return '<span class="chip'+(on?' on':'')+'" onclick="setFilter(\''+k+'\',\''+v+'\')">'+esc(label)+'</span>';
-}
-function filterRow(){
-  return '<div class="chips" style="margin-top:2px">'+chipF('st','','كل الحالات')+
-    chipF('st','none',STATUS.none.ar)+chipF('st','prog',STATUS.prog.ar)+chipF('st','done',STATUS.done.ar)+
-    chipF('st','late','متأخر')+'</div>'+
-  '<div class="chips">'+chipF('rv','','كل المراجعات')+
-    Object.keys(REVIEW).map(function(k){return chipF('rv',k,REVIEW[k].ar)}).join('')+'</div>';
 }
 function renderHome(root){
   var ts=allTypes(), villas=0, late=0, wait=0;
-  ts.forEach(function(x){ villas+=nVillas(x.t); if(tLate(x.t)) late++; if(tWait(x.t)) wait++; });
+  ts.forEach(function(o){ villas+=o.t.villas.length; if(o.t.late) late++; if(!o.t.allDone) wait++; });
   var nd=needs(), ds=dayStats();
   var h='<h2 class="sec" style="margin-top:2px">المطلوب دلوقتي <span class="badge">'+nd.length+'</span></h2>';
-  if(!nd.length){ h+='<div class="card"><div class="empty" style="padding:14px 0">مفيش حاجة مستعجلة دلوقتي</div></div>'; }
+  if(!nd.length) h+='<div class="card"><div class="empty" style="padding:14px 0">'+(ts.length?'مفيش حاجة مستعجلة دلوقتي':'مفيش بيانات لسه')+'</div></div>';
   else {
     h+='<div class="card">';
-    nd.slice(0,8).forEach(function(x){ h+=needHTML(x); });
-    if(nd.length>8) h+='<div class="pmeta" style="text-align:center;padding-top:8px">+ '+(nd.length-8)+' كمان — افتح المشروع تشوفهم كلهم</div>';
+    nd.slice(0,8).forEach(function(x){
+      h+='<div class="need" onclick="openProject(\''+q(x.p.id)+'\')">'+
+        '<div class="ntop"><span class="nwhy '+x.cls+'">'+esc(x.why)+'</span>'+
+        '<span style="font-size:10px;color:var(--mut)">'+esc(x.x.ar)+'</span></div>'+
+        '<div class="nname">'+esc(x.p.name)+' · '+esc(x.t.name)+'</div>'+
+        '<div class="nmeta">'+(x.pl?'خطة: '+esc(x.pl):'بدون خطة')+' · '+x.x.dn+' من '+x.x.app+' فيلا</div></div>';
+    });
+    if(nd.length>8) h+='<div class="pmeta" style="text-align:center;padding-top:8px">+ '+(nd.length-8)+' كمان</div>';
     h+='</div>';
   }
-  h+='<h2 class="sec">النهاردة</h2>';
-  h+='<div class="card today"><div class="prow"><div><div class="pname">اتحرك النهاردة: '+ds.movedN+' بند</div>'+
-     '<div class="pmeta">خلصوا النهاردة: '+ds.doneN+' · آخر ٧ أيام: '+ds.week+' بند اتحرك</div></div>'+
-     '<div class="pc">'+ds.pct+'%</div></div>'+
-     '<div class="pbar"><i style="width:'+Math.min(100,ds.pct)+'%"></i></div>'+
-     '<div class="pmeta" style="margin-top:6px">نسبة تقدم اليوم = اللي خلص النهاردة ÷ إجمالي البنود ('+ds.items+')</div></div>';
+  h+='<h2 class="sec">النهاردة</h2>'+
+    '<div class="card today"><div class="prow"><div><div class="pname">اتحرك النهاردة: '+ds.moved+' بند</div>'+
+    '<div class="pmeta">خلصوا النهاردة: '+ds.done+' · آخر ٧ أيام: '+ds.week+' بند اتحرك</div></div>'+
+    '<div class="pc">'+ds.pct+'%</div></div>'+
+    '<div class="pbar"><i style="width:'+Math.min(100,ds.pct)+'%"></i></div>'+
+    '<div class="pmeta" style="margin-top:6px">نسبة تقدم اليوم = اللي خلص النهاردة ÷ إجمالي البنود ('+ds.items+')</div></div>';
   h+='<div class="stats">'+
-    '<div class="stat"><b>'+S.projects.length+'</b><span>مشروع</span></div>'+
+    '<div class="stat"><b>'+(M?M.projects.length:0)+'</b><span>مشروع</span></div>'+
     '<div class="stat"><b>'+ts.length+'</b><span>تايب</span></div>'+
     '<div class="stat"><b>'+villas+'</b><span>فيلا</span></div></div>'+
     '<div class="stats two">'+
     '<div class="stat"><b style="color:'+(late?'#F0A79E':'var(--gold)')+'">'+late+'</b><span>تايب متأخر</span></div>'+
-    '<div class="stat"><b style="color:'+(wait?'#E8C97A':'var(--gold)')+'">'+wait+'</b><span>تايب مستني مراجعة</span></div></div>';
-  h+='<div class="acts2"><button class="btn gold" onclick="addProject()">+ مشروع</button>'+
-    '<button class="btn" onclick="exportCSV()">Excel/CSV</button>'+
-    '<button class="btn" onclick="backup()">نسخة JSON</button></div>';
+    '<div class="stat"><b style="color:'+(wait?'#E8C97A':'var(--gold)')+'">'+wait+'</b><span>تايب لسه مخلصش</span></div></div>';
+  h+='<div class="acts2"><button class="btn" onclick="exportCSV()">Excel/CSV</button>'+
+    '<button class="btn" onclick="backup()">نسخة JSON</button>'+
+    '<button class="btn gold" onclick="reloadData()">تحديث من PTC</button></div>';
+  h+='<div class="pmeta" style="text-align:center;margin-top:6px">'+
+     (BUILT==='ptc'?('الموقف التنفيذي من PTC'+(M.asOf?(' — محدّث '+esc(M.asOf)):'')):'مفيش PTC على المتصفح ده — بيعرض آخر نسخة محفوظة')+'</div>';
+  if(!ts.length){
+    h+='<div class="card"><div class="empty">مفيش بيانات PTC على المتصفح ده لسه.<br>افتح تطبيق SONBOL PTC مرة واحدة على نفس المتصفح، وبعدها اضغط «تحديث من PTC».</div></div>';
+  }
   h+='<h2 class="sec">المشاريع</h2>';
-  if(!S.projects.length) h+='<div class="empty">مفيش مشاريع لسه — اضغط «+ مشروع» أو استورد من PTC</div>';
-  S.projects.forEach(function(p){
-    var nt=p.types.length, nv=0, l=0;
-    p.types.forEach(function(t){ nv+=nVillas(t); if(tLate(t)) l++; });
-    var pc=pPct(p);
-    h+='<div class="card'+(l?' over':'')+'" onclick="openProject(\''+p.id+'\')">'+
+  if(M) M.projects.forEach(function(p){
+    h+='<div class="card'+(p.late?' over':'')+'" onclick="openProject(\''+q(p.id)+'\')">'+
       '<div class="prow"><div><div class="pname">'+esc(p.name)+'</div>'+
-      '<div class="pmeta">'+nt+' تايب · '+nv+' فيلا · '+l+' متأخر</div></div>'+
-      '<div class="pc">'+pc+'%</div></div>'+
-      '<div class="pbar"><i style="width:'+pc+'%"></i></div></div>';
+      '<div class="pmeta">'+p.types.length+' تايب · '+p.villas+' فيلا · '+p.late+' متأخر</div></div>'+
+      '<div class="pc">'+p.pct+'%</div></div>'+
+      '<div class="pbar"><i style="width:'+p.pct+'%"></i></div></div>';
   });
-  h+='<div style="text-align:center;margin:14px 0"><button class="btn" onclick="__officeImport()">استيراد التايبس والفلل من PTC</button></div>';
+  h+='<div style="text-align:center;margin:16px 0 4px"><button class="btn" style="font-size:11px;min-height:38px" onclick="openManual()">إضافة يدوية (استثناء)</button></div>';
   root.innerHTML=h;
 }
-function needHTML(x){
-  return '<div class="need" onclick="openProject(\''+x.p.id+'\')">'+
-    '<div class="ntop"><span class="nwhy '+x.cls+'">'+esc(x.why)+'</span>'+
-    '<span style="font-size:10px;color:var(--mut)">'+esc(x.it.kind||'بند')+'</span></div>'+
-    '<div class="nname">'+esc(x.it.title||'—')+'</div>'+
-    '<div class="nmeta"><b style="color:var(--gold)">'+esc(x.p.name)+'</b> · '+esc(x.t.name)+
-      (x.it.due?' · موعد: '+esc(x.it.due):'')+(x.it.owner?' · '+esc(x.it.owner):'')+'</div></div>';
-}
 function renderProject(root){
-  var p=S.projects.filter(function(x){return x.id===S.view.pid})[0];
-  if(!p){ S.view={t:'home',pid:null}; return render(); }
-  var nv=0, l=0, w=0;
-  p.types.forEach(function(t){ nv+=nVillas(t); if(tLate(t)) l++; if(tWait(t)) w++; });
+  var p=projById(VIEW.pid);
+  if(!p){ VIEW={t:'home',pid:null}; return render(); }
+  var l=0,w=0; p.types.forEach(function(t){ if(t.late) l++; if(!t.allDone) w++; });
   var h='<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">'+
     '<button class="btn" style="min-height:40px;padding:0 10px" onclick="home()">‹ رجوع</button>'+
     '<div style="font-size:15px;font-weight:800">'+esc(p.name)+'</div></div>'+
-    '<div class="pbar" style="margin-bottom:10px"><i style="width:'+pPct(p)+'%"></i></div>';
-  h+='<div class="stats four">'+
+    '<div class="pbar" style="margin-bottom:10px"><i style="width:'+p.pct+'%"></i></div>'+
+    '<div class="stats four">'+
     '<div class="stat"><b>'+p.types.length+'</b><span>تايب</span></div>'+
-    '<div class="stat"><b>'+nv+'</b><span>فيلا</span></div>'+
+    '<div class="stat"><b>'+p.villas+'</b><span>فيلا</span></div>'+
     '<div class="stat"><b style="color:'+(l?'#F0A79E':'var(--gold)')+'">'+l+'</b><span>تايب متأخر</span></div>'+
-    '<div class="stat"><b style="color:'+(w?'#E8C97A':'var(--gold)')+'">'+w+'</b><span>مستني مراجعة</span></div></div>';
-  h+=filterRow();
-  var shown=p.types.filter(typeMatch);
-  if(!shown.length) h+='<div class="empty">'+(p.types.length?'مفيش تايبس في الفلتر ده':'مفيش تايبس لسه — اضغط «+ تايب»')+'</div>';
-  shown.forEach(function(t){ h+=typeCard(p,t); });
-  h+='<div style="margin-top:14px"><button class="btn gold wide" onclick="addType(\''+p.id+'\')">+ تايب جديد</button></div>';
+    '<div class="stat"><b style="color:'+(w?'#E8C97A':'var(--gold)')+'">'+w+'</b><span>لسه مخلصش</span></div></div>';
+  p.types.forEach(function(t){ h+=typeCard(p,t); });
   root.innerHTML=h;
 }
 function typeCard(p,t){
-  var l=tLate(t), pc=tPct(t), rv=tReview(t), done=tDone(t);
-  var h='<div class="card tcard'+(l?' over':'')+'">'+
-    '<div class="prow"><div><div class="pname">'+esc(t.name)+'</div>'+
-    '<div class="pmeta">'+nVillas(t)+' فيلا · '+t.items.length+' بند · '+t.items.filter(function(i){return i.status==='done'}).length+' تم'+
-      (l?' · '+l+' متأخر':'')+'</div></div><div class="pc">'+pc+'%</div></div>'+
-    '<div class="pbar"><i style="width:'+pc+'%"></i></div>'+
-    '<div class="chips" style="margin-top:7px"><span class="rv '+rv.cls+'">'+esc(rv.ar)+'</span>'+
-      '<span class="st '+(done?'done':'')+'">'+(done?'التايب خلص':'التايب لسه')+'</span></div>';
-  h+='<div class="tsep"><div class="pmeta" style="margin:0 0 4px">الفلل ('+nVillas(t)+')</div>';
-  if(!t.villas.length) h+='<div class="pmeta">مفيش فلل مضافة</div>';
-  t.villas.forEach(function(v){ h+=villaHTML(p,t,v,done,rv); });
-  h+='<div style="margin-top:8px"><button class="btn wide" style="min-height:40px;font-size:11.5px" onclick="addVilla(\''+p.id+'\',\''+t.id+'\')">+ فيلا</button></div></div>';
-  h+='<div class="tsep">';
-  if(!t.items.length) h+='<div class="empty" style="padding:14px 0">مفيش بنود على التايب ده</div>';
-  t.items.forEach(function(it){ h+=itemHTML(p,t,it); });
-  h+='</div><div class="tacts"><button class="btn gold" onclick="addItem(\''+p.id+'\',\''+t.id+'\')">+ بند</button>'+
-     '<button class="btn" onclick="editType(\''+p.id+'\',\''+t.id+'\')">تعديل التايب</button></div></div>';
+  var rv=typeReview(t), done=t.allDone;
+  var h='<div class="card tcard'+(t.late?' over':'')+'">'+
+    '<div class="prow"><div><div class="pname">'+esc(t.name)+(BASE[t.base]?' · '+BASE[t.base]:'')+(t.custom?' <span style="font-size:9px;color:var(--mut)">(يدوي)</span>':'')+'</div>'+
+    '<div class="pmeta">'+t.villas.length+' فيلا · '+t.items.length+' بند · '+t.items.filter(function(x){return effItem(t,x)==='done'}).length+' تم'+
+      (t.late?' · '+t.late+' متأخر':'')+'</div></div><div class="pc">'+t.pct+'%</div></div>'+
+    '<div class="pbar"><i style="width:'+t.pct+'%"></i></div>'+
+    '<div class="chips"><span class="rv '+rv.cls+'">'+esc(rv.ar)+'</span>'+
+      '<span class="st '+(done?'done':'')+'">'+(done?'التايب خلص':'التايب لسه')+'</span>'+
+      (t.due?'<span class="chip">خطة: '+esc(t.due)+'</span>':'')+'</div>';
+  h+='<div style="margin-top:9px;border-top:1px dashed var(--line);padding-top:6px">'+
+     '<div class="pmeta" style="margin-bottom:3px">الفلل ('+t.villas.length+')</div>';
+  t.villas.forEach(function(v){
+    h+='<div class="vrow"><span class="vnum">'+esc(v.num)+'</span><span class="vname">'+esc(v.name||'—')+'</span>'+
+      '<span class="vst '+(v.done?'done':(v.pct?'prog':''))+'">'+(v.done?'تم':(v.pct?v.pct+'%':'لسه'))+'</span></div>';
+  });
+  h+='</div><div style="margin-top:9px;border-top:1px dashed var(--line);padding-top:4px">';
+  var firstOpen=null;
+  t.items.forEach(function(x){ if(!firstOpen&&effItem(t,x)!=='done') firstOpen=x.key; });
+  t.items.forEach(function(x){
+    var eff=effItem(t,x), st=STATUS[eff]||STATUS.none, r=rvItem(t,x);
+    var pl=(x.key===firstOpen)?t.due:(x.plan||null);
+    var late=(eff!=='done'&&pl&&pl<today());
+    var dl=late?daysBetween(pl,today()):0;
+    var mark=O.done[t.id+'|'+x.key];
+    h+='<div class="item">'+
+      '<div class="itop"><span class="itype">'+esc(x.ar)+'</span>'+
+      '<span style="display:flex;gap:5px;align-items:center">'+
+        (r!=='none'?'<span class="rv '+(REVIEW[r]||REVIEW.none).cls+'">'+REVIEW[r].ar+'</span>':'')+
+        '<span class="st '+(late?'late':st.cls)+'">'+(late?'متأخر '+dl+' يوم':st.ar)+'</span></span></div>'+
+      '<div class="imeta">'+x.dn+' من '+x.app+' فيلا تمت'+(pl?' · خطة: '+esc(pl):'')+'</div>'+
+      '<div class="chips" style="margin-top:7px">'+
+        '<span class="chip'+(mark?' done':'')+'" onclick="toggleDone(\''+q(t.id)+'\',\''+x.key+'\')">'+(mark?'✓ خلص':'خلص')+'</span>'+
+        '<span style="font-size:10px;color:var(--mut);align-self:center;margin-inline-start:6px">مراجعة:</span>'+
+        Object.keys(REVIEW).map(function(k){ return '<span class="chip'+(r===k?' on':'')+'" onclick="setReview(\''+q(t.id)+'\',\''+x.key+'\',\''+k+'\')">'+REVIEW[k].ar+'</span>'; }).join('')+
+      '</div></div>';
+  });
+  h+='</div><div class="tacts"><button class="btn gold" onclick="toggleType(\''+q(t.id)+'\')">'+
+     (done?'شيل علامة التايب':'خلص التايب كله')+'</button></div></div>';
   return h;
 }
-function villaHTML(p,t,v,done,rv){
-  return '<div class="vrow">'+
-    '<span class="vnum">'+esc(v.num||'—')+'</span>'+
-    '<span class="vname">'+esc(v.name||'بدون اسم')+'</span>'+
-    '<span class="vst '+(done?'done':'')+'">'+(done?'التايب تم':'التايب لسه')+'</span>'+
-    '<button class="vbtn" onclick="editVilla(\''+p.id+'\',\''+t.id+'\',\''+v.id+'\')">✎</button>'+
-    '<button class="vbtn del" onclick="delVilla(\''+p.id+'\',\''+t.id+'\',\''+v.id+'\')">×</button></div>';
-}
-function itemHTML(p,t,it){
-  var late=isLate(it), st=STATUS[it.status]||STATUS.none;
-  var dl=it.due?daysLeft(it.due):null;
-  return '<div class="item">'+
-    '<div class="itop"><span class="itype">'+esc(it.kind||'بند')+'</span>'+
-    '<span style="display:flex;gap:5px;align-items:center"><span class="rv '+(RVget(it).cls)+'">'+RVget(it).ar+'</span>'+
-    '<span class="st '+(late?'late':st.cls)+'">'+(late?'متأخر '+(dl!==null?'('+Math.abs(dl)+' يوم)':''):st.ar)+'</span></span></div>'+
-    '<div class="iname">'+esc(it.title||'—')+'</div>'+
-    '<div class="imeta">'+(it.owner?'المسؤول: '+esc(it.owner)+' · ':'بدون مسؤول · ')+
-      (it.due?'موعد: '+esc(it.due):'بدون موعد')+'</div>'+
-    (it.note?'<div class="inote">'+esc(it.note)+'</div>':'')+
-    '<div class="chips" style="margin-top:7px">'+
-      ['none','prog','done'].map(function(k){return '<span class="chip'+(it.status===k?' on':'')+'" onclick="setStatus(\''+p.id+'\',\''+t.id+'\',\''+it.id+'\',\''+k+'\')">'+STATUS[k].ar+'</span>';}).join('')+
-      '<span class="chip" onclick="editItem(\''+p.id+'\',\''+t.id+'\',\''+it.id+'\')">تعديل</span>'+
-    '</div>'+
-    '<div class="chips" style="margin-top:5px">'+
-      '<span style="font-size:10px;color:var(--mut);align-self:center">مراجعة التصميم:</span>'+
-      Object.keys(REVIEW).map(function(k){return '<span class="chip'+((it.rv||'none')===k?' on':'')+'" onclick="setReview(\''+p.id+'\',\''+t.id+'\',\''+it.id+'\',\''+k+'\')">'+REVIEW[k].ar+'</span>';}).join('')+
-    '</div></div>';
-}
-function home(){ S.view={t:'home',pid:null}; render(); }
-function openProject(id){ S.view={t:'project',pid:id}; render(); }
-function setFilter(k,v){ S.filter[k]=v; render(); }
-function findT(pid,tid){
-  var p=S.projects.filter(function(x){return x.id===pid})[0]; if(!p) return {};
-  return {p:p,t:p.types.filter(function(x){return x.id===tid})[0]};
-}
-function touchT(t){ t.chg=nowISO(); }
-function setStatus(pid,tid,iid,st){
-  var r=findT(pid,tid); if(!r.t) return;
-  var it=r.t.items.filter(function(x){return x.id===iid})[0]; if(!it) return;
-  var from=it.status||'none'; if(from===st) return;
-  it.status=st; it.doneAt=(st==='done')?today():null; it.chg=nowISO(); touchT(r.t);
-  logAdd({what:'st',pid:pid,tid:tid,iid:iid,from:from,to:st});
-  save(); render(); toast('الحالة: '+(STATUS[st]||STATUS.none).ar);
-}
-function setReview(pid,tid,iid,rv){
-  var r=findT(pid,tid); if(!r.t) return;
-  var it=r.t.items.filter(function(x){return x.id===iid})[0]; if(!it) return;
-  var from=it.rv||'none'; if(from===rv) return;
-  it.rv=rv; it.rvDate=today(); it.chg=nowISO(); touchT(r.t);
-  logAdd({what:'rv',pid:pid,tid:tid,iid:iid,from:from,to:rv});
-  save(); render(); toast('المراجعة: '+(REVIEW[rv]||REVIEW.none).ar);
-}
-function sheet(html){ document.getElementById('sheetbox').innerHTML=html; document.getElementById('sheet').className='sheet show'; }
-function closeSheet(){ document.getElementById('sheet').className='sheet'; }
-
-function addProject(){
-  sheet('<h3>مشروع جديد</h3><label>اسم المشروع</label><input id="f_name" placeholder="مثال: مشروع النخيل">'+
-    '<div class="acts"><button class="btn" onclick="closeSheet()">إلغاء</button><button class="btn gold" onclick="saveProject()">حفظ</button></div>');
-  setTimeout(function(){ var e=document.getElementById('f_name'); if(e) e.focus(); },120);
-}
-function saveProject(){
-  var n=(document.getElementById('f_name').value||'').trim();
-  if(!n){ toast('اكتب اسم المشروع'); return; }
-  S.projects.push({id:uid(),name:n,types:[],src:'manual'}); save(); closeSheet(); render(); toast('اتضاف المشروع');
-}
-function addType(pid){ openTypeSheet(pid,null); }
-function editType(pid,tid){ openTypeSheet(pid,findT(pid,tid).t); }
-function openTypeSheet(pid,t){
-  S.edit={pid:pid,tid:t?t.id:null};
-  var name=t?t.name:'', base=t?t.base:'na', owner=t?(t.owner||''):'';
-  sheet('<h3>'+(t?'تعديل تايب':'تايب جديد')+'</h3>'+
-    '<label>اسم التايب</label><input id="f_tname" value="'+esc(name)+'" placeholder="مثال: فيلا بدروم">'+
-    '<label>البدروم</label><select id="f_tbase">'+Object.keys(BASE).map(function(k){return '<option value="'+k+'"'+(base===k?' selected':'')+'>'+BASE[k].ar+'</option>'}).join('')+'</select>'+
-    '<label>مسؤول التايب</label><input id="f_towner" value="'+esc(owner)+'" placeholder="اسم المهندس">'+
-    '<div class="pmeta" style="margin-top:10px">الفلل بتتضاف من كارت التايب (زرار «+ فيلا») أو بالاستيراد من PTC.</div>'+
-    '<div class="acts"><button class="btn" onclick="closeSheet()">إلغاء</button><button class="btn gold" onclick="saveType()">حفظ</button></div>'+
-    (t?'<div class="acts"><button class="btn danger" onclick="delType()">مسح التايب</button></div>':''));
-}
-function saveType(){
-  var p=S.projects.filter(function(x){return x.id===S.edit.pid})[0]; if(!p) return;
-  var name=(document.getElementById('f_tname').value||'').trim();
-  if(!name){ toast('اكتب اسم التايب'); return; }
-  var base=document.getElementById('f_tbase').value||'na';
-  var owner=(document.getElementById('f_towner').value||'').trim();
-  var t=S.edit.tid?p.types.filter(function(x){return x.id===S.edit.tid})[0]:null;
-  if(t){ t.name=name; t.base=base; t.owner=owner; touchT(t); }
-  else { p.types.push({id:uid(),name:name,base:base,owner:owner,villas:[],items:[],chg:nowISO()}); }
-  save(); closeSheet(); render(); toast('اتحفظ');
-}
-function delType(){
-  var p=S.projects.filter(function(x){return x.id===S.edit.pid})[0]; if(!p) return;
-  p.types=p.types.filter(function(x){return x.id!==S.edit.tid});
-  save(); closeSheet(); render(); toast('اتمسح التايب');
-}
-function addVilla(pid,tid){ openVillaSheet(pid,tid,null); }
-function editVilla(pid,tid,vid){
-  var r=findT(pid,tid); if(!r.t) return;
-  openVillaSheet(pid,tid,r.t.villas.filter(function(x){return x.id===vid})[0]);
-}
-function openVillaSheet(pid,tid,v){
-  S.edit={pid:pid,tid:tid,vid:v?v.id:null};
-  var r=findT(pid,tid), t=r.t;
-  var next='';
-  if(!v&&t&&t.villas.length){
-    var nums=t.villas.map(function(x){ var n=parseInt(x.num,10); return isNaN(n)?0:n; });
-    next=String(Math.max.apply(null,nums.concat([0]))+1);
-  }
-  sheet('<h3>'+(v?'تعديل فيلا':'فيلا جديدة')+'</h3>'+
-    '<div class="row2"><div><label>الرقم</label><input id="f_vnum" value="'+esc(v?v.num:next)+'" placeholder="12"></div>'+
-    '<div><label>الاسم / الكود</label><input id="f_vname" value="'+esc(v?v.name:'')+'" placeholder="A-12"></div></div>'+
-    '<div class="acts"><button class="btn" onclick="closeSheet()">إلغاء</button><button class="btn gold" onclick="saveVilla()">حفظ</button></div>'+
-    (v?'<div class="acts"><button class="btn danger" onclick="delVillaNow()">مسح الفيلا</button></div>':''));
-  setTimeout(function(){ var e=document.getElementById('f_vnum'); if(e&&!v) e.focus(); },120);
-}
-function saveVilla(){
-  var r=findT(S.edit.pid,S.edit.tid); if(!r.t) return;
-  var num=(document.getElementById('f_vnum').value||'').trim();
-  var name=(document.getElementById('f_vname').value||'').trim();
-  if(!num&&!name){ toast('اكتب رقم أو اسم الفيلا'); return; }
-  if(S.edit.vid){
-    var v=r.t.villas.filter(function(x){return x.id===S.edit.vid})[0];
-    if(v){ v.num=num; v.name=name; }
-  } else { r.t.villas.push({id:uid(),num:num,name:name}); }
-  touchT(r.t); save(); closeSheet(); render(); toast('اتحفظت الفيلا');
-}
-function delVilla(pid,tid,vid){
-  var r=findT(pid,tid); if(!r.t) return;
-  r.t.villas=r.t.villas.filter(function(x){return x.id!==vid});
-  touchT(r.t); save(); render(); toast('اتمسحت الفيلا');
-}
-function delVillaNow(){
-  var r=findT(S.edit.pid,S.edit.tid); if(!r.t) return;
-  r.t.villas=r.t.villas.filter(function(x){return x.id!==S.edit.vid});
-  touchT(r.t); save(); closeSheet(); render(); toast('اتمسحت الفيلا');
-}
-function addItem(pid,tid){ openItemSheet(pid,tid,null); }
-function editItem(pid,tid,iid){
-  var r=findT(pid,tid); if(!r.t) return;
-  openItemSheet(pid,tid,r.t.items.filter(function(x){return x.id===iid})[0]);
-}
-function openItemSheet(pid,tid,it){
-  S.edit={pid:pid,tid:tid,iid:it?it.id:null};
-  var k=it?(it.kind||'حصر'):'حصر', o=it?it.owner:'', d=it?it.due:'', st=it?it.status:'none', ti=it?it.title:'', no=it?it.note:'';
-  var opts=KINDS.concat(['نوع تاني']).map(function(x){return '<option'+(x===k?' selected':'')+'>'+x+'</option>'}).join('');
-  var free=(k!=='حصر'&&k!=='شوب دروينج')?k:'';
-  sheet('<h3>'+(it?'تعديل بند':'بند جديد على التايب')+'</h3>'+
-    '<label>نوع البند</label><select id="f_kind" onchange="kindChange()">'+opts+'</select>'+
-    '<div id="f_kindwrap" style="display:'+(free?'block':'none')+'"><label>اكتب النوع</label><input id="f_kindfree" value="'+esc(free)+'" placeholder="مثال: مراجعة كود"></div>'+
-    '<label>اسم البند</label><input id="f_title" value="'+esc(ti)+'" placeholder="مثال: حصر خرسانة الدور الأرضي">'+
-    '<div class="row2"><div><label>المسؤول</label><input id="f_owner" value="'+esc(o)+'" placeholder="اسم المهندس"></div>'+
-    '<div><label>موعد التسليم</label><input id="f_due" type="date" value="'+esc(d)+'"></div></div>'+
-    '<label>الحالة</label><select id="f_status">'+Object.keys(STATUS).map(function(x){return '<option value="'+x+'"'+(st===x?' selected':'')+'>'+STATUS[x].ar+'</option>'}).join('')+'</select>'+
-    '<label>ملاحظة</label><textarea id="f_note" placeholder="تفاصيل إضافية">'+esc(no)+'</textarea>'+
-    '<label>مراجعة التصميم</label><select id="f_rv">'+Object.keys(REVIEW).map(function(x){return '<option value="'+x+'"'+((it?it.rv:'none')===x?' selected':'')+'>'+REVIEW[x].ar+'</option>'}).join('')+'</select>'+
-    '<label>ملاحظة المراجعة</label><textarea id="f_rvnote" placeholder="مثال: مقبول مع تعديل محور السلم">'+esc(it?it.rvNote:'')+'</textarea>'+
-    '<div class="acts"><button class="btn" onclick="closeSheet()">إلغاء</button><button class="btn gold" onclick="saveItem()">حفظ</button></div>'+
-    (it?'<div class="acts"><button class="btn danger" onclick="delItem()">مسح البند</button></div>':''));
-}
-function kindChange(){
-  var v=document.getElementById('f_kind').value;
-  document.getElementById('f_kindwrap').style.display=(v==='نوع تاني')?'block':'none';
-}
-function saveItem(){
-  var r=findT(S.edit.pid,S.edit.tid); if(!r.t) return;
-  var k=document.getElementById('f_kind').value;
-  if(k==='نوع تاني'){ k=(document.getElementById('f_kindfree').value||'').trim()||'نوع تاني'; }
-  var o={ kind:k, title:(document.getElementById('f_title').value||'').trim(),
-    owner:(document.getElementById('f_owner').value||'').trim(), due:document.getElementById('f_due').value||'',
-    status:document.getElementById('f_status').value, note:(document.getElementById('f_note').value||'').trim(),
-    rv:document.getElementById('f_rv').value, rvNote:(document.getElementById('f_rvnote').value||'').trim() };
-  if(!o.title){ toast('اكتب اسم البند'); return; }
-  if(S.edit.iid){
-    var it=r.t.items.filter(function(x){return x.id===S.edit.iid})[0];
-    if(it){
-      var prevSt=it.status||'none', prevRv=it.rv||'none';
-      for(var key in o) it[key]=o[key];
-      if(prevSt!==o.status) logAdd({what:'st',pid:S.edit.pid,tid:S.edit.tid,iid:it.id,from:prevSt,to:o.status});
-      if(prevRv!==o.rv){ it.rvDate=today(); logAdd({what:'rv',pid:S.edit.pid,tid:S.edit.tid,iid:it.id,from:prevRv,to:o.rv}); }
-      it.chg=nowISO();
-    }
-  } else {
-    o.id=uid(); o.created=today(); o.chg=nowISO();
-    if(o.rv&&o.rv!=='none') o.rvDate=today();
-    r.t.items.push(o);
-    logAdd({what:'st',pid:S.edit.pid,tid:S.edit.tid,iid:o.id,from:'',to:o.status});
-    if(o.rv&&o.rv!=='none') logAdd({what:'rv',pid:S.edit.pid,tid:S.edit.tid,iid:o.id,from:'',to:o.rv});
-  }
-  touchT(r.t); save(); closeSheet(); render(); toast('اتحفظ');
-}
-function delItem(){
-  var r=findT(S.edit.pid,S.edit.tid); if(!r.t) return;
-  r.t.items=r.t.items.filter(function(x){return x.id!==S.edit.iid});
-  touchT(r.t); save(); closeSheet(); render(); toast('اتمسح البند');
+function home(){ VIEW={t:'home',pid:null}; render(); }
+function openProject(id){ VIEW={t:'project',pid:id}; render(); }
+function reloadData(){
+  buildAll(); render();
+  toast(BUILT==='ptc'?'اتحدّث من PTC':(BUILT==='cache'?'مفيش PTC — بيعرض آخر نسخة':'مفيش بيانات'));
 }
 
-/* ===== التصدير: صف لكل تايب ===== */
+/* ===== التصدير ===== */
 function rows(){
   var out=[];
-  S.projects.forEach(function(p){ p.types.forEach(function(t){
-    var its=t.items, done=its.filter(function(i){return i.status==='done'}).length;
-    var late=its.filter(isLate).length;
-    var owners={}; its.forEach(function(i){ if(i.owner) owners[i.owner]=1; });
-    var due=its.map(function(i){return i.due}).filter(Boolean).sort()[0]||'';
-    out.push([p.name,t.name,BASE[t.base]?BASE[t.base].ar:'',nVillas(t),
-      t.villas.map(function(v){return (v.num||'')+(v.name?(' '+v.name):'')}).join(' , '),
-      its.length,done,late,tPct(t)+'%',tReview(t).ar,(tDone(t)?'التايب تم':'لسه'),
-      Object.keys(owners).join(' , '),due]);
-  }); });
+  allTypes().forEach(function(o){
+    var t=o.t;
+    out.push([o.p.name,t.name,BASE[t.base]||'',t.villas.length,
+      t.villas.map(function(v){return v.num+(v.name?(' '+v.name):'')}).join(' , '),
+      t.items.length,
+      t.items.filter(function(x){return effItem(t,x)==='done'}).length,
+      t.late,t.pct+'%',typeReview(t).ar,(t.allDone?'خلص':'لسه'),t.due||'']);
+  });
   return out;
 }
 function exportCSV(){
-  var head=['المشروع','التايب','البدروم','عدد الفلل','الفلل','عدد البنود','تم','متأخر','نسبة الإنجاز','حالة المراجعة','حالة التايب','المسؤولين','أقرب موعد'];
+  var head=['المشروع','التايب','البدروم','عدد الفلل','الفلل','عدد البنود','تم','متأخر','نسبة الإنجاز','المراجعة','حالة التايب','خطة'];
   var lines=[head].concat(rows()).map(function(r){ return r.map(function(c){ return '"'+String(c).replace(/"/g,'""')+'"'; }).join(','); });
-  var csv='\uFEFF'+lines.join('\r\n');
-  var b=new Blob([csv],{type:'text/csv;charset=utf-8'});
+  var b=new Blob(['\uFEFF'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'});
   var a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='sonbol-office-'+today()+'.csv';
   document.body.appendChild(a); a.click(); setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},800);
-  toast('اتصدّر CSV — صف لكل تايب');
+  toast('اتصدّر CSV');
 }
 function backup(){
-  var b=new Blob([JSON.stringify({updated:nowISO(),projects:S.projects,log:S.log},null,1)],{type:'application/json'});
+  var b=new Blob([JSON.stringify({updated:nowISO(),done:O.done,rv:O.rv,log:O.log,custom:O.custom},null,1)],{type:'application/json'});
   var a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='sonbol-office-backup-'+today()+'.json';
   document.body.appendChild(a); a.click(); setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},800);
   toast('اتعمل نسخة JSON');
 }
 
-window.setFilter=setFilter; window.openProject=openProject; window.home=home; window.setStatus=setStatus;
-window.addProject=addProject; window.saveProject=saveProject; window.addType=addType; window.editType=editType;
-window.saveType=saveType; window.delType=delType; window.addItem=addItem; window.editItem=editItem;
-window.saveItem=saveItem; window.delItem=delItem; window.kindChange=kindChange; window.closeSheet=closeSheet;
-window.addVilla=addVilla; window.editVilla=editVilla; window.saveVilla=saveVilla; window.delVilla=delVilla; window.delVillaNow=delVillaNow;
-window.exportCSV=exportCSV; window.backup=backup; window.setReview=setReview;
+window.openProject=openProject; window.home=home; window.reloadData=reloadData;
+window.toggleDone=toggleDone; window.toggleType=toggleType; window.setReview=setReview;
+window.exportCSV=exportCSV; window.backup=backup;
+window.openManual=openManual; window.manualType=manualType; window.manualVilla=manualVilla;
+window.saveManualType=saveManualType; window.saveManualVilla=saveManualVilla; window.closeSheet=closeSheet;
 
-load();
+loadO();
+buildAll();
 render();
 })();
+
 </script>
 </body>
 </html>
