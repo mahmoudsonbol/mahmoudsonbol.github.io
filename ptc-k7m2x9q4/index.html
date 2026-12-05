@@ -3423,7 +3423,8 @@ function aiMatchType(q, project) {
 function aiGapAnswer(q) {
   var ql = aiNorm(q);
   var sc = null; try { sc = aiScope(); } catch (e) {}
-  var proj = aiMatchProject(q) || (sc && sc.project) || null;
+  var allScope = /^(لا\s+)?(كله|الكل|كلهم|كلها|كله مع بعض)$/.test(ql.trim()) || /كل المشاريع/.test(ql);
+  var proj = allScope ? null : (aiMatchProject(q) || (sc && sc.project) || null);
   var onlyType = aiMatchType(q, proj);
   var openProj = sc && sc.project && proj === sc.project;
   var gaps = aiGapList(proj, onlyType);
@@ -3478,6 +3479,7 @@ function aiButton() {
   document.body.appendChild(b);
 }
 setTimeout(aiButton, 320);
+
 
 
 
