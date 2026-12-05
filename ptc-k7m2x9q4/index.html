@@ -2995,7 +2995,7 @@ function srVillaHTML(s){
   var v=null; (byProj[h.p]||[]).forEach(function(x){ if(x.id===h.id) v=x; });
   if(!v) return s;
   var n=resolveRow(v); if(!n) return s;
-  var X=srRow(rowQ(n).q);
+  var X=srRow(rowQ(n).q); s=s.replace('<span>إجمالي الحديد</span>','<span>إجمالي المحصور</span>');
   X.items.forEach(function(it){
     var re=new RegExp('(openItemSheet\\(\''+it.key+'\'\\)[\\s\\S]*?<td class="num dim">)([\\s\\S]*?)(</td>)');
     s=s.replace(re,function(m,a,c){
@@ -3011,7 +3011,7 @@ function srVillaHTML(s){
       return a+cell+'</td>';
     });
   });
-  return s.replace('<div class="tw">', srCard(X,'حديد الفيلا / التايب')+'<div class="tw">');
+  return s.replace('<div class="tw">', srCard(X,'إجمالي الحديد (محصور + تقديري)')+'<div class="tw">');
 }
 function srProjHTML(s){
   var h=cur(); if(!h||h.t!=='ptotals') return s;
@@ -3020,8 +3020,8 @@ function srProjHTML(s){
     var r=villaRow(v); if(!r) return;
     ITEMS.forEach(function(it){ q[it.key].c+=(r.q[it.key].c||0); q[it.key].s+=(r.q[it.key].s||0); });
   });
-  var X=srRow(q);
-  return s.replace('<div class="tw">', srCard(X,'حديد المشروع')+'<div class="tw">');
+  var X=srRow(q); s=s.replace('<span>إجمالي الحديد</span>','<span>إجمالي المحصور</span>');
+  return s.replace('<div class="tw">', srCard(X,'إجمالي الحديد (محصور + تقديري) — المشروع')+'<div class="tw">');
 }
 var __srVilla=viewVilla; viewVilla=function(){ return srVillaHTML(__srVilla()); };
 var __srProj=viewPtotals; viewPtotals=function(){ return srProjHTML(__srProj()); };
