@@ -3183,35 +3183,53 @@ setTimeout(dxfButton,300);
 var AI_URL = window.__AI_URL || 'https://ptc-ai.mahmoudsonbol356.workers.dev/';
 var AI_MSGS = [];
 function aiNum(x, d) { return (x === null || x === undefined || x === '') ? '—' : (Math.round(Number(x) * d) / d); }
-function aiContext() {
-  var L = [], lr = localRows();
-  L.push('المشاريع: ' + ((window.__DATA__ && __DATA__.projects) || []).map(function (p) { return p.name; }).join(' · '));
-  var keys = Object.keys(lr);
-  L.push('عدد سطور الحصر المحلية: ' + keys.length + ' · سطور الشيت: ' + Object.keys(QS).length);
-  var rates = {}, ratesN = {};
-  keys.forEach(function (k) {
-    var r = lr[k], q = rowQ(+k);
-    var vs = (r.villas || []).join(',');
-    L.push('سطر ' + k + ' | ' + r.project + ' | ' + (r.type || '') + ' | فيلل: ' + (vs || '—') +
-      ' | خرسانة ' + aiNum(q.totalC, 100) + ' م³ | حديد محصور ' + aiNum(q.totalS, 1000) + ' طن');
-    ITEMS.forEach(function (it) {
-      var o = q.q[it.key];
-      if (!o || (o.c === null && o.s === null)) return;
-      L.push('   - ' + it.ar + ': خرسانة ' + aiNum(o.c, 100) + ' · حديد ' + (o.s === null ? 'مش محصور' : aiNum(o.s, 1000) + ' طن'));
-      if (o.c && o.s) { rates[it.key] = (rates[it.key] || 0) + o.s; ratesN[it.key] = (ratesN[it.key] || 0) + o.c; }
+function aiNorm(x){ return String(x === null || x === undefined ? '' : x).toLowerCase().replace(/[٠-٩]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); }); }
+function aiContext(q) {
+  var ql = aiNorm(q), L = [], lr = localRows();
+  var projects = ((window.__DATA__ && __DATA__.projects) || []).map(function (p) { return p.name; });
+  L.push('المشاريع: ' + (projects.join(' · ') || '—'));
+  var rows = [];
+  Object.keys(lr).forEach(function (k) {
+    var r = lr[k], t = rowQ(+k);
+    rows.push({ k: k, project: r.project, type: r.type || '', base: r.basement || '', villas: (r.villas || []), q: t });
+  });
+  if (rows.length) {
+    L.push('التايبات:');
+    rows.forEach(function (r) {
+      L.push('- ' + r.project + ' | ' + r.type + ' | ' + r.base + ' | فيلل: ' + (r.villas.join(',') || '—') +
+        ' | خرسانة ' + aiNum(r.q.totalC, 100) + ' م³ | حديد ' + (r.q.steelKnown ? aiNum(r.q.totalS, 1000) + ' طن' : 'مش محصور'));
     });
+  }
+  var focus = null, why = '';
+  rows.forEach(function (r) {
+    r.villas.forEach(function (vid) { if (vid && ql.indexOf(aiNorm(vid)) >= 0 && !focus) { focus = r; why = 'فيلا ' + vid; } });
+    if (r.type && ql.indexOf(aiNorm(r.type)) >= 0 && !focus) { focus = r; why = r.type; }
   });
-  L.push('معدلات محمود المستخرجة من حصره (كجم/م³):');
+  if (!focus) {
+    var cv = null; try { cv = curVilla(); } catch (e) {}
+    if (cv) { var n = resolveRow(cv); rows.forEach(function (r) { if (String(r.k) === String(n) && !focus) { focus = r; why = 'الفيلا المفتوحة ' + cv.id; } }); }
+  }
+  if (!focus) { L.push('(مفيش تايب محدد في السؤال)'); return L.join('\n'); }
+  L.push('التايب المقصود (' + why + '): ' + focus.project + ' | ' + focus.type + ' | ' + focus.base + ' | فيلل: ' + focus.villas.join(','));
+  var mentioned = [];
   ITEMS.forEach(function (it) {
-    if (rates[it.key]) L.push('   - ' + it.ar + ': ' + Math.round(rates[it.key] * 1000 / ratesN[it.key]) + ' كجم/م³');
+    if (ql.indexOf(aiNorm(it.ar)) >= 0 || ql.indexOf(aiNorm(it.en)) >= 0) { mentioned.push(it.key); return; }
+    it.ar.split(/\s+/).forEach(function (w) { if (w.length >= 4 && ql.indexOf(aiNorm(w)) >= 0) mentioned.push(it.key); });
   });
-  return L.join('\n').slice(0, 30000);
-}
-function aiFmt(t) {
-  var h = esc(String(t || ''));
-  h = h.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
-  h = h.replace(/^\s*[-*]\s+/gm, '• ');
-  return h;
+  mentioned = mentioned.filter(function (v, i, a) { return a.indexOf(v) === i; });
+  ITEMS.forEach(function (it) {
+    var o = focus.q.q[it.key] || {};
+    if ((o.c === null || o.c === undefined) && (o.s === null || o.s === undefined)) return;
+    if (mentioned.length && mentioned.indexOf(it.key) < 0) return;
+    L.push('- ' + it.ar + ': خرسانة ' + aiNum(o.c, 100) + ' م³ · حديد ' +
+      ((o.s === null || o.s === undefined || o.s === '') ? 'مش محصور' : aiNum(o.s, 1000) + ' طن'));
+  });
+  var rates = {}, ratesN = {};
+  rows.forEach(function (r) { ITEMS.forEach(function (it) { var o = r.q.q[it.key]; if (o && o.c && o.s) { rates[it.key] = (rates[it.key] || 0) + o.s; ratesN[it.key] = (ratesN[it.key] || 0) + o.c; } }); });
+  var rl = [];
+  ITEMS.forEach(function (it) { if (rates[it.key]) rl.push(it.ar + ': ' + Math.round(rates[it.key] * 1000 / ratesN[it.key]) + ' كجم/م³'); });
+  if (rl.length) L.push('معدلات محمود (كجم/م³): ' + rl.join(' · '));
+  return L.join('\n').slice(0, 6000);
 }
 function aiBubble(who, txt) {
   var mine = who === 'me';
@@ -3251,7 +3269,7 @@ function aiAsk(q) {
   AI_MSGS.push({ who: 'ai', txt: 'بيفكر…' }); aiRender();
   var url = AI_URL || window.__AI_URL || '';
   if (!url) { AI_MSGS[AI_MSGS.length - 1].txt = 'المساعد لسه مش متوصل بالسيرفر: محتاج الـWorker يترفع ويتحط فيه مفتاح Gemini، وبعدها اللينك يتحط في التطبيق.'; aiRender(); return; }
-  fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ q: q, context: aiContext() }) })
+  fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ q: q, context: aiContext(q) }) })
     .then(function (r) { return r.json(); })
     .then(function (j) {
       AI_MSGS[AI_MSGS.length - 1].txt = j && j.answer ? j.answer : ('مشكلة: ' + ((j && j.error) || 'رد غير متوقع'));
@@ -3268,6 +3286,7 @@ function aiButton() {
   document.body.appendChild(b);
 }
 setTimeout(aiButton, 320);
+
 
 
 if (!window.__ONLINE) lkInit();
