@@ -5064,6 +5064,39 @@ tbody td{font-variant-numeric:tabular-nums}
 .pkfoot button.solid{margin-inline-start:auto;background:var(--pri);color:#fff;border-color:var(--pri)}
 body.pkgaps .fnav{display:none}
 .tdc .all{display:block;width:100%;margin-top:12px;background:var(--pri);border:1px solid var(--pri);border-radius:12px;padding:12px;font-family:inherit;font-weight:700;font-size:12.5px;color:#fff}
+/* ===== ناقص الحصر (مشروع / تايب) ===== */
+.smh{display:flex;align-items:center;gap:9px;margin:16px 16px 8px}
+.smh .bk{width:34px;height:34px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--tx)}
+.smh h2{margin:0;font-size:16px;font-weight:700;color:var(--tx)}
+.smh .n{margin-inline-start:auto;color:var(--red);font-size:12px;font-weight:700}
+.smh .n:before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);margin-inline-end:6px;vertical-align:middle}
+.smtypes{display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px 2px}
+.smtypes button{font-size:11.5px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--mut);font-family:inherit}
+.smtypes button.on{background:var(--pri);color:#fff;border-color:var(--pri);font-weight:700}
+.smlist{padding:10px 16px 90px}
+.smg{border:1px solid var(--line);border-radius:14px;margin-bottom:12px;background:var(--card);overflow:hidden}
+.smg>summary{list-style:none;cursor:pointer;padding:16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:700;font-size:15px;color:var(--tx)}
+.smg>summary::-webkit-details-marker{display:none}
+.smg>summary .pnm{flex:1;min-width:0}
+.smg>summary .tcnt{background:var(--soft);color:var(--mut);border-radius:999px;padding:2px 9px;font-size:11px;font-weight:700;font-variant-numeric:tabular-nums}
+.smst{display:flex;gap:5px;width:100%;margin-top:8px}
+.smst span{font-size:10.5px;font-weight:700;border-radius:999px;padding:3px 9px;border:1px solid var(--line);color:var(--mut);background:var(--card);font-variant-numeric:tabular-nums}
+.smst .bad{color:var(--red);border-color:transparent;background:rgba(179,57,46,.09)}
+.smst .good{color:var(--pri);border-color:transparent;background:var(--pri-soft)}
+.smrow{display:flex;align-items:center;gap:10px;padding:13px 16px;border-top:1px solid var(--line);font-size:12.5px;cursor:pointer}
+.smrow .nm{flex:1;min-width:0}
+.smrow .nm b{display:block;font-weight:700;color:var(--tx);font-size:13px}
+.smrow .nm i{font-style:normal;color:var(--mut);font-size:11px}
+.smrow .st{display:flex;gap:4px}
+.smrow .st span{font-size:10.5px;font-weight:700;border-radius:999px;padding:2px 8px;border:1px solid var(--line);color:var(--mut);font-variant-numeric:tabular-nums}
+.smrow .st .y{color:var(--pri);border-color:transparent;background:var(--pri-soft)}
+.smrow .st .n{color:var(--red);border-color:transparent;background:rgba(179,57,46,.09)}
+.smproj{font-size:11px;color:var(--red);font-weight:700;margin-top:6px}
+.smproj .ok{color:var(--pri)}
+.smempty{margin:10px 16px;padding:18px;border:1px dashed var(--line);border-radius:14px;text-align:center;color:var(--mut);font-size:12.5px}
+
+.smrow .st .u{background:rgba(128,128,128,.14);color:#6b7280;border:1px solid rgba(128,128,128,.22)}
+body.dark .smrow .st .u{color:#9aa1ab}
 </style>
 <script>
 /* ===== theme: light / dark (saved in OV, auto dark after 20:00) ===== */
@@ -5221,6 +5254,172 @@ function pkView(){
       document.body.classList.add('pkgaps');
       el('hdr').innerHTML = header();
       el('view').innerHTML = '<div class="wrap">' + pkView() + '</div>';
+      el('nav').innerHTML = nav();
+      el('view').scrollTop = 0;
+      return;
+    }
+    document.body.classList.remove('pkgaps');
+    return _r.apply(this, arguments);
+  };
+})();
+/* ===== ناقص الحصر: على مستوى المشروع والتايب ===== */
+var SMF = 'all';
+function smApplicable(r){
+  var base = String(r.basement || '').toUpperCase();
+  return ITEMS.filter(function(it){
+    if (it.key === 'PC') return false;
+    if ((it.key === 'BASECOL' || it.key === 'BASEFLOOR') && base === 'WITHOUT BASEMENT') return false;
+    return true;
+  });
+}
+function smRows(){
+  var rows = (typeof aiAllRows === 'function') ? aiAllRows() : localRows();
+  var out = [];
+  Object.keys(rows).forEach(function(k){
+    var r = rows[k]; if (!r) return;
+    var rq; try { rq = rowQ(+k); } catch(e){ return; }
+    if (!rq || !rq.q) return;
+    var items = smApplicable(r), conc = [], steel = [];
+    items.forEach(function(it){
+      var o = rq.q[it.key] || {};
+      var c = Number(o.c) || 0;
+      var s = (o.s === null || o.s === undefined || o.s === '') ? null : Number(o.s);
+      var part = (typeof aiSteelPartial === 'function') ? aiSteelPartial(k, it.key) : false;
+      if (!(c > 0)) { conc.push(it.ar); return; }
+      if (s === null || part) steel.push(it.ar);
+    });
+    var n = items.length;
+    var concOk = conc.length === 0;
+    var none = (conc.length === n);
+    var steelOk = none ? false : (steel.length === 0);
+    out.push({ k: k, project: r.project || '', type: r.type || '', base: r.basement || '', n: n,
+      concMissing: conc, steelMissing: steel, concOk: concOk, steelOk: steelOk, none: none });
+  });
+  return out;
+}
+function smProjects(){
+  var rows = smRows(), by = {}, order = [];
+  rows.forEach(function(r){
+    if (!by[r.project]) { by[r.project] = { name: r.project, rows: [] }; order.push(r.project); }
+    by[r.project].rows.push(r);
+  });
+  return order.map(function(p){
+    var o = by[p];
+    o.conc = o.rows.filter(function(r){ return !r.concOk; }).length;
+    o.steel = o.rows.filter(function(r){ return !r.steelOk; }).length;
+    o.both = o.rows.filter(function(r){ return !r.concOk && !r.steelOk; }).length;
+    o.bad = o.rows.filter(function(r){ return !r.concOk || !r.steelOk; }).length;
+    return o;
+  }).filter(function(o){ return o.rows.length; });
+}
+function smMatch(r){
+  if (SMF === 'conc') return !r.concOk;
+  if (SMF === 'steel') return !r.steelOk;
+  if (SMF === 'both') return !r.concOk && !r.steelOk;
+  return true;
+}
+function smSet(f){ SMF = f; render(); }
+function smOpen(){ push({ t: 'short' }); }
+function smLine(r){
+  var s = '<div class="st">';
+  s += '<span class="' + (r.concOk ? 'y' : 'n') + '">خرسانة ' + (r.concOk ? '✓' : '✗ ' + r.concMissing.length) + '</span>';
+  s += r.none
+    ? '<span class="u">حديد —</span>'
+    : '<span class="' + (r.steelOk ? 'y' : 'n') + '">حديد ' + (r.steelOk ? '✓' : '✗ ' + r.steelMissing.length) + '</span>';
+  return s + '</div>';
+}
+function smView(){
+  var rows = smRows();
+  var nAll = rows.length;
+  var nConc = rows.filter(function(r){ return !r.concOk; }).length;
+  var nSteel = rows.filter(function(r){ return !r.steelOk; }).length;
+  var nBoth = rows.filter(function(r){ return !r.concOk && !r.steelOk; }).length;
+  var projs = smProjects();
+  var h = '<div class="smh"><div class="bk" onclick="back()">‹</div><h2>ناقص الحصر</h2>' +
+    '<span class="n">' + (nConc + nSteel - nBoth) + ' تايب</span></div>';
+  h += '<div class="smtypes">' +
+    '<button class="' + (SMF === 'all' ? 'on' : '') + '" onclick="smSet(\'all\')">الكل (' + nAll + ')</button>' +
+    '<button class="' + (SMF === 'conc' ? 'on' : '') + '" onclick="smSet(\'conc\')">ناقص خرسانة (' + nConc + ')</button>' +
+    '<button class="' + (SMF === 'steel' ? 'on' : '') + '" onclick="smSet(\'steel\')">ناقص حديد (' + nSteel + ')</button>' +
+    '<button class="' + (SMF === 'both' ? 'on' : '') + '" onclick="smSet(\'both\')">ناقص الاتنين (' + nBoth + ')</button></div>';
+  h += '<div class="smlist">';
+  var shownProjects = 0;
+  projs.forEach(function(p, gi){
+    var rowsP = p.rows.filter(smMatch);
+    if (!rowsP.length) return;
+    shownProjects++;
+    var c = rowsP.filter(function(r){ return !r.concOk; }).length;
+    var s = rowsP.filter(function(r){ return !r.steelOk; }).length;
+    var b = rowsP.filter(function(r){ return !r.concOk && !r.steelOk; }).length;
+    h += '<details class="smg"' + (shownProjects === 1 ? ' open' : '') + '><summary>' +
+      '<span class="pnm">' + esc(p.name) + '</span>' +
+      '<span class="tcnt">' + rowsP.length + ' تايب</span>' +
+      '<span class="smst">' +
+        (c ? '<span class="bad">خرسانة ' + c + '</span>' : '') +
+        (s ? '<span class="bad">حديد ' + s + '</span>' : '') +
+        (b ? '<span class="bad">الاتنين ' + b + '</span>' : '') +
+        ((!c && !s) ? '<span class="good">كامل ✓</span>' : '') +
+      '</span></summary>';
+    rowsP.forEach(function(r){
+      var sub = [];
+      if (!r.concOk) sub.push(r.concMissing.length + ' بند خرسانة');
+      if (!r.steelOk) sub.push(r.steelMissing.length + ' بند حديد');
+      h += '<div class="smrow" onclick="openProject(\'' + qs1(r.project) + '\')">' +
+        '<span class="nm"><b>' + esc(r.type || '—') + '</b>' +
+        '<i>' + (sub.length ? sub.join(' · ') + ' · ' : 'كامل · ') +
+        esc(String(r.base || '').replace('WITH BASEMENT', 'بدروم').replace('WITHOUT BASEMENT', 'بدون بدروم')) + '</i></span>' + smLine(r) + '</div>';
+    });
+    h += '</details>';
+  });
+  if (!shownProjects) h += '<div class="smempty">مفيش تايبات في الفلتر ده — كله محصور ✓</div>';
+  return h + '</div>';
+}
+function smProjLine(name){
+  var p = null;
+  smProjects().forEach(function(x){ if (x.name === name) p = x; });
+  if (!p || !p.bad) return '';
+  var bits = [];
+  if (p.conc) bits.push(p.conc + ' تايب ناقصهم خرسانة');
+  if (p.steel) bits.push(p.steel + ' ناقصهم حديد');
+  return '<div class="smproj">' + bits.join(' · ') + '</div>';
+}
+function smMrow(){
+  var rows = smRows();
+  var bad = rows.filter(function(r){ return !r.concOk || !r.steelOk; }).length;
+  if (!bad) return '';
+  return '<div class="mrow" onclick="smOpen()"><div class="mn">تايبات ناقصة حصرها</div>' +
+    '<div class="mc">' + bad + '</div><div class="chev">‹</div></div>';
+}
+(function(){
+  if (typeof render !== 'function') return;
+  var _r = render, _h = header, _n = nav, _pc = (typeof projCard === 'function') ? projCard : null, _vp = (typeof viewProjects === 'function') ? viewProjects : null;
+  header = function(){
+    var s = _h();
+    if (cur() && cur().t === 'short') { s = s.replace('>حصر كميات الفلل<', '>ناقص الحصر<'); }
+    return s;
+  };
+  nav = function(){
+    if (cur() && cur().t === 'short') { state.stack.push({ t: 'projects' }); var s = _n(); state.stack.pop(); return s; }
+    return _n();
+  };
+  if (_pc) projCard = function(p){
+    var s = _pc.apply(this, arguments);
+    var line = smProjLine(p && p.name);
+    if (!line) return s;
+    return s.replace('</div><div class="pbar">', '</div>' + line + '<div class="pbar">');
+  };
+  if (_vp) viewProjects = function(){
+    var s = _vp.apply(this, arguments);
+    var row = smMrow();
+    if (!row) return s;
+    return s.replace('<div class="sec-h">المشاريع</div>', row + '<div class="sec-h">المشاريع</div>');
+  };
+  render = function(){
+    var hh = cur();
+    if (hh && hh.t === 'short') {
+      document.body.classList.add('pkgaps');
+      el('hdr').innerHTML = header();
+      el('view').innerHTML = '<div class="wrap">' + smView() + '</div>';
       el('nav').innerHTML = nav();
       el('view').scrollTop = 0;
       return;
