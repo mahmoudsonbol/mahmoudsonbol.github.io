@@ -3207,11 +3207,17 @@ function aiContext() {
   });
   return L.join('\n').slice(0, 30000);
 }
+function aiFmt(t) {
+  var h = esc(String(t || ''));
+  h = h.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+  h = h.replace(/^\s*[-*]\s+/gm, '• ');
+  return h;
+}
 function aiBubble(who, txt) {
   var mine = who === 'me';
   return '<div style="display:flex;justify-content:' + (mine ? 'flex-start' : 'flex-end') + ';margin:6px 0">' +
     '<div style="max-width:86%;padding:8px 11px;border-radius:12px;font-size:12.5px;line-height:1.7;white-space:pre-wrap;' +
-    (mine ? 'background:#d4af37;color:#141414' : 'background:#1c1c1c;color:#f3ecd8;border:1px solid #2a2415') + '">' + esc(txt) + '</div></div>';
+    (mine ? 'background:#d4af37;color:#141414' : 'background:#1c1c1c;color:#f3ecd8;border:1px solid #2a2415') + '">' + aiFmt(txt) + '</div></div>';
 }
 function aiRender() {
   var box = document.getElementById('aiMsgs'); if (!box) return;
@@ -3262,6 +3268,7 @@ function aiButton() {
   document.body.appendChild(b);
 }
 setTimeout(aiButton, 320);
+
 
 if (!window.__ONLINE) lkInit();
 </script>
