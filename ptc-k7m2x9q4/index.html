@@ -6120,20 +6120,22 @@ function drwHtml(){
   return h;
 }
 function drwInit(){
-  if (el('drw')) return;
+  if (el('drwRoot')) return;
   var d = document.createElement('div');
   d.id = 'drwRoot';
   d.innerHTML = drwHtml();
   document.body.appendChild(d);
-  var panel = el('drw');
   var x0 = null, y0 = null;
-  panel.addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
-  panel.addEventListener('touchmove', function(e){
+  d.addEventListener('touchstart', function(e){
+    if (!e.target.closest || !e.target.closest('.drw')) return;
+    x0 = e.touches[0].clientX; y0 = e.touches[0].clientY;
+  }, { passive: true });
+  d.addEventListener('touchmove', function(e){
     if (x0 === null) return;
     var dx = e.touches[0].clientX - x0, dy = e.touches[0].clientY - y0;
     if (dx > 60 && Math.abs(dx) > Math.abs(dy)){ x0 = null; drwClose(); }
   }, { passive: true });
-  panel.addEventListener('touchend', function(){ x0 = null; });
+  d.addEventListener('touchend', function(){ x0 = null; });
 }
 function drwOpen(){
   drwInit();
@@ -6226,5 +6228,28 @@ function accDel(id){
   };
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && DRWOPEN) drwClose(); });
 })();
+
+/* ---- make sure the ☰ button exists even when the app paints the header itself ---- */
+function ensureDrwBtn(){
+  var h = document.getElementById('hdr');
+  if (!h || h.querySelector('.drwbtn')) return;
+  var row = h.querySelector('.hrow') || h;
+  var b = document.createElement('div');
+  b.className = 'ibtn drwbtn';
+  b.textContent = '☰';
+  b.onclick = function(){ drwOpen(); };
+  row.appendChild(b);
+}
+function drwBoot(){
+  ensureDrwBtn();
+  var h = document.getElementById('hdr');
+  if (h && window.MutationObserver && !h.__drwObs){
+    h.__drwObs = new MutationObserver(function(){ ensureDrwBtn(); });
+    h.__drwObs.observe(h, { childList: true, subtree: true });
+  }
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', drwBoot);
+else drwBoot();
+setTimeout(drwBoot, 400); setTimeout(drwBoot, 1500);
 
 </script>
