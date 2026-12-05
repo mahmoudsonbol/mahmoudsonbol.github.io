@@ -1498,6 +1498,35 @@ function tdcBind(){
     else { done(); }
   };
 }
+function tdInline(){
+  var d = tdData();
+  var h = '<div class="tdc"><div class="t"><h3>شغل النهاردة</h3>' +
+    (d.count ? '<span class="pill">' + d.count + ' بند ناقص حصر</span>' : '<span class="pill" style="background:#F2FBF4;color:#15803D;border-color:#CFE8D5">كله محصور</span>') +
+    '</div><div class="sub">محسوب من بيانات التطبيق · ' + esc(d.project || 'كل المشاريع') + '</div>';
+  if (!d.count) {
+    h += '<div class="ok">مفيش بنود ناقصة حصر حديد' + (d.project ? ' في ' + esc(d.project) : '') + ' — كل بنود الخرسانة عندها حديد محصور ✓</div>';
+  } else {
+    d.top.forEach(function (g) {
+      h += '<div class="it"><span class="tp">' + esc(g.type || '—') + '</span><span>' + esc(g.ar) + '</span><span class="v">' + aiNum(g.c, 100) + ' م³</span></div>';
+    });
+    if (d.count > d.top.length) h += '<div class="sub">و' + (d.count - d.top.length) + ' بند كمان.</div>';
+    if (d.estN) h += '<div class="est">التقديري ' + aiNum(d.est, 100) + ' طن (تقديري — ' + d.estN + ' من ' + d.count + ' بند عندهم معدل)</div>';
+  }
+  if (d.otherProjects > 0) h += '<div class="sub">وفيه ' + d.otherProjects + ' مشروع تاني فيهم تايبات ناقصة.</div>';
+  h += '<div class="cp"><div class="tx" id="tdcTxt">' + esc(tdCopyText(d)) + '</div><button type="button" id="tdcCopy">انسخ النص</button></div></div>';
+  return h;
+}
+function tdcBind(){
+  var b = document.getElementById('tdcCopy');
+  if (!b) return;
+  b.onclick = function () {
+    var t = document.getElementById('tdcTxt');
+    var txt = t ? t.textContent : '';
+    var done = function () { toast('اتنسخ ✓'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(done, function () {}); }
+    else { done(); }
+  };
+}
 function viewProjects(){
   var nv = D.villas.length, nq = 0;
   D.villas.forEach(function(v){ if (villaRow(v)) nq++; });
@@ -3638,7 +3667,7 @@ function tdCard() {
       '<ul style="margin:8px 0 0;padding-inline-start:18px;font-size:12px;line-height:1.8;color:#333333">';
     d.top.forEach(function (g) {
       h += '<li>' + esc((g.type ? g.type + ' — ' : '') + g.ar) + ': <b>' + aiNum(g.c, 100) + ' م³</b>' +
-        (g.partial ? ' <span style="color:#f0b429;font-weight:700">· جزئي</span>' : '') + '</li>';
+        (g.partial ? ' <span style="color:#111111;font-weight:700">· جزئي</span>' : '') + '</li>';
     });
     h += '</ul>';
     if (d.count > d.top.length) h += '<div style="font-size:11px;color:#6B6B6B;margin-top:6px">و' + (d.count - d.top.length) + ' بند كمان.</div>';
@@ -4672,6 +4701,114 @@ input,textarea,select{color:#0A0A0A;background:#FAFAFA;border:1px solid #E5E5E5}
 .psub{padding:2px 14px 8px;font-size:10.5px;color:#8A8A8A}
 .chips{padding:6px 14px 8px}
 .qcard .big,.big{font-variant-numeric:tabular-nums}
+.actrow{display:flex;gap:8px;padding:10px 14px 0}
+.actrow button{flex:1;background:#111111;color:#FFFFFF;border:0;border-radius:12px;padding:11px;font-family:inherit;font-weight:800;font-size:12.5px}
+.actrow button.ghost{background:#FFFFFF;color:#111111;border:1px solid #E5E5E5}
+#aiBtn,#dxfBtn{display:none !important}
+.fnav{left:8px;bottom:calc(66px + env(safe-area-inset-bottom))}
+.fnav button{width:38px;height:38px;border-radius:19px;border:1px solid #E5E5E5;background:rgba(255,255,255,.94);color:#111111;font-size:16px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.qtools{grid-template-columns:1fr 1fr;gap:8px;margin:10px 14px 4px}
+.qtools button,.qtools button.big{background:#FFFFFF !important;border:1px solid #EDEDED !important;color:#0A0A0A !important;border-radius:12px}
+.qtools .ti{color:#111111 !important}
+.qtools b{color:#0A0A0A !important;font-size:13px}
+.qtools small{color:#8A8A8A !important}
+.toast{background:#111111;border:1px solid #111111;color:#FFFFFF}
+.sheet .card{background:#FFFFFF}
+.sh-title{color:#0A0A0A}
+.sh-sub{color:#8A8A8A}
+#sbgate{background:#FFFFFF}
+#sbgate h1{color:#0A0A0A}
+.tdc .ok{background:#F2FBF4;border:1px solid #CFE8D5;color:#15803D;border-radius:12px;padding:12px;font-size:12.5px;margin-top:8px}
+</style>
+
+<style>
+/* ===== minimal white theme overrides ===== */
+:root{--bg:#FFFFFF;--surface:#FFFFFF;--surface2:#FAFAFA;--line:#EDEDED;--line2:#E5E5E5;
+  --ink:#0A0A0A;--ink2:#4B4B4B;--mut:#6B6B6B;--mut2:#9A9A9A;--pri:#111111;--pri-ink:#FFFFFF;}
+body{background:#FFFFFF;color:#0A0A0A}
+header{background:#FFFFFF;border-bottom:1px solid #EDEDED;box-shadow:none}
+.mark{background:#111111;color:#FFFFFF}
+.htitle{color:#0A0A0A;font-weight:800}
+.hsub,.hname{color:#8A8A8A}
+.ibtn{background:#FFFFFF;border:1px solid #E5E5E5;color:#111111}
+.ibtn.lockbtn.on{background:#111111;border-color:#111111;color:#FFFFFF}
+.stat,.pcard,.tile,.qcard,.bdg,.chip,.pfchip,.searchbox,.mrow,.hint,.qtools button,.sheet,.nav{box-shadow:none}
+.stat{border:1px solid #EDEDED;background:#FFFFFF}
+.stat b{color:#0A0A0A;font-variant-numeric:tabular-nums}
+.stat span{color:#8A8A8A}
+.pcard{border:1px solid #EDEDED;background:#FFFFFF}
+.pcard:active,.tile:active{background:#F7F7F7}
+.pname{color:#0A0A0A;font-weight:700}
+.pmeta{color:#8A8A8A}
+.pbar{background:#F0F0F0}
+.pbar i{background:#111111}
+.chev,.back,.searchbox .ic{color:#111111}
+.chip{background:#FFFFFF;border:1px solid #E5E5E5;color:#4B4B4B}
+.chip.on{background:#111111;color:#FFFFFF;border-color:#111111;font-weight:700}
+.pfchip{background:#FFFFFF;border:1px solid #E5E5E5;color:#4B4B4B}
+.pfchip.on{background:#111111;border-color:#111111;color:#FFFFFF}
+.tile{border:1px solid #EDEDED;background:#FFFFFF}
+.tile.has{border-color:#111111;background:#FFFFFF}
+.tile.has:after{background:#111111;box-shadow:none}
+.tile.no:after{background:#D9D9D9}
+.tile.ed{border-color:#B45309}
+.tid{color:#0A0A0A;font-variant-numeric:tabular-nums}
+.tile.has .tid{color:#111111;font-weight:800}
+.tty{color:#8A8A8A}
+.bdg{background:#FAFAFA;border:1px solid #E5E5E5;color:#4B4B4B}
+.bdg.gold{background:#111111;border-color:#111111;color:#FFFFFF}
+.bdg.act{background:#111111;border-color:#111111;color:#FFFFFF}
+.qcard{background:#FFFFFF;border:1px solid #E5E5E5}
+.qcard .lab{color:#8A8A8A}
+.qcard .big{color:#0A0A0A}
+.qcard .big small{color:#8A8A8A}
+thead th{color:#8A8A8A}
+tbody tr{border-top:1px solid #EDEDED}
+.tw,.list,.vgrid{padding-inline:14px}
+.qtools button{background:#FFFFFF;border:1px solid #E5E5E5;color:#0A0A0A}
+.qtools button .ti{color:#111111}
+.qtools button small{color:#8A8A8A}
+.nav{background:#FFFFFF;border-top:1px solid #EDEDED}
+.sheet{background:#FFFFFF;border:1px solid #E5E5E5}
+input,textarea,select{color:#0A0A0A;background:#FAFAFA;border:1px solid #E5E5E5}
+.sec-h{font-size:12px;font-weight:800;color:#8A8A8A;letter-spacing:.2px;padding:14px 16px 6px}
+.tdc{margin:12px 14px 4px;background:#FFFFFF;border:1px solid #111111;border-radius:14px;padding:12px 14px}
+.tdc .t{display:flex;align-items:center;gap:8px}
+.tdc h3{margin:0;font-size:14px;font-weight:800;color:#0A0A0A}
+.tdc .pill{margin-inline-start:auto;background:#FEF2F2;color:#DC2626;border:1px solid #F5B5B5;border-radius:999px;padding:3px 9px;font-size:11px;font-weight:800}
+.tdc .sub{font-size:11px;color:#8A8A8A;margin-top:3px}
+.tdc .it{display:flex;align-items:center;gap:8px;border:1px solid #EDEDED;border-radius:10px;padding:7px 9px;margin-top:6px;font-size:12px}
+.tdc .it .tp{font-size:10.5px;font-weight:700;background:#F5F5F5;border:1px solid #E5E5E5;border-radius:6px;padding:1px 6px;color:#111111}
+.tdc .it .v{margin-inline-start:auto;font-weight:800;font-variant-numeric:tabular-nums}
+.tdc .est{font-size:11.5px;color:#B45309;font-weight:700;margin-top:8px}
+.tdc .cp{display:flex;gap:8px;margin-top:10px}
+.tdc .cp .tx{flex:1;background:#FAFAFA;border:1px solid #EDEDED;border-radius:10px;padding:8px 10px;font-size:11px;color:#4B4B4B;line-height:1.7;max-height:66px;overflow:hidden}
+.tdc .cp button{background:#111111;color:#FFFFFF;border:0;border-radius:10px;padding:9px 13px;font-weight:800;font-family:inherit;font-size:12px;white-space:nowrap}
+.back{padding:9px 14px 0;font-size:11.5px;color:#8A8A8A}
+.ptitle{padding:4px 14px 0;font-size:15px;line-height:1.45;color:#0A0A0A;font-weight:800}
+.psub{padding:2px 14px 8px;font-size:10.5px;color:#8A8A8A}
+.chips{padding:6px 14px 8px}
+.qcard .big,.big{font-variant-numeric:tabular-nums}
+.sec-h{background:#F5F5F5;border-radius:10px;padding:9px 12px;margin:14px 14px 6px;font-size:12.5px;font-weight:800;color:#0A0A0A;display:flex;align-items:center;gap:8px}
+.sec-h:after{content:'‹';margin-inline-start:auto;color:#9A9A9A;font-weight:800}
+.ptitle{background:#F5F5F5;border-radius:10px;margin:8px 14px 0;padding:10px 12px;font-size:14.5px;font-weight:800;color:#0A0A0A}
+.pcard{transition:background .12s}
+.pcard:hover{background:#FAFAFA}
+.pcard:active{background:#F0F0F0}
+.pcard .pname{background:#F5F5F5;border-radius:8px;padding:7px 10px;margin:-2px 0 6px;font-size:12.5px}
+.pcard .chev{font-size:18px;font-weight:800;color:#111111}
+.tile:hover{background:#FAFAFA}
+.tile:active{background:#F0F0F0;border-color:#111111}
+tbody tr:hover{background:#FAFAFA}
+tbody tr:active{background:#F0F0F0}
+.mrow:hover{background:#FAFAFA}
+.mrow:active{background:#F0F0F0}
+.qtools button:hover{background:#FAFAFA !important}
+.qtools button:active{background:#F0F0F0 !important}
+.actrow button:active{opacity:.85}
+.back:active,.sec-h:active{opacity:.7}
+.tdc .it:hover{background:#FAFAFA}
+.tdc .it:active{background:#F0F0F0}
 .actrow{display:flex;gap:8px;padding:10px 14px 0}
 .actrow button{flex:1;background:#111111;color:#FFFFFF;border:0;border-radius:12px;padding:11px;font-family:inherit;font-weight:800;font-size:12.5px}
 .actrow button.ghost{background:#FFFFFF;color:#111111;border:1px solid #E5E5E5}
