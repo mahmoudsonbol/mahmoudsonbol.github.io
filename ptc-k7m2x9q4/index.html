@@ -3386,6 +3386,123 @@ setTimeout(aiButton, 320);
 
 
 
+/* ================= شغل النهاردة =================
+ * كارت محسوب من بيانات التطبيق (مش من الموديل): بنود ناقصة حصر حديد + تقديري + مشاريع فيها تايبات مفتوحة + نص جاهز للنسخ.
+ * بيتحدّث لوحده مع أي تغيير في البيانات (كل render).
+ */
+function tdProjectsWithGaps() {
+  var lr = localRows(), byProj = {}, i;
+  for (i in lr) { if (Object.prototype.hasOwnProperty.call(lr, i)) byProj[lr[i].project] = 1; }
+  var out = [];
+  for (var p in byProj) {
+    if (!Object.prototype.hasOwnProperty.call(byProj, p)) continue;
+    var g = aiGapList(p, null);
+    if (g.length) out.push({ project: p, gaps: g });
+  }
+  out.sort(function (a, b) { return b.gaps.length - a.gaps.length; });
+  return out;
+}
+function tdData() {
+  var sc = null; try { sc = aiScope(); } catch (e) {}
+  var all = tdProjectsWithGaps();
+  var pick = null, i;
+  if (sc && sc.project) {
+    for (i = 0; i < all.length; i++) { if (all[i].project === sc.project) { pick = all[i]; break; } }
+    if (!pick) pick = { project: sc.project, gaps: [] };
+  } else if (all.length) {
+    pick = all[0];
+  }
+  var gaps = pick ? pick.gaps : [];
+  var rates = aiRates(), est = 0, estN = 0;
+  gaps.forEach(function (g) { if (rates[g.key]) { est += g.c * rates[g.key] / 1000; estN++; } });
+  var top = gaps.slice().sort(function (a, b) { return b.c - a.c; }).slice(0, 5);
+  return {
+    project: pick ? pick.project : '',
+    count: gaps.length,
+    top: top,
+    est: est,
+    estN: estN,
+    projectsOpen: all.length,
+    otherProjects: all.length - (pick && gaps.length ? 1 : 0)
+  };
+}
+function tdCopyText(d) {
+  if (!d.count) return 'مفيش بنود ناقصة حصر حديد في ' + (d.project || 'المشاريع') + ' — الحديد محصور.';
+  var parts = d.top.map(function (g) { return (g.type ? g.type + ' — ' : '') + g.ar + ' (' + aiNum(g.c, 100) + ' م³)'; });
+  var t = 'هنشتغل النهاردة على ' + (d.project || 'المشاريع') + ': ' + d.count + ' بند ناقص حصر حديد — ' + parts.join(' · ');
+  if (d.count > d.top.length) t += ' وغيرهم';
+  t += '.';
+  if (d.estN) t += ' التقديري ' + aiNum(d.est, 100) + ' طن (تقديري).';
+  return t;
+}
+function tdCard() {
+  var d = tdData();
+  var h = '<div style="position:relative;padding-right:46px">' +
+    '<div class="sh-title" style="margin:0">شغل النهاردة</div>' +
+    '<button type="button" id="tdX" aria-label="قفل" style="position:absolute;top:-4px;right:0;width:34px;height:34px;border-radius:50%;background:#1c1c1c;color:#f3ecd8;border:1px solid #3a3428;font-size:16px;line-height:1;cursor:pointer">✕</button></div>' +
+    '<div class="sh-sub">محسوب من بيانات التطبيق نفسها · بيتحدّث لوحده</div>';
+  if (!d.count) {
+    h += '<div style="padding:14px;border:1px solid #24421f;background:#101a10;border-radius:12px;font-size:13px;color:#9ecf8f">' +
+      'مفيش بنود ناقصة حصر حديد' + (d.project ? ' في ' + esc(d.project) : '') + ' — كل بنود الخرسانة عندها حديد محصور ✓</div>';
+  } else {
+    h += '<div style="padding:12px;border:1px solid #7a5a12;background:#241a0c;border-radius:12px">' +
+      '<div style="font-size:13px;font-weight:700;color:#f3ecd8">عندك ' + d.count + ' بند ناقصة حصر حديد في ' + esc(d.project || 'المشاريع') + '</div>' +
+      '<ul style="margin:8px 0 0;padding-inline-start:18px;font-size:12px;line-height:1.8;color:#d9d2bf">';
+    d.top.forEach(function (g) {
+      h += '<li>' + esc((g.type ? g.type + ' — ' : '') + g.ar) + ': <b>' + aiNum(g.c, 100) + ' م³</b></li>';
+    });
+    h += '</ul>';
+    if (d.count > d.top.length) h += '<div style="font-size:11px;color:#9d947a;margin-top:6px">و' + (d.count - d.top.length) + ' بند كمان.</div>';
+    if (d.estN) h += '<div style="font-size:11.5px;color:#d4af37;margin-top:6px">التقديري ' + aiNum(d.est, 100) + ' طن (تقديري — ' + d.estN + ' من ' + d.count + ' بند عندهم معدل)</div>';
+    h += '</div>';
+  }
+  if (d.otherProjects > 0) {
+    h += '<div style="margin-top:8px;font-size:11.5px;color:#9d947a">وفيه ' + d.otherProjects + ' مشروع تاني فيهم تايبات ناقصة.</div>';
+  }
+  h += '<div style="margin-top:12px"><div style="font-size:11.5px;color:#9d947a;margin-bottom:6px">نص جاهز للنسخ</div>' +
+    '<textarea id="tdTxt" readonly style="width:100%;box-sizing:border-box;min-height:76px;background:#0f0f0f;color:#f3ecd8;border:1px solid #2a2415;border-radius:10px;padding:9px;font-family:inherit;font-size:12px;line-height:1.7">' + esc(tdCopyText(d)) + '</textarea>' +
+    '<div style="display:flex;gap:8px;margin-top:8px"><button type="button" id="tdCopy" style="flex:1;background:#d4af37;color:#141414;border:0;border-radius:12px;padding:11px;font-weight:700;font-family:inherit">انسخ النص</button>' +
+    '<button type="button" id="tdClose" style="flex:1;background:#222;color:#eee;border:1px solid #444;border-radius:12px;padding:11px;font-family:inherit">قفل</button></div></div>';
+  return h;
+}
+function tdOpen() {
+  openSheet(tdCard());
+  var x = document.getElementById('tdX'); if (x) x.onclick = tdClose;
+  var c = document.getElementById('tdClose'); if (c) c.onclick = tdClose;
+  var cp = document.getElementById('tdCopy');
+  if (cp) cp.onclick = function () {
+    var t = document.getElementById('tdTxt');
+    var txt = t ? t.value : '';
+    var done = function () { toast('اتنسخ ✓'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(done, function () { if (t) { t.select(); } }); }
+    else if (t) { t.select(); try { document.execCommand('copy'); done(); } catch (e) {} }
+  };
+}
+function tdClose() { try { closeSheet(); } catch (e) {} }
+function tdButton() {
+  var b = document.getElementById('tdBtn');
+  if (!b) {
+    b = document.createElement('button');
+    b.id = 'tdBtn'; b.type = 'button';
+    b.style.cssText = 'position:fixed;bottom:194px;left:12px;z-index:9000;background:#141414;color:#f3ecd8;border:1px solid #6b5620;border-radius:22px;padding:10px 16px;font-weight:700;font-family:inherit;font-size:13px;box-shadow:0 4px 14px #0008';
+    b.onclick = tdOpen;
+    document.body.appendChild(b);
+  }
+  var d = tdData();
+  b.textContent = '📋 شغل النهاردة' + (d.count ? ' (' + d.count + ')' : '');
+  b.style.color = d.count ? '#f0b429' : '#f3ecd8';
+  b.style.borderColor = d.count ? '#a07d18' : '#6b5620';
+}
+(function () {
+  var _r = render;
+  render = function () {
+    var out = _r.apply(this, arguments);
+    try { tdButton(); } catch (e) {}
+    return out;
+  };
+  setTimeout(tdButton, 500);
+})();
+
 if (!window.__ONLINE) lkInit();
 </script>
 <script>
