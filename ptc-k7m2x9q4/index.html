@@ -3179,6 +3179,90 @@ function dxfApply(res,map){
 }
 setTimeout(dxfButton,300);
 
+/* ================= PTC AI assistant ================= */
+var AI_URL = window.__AI_URL || 'https://ptc-ai.mahmoudsonbol356.workers.dev/';
+var AI_MSGS = [];
+function aiNum(x, d) { return (x === null || x === undefined || x === '') ? '—' : (Math.round(Number(x) * d) / d); }
+function aiContext() {
+  var L = [], lr = localRows();
+  L.push('المشاريع: ' + ((window.__DATA__ && __DATA__.projects) || []).map(function (p) { return p.name; }).join(' · '));
+  var keys = Object.keys(lr);
+  L.push('عدد سطور الحصر المحلية: ' + keys.length + ' · سطور الشيت: ' + Object.keys(QS).length);
+  var rates = {}, ratesN = {};
+  keys.forEach(function (k) {
+    var r = lr[k], q = rowQ(+k);
+    var vs = (r.villas || []).join(',');
+    L.push('سطر ' + k + ' | ' + r.project + ' | ' + (r.type || '') + ' | فيلل: ' + (vs || '—') +
+      ' | خرسانة ' + aiNum(q.totalC, 100) + ' م³ | حديد محصور ' + aiNum(q.totalS, 1000) + ' طن');
+    ITEMS.forEach(function (it) {
+      var o = q.q[it.key];
+      if (!o || (o.c === null && o.s === null)) return;
+      L.push('   - ' + it.ar + ': خرسانة ' + aiNum(o.c, 100) + ' · حديد ' + (o.s === null ? 'مش محصور' : aiNum(o.s, 1000) + ' طن'));
+      if (o.c && o.s) { rates[it.key] = (rates[it.key] || 0) + o.s; ratesN[it.key] = (ratesN[it.key] || 0) + o.c; }
+    });
+  });
+  L.push('معدلات محمود المستخرجة من حصره (كجم/م³):');
+  ITEMS.forEach(function (it) {
+    if (rates[it.key]) L.push('   - ' + it.ar + ': ' + Math.round(rates[it.key] * 1000 / ratesN[it.key]) + ' كجم/م³');
+  });
+  return L.join('\n').slice(0, 30000);
+}
+function aiBubble(who, txt) {
+  var mine = who === 'me';
+  return '<div style="display:flex;justify-content:' + (mine ? 'flex-start' : 'flex-end') + ';margin:6px 0">' +
+    '<div style="max-width:86%;padding:8px 11px;border-radius:12px;font-size:12.5px;line-height:1.7;white-space:pre-wrap;' +
+    (mine ? 'background:#d4af37;color:#141414' : 'background:#1c1c1c;color:#f3ecd8;border:1px solid #2a2415') + '">' + esc(txt) + '</div></div>';
+}
+function aiRender() {
+  var box = document.getElementById('aiMsgs'); if (!box) return;
+  box.innerHTML = AI_MSGS.length ? AI_MSGS.map(function (m) { return aiBubble(m.who, m.txt); }).join('')
+    : '<div style="font-size:12px;opacity:.7;line-height:1.8">اسأل عن أي مشروع أو تايب: «كام حديد سان سكوير ٢؟» · «قدّر البنود اللي مش محصورة» · «اشرح فرق حصر الـDXF».</div>';
+  box.scrollTop = box.scrollHeight;
+}
+function aiOpen() {
+  var h = '<div class="sh-title">مساعد SONBOL PTC</div>' +
+    '<div class="sh-sub">بيقرا بيانات التطبيق (المشاريع · التايبس · الحصر · المعدلات) ويجاوب منها. التقديرات بتتكتب «تقديري».</div>' +
+    '<div id="aiMsgs" style="max-height:300px;overflow:auto;border:1px solid #2a2415;border-radius:10px;padding:8px;margin-bottom:8px"></div>' +
+    '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">' +
+    '<button type="button" class="aiChip" data-q="كام حديد المشروع ده؟">كام حديد المشروع ده؟</button>' +
+    '<button type="button" class="aiChip" data-q="قدّر البنود اللي لسه مش محصورة من معدلاتي">قدّر الناقص</button>' +
+    '<button type="button" class="aiChip" data-q="اشرح فرق حصر الـDXF عن الحصر اليدوي">فرق الـDXF</button></div>' +
+    '<div style="display:flex;gap:6px"><input id="aiQ" placeholder="اكتب سؤالك…" style="flex:1;padding:10px;border-radius:10px;border:1px solid #2a2415;background:#0f0f0f;color:#f3ecd8;font-family:inherit">' +
+    '<button type="button" id="aiSend" style="background:#d4af37;color:#141414;border:0;border-radius:10px;padding:10px 14px;font-weight:700;font-family:inherit">اسأل</button></div>';
+  openSheet(h);
+  aiRender();
+  document.getElementById('aiSend').onclick = function () { aiAsk(document.getElementById('aiQ').value); };
+  document.getElementById('aiQ').addEventListener('keydown', function (e) { if (e.key === 'Enter') aiAsk(this.value); });
+  [].forEach.call(document.querySelectorAll('.aiChip'), function (b) {
+    b.onclick = function () { aiAsk(b.getAttribute('data-q')); };
+    b.style.cssText = 'background:#1c1c1c;color:#d4af37;border:1px solid #2a2415;border-radius:14px;padding:6px 10px;font-size:11.5px;font-family:inherit';
+  });
+}
+function aiAsk(q) {
+  q = String(q || '').trim(); if (!q) return;
+  var inp = document.getElementById('aiQ'); if (inp) inp.value = '';
+  AI_MSGS.push({ who: 'me', txt: q }); aiRender();
+  AI_MSGS.push({ who: 'ai', txt: 'بيفكر…' }); aiRender();
+  var url = AI_URL || window.__AI_URL || '';
+  if (!url) { AI_MSGS[AI_MSGS.length - 1].txt = 'المساعد لسه مش متوصل بالسيرفر: محتاج الـWorker يترفع ويتحط فيه مفتاح Gemini، وبعدها اللينك يتحط في التطبيق.'; aiRender(); return; }
+  fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ q: q, context: aiContext() }) })
+    .then(function (r) { return r.json(); })
+    .then(function (j) {
+      AI_MSGS[AI_MSGS.length - 1].txt = j && j.answer ? j.answer : ('مشكلة: ' + ((j && j.error) || 'رد غير متوقع'));
+      aiRender();
+    })
+    .catch(function (e) { AI_MSGS[AI_MSGS.length - 1].txt = 'مش قادر أوصل للسيرفر: ' + e.message; aiRender(); });
+}
+function aiButton() {
+  if (document.getElementById('aiBtn')) return;
+  var b = document.createElement('button');
+  b.id = 'aiBtn'; b.type = 'button'; b.textContent = '🤖 مساعد';
+  b.style.cssText = 'position:fixed;bottom:140px;left:12px;z-index:9000;background:#141414;color:#d4af37;border:1px solid #d4af37;border-radius:22px;padding:10px 16px;font-weight:700;font-family:inherit;font-size:13px;box-shadow:0 4px 14px #0008';
+  b.onclick = aiOpen;
+  document.body.appendChild(b);
+}
+setTimeout(aiButton, 320);
+
 if (!window.__ONLINE) lkInit();
 </script>
 <script>
