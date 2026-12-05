@@ -9,7 +9,7 @@
 :root{--bg:#0F0E0B;--card:#17150F;--card2:#1D1A12;--line:#2B2720;--ink:#EFE7D2;--mut:#8C8676;--gold:#D9B45A;--gold2:#B8912C;--ok:#2E8B4E;--warn:#C9862F;--bad:#B34A3F}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,system-ui,sans-serif}
-body{padding-bottom:152px}
+body{padding-bottom:18px}
 .hd{position:sticky;top:0;z-index:20;background:linear-gradient(160deg,#141208,#0F0E0B);border-bottom:1px solid var(--line);padding:12px 14px 10px}
 .hd h1{margin:0;font-size:16px;letter-spacing:.5px}
 .hd .sub{font-size:11px;color:var(--mut);margin-top:3px}
@@ -27,6 +27,9 @@ h2.sec .badge{background:var(--bad);color:#fff;border-radius:8px;font-size:10px;
 .pmeta{font-size:11px;color:var(--mut);margin-top:3px}
 .pbar{height:5px;border-radius:4px;background:#241F15;margin-top:9px;overflow:hidden}
 .pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold2),var(--gold))}
+.acts2{display:flex;gap:8px;margin:10px 0 2px}
+.acts2 .btn{flex:1;min-height:44px;font-size:12px}
+.acts2 .btn.gold{flex:1.1}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .chip{font-size:10.5px;padding:3px 8px;border-radius:8px;border:1px solid var(--line);color:var(--mut);background:var(--card2)}
 .chip.on{background:var(--gold);color:#141208;border-color:var(--gold);font-weight:700}
@@ -65,7 +68,7 @@ textarea{min-height:64px;resize:vertical}
 .empty{text-align:center;color:var(--mut);font-size:12.5px;padding:26px 10px}
 .toast{position:fixed;inset-inline:0;bottom:96px;margin:auto;width:max-content;max-width:90%;background:#221E14;border:1px solid var(--gold2);color:var(--gold);padding:9px 14px;border-radius:12px;font-size:12px;opacity:0;transition:.2s;z-index:60}
 .toast.show{opacity:1}
-.ft{text-align:center;color:var(--mut);font-size:10.5px;padding:18px 0 104px}
+.ft{text-align:center;color:var(--mut);font-size:10.5px;padding:18px 0 12px}
 .ft b{color:var(--gold)}
 </style>
 </head>
@@ -75,13 +78,6 @@ textarea{min-height:64px;resize:vertical}
   <div class="sub" id="sub">تسليمات المشاريع — حصر · شوب دروينج</div>
 </div>
 <div class="wrap" id="root"></div>
-<div class="bar">
-  <button class="fab" onclick="addProject()">+ مشروع</button>
-  <div class="row">
-    <button class="btn" onclick="exportCSV()">Excel/CSV</button>
-    <button class="btn" onclick="backup()">نسخة JSON</button>
-  </div>
-</div>
 <div class="sheet" id="sheet"><div class="box" id="sheetbox"></div></div>
 <div class="toast" id="toast"></div>
 <div class="ft">صدقة جارية عن د/أسماء سنبل<br><b>Eng /Mahmoud Sonbol</b></div>
@@ -149,6 +145,9 @@ function render(){
     '<div class="stat"><b>'+all.length+'</b><span>بند / تسليم</span></div>'+
     '<div class="stat"><b style="color:'+(late.length?'#F0A79E':'var(--gold)')+'">'+late.length+'</b><span>متأخر</span></div>'+
   '</div>';
+  h+='<div class="acts2"><button class="btn gold" onclick="addProject()">+ مشروع</button>'+
+    '<button class="btn" onclick="exportCSV()">Excel/CSV</button>'+
+    '<button class="btn" onclick="backup()">نسخة JSON</button></div>';
   h+='<div class="chips" style="margin-bottom:4px">'+
     chip('type','','الكل')+TYPES.map(function(t){return chip('type',t,t)}).join('')+
     '</div><div class="chips">'+
