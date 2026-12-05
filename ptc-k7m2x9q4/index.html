@@ -3382,25 +3382,74 @@ function aiDxfCompare() {
   }
   return { txt: out, act: null };
 }
-function aiTryLocal(q) {
+var AR2LAT = {'ا':'a','أ':'a','إ':'a','آ':'a','ب':'b','ت':'t','ث':'t','ج':'j','ح':'h','خ':'k','د':'d','ذ':'z','ر':'r','ز':'z','س':'s','ش':'s','ص':'s','ض':'d','ط':'t','ظ':'z','ع':'a','غ':'g','ف':'f','ق':'q','ك':'k','ل':'l','م':'m','ن':'n','ه':'h','و':'w','ي':'y','ى':'a','ة':'h','ء':'','ئ':'y','ؤ':'w'};
+function aiSkel(str) {
+  var t = aiNorm(str).replace(/\b(iii|ii|i)\b/g, function (m) { return m === 'iii' ? '3' : (m === 'ii' ? '2' : '1'); });
+  var out = '', i, ch;
+  for (i = 0; i < t.length; i++) {
+    ch = t.charAt(i);
+    if (AR2LAT[ch] !== undefined) out += AR2LAT[ch];
+    else if (/[a-z0-9]/.test(ch)) out += ch;
+  }
+  out = out.replace(/c/g, 'q').replace(/k/g, 'q').replace(/[aeiouwyh]/g, '');
+  return out.replace(/(.)\1+/g, '$1');
+}
+function aiMatchProject(q) {
+  var projects = ((window.__DATA__ && __DATA__.projects) || []).map(function (p) { return p.name; });
+  var qs = aiSkel(q);
+  var best = null;
+  projects.forEach(function (name) {
+    var ns = aiSkel(name);
+    if (!ns || ns.length < 4) return;
+    if (qs.indexOf(ns) >= 0) { if (!best) best = name; }
+  });
+  return best;
+}
+function aiMatchType(q, project) {
   var ql = aiNorm(q);
-  if (/فرق|مقارن|dxf|الرسم|دي اكس/.test(ql)) { var cmp = aiDxfCompare(); if (cmp) return cmp; }
-  if (!/ناقص|فاضل|لسه|محتاج.*حصر|احصر|أحصر|مش محصور|ايه اللي|إيه اللي/.test(ql)) return null;
-  var sc = aiScope();
-  if (!sc) return null;
-  var list = aiGapList(sc.project, sc.type);
-  if (!list.length) return { txt: 'مفيش بنود ناقصة في ' + sc.label + ' — كل بنود الخرسانة عندها حديد محصور.', act: null };
+  var m = ql.match(/(?:تايب|type)\s*0*(\d+)/) || ql.match(/\b0*(\d{1,2})\b(?=[^\d]*$)/);
+  if (!m) return null;
+  var num = String(parseInt(m[1], 10));
+  var lr = localRows(), hit = null;
+  Object.keys(lr).forEach(function (k) {
+    var r = lr[k];
+    if (project && r.project !== project) return;
+    var tm = String(r.type || '').match(/(\d+)/);
+    if (tm && String(parseInt(tm[1], 10)) === num && !hit) hit = r.type;
+  });
+  return hit;
+}
+function aiGapAnswer(q) {
+  var ql = aiNorm(q);
+  var sc = null; try { sc = aiScope(); } catch (e) {}
+  var proj = aiMatchProject(q) || (sc && sc.project) || null;
+  var onlyType = aiMatchType(q, proj);
+  var openProj = sc && sc.project && proj === sc.project;
+  var gaps = aiGapList(proj, onlyType);
+  var label;
+  if (proj && onlyType) label = onlyType + ' — ' + proj;
+  else if (proj) label = (openProj ? 'المشروع المفتوح ' : 'المشروع ') + proj;
+  else label = 'كل المشاريع';
+  if (!gaps.length) return { txt: 'مفيش بنود ناقصة حصر حديد في ' + label + ' — كل بنود الخرسانة عندها حديد محصور.', act: null };
   var rates = aiRates(), est = 0, estN = 0;
-  list.forEach(function (g) { if (rates[g.key]) { est += g.c * rates[g.key] / 1000; estN++; } });
-  var lines = list.slice(0, 10).map(function (g, i) {
+  gaps.forEach(function (g) { if (rates[g.key]) { est += g.c * rates[g.key] / 1000; estN++; } });
+  var sorted = gaps.slice().sort(function (a, b) { return b.c - a.c; });
+  var lines = sorted.slice(0, 10).map(function (g, i) {
     var e = rates[g.key] ? g.c * rates[g.key] / 1000 : null;
     return (i + 1) + ') ' + (g.type ? g.type + ' — ' : '') + g.ar + ': ' + aiNum(g.c, 100) + ' م³' +
       (e !== null ? ' ≈ ' + aiNum(e, 100) + ' طن (تقديري)' : '');
   });
-  var out = 'في ' + sc.label + ' ناقص حصر الحديد في ' + list.length + ' بند' + (list.length > 10 ? ' (أول ١٠):' : ':') + '\n' + lines.join('\n');
-  if (list.length > 10) out += '\nو' + (list.length - 10) + ' بند كمان.';
-  if (estN) out += '\nإجمالي الناقص التقديري: ' + aiNum(est, 100) + ' طن (تقديري — ' + estN + ' من ' + list.length + ' بند عندهم معدل)';
+  var out = 'في ' + label + ' ناقص حصر الحديد في ' + gaps.length + ' بند' + (gaps.length > 10 ? ' (أول ١٠):' : ':') + '\n' + lines.join('\n');
+  if (gaps.length > 10) out += '\nو' + (gaps.length - 10) + ' بند كمان.';
+  if (estN) out += '\nإجمالي الناقص التقديري: ' + aiNum(est, 100) + ' طن (تقديري — ' + estN + ' من ' + gaps.length + ' بند عندهم معدل)';
   return { txt: out, act: null };
+}
+function aiTryLocal(q) {
+  var ql = aiNorm(q).trim();
+  if (/فرق|مقارن|dxf|الرسم|دي اكس/.test(ql)) { var cmp = aiDxfCompare(); if (cmp) return cmp; }
+  if (/^(لا\s+)?(كله|الكل|كلهم|كلها|كله مع بعض)$/.test(ql)) return aiGapAnswer(q);
+  if (/ناقص|فاضل|متبق|لسه|محتاج|احصر|أحصر|اشتغل|أشتغل|هشتغل|مش محصور|ايه اللي|إيه اللي/.test(ql)) return aiGapAnswer(q);
+  return null;
 }
 function aiAsk(q) {
   q = String(q || '').trim(); if (!q) return;
@@ -3428,6 +3477,7 @@ function aiButton() {
   document.body.appendChild(b);
 }
 setTimeout(aiButton, 320);
+
 
 
 
