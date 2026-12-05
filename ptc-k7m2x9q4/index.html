@@ -1545,7 +1545,7 @@ function viewProjects(){
   var miss = 0; D.villas.forEach(function(v){ if (!villaRow(v)) miss++; });
   if (miss) s += '<div class="mrow" onclick="goTab(\'missing\')"><div class="mn">فلل لسه ملهاش حصر</div>' +
     '<div class="mc">' + miss + '</div><div class="chev">‹</div></div>';
-  s += '<div class="sec-h">أدوات وتفاصيل</div>';
+  s += '<details class="toolsw"><summary>كل الأدوات والأرقام</summary>';
   s += '<div class="stats"><div class="stat"><b>' + D.projects.length + '</b><span>مشروع</span></div>' +
     '<div class="stat"><b>' + nv + '</b><span>فيلا</span></div>' +
     '<div class="stat"><b>' + nq + '</b><span>فيها حصر</span></div></div>';
@@ -1568,6 +1568,7 @@ function viewProjects(){
     '<button onclick="goTab(\'search\')"><b>بحث</b><small>مشروع أو فيلا</small></button>' +
     '<button onclick="goTab(\'about\')"><b>الإعدادات</b><small>الباسورد والتفاصيل</small></button>' +
     '</div>';
+  s += '</details>';
   if (editsCount()) s += '<div class="hint">فيه تعديلات محفوظة على التطبيق (' + editsCount() + '). التفاصيل في «عن التطبيق».</div>';
   return s;
 }
@@ -4827,4 +4828,23 @@ tbody tr:active{background:#F0F0F0}
 #sbgate{background:#FFFFFF}
 #sbgate h1{color:#0A0A0A}
 .tdc .ok{background:#F2FBF4;border:1px solid #CFE8D5;color:#15803D;border-radius:12px;padding:12px;font-size:12.5px;margin-top:8px}
+</style>
+
+<style>
+body,html{background:#F7F7F5}
+header{background:#F7F7F5;border-bottom:1px solid #E7E5E0}
+.sec-h{background:#EFEDE8;color:#1A1A1A}
+.ptitle{background:#EFEDE8;color:#1A1A1A}
+.pcard .pname{background:#F4F2ED;color:#1A1A1A}
+.pcard{border-color:#E7E5E0;background:#FFFFFF}
+.stat,.qcard,.searchbox,.tile,.tdc{background:#FFFFFF}
+.tdc{border-color:#1A1A1A}
+.toolsw{margin:14px 14px 4px;border:1px solid #E7E5E0;border-radius:12px;background:#FFFFFF}
+.toolsw>summary{list-style:none;cursor:pointer;padding:11px 12px;font-size:12.5px;font-weight:800;color:#1A1A1A;background:#EFEDE8;border-radius:12px}
+.toolsw>summary::-webkit-details-marker{display:none}
+.toolsw>summary:after{content:'‹';float:left;color:#9A9A9A;font-weight:800}
+.toolsw[open]>summary{border-radius:12px 12px 0 0}
+.toolsw .qtools{margin:10px 10px 4px}
+.nav{background:#F7F7F5;border-top:1px solid #E7E5E0}
+body{color:#1A1A1A}
 </style>
