@@ -3349,7 +3349,7 @@ function aiTryLocal(q) {
   });
   var out = 'في ' + sc.label + ' ناقص حصر الحديد في ' + list.length + ' بند' + (list.length > 10 ? ' (أول ١٠):' : ':') + '\n' + lines.join('\n');
   if (list.length > 10) out += '\nو' + (list.length - 10) + ' بند كمان.';
-  if (estN) out += '\nإجمالي الناقص التقديري: ' + aiNum(est, 100) + ' طن (تقديري على معدلاتك).';
+  if (estN) out += '\nإجمالي الناقص التقديري: ' + aiNum(est, 100) + ' طن (تقديري — ' + estN + ' من ' + list.length + ' بند عندهم معدل)';
   return out;
 }
 function aiAsk(q) {
@@ -3378,6 +3378,7 @@ function aiButton() {
   document.body.appendChild(b);
 }
 setTimeout(aiButton, 320);
+
 
 
 
