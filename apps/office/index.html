@@ -160,7 +160,7 @@ var ST={none:{ar:'لم يبدأ',cls:''},prog:{ar:'جاري',cls:'prog'},done:{a
 var RV={none:{ar:'لسه ما راجعتهاش',cls:''},ok:{ar:'مقبول',cls:'rv-ok'},chg:{ar:'تعديلات مطلوبة',cls:'rv-chg'},rej:{ar:'مرفوض',cls:'rv-rej'}};
 var BASE={na:'',yes:'ببدروم',no:'من غير ببدروم'};
 var DEF=[{key:'hasr',ar:'حصر كميات'},{key:'shop',ar:'شوب دروينج'}];
-var O={del:{},seeded:{},log:[],undo:{},me:'',notified:'',custom:{types:[],villas:[]}};
+var O={del:{},seeded:{},log:[],undo:{},me:'',notified:'',custom:{types:[],villas:[]},perm:{people:[]},rates:{items:{}}};
 var M=null, VIEW={t:'home',pid:null}, BUILT=null, VIEWONLY=false, VD=null;
 var SEARCH={q:'',pr:'',st:'',rv:''}, DESK=(window.innerWidth>=900);
 
@@ -187,12 +187,13 @@ function toast(m,actLabel,actFn){
 /* ================= التخزين ================= */
 function loadO(){
   var d=parse(ls(OKEY))||{};
-  O={del:d.del||{},seeded:d.seeded||{},log:d.log||[],undo:d.undo||{},me:d.me||'',notified:d.notified||'',custom:d.custom||{types:[],villas:[]}};
+  O={del:d.del||{},seeded:d.seeded||{},log:d.log||[],undo:d.undo||{},me:d.me||'',notified:d.notified||'',custom:d.custom||{types:[],villas:[]},perm:d.perm||{people:[]},rates:d.rates||{items:{}}};
+  O.perm.people=O.perm.people||[]; O.rates.items=O.rates.items||{};
   O.custom.types=O.custom.types||[]; O.custom.villas=O.custom.villas||[];
   if(O.del&&O.del['undefined']){ delete O.del['undefined']; if(O.seeded) delete O.seeded['undefined']; }
 }
 function saveO(){
-  lsSet(OKEY,JSON.stringify({v:4,updated:nowISO(),del:O.del,seeded:O.seeded,log:O.log.slice(-800),undo:O.undo||{},me:O.me||'',notified:O.notified||'',custom:O.custom}));
+  lsSet(OKEY,JSON.stringify({v:4,updated:nowISO(),del:O.del,seeded:O.seeded,log:O.log.slice(-800),undo:O.undo||{},me:O.me||'',notified:O.notified||'',custom:O.custom,perm:O.perm||{people:[]},rates:O.rates||{items:{}}}));
 }
 function typeByKey(k){ var out=null; allTypes().forEach(function(o){ if(lkey(o.t)===k) out=o.t; }); return out; }
 function logAdd(e){ e.ts=nowISO(); if(!e.by){ var t=typeByKey(e.tid); var x=(t&&e.iid)?findDel(t.id,e.iid):null; e.by=(x&&x.owner)||O.me||'أنا'; } O.log.push(e); if(O.log.length>800) O.log=O.log.slice(-800); }
@@ -321,6 +322,7 @@ function dLate(t){ var td=today(); return delOf(t).filter(function(x){ return x.
 function dWait(t){ return delOf(t).filter(function(x){ return x.st!=='none'&&x.st!=='done'&&(x.rv||'none')==='none'; }); }
 function dDone(t){ return delOf(t).filter(function(x){return x.st==='done'}).length; }
 function typeRV(t){
+  if(window.__VH&&window.__VH.rv) return {ar:'—',cls:''};
   var d=delOf(t), rs=d.map(function(x){return x.rv||'none'});
   if(rs.indexOf('rej')>=0) return {ar:'فيه مرفوض',cls:'rv-rej'};
   if(rs.indexOf('chg')>=0) return {ar:'تعديلات مطلوبة',cls:'rv-chg'};
@@ -761,9 +763,261 @@ function loadView(){
         villas:(t.v||[]).map(function(v){ return {num:v[0], name:v[1]||'', done:!!v[2], pct:v[3]||0}; })};
     })};
   })};
+  window.__VH=VD.h||{};
   O.del=VD.d||{}; O.seeded={}; O.log=[]; O.undo={};
   allTypes().forEach(function(o){ O.seeded[o.t.id]=1; });
   return true;
+}
+
+var STEELMODE=null;
+var ITEM_AR={PC:'خرسانة عادية',RC:'خرسانة مسلحة',BASECOL:'أعمدة وسلم البدروم',SOG:'بلاطة الأرضية (الدكة)',
+ BASEFLOOR:'سقف البدروم',GRCOL:'أعمدة وسلم الأرضي',GRFLOOR:'سقف الأرضي',FIRSTCOL:'أعمدة وسلم الدور الأول',
+ FIRSTFLOOR:'سقف الدور الأول',ROOFCOL:'أعمدة وسلم السطح',ROOFFLOOR:'سقف السطح'};
+var DEFAULT_RATES={
+  PC:{lo:0,hi:0,skip:1},
+  RC:{lo:90,hi:130},
+  BASECOL:{lo:120,hi:180}, GRCOL:{lo:120,hi:180}, FIRSTCOL:{lo:120,hi:180},
+  ROOFCOL:{lo:110,hi:170},
+  BASEFLOOR:{lo:90,hi:130}, GRFLOOR:{lo:90,hi:130}, FIRSTFLOOR:{lo:90,hi:130}, ROOFFLOOR:{lo:90,hi:130},
+  SOG:{lo:40,hi:80}
+};
+function rates(){
+  var r=(O.rates&&O.rates.items)||{}, out={};
+  Object.keys(DEFAULT_RATES).forEach(function(k){
+    var d=DEFAULT_RATES[k], o=r[k]||{};
+    out[k]={lo:(o.lo!==undefined&&o.lo!==null&&o.lo!=='')?+o.lo:d.lo, hi:(o.hi!==undefined&&o.hi!==null&&o.hi!=='')?+o.hi:d.hi, skip:d.skip};
+  });
+  return out;
+}
+function rMid(k){ var R=rates()[k]; if(!R||R.skip) return 0; return (R.lo+R.hi)/2; }
+function rng(k){ var R=rates()[k]; return (R&&!R.skip)?(R.lo+'–'+R.hi):''; }
+function rnum(x){ var n=Number(x); if(!isFinite(n)) return '—'; return (Math.round(n*10)/10).toLocaleString('en-US'); }
+function rint(x){ var n=Number(x); if(!isFinite(n)) return '—'; return Math.round(n).toLocaleString('en-US'); }
+function rateState(key,v){
+  var R=rates()[key];
+  if(v===null||!R||R.skip) return {k:'na',ar:'—'};
+  if(v>R.hi) return {k:'high',ar:'أعلى من المعتاد'};
+  if(v<R.lo) return {k:'low',ar:'أقل من المعتاد'};
+  return {k:'ok',ar:'داخل النطاق'};
+}
+function steelData(){
+  var D=parse(ls('sonbol_master_v1')); if(!D) return null;
+  var items=(D.meta&&D.meta.items)||[]; if(!items.length) return null;
+  var rows=D.qsRows||{}, OV=parse(ls('sonbol_ptc_v1'))||{}, orows=OV.rows||{};
+  var keys={}; Object.keys(rows).forEach(function(n){keys[n]=1}); Object.keys(orows).forEach(function(n){keys[n]=1});
+  var out=[];
+  Object.keys(keys).forEach(function(n){
+    var r=rows[n]||{}, q=r.q||{}, ov=orows[n]||{}, vq={}, tc=0, ts=0;
+    items.forEach(function(it){
+      var b=q[it.key]||{}, o=ov[it.key]||{};
+      var c=(o.c!==undefined&&o.c!==null)?o.c:(b.c!==undefined?b.c:null);
+      var st=(o.s!==undefined&&o.s!==null)?o.s:(b.s!==undefined?b.s:null);
+      vq[it.key]={c:c,s:st};
+      if(c) tc+=c;
+      if(st) ts+=st;
+    });
+    out.push({n:+n, project:r.project||'', type:r.type||'', basement:r.basement||'', q:vq, tc:tc, ts:ts});
+  });
+  out.sort(function(a,b){ if(a.project!==b.project) return a.project<b.project?-1:1; return a.n-b.n; });
+  return {items:items, rows:out};
+}
+function steelCalc(){
+  var d=steelData(); if(!d) return null;
+  var R=rates();
+  function agg(list){
+    var byKey={}, ord2=[], tc=0, act=0, est=0, gaps=0, real=0;
+    list.forEach(function(r){
+      d.items.forEach(function(x){
+        var cell=r.q[x.key]||{}, c=cell.c||0, sv=cell.s||null;
+        if(!c&&!sv) return;
+        var isSkip=!!(R[x.key]&&R[x.key].skip);
+        var g=byKey[x.key];
+        if(!g){ g=byKey[x.key]={key:x.key, ar:x.ar||ITEM_AR[x.key]||x.key, c:0, s:0, est:0, hasS:false, hasEst:false}; ord2.push(x.key); }
+        g.c+=c; tc+=c;
+        if(sv){ g.s+=sv; g.hasS=true; act+=sv; real++; }
+        else if(c&&!isSkip){ var e=c*rMid(x.key)/1000; g.est+=e; g.hasEst=true; est+=e; gaps++; }
+      });
+    });
+    var its=ord2.map(function(k){
+      var g=byKey[k], rate=null, state={k:'na',ar:'—'};
+      if(g.hasS&&g.c){ rate=g.s*1000/g.c; state=rateState(k,rate); }
+      else if(g.hasEst&&g.c){ rate=rMid(k); state={k:'est',ar:'تقديري'}; }
+      return {key:k, ar:g.ar, c:g.c, s:g.hasS?g.s:null, est:g.hasEst?g.est:null, rate:rate, state:state};
+    });
+    var total=act+est, kg=tc?total*1000/tc:null;
+    return {its:its, tc:tc, act:act, est:est, total:total, kgm3:kg, gaps:gaps, real:real,
+            vstate:kg===null?{k:'na',ar:'—'}:rateState('RC',kg)};
+  }
+  var projs={}, order=[];
+  d.rows.forEach(function(r){
+    if(!projs[r.project]){ projs[r.project]={name:r.project, rows:[], types:{}, torder:[]}; order.push(r.project); }
+    var P=projs[r.project]; P.rows.push(r);
+    var tk=r.type||'—';
+    if(!P.types[tk]){ P.types[tk]={name:tk, rows:[]}; P.torder.push(tk); }
+    P.types[tk].rows.push(r);
+  });
+  var out=[];
+  order.forEach(function(k){
+    var P=projs[k], o=agg(P.rows);
+    o.name=P.name;
+    o.villas=P.rows.map(function(r){ var v=agg([r]); v.n=r.n; v.type=r.type; return v; });
+    o.types=P.torder.map(function(tk){ var t=agg(P.types[tk].rows); t.name=tk; t.count=P.types[tk].rows.length; return t; });
+    var multi=false; P.torder.forEach(function(tk){ if(P.types[tk].rows.length>1) multi=true; });
+    o.multi=multi;
+    o.diff=o.est&&o.act?Math.round(100*((o.act+o.est)/o.act-1)):null;
+    out.push(o);
+  });
+  var T=agg(d.rows);
+  return {items:d.items, projects:out, total:T, multi:out.some(function(p){return p.multi;})};
+}
+function openSteel(){ VIEW={t:'steel',pid:null}; render(); }
+function setSteelMode(m){ STEELMODE=m; render(); }
+function openRates(){
+  var R=rates();
+  var h='<h3>معدلات الحديد</h3><div class="pmeta">كجم حديد لكل م³ خرسانة. أرقام استرشادية للتقدير المبدئي، مش للتصميم. التقدير بيستخدم وسط النطاق.</div>';
+  Object.keys(DEFAULT_RATES).forEach(function(k){
+    if(DEFAULT_RATES[k].skip) return;
+    var x=R[k];
+    h+='<div class="row2" style="margin-top:8px"><div><label>'+esc(ITEM_AR[k]||k)+' — من</label><input id="rl_'+k+'" type="number" inputmode="numeric" value="'+x.lo+'"></div>'+
+       '<div><label>إلى</label><input id="rh_'+k+'" type="number" inputmode="numeric" value="'+x.hi+'"></div></div>';
+  });
+  h+='<div class="acts"><button class="btn" onclick="setHollow()">الأسقف هوردي (80–120)</button></div>';
+  h+='<div class="acts"><button class="btn" onclick="closeSheet()">إلغاء</button><button class="btn" onclick="resetRates()">رجّع الافتراضي</button><button class="btn gold" onclick="saveRates()">حفظ</button></div>';
+  sheet(h);
+}
+function saveRates(){
+  var items={};
+  Object.keys(DEFAULT_RATES).forEach(function(k){
+    if(DEFAULT_RATES[k].skip) return;
+    var a=document.getElementById('rl_'+k), b=document.getElementById('rh_'+k);
+    if(!a||!b) return;
+    var lo=parseFloat(a.value), hi=parseFloat(b.value);
+    if(!isFinite(lo)||!isFinite(hi)||hi<lo){ toast('راجع أرقام '+(ITEM_AR[k]||k)); return; }
+    items[k]={lo:lo,hi:hi};
+  });
+  O.rates={items:items}; saveO(); closeSheet(); render(); toast('المعدلات اتحدّثت');
+}
+function setHollow(){ ['BASEFLOOR','GRFLOOR','FIRSTFLOOR','ROOFFLOOR'].forEach(function(k){ var a=document.getElementById('rl_'+k), b=document.getElementById('rh_'+k); if(a&&b){ a.value=80; b.value=120; } }); }
+function resetRates(){ O.rates={items:{}}; saveO(); closeSheet(); render(); toast('رجعت للمعدلات الافتراضية'); }
+function itemRowsHTML(g){
+  var h='';
+  g.its.forEach(function(x){
+    var col=(x.state.k==='high'||x.state.k==='low')?'#F0A79E':(x.state.k==='est'?'#E8C97A':'var(--gold)');
+    var pp=[]; if(x.s) pp.push('<b>'+rnum(x.s)+' طن</b> محصور'); if(x.est) pp.push('<b>'+rnum(x.est)+' طن</b> تقديري');
+    var qty=pp.join(' + ');
+    h+='<div class="drow" style="margin-top:6px"><div class="dt"><span class="dname">'+esc(x.ar)+'</span>'+
+       '<span class="st" style="color:'+col+'">'+esc(x.state.ar)+'</span></div>'+
+       '<div class="imeta">'+rnum(x.c)+' م³ · '+qty+' · '+rint(x.rate)+' كجم/م³'+(x.s?(' · نطاق '+rng(x.key)):' · معدل التقدير')+'</div></div>';
+  });
+  return h;
+}
+function headCard(g,title,sub,extra){
+  var col=(g.vstate.k==='ok')?'var(--gold)':(g.vstate.k==='na'?'var(--mut)':'#F0A79E');
+  return '<div class="card"'+(extra?' style="margin:8px 0"':'')+'><div class="prow"><div><div class="pname">'+title+'</div>'+
+    '<div class="pmeta">'+rnum(g.tc)+' م³ · محصور '+rnum(g.act)+' · تقديري '+rnum(g.est)+' · إجمالي '+rnum(g.total)+' طن'+(sub||'')+'</div></div>'+
+    '<div class="pc" style="color:'+col+'">'+(g.kgm3!==null?rint(g.kgm3)+' كجم/م³':'—')+'</div></div>'+
+    ((g.vstate.k==='high'||g.vstate.k==='low')?('<div class="pmeta" style="color:#F0A79E">'+esc(g.vstate.ar)+' · نطاق '+rng('RC')+'</div>'):'');
+}
+function renderSteel(root){
+  var C=steelCalc();
+  var h='<div class="acts" style="justify-content:flex-start;margin-bottom:8px"><button class="btn" onclick="home()">‹ رجوع</button><button class="btn" onclick="openRates()">تعديل المعدلات</button></div>';
+  h+='<h2 class="sec">معدلات الحديد <span class="badge">استرشادي</span></h2>';
+  h+='<div class="pmeta" style="margin-bottom:8px">لو الحديد محصور: بنستخدمه ونقارنه بالنطاق. لو مش محصور: بنقدّره = م³ الخرسانة × وسط المعدل. الأرقام تقريبية للتقدير، مش للتصميم.</div>';
+  if(!C||!C.projects.length){
+    h+='<div class="card"><div class="empty">مفيش كميات خرسانة على المتصفح ده. الحساب بيتم من حصر PTC.</div></div>';
+    root.innerHTML=h; return;
+  }
+  var mode=STEELMODE||(C.multi?'villa':'type');
+  var T=C.total;
+  h+='<div class="stats" style="margin-bottom:10px">'+
+     '<div class="stat"><b>'+rnum(T.tc)+'</b><span>م³ خرسانة</span></div>'+
+     '<div class="stat"><b>'+rnum(T.act)+'</b><span>طن محصور</span></div>'+
+     '<div class="stat"><b style="color:#E8C97A">'+rnum(T.est)+'</b><span>طن تقديري</span></div>'+
+     '<div class="stat"><b>'+rnum(T.total)+'</b><span>إجمالي متوقع</span></div>'+
+     '<div class="stat"><b>'+rint(T.kgm3)+'</b><span>كجم/م³</span></div></div>';
+  h+='<div class="chips"><span class="chip'+(mode==='type'?' on':'')+'" onclick="setSteelMode(\'type\')">بالتايب</span>'+
+     '<span class="chip'+(mode==='villa'?' on':'')+'" onclick="setSteelMode(\'villa\')">بالفيلا</span></div>';
+  h+='<div class="pmeta" style="margin-bottom:6px">'+(C.multi?'الكميات مربوطة بفلل — بتعرض كمان تجميع التايب':'الكميات مسجّلة على مستوى التايب — بتتجمّع على التايب')+'</div>';
+  C.projects.forEach(function(P){
+    h+='<h2 class="sec" style="margin-top:14px">'+esc(P.name||'بدون مشروع')+'</h2>';
+    h+=headCard(P,'إجمالي المشروع',(P.diff!==null?(' · الفرق عن المحصور +'+P.diff+'%'):''),false)+'</div>';
+    if(mode==='type'){
+      P.types.forEach(function(t){
+        h+=headCard(t,'تايب '+esc(t.name)+' <span class="pmeta">('+t.count+' صف)</span>','',true);
+        h+=itemRowsHTML(t)+'</div>';
+      });
+    } else {
+      P.villas.forEach(function(v){
+        h+=headCard(v,'فيلا '+esc(String(v.n))+(v.type?' · '+esc(v.type):''),(v.gaps?(' · '+v.gaps+' بند تقديري'):''),true);
+        h+=itemRowsHTML(v)+'</div>';
+      });
+    }
+  });
+  h+='<div class="pmeta" style="margin:12px 0">النطاقات الحالية: '+Object.keys(DEFAULT_RATES).filter(function(k){return !DEFAULT_RATES[k].skip}).map(function(k){return ITEM_AR[k]+' '+rng(k)}).join(' · ')+'</div>';
+  root.innerHTML=h;
+}
+
+/* ================= مين يشوف إيه (اختياري — الافتراضي كله ظاهر) ================= */
+var SECS=[{k:'del',ar:'التسليمات وحالتها'},{k:'rv',ar:'المراجعة ورأيك في التصميم'},{k:'ptc',ar:'موقف PTC'},{k:'plan',ar:'مواعيد التسليم'},{k:'names',ar:'أسماء الفلل'},{k:'steel',ar:'معدلات الحديد'}];
+function permPeople(){ if(!O.perm) O.perm={people:[]}; O.perm.people=O.perm.people||[]; return O.perm.people; }
+function hiddenList(p){ return SECS.filter(function(s){ return p&&p.hide&&p.hide[s.k]; }).map(function(s){return s.ar}).join('، '); }
+function permSheet(){
+  var ps=permPeople();
+  var h='<h3>مين يشوف إيه</h3><div class="pmeta">كل حاجة ظاهرة للكل زي ما هي. علّم بس اللي عايز تخبّيه عن شخص معيّن، ولينكه هيتولد من غير الحاجة دي خالص.</div>';
+  if(!ps.length) h+='<div class="empty" style="padding:14px 0">لسه مفيش أشخاص. ضيف اسم واطلع له لينك.</div>';
+  ps.forEach(function(p,i){
+    var hid=hiddenList(p);
+    h+='<div class="card" style="margin:8px 0"><div class="prow"><div><div class="pname">'+esc(p.n)+'</div>'+
+       '<div class="pmeta">'+(hid?('مخفي عنه: '+esc(hid)):'كل حاجة ظاهرة')+'</div></div></div>'+
+       '<div class="chips" style="margin-top:6px">'+SECS.map(function(sc){
+          var on=!!(p.hide&&p.hide[sc.k]);
+          return '<span class="chip'+(on?' on':'')+'" onclick="permToggle('+i+',\''+sc.k+'\')">'+esc(sc.ar)+(on?' ✕':'')+'</span>';
+        }).join('')+'</div>'+
+       '<div class="acts"><button class="btn" onclick="permLink('+i+')">لينك المشاهدة</button>'+
+       '<button class="btn" onclick="permDel('+i+')">مسح</button></div></div>';
+  });
+  h+='<label>ضيف شخص</label><input id="pn" placeholder="اسم المهندس أو المقاول">'+
+     '<div class="acts"><button class="btn" onclick="closeSheet()">إغلاق</button><button class="btn gold" onclick="permAdd()">إضافة</button></div>';
+  sheet(h);
+}
+function permAdd(){ var el=document.getElementById('pn'), n=((el&&el.value)||'').trim(); if(!n){ toast('اكتب الاسم'); return; } permPeople().push({n:n,hide:{}}); saveO(); permSheet(); }
+function permToggle(i,k){ var p=permPeople()[i]; if(!p) return; p.hide=p.hide||{}; p.hide[k]=!p.hide[k]; saveO(); permSheet(); }
+function permDel(i){ permPeople().splice(i,1); saveO(); permSheet(); }
+function permLink(i){
+  var p=permPeople()[i]; if(!p) return;
+  if(!M||!M.projects.length){ toast('مفيش بيانات تتبعت'); return; }
+  var url=location.origin+location.pathname+'#view='+packViewFor(p.hide||{});
+  window.__shareURL=url;
+  sheet('<h3>لينك '+esc(p.n)+'</h3><div class="pmeta">جواه بس اللي مسموح له يشوفه — الباقي مش موجود في اللينك أصلاً.</div>'+
+    '<textarea id="shurl" rows="4" style="margin-top:8px;font-size:11px;direction:ltr" onclick="this.select()">'+esc(url)+'</textarea>'+
+    '<div class="pmeta">طول اللينك: '+url.length+' حرف</div>'+
+    '<div class="acts"><button class="btn" onclick="permSheet()">رجوع</button><button class="btn gold" onclick="copyShare()">نسخ اللينك</button></div>');
+}
+function packViewFor(hide){
+  hide=hide||{};
+  var ps=(M?M.projects:[]).map(function(p){
+    return {n:p.name, t:p.types.map(function(t){
+      var o={i:t.id, n:t.name, b:t.base||'na',
+        v:t.villas.map(function(v){ return [v.num, hide.names?'':(v.name||''), v.done?1:0, v.pct||0]; })};
+      if(!hide.ptc){ o.x=t.ptc?t.ptc.ar:''; o.xd=t.ptc?t.ptc.dn:''; o.xa=t.ptc?t.ptc.app:''; }
+      if(!hide.plan) o.xp=t.ptcPlan||'';
+      if(t.custom) o.c=1;
+      return o;
+    })};
+  });
+  var d={};
+  if(!hide.del){
+    Object.keys(O.del||{}).forEach(function(k){
+      var arr=O.del[k]; if(!arr||!arr.length) return;
+      d[k]=arr.map(function(x){
+        var y={key:x.key, ar:x.ar, st:x.st, owner:x.owner||'', chg:x.chg||''};
+        if(!hide.rv){ y.rv=x.rv||'none'; y.rvNote=x.rvNote||''; }
+        if(!hide.plan) y.due=x.due||'';
+        return y;
+      });
+    });
+  }
+  return b64e(JSON.stringify({u:nowISO(), p:ps, d:d, h:hide}));
 }
 
 function render(){
@@ -771,6 +1025,7 @@ function render(){
   var root=document.getElementById('root');
   if(VIEW.t==='project') return renderProject(root);
   if(VIEW.t==='week') return renderWeek(root);
+  if(VIEW.t==='steel') return renderSteel(root);
   renderHome(root);
 }
 function openWeek(){ VIEW={t:'week',pid:null}; render(); }
@@ -837,6 +1092,7 @@ function delChips(t,compact){
   }).join('');
 }
 function typePtcLine(t){
+  if(window.__VH&&window.__VH.ptc) return '';
   var bits=[];
   if(t.ptc) bits.push('PTC: '+esc(t.ptc.ar)+' — '+t.ptc.dn+' من '+t.ptc.app+' فيلا');
   else bits.push('PTC: التايب متقدم');
@@ -876,7 +1132,9 @@ function renderHome(root){
   h+='<div style="text-align:center;margin:14px 0 4px">'+
      (VIEWONLY?'<button class="btn" style="font-size:11px;min-height:36px" onclick="openWeek()">تقرير الأسبوع</button>':
        ('<button class="btn" style="font-size:11px;min-height:36px" onclick="openWeek()">تقرير الأسبوع</button> '+
+        '<button class="btn" style="font-size:11px;min-height:36px" onclick="openSteel()">معدلات الحديد</button> '++
         '<button class="btn" style="font-size:11px;min-height:36px" onclick="shareSheet()">لينك مشاهدة</button> '+
+        '<button class="btn" style="font-size:11px;min-height:36px" onclick="permSheet()">مين يشوف إيه</button> '
         '<button class="btn" style="font-size:11px;min-height:36px" onclick="openManual()">إضافة يدوية (استثناء)</button>'))+'</div>';
   if(!VIEWONLY) h+='<div style="text-align:center;margin:2px 0 10px"><span class="pmeta">بيتحدّث تلقائي من PTC · </span><button class="btn" style="font-size:10px;min-height:26px;padding:0 8px;opacity:.65" onclick="reloadData()">تحديث يدوي</button></div>';
   root.innerHTML=h;
@@ -1006,6 +1264,7 @@ window.addEventListener('resize',function(){
 });
 
 window.openProject=openProject; window.home=home; window.reloadData=reloadData;
+window.openSteel=openSteel; window.setSteelMode=setSteelMode; window.openRates=openRates; window.saveRates=saveRates; window.setHollow=setHollow; window.resetRates=resetRates; window.permSheet=permSheet; window.permAdd=permAdd; window.permToggle=permToggle; window.permDel=permDel; window.permLink=permLink; window.packViewFor=packViewFor; window.steelCalc=steelCalc;
 window.setStatus=setStatus; window.setReview=setReview; window.editDel=editDel; window.saveDel=saveDel;
 window.typeDoneAll=typeDoneAll; window.undoTypeDone=undoTypeDone; window.reviewType=reviewType; window.setReviewType=setReviewType;
 window.dueSoonSheet=dueSoonSheet; window.askNotify=askNotify; window.openWeek=openWeek; window.saveMe=saveMe;
