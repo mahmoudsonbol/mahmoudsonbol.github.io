@@ -3260,9 +3260,9 @@ function aiOut(e) {
   if (!card.contains(e.target)) aiClose();
 }
 function aiOpen() {
-  var h = '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px">' +
+  var h = '<div style="position:relative;padding-right:46px">' +
     '<div class="sh-title" style="margin:0">مساعد SONBOL PTC</div>' +
-    '<button type="button" id="aiX" aria-label="قفل" style="flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:#1c1c1c;color:#f3ecd8;border:1px solid #3a3428;font-size:16px;line-height:1;cursor:pointer">✕</button></div>' +
+    '<button type="button" id="aiX" aria-label="قفل" style="position:absolute;top:-4px;right:0;width:34px;height:34px;border-radius:50%;background:#1c1c1c;color:#f3ecd8;border:1px solid #3a3428;font-size:16px;line-height:1;cursor:pointer">✕</button></div>' +
     '<div class="sh-sub">بيقرا بيانات التطبيق (المشاريع · التايبس · الحصر · المعدلات) ويجاوب منها. التقديرات بتتكتب «تقديري».</div>' +
     '<div id="aiMsgs" style="max-height:300px;overflow:auto;border:1px solid #2a2415;border-radius:10px;padding:8px;margin-bottom:8px"></div>' +
     '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">' +
@@ -3310,6 +3310,7 @@ function aiButton() {
   document.body.appendChild(b);
 }
 setTimeout(aiButton, 320);
+
 
 
 
