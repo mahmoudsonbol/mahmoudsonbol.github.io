@@ -1243,7 +1243,7 @@ function renderCerts(){
 function renderKidUI(){renderKids();renderPray();renderCerts()}
 
 function renderKids(){
-  var h='<h2>قصص الأنبياء للأطفال</h2><div class="note">فيديوهات ومواد مصورة للأطفال.</div><div class="links" style="margin-bottom:12px">'+lk('tg',CH.kids,'قناة تيليجرام','tg')+lk('yt',CH.youtube_kids,'قناة يوتيوب','yt')+'</div>';
+  var h='<h2>قصص الأنبياء للأطفال</h2><div class="note">فيديوهات ومواد مصورة للأطفال.</div><div class="links" style="margin-bottom:12px">'+lk('tg',CH.kids,'قناة تيليجرام','tg')+lk('yt',CH.youtube_kids,'قناة يوتيوب','yt')+'<a class="lk" href="kids-videos.html" style="background:#4fc3f7;color:#06202e">🎬 كل فيديوهات الأطفال</a>'+'</div>';
   h+='<h2>الامتحان الشامل</h2><div class="note">10 أسئلة عشوائية من كل قصص الأنبياء. اجاوب كلها صح وخد شهادة.</div>'+quizBlock('الامتحان الشامل',10);h+=kidBar()+'<div data-certs>'+certList()+'</div>';
   if(D.atfal&&D.atfal.length){h+='<h2 style="margin-top:14px">تفسير سور القرآن للأطفال</h2><div class="note">سور قصيرة بتفسير مبسّط للأطفال. '+D.atfal.length+' سورة.</div><div class="links" style="margin-bottom:8px">'+lk('tg',CH.tafsir_atfal,'قناة تفسير الأطفال','tg')+'</div>';
     D.atfal.forEach(function(k){h+='<details><summary>سورة '+esc(k.name)+'<span class="c">'+k.parts.length+(k.parts.length>1?' أجزاء':' حلقة')+'</span></summary><div class="rows">';
@@ -2444,6 +2444,7 @@ function vKids(){
   h+='<button class="ktile" type="button" data-bg="view" data-v="kidsvideo"><div class="ic">'+ic(I.play)+'</div><div><b>أشوف فيديو</b><span>تفسير سور سهلة</span></div></button>';
   h+='<a class="ktile" href="kids-plan.html"><div class="ic">'+ic(I.star)+'</div><div><b>خطة الطفل</b><span>نجوم وشهادات لكل سورة</span></div></a>';
   h+='<a class="ktile" href="kids-tarteel.html"><div class="ic">'+ic(I.mic)+'</div><div><b>صحّح تلاوتي</b><span>سجّل وهو يقولك الغلط</span></div></a>';
+  h+='<a class="ktile" href="kids-videos.html"><div class="ic">'+ic(I.play)+'</div><div><b>فيديوهات الأطفال</b><span>كل السور والأجزاء بالترتيب</span></div></a>';
   h+='</div><p class="hint">ده وضع الأطفال: كل اللي هنا محتوى أطفال بس.</p>';
   return h;
 }
