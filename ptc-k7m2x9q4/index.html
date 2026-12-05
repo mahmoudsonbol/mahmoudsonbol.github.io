@@ -1153,15 +1153,16 @@ function resolveRow(v){
   return COPYN[vkey(v)] || null;
 }
 function rowQ(n){
-  var base = QS[n], ov = OV.rows[n] || {}, q = {}, tc = 0, ts = 0;
+  var base = QS[n], ov = OV.rows[n] || {}, q = {}, tc = 0, ts = 0, kn = 0;
   ITEMS.forEach(function(it){
     var b = base.q[it.key] || {c:null, s:null}, o = ov[it.key] || {};
     var c = (o.c !== undefined) ? o.c : b.c, s = (o.s !== undefined) ? o.s : b.s;
     q[it.key] = {c:c, s:s};
     if (c) tc += c;
-    if (s) ts += s;
+    if (s || s === 0) ts += s;
+    if (s !== null && s !== undefined && s !== '') kn = 1;
   });
-  return {q:q, totalC:tc, totalS:ts, edited: !!OV.rows[n]};
+  return {q:q, totalC:tc, totalS:ts, steelKnown: !!kn, edited: !!OV.rows[n]};
 }
 /* ---------- QS rows added inside the app (not in the sheet) ---------- */
 function localRows(){ return OV.localRows || {}; }
@@ -1220,15 +1221,15 @@ function nextCopyNum(){
 function localRowsCount(){ return Object.keys(localRows()).length; }
 function villaRow(v){ var n = resolveRow(v); return n ? rowQ(n) : null; }
 function projStats(name){
-  var vs = byProj[name] || [], nq = 0, tc = 0, ts = 0, q = {};
+  var vs = byProj[name] || [], nq = 0, tc = 0, ts = 0, kn = 0, q = {};
   ITEMS.forEach(function(it){ q[it.key] = 0; });
   vs.forEach(function(v){
     var r = villaRow(v);
     if (!r) return;
-    nq++; tc += r.totalC; ts += r.totalS;
+    nq++; tc += r.totalC; ts += r.totalS; if (r.steelKnown) kn = 1;
     ITEMS.forEach(function(it){ q[it.key] += (r.q[it.key].c || 0); });
   });
-  return {nVillas:vs.length, nQs:nq, totalC:tc, totalS:ts, q:q};
+  return {nVillas:vs.length, nQs:nq, totalC:tc, totalS:ts, steelKnown:!!kn, q:q};
 }
 
 /* ---------- execution status ---------- */
@@ -1660,10 +1661,10 @@ function viewVilla(){
       (it.note ? '<span class="en" style="color:#8A8264">' + esc(it.note) + '</span>' : '') +
       '<span class="bar"><i style="width:' + w + '%"></i></span></td>' +
       '<td class="num">' + fmt(o.c) + '<span class="pen">✎</span></td>' +
-      '<td class="num dim">' + (STEEL ? fmt(o.s) : (o.s ? fmt(o.s) : '—')) + '</td></tr>';
+      '<td class="num dim">' + (STEEL ? fmt(o.s) : ((o.s === 0) ? (Number(o.c) > 0 ? fmt(o.s) : '—') : (o.s ? fmt(o.s) : '—'))) + '</td></tr>';
   });
   s += '</tbody></table></div>';
-  s += '<div class="tfoot"><span>إجمالي الحديد</span><b>' + (r.totalS ? fmt(r.totalS) : '—') + '</b></div>';
+  s += '<div class="tfoot"><span>إجمالي الحديد</span><b>' + (r.steelKnown ? fmt(r.totalS) : '—') + '</b></div>';
   var same = (byProj[h.p] || []).filter(function(x){ return resolveRow(x) === n; }).length;
   if (isCopyRow(n)){
     s += '<div class="acts" style="padding:0 16px"><button class="btn ghost" style="margin-top:0" onclick="delCopyQs()">امسح الحصر المنقول</button></div>' +
@@ -1840,7 +1841,7 @@ function openCopyQsSheet(){
     h += '<label class="trow" style="cursor:pointer"><input type="radio" name="cpsrc" id="cpsrc_' + i + '"' + (i === 0 ? ' checked' : '') +
       ' onchange="cpSrcPick(' + i + ')" style="width:16px;height:16px;accent-color:#C9A227">' +
       '<span class="tt" style="font-size:12px">فيلا ' + esc(o.villa.id) + '</span>' +
-      '<span class="tn">' + fmt(o.totalC) + ' م³' + (o.totalS ? ' · ' + fmt(o.totalS) + ' طن' : '') + '</span></label>';
+      '<span class="tn">' + fmt(o.totalC) + ' م³' + (o.steelKnown ? ' · ' + fmt(o.totalS) + ' طن' : '') + '</span></label>';
   });
   h += '</div>' +
     '<div class="lab" style="font-size:10.5px;color:#9A8F73;margin-top:12px">الفلل اللي هتاخد الحصر (' + tg.length + ') — ' +
@@ -2278,7 +2279,7 @@ function viewPtotals(){
     s += '<tr><td class="iname"><span class="ar">' + esc(it.ar) + '</span><span class="en">' + esc(it.en) + '</span>' +
       '<span class="bar"><i style="width:' + w + '%"></i></span></td><td class="num">' + fmt(c) + '</td></tr>';
   });
-  s += '</tbody></table></div><div class="tfoot"><span>إجمالي الحديد</span><b>' + (st.totalS ? fmt(st.totalS) : '—') + '</b></div>';
+  s += '</tbody></table></div><div class="tfoot"><span>إجمالي الحديد</span><b>' + (st.steelKnown ? fmt(st.totalS) : '—') + '</b></div>';
   s += '<div class="hint">محسوبة من الفلل وسطور الأنواع. ' + (st.nQs ? '' : 'المشروع ده لسه مفيش فيه سطر حصر.') + '</div>';
   return s;
 }
@@ -2668,7 +2669,7 @@ function projectRows(p){
     var row = [String(v.id), vType(v), vBase(v)];
     ITEMS.forEach(function(it){ var o = r ? r.q[it.key] : null; row.push(o && o.c !== null ? o.c : ''); });
     row.push(r ? r.totalC : '');
-    row.push(r && r.totalS ? r.totalS : '');
+    row.push(r && r.steelKnown ? r.totalS : '');
     var cvc = cemVilla(v);
     row.push(cvc && cvc.tot ? Math.round(cvc.tot.mn) / 1000 : '');
     row.push(cvc && cvc.tot ? Math.round(cvc.tot.mx) / 1000 : '');
@@ -2677,7 +2678,7 @@ function projectRows(p){
   var tot = ['الإجمالي', '', ''];
   ITEMS.forEach(function(it){ tot.push(st.q[it.key] || ''); });
   tot.push(st.totalC || '');
-  tot.push(st.totalS || '');
+  tot.push(st.steelKnown ? st.totalS : '');
   var ctp = cemProject(p);
   tot.push(ctp.tot ? Math.round(ctp.tot.mn) / 1000 : '');
   tot.push(ctp.tot ? Math.round(ctp.tot.mx) / 1000 : '');
@@ -2729,10 +2730,10 @@ function printVillaHtml(p, id){
   ITEMS.forEach(function(it){
     var o = r.q[it.key], cc = cemOf(it.key, o.c);
     h += '<tr><td>' + esc(it.ar) + ' <span style="color:#888;font-size:8.5px">' + esc(it.en) + '</span></td>' +
-      '<td class="n">' + fmt(o.c) + '</td><td class="n">' + (o.s ? fmt(o.s) : '—') + '</td>' +
+      '<td class="n">' + fmt(o.c) + '</td><td class="n">' + ((o.s === 0) ? (Number(o.c) > 0 ? fmt(o.s) : '—') : (o.s ? fmt(o.s) : '—')) + '</td>' +
       '<td class="n">' + (cc ? (cc.r[0] + '/' + cc.r[1]) : '—') + '</td><td class="n">' + cemT(cc) + '</td></tr>';
   });
-  h += '<tr class="tot"><td>الإجمالي</td><td class="n">' + fmt(r.totalC) + '</td><td class="n">' + (r.totalS ? fmt(r.totalS) : '—') +
+  h += '<tr class="tot"><td>الإجمالي</td><td class="n">' + fmt(r.totalC) + '</td><td class="n">' + (r.steelKnown ? fmt(r.totalS) : '—') +
     '</td><td class="n"></td><td class="n">' + cemT(cvp && cvp.tot) + '</td></tr>' +
     '<tr class="tot"><td>أسمنت متبقي</td><td class="n"></td><td class="n"></td><td class="n"></td><td class="n">' + cemT(cvp && cvp.rem) + '</td></tr>';
   h += '</tbody></table><div class="foot"><span>SONBOL PTC</span><span>' + esc(p) + ' · فيلا ' + esc(v.id) + '</span></div></body></html>';
@@ -2748,12 +2749,12 @@ function printProjectHtml(p){
   vs.forEach(function(v){
     var n = resolveRow(v), r = n ? rowQ(n) : null, cvc = cemVilla(v);
     h += '<tr><td>' + esc(v.id) + '</td><td>' + esc(vType(v)) + '</td><td>' + esc(vBase(v)) + '</td>' +
-      '<td class="n">' + (r ? fmt(r.totalC) : '—') + '</td><td class="n">' + (r && r.totalS ? fmt(r.totalS) : '—') +
+      '<td class="n">' + (r ? fmt(r.totalC) : '—') + '</td><td class="n">' + (r && r.steelKnown ? fmt(r.totalS) : '—') +
       '</td><td class="n">' + cemT(cvc && cvc.tot) + '</td></tr>';
   });
   var ctp2 = cemProject(p);
   h += '<tr class="tot"><td>الإجمالي</td><td></td><td></td><td class="n">' + fmt(st.totalC) + '</td><td class="n">' +
-    (st.totalS ? fmt(st.totalS) : '—') + '</td><td class="n">' + cemT(ctp2.tot) + '</td></tr></tbody></table>' +
+    (st.steelKnown ? fmt(st.totalS) : '—') + '</td><td class="n">' + cemT(ctp2.tot) + '</td></tr></tbody></table>' +
     '<div class="foot"><span>SONBOL PTC</span><span>' + esc(p) + '</span></div></body></html>';
   return h;
 }
@@ -2953,20 +2954,24 @@ function srState(R,rate){
   if(rate<R.lo) return {k:'low',ar:'أقل من النطاق',col:'#F0A79E'};
   return {k:'ok',ar:'داخل النطاق',col:'#C9A94E'};
 }
+function srNum(x){ return (x===null||x===undefined||x==='') ? null : (isFinite(Number(x)) ? Number(x) : null); }
 function srRow(q){
-  var R=srRates(), items=[], tc=0, act=0, est=0;
+  var R=srRates(), items=[], tc=0, act=0, est=0, kn=0;
   ITEMS.forEach(function(it){
-    var o=q[it.key]||{}, c=o.c||0, s=o.s||null, rr=R[it.key]||{};
-    if(!c && !s) return;
+    var o=q[it.key]||{}, c=srNum(o.c)||0, s=srNum(o.s), rr=R[it.key]||{};
     var row={key:it.key, ar:it.ar, c:c, s:s, rate:null, st:{k:'na',ar:'—',col:'#7C7666'}, est:null, src:rr.src, from:rr.from};
     tc+=c;
-    if(s){ act+=s; row.rate=c?(s*1000/c):null; row.st=srState(rr,row.rate); }
-    else if(c && !rr.skip){ row.est=c*((rr.lo+rr.hi)/2)/1000; est+=row.est; row.st={k:'est',ar:'تقديري',col:'#E8C97A'}; }
+    if(s!==null && (c || s)){
+      kn=1; act+=s;
+      if(s===0){ row.st={k:'zero',ar:'صفر محصور',col:'#8A8264'}; }
+      else { row.rate=c?(s*1000/c):null; row.st=srState(rr,row.rate); }
+    }
+    else if(s===null && c && !rr.skip){ row.est=c*((rr.lo+rr.hi)/2)/1000; est+=row.est; row.st={k:'est',ar:'تقديري',col:'#E8C97A'}; }
     items.push(row);
   });
   var total=act+est, kg=tc?(total*1000/tc):null;
   var vst = (kg===null) ? {k:'na',ar:'',col:'#7C7666'} : (kg<80 ? {k:'low',ar:'أقل من النطاق العام (80–130 كجم/م³)',col:'#F0A79E'} : (kg>130 ? {k:'high',ar:'أعلى من النطاق العام (80–130 كجم/م³)',col:'#F0A79E'} : {k:'ok',ar:'',col:'#C9A94E'}));
-  return {items:items, tc:tc, act:act, est:est, total:total, kg:kg, vst:vst};
+  return {items:items, tc:tc, act:act, est:est, total:total, kg:kg, known:!!kn, vst:vst};
 }
 function srCard(X,title){
   var col=(X.vst.k==='ok')?'#C9A94E':(X.vst.k==='na'?'#7C7666':'#F0A79E');
@@ -3004,7 +3009,8 @@ function srVillaHTML(s){
     var re=new RegExp('(openItemSheet\\(\''+it.key+'\'\\)[\\s\\S]*?<td class="num dim">[\\s\\S]*?</td>)');
     s=s.replace(re,function(m,whole){
       var c2='\u2014';
-      if(!it.s && it.est){
+      if(it.s===0 && it.c){ c2='<span style="color:#8A8264">\u0660 \u0645\u062d\u0635\u0648\u0631</span>'; }
+      else if(it.s===null && it.est){
         var note=(it.src==='similar'?('\u0645\u0646 '+esc(it.from||'')):(it.src==='own'?'\u0645\u0639\u062f\u0644 \u0645\u0646 \u062d\u0635\u0631\u0643':'\u0646\u0637\u0627\u0642 \u0639\u0627\u0645'));
         c2='<span style="color:#E8C97A">'+fmt(Math.round(it.est*10)/10)+'</span><span style="display:block;font-size:8px;color:#8A8264">'+note+'</span>';
       }
@@ -3017,7 +3023,7 @@ function srVillaHTML(s){
   if(nv.length>1) pre+='<div class="hint">الحصر ده سطر نوع واحد بيغطي '+nv.length+' فيلا في '+esc(h.p)+' ('+esc(nv.join(' · '))+') — الأرقام تحت لكل فيلا، وإجمالي المشروع بيجمع الفلل كلها.</div>';
   pre+=srRateList(X);
   if(pre) s=s.replace('<div class="tw">', pre+'<div class="tw">');
-  if(!X.act){
+  if(!X.known){
     s=s.replace('<div class="tw">','<div class="hint" style="border-color:#6B5620;color:#E8C97A">\u0645\u0641\u064a\u0634 \u0623\u0637\u0646\u0627\u0646 \u062d\u062f\u064a\u062f \u0645\u062d\u0641\u0648\u0638\u0629 \u0641\u064a \u0628\u064a\u0627\u0646\u0627\u062a \u0627\u0644\u0641\u064a\u0644\u0627 \u062f\u064a \u2014 \u0639\u0645\u0648\u062f \u0627\u0644\u062d\u062f\u064a\u062f \u0641\u0627\u0636\u064a\u060c \u0648\u0627\u0644\u0639\u0645\u0648\u062f \u0627\u0644\u0644\u064a \u062c\u0646\u0628\u0647 \u062a\u0642\u062f\u064a\u0631\u064a.</div><div class="tw">');
   }
   return s;
