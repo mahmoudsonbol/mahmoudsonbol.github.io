@@ -264,6 +264,94 @@ td.num .pen{color:var(--gold);font-size:9px;margin-inline-start:4px}
 #lock .lkforgot{background:none;border:0;color:var(--mut);font-size:10.5px;text-decoration:underline;
   cursor:pointer;font-family:inherit;padding:6px}
 </style>
+<style>
+/* ===== متابعة المكتب الفني ===== */
+.ofh{display:flex;align-items:center;gap:10px;padding:12px 16px 6px}
+.ofh .bk{width:30px;height:30px;border-radius:10px;border:1px solid var(--line);background:var(--card);
+  display:flex;align-items:center;justify-content:center;color:var(--tx);font-size:16px;cursor:pointer}
+.ofh h2{font-size:16px;font-weight:800;margin:0;color:var(--tx)}
+.ofh .n{margin-inline-start:auto;font-size:11px;color:var(--pri);background:var(--pri-soft);
+  border:1px solid var(--line);border-radius:20px;padding:3px 9px;font-weight:700}
+.ofbar{display:flex;gap:8px;padding:2px 16px 8px}
+.ofb{flex:1;border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:12px;
+  padding:9px 6px;font-size:11.5px;font-weight:700;font-family:inherit;cursor:pointer}
+.ofb.lock{background:var(--pri);border-color:var(--pri);color:#fff}
+.ofseg{display:flex;flex-wrap:wrap;gap:6px;padding:2px 16px 10px}
+.ofseg button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--mut);
+  border-radius:20px;padding:6px 11px;font-size:11px;font-family:inherit;font-weight:700;cursor:pointer}
+.ofseg button.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.oflist{padding:0 12px 90px}
+.ofp{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:9px;overflow:hidden}
+.ofp>summary{list-style:none;display:flex;align-items:center;gap:8px;padding:11px 13px;cursor:pointer}
+.ofp>summary::-webkit-details-marker{display:none}
+.ofp>summary .pn{font-weight:800;font-size:13.5px;color:var(--tx);direction:ltr;text-align:right;flex:1}
+.ofp>summary .pc{font-size:10.5px;color:var(--mut)}
+.oft{border-top:1px solid var(--line);background:var(--soft)}
+.oft>summary{list-style:none;display:flex;align-items:center;gap:8px;padding:8px 13px;cursor:pointer}
+.oft>summary::-webkit-details-marker{display:none}
+.oft>summary .tn{font-size:11.5px;font-weight:700;color:var(--pri);flex:1;direction:ltr;text-align:right}
+.oft>summary .tc{font-size:10px;color:var(--mut)}
+.ofrow{background:var(--card);border-top:1px solid var(--line);padding:9px 13px;cursor:pointer}
+.ofrow:active{background:var(--pri-soft)}
+.ofr1{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+.ofr1 b{font-size:12.5px;color:var(--tx);font-weight:800}
+.ofupd{margin-inline-start:auto;font-size:9.5px;color:var(--mut)}
+.ofr2{display:flex;flex-wrap:wrap;gap:5px}
+.ofc{font-size:9.5px;font-weight:700;padding:2px 7px;border-radius:20px;border:1px solid transparent;white-space:nowrap}
+.ofc.y{background:var(--pri-soft);color:var(--pri);border-color:var(--line)}
+.ofc.n{background:rgba(179,57,46,.10);color:var(--red);border-color:rgba(179,57,46,.18)}
+.ofc.w{background:rgba(169,116,30,.12);color:var(--amber);border-color:rgba(169,116,30,.22)}
+.ofr3{font-size:10.5px;color:var(--ink2);margin-top:5px}
+.ofr3.miss{color:var(--mut)}
+.ofr4{font-size:10.5px;color:var(--mut);margin-top:3px;line-height:1.5}
+.ofempty{padding:24px 12px;text-align:center;color:var(--mut);font-size:12px}
+/* sheet bits */
+.ofinp{position:relative;margin-top:10px}
+.ofinp input{width:100%;box-sizing:border-box;border:1px solid var(--line);background:var(--card);color:var(--tx);
+  border-radius:12px;padding:12px;padding-inline-end:40px;font-size:14px;font-family:inherit;direction:ltr;text-align:left}
+.ofinp input:focus{outline:none;border-color:var(--pri)}
+.ofeye{position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%);border:0;background:transparent;
+  font-size:14px;cursor:pointer;color:var(--mut)}
+.oferr{color:var(--red);font-size:11.5px;margin-top:7px;min-height:14px}
+.ofsec{margin-top:14px}
+.ofsec label{display:block;font-size:11.5px;font-weight:700;color:var(--tx);margin-bottom:6px}
+.ofseg2{display:flex;gap:6px}
+.ofseg2 button{flex:1;border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:10px;
+  padding:9px 4px;font-size:11.5px;font-family:inherit;font-weight:700;cursor:pointer}
+.ofseg2 button.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.ofhint{font-size:10px;color:var(--mut);margin-top:5px}
+.ofnote{width:100%;box-sizing:border-box;border:1px solid var(--line);background:var(--card);color:var(--tx);
+  border-radius:12px;padding:10px;font-size:12.5px;font-family:inherit;resize:vertical}
+.ofnote:focus{outline:none;border-color:var(--pri)}
+.btn.danger{background:var(--red);border-color:var(--red);color:#fff}
+html.dark .ofc.y{background:rgba(111,191,155,.14);color:var(--green);border-color:rgba(111,191,155,.22)}
+html.dark .ofc.n{background:rgba(217,119,108,.16);color:var(--red);border-color:rgba(217,119,108,.24)}
+html.dark .ofc.w{background:rgba(211,164,94,.16);color:var(--amber);border-color:rgba(211,164,94,.26)}
+/* لينكات */
+.ofp>summary,.oft>summary{flex-wrap:nowrap;gap:6px}
+.oflinks{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.oflinks.row{width:100%;margin-top:6px}
+.oflinks.in{width:100%;margin-top:2px}
+.oflinks.sum{margin:0;flex-wrap:nowrap;max-width:42%;overflow:hidden}
+.oflinks.sum .oflk{max-width:78px}
+.oflinks.sum .oflk.add{padding:2px 7px;font-weight:800}
+.oflk{display:inline-block;font-size:9.5px;font-weight:700;text-decoration:none;color:var(--pri);
+  background:var(--pri-soft);border:1px solid var(--line);border-radius:20px;padding:3px 9px;white-space:nowrap;
+  font-family:inherit;cursor:pointer;max-width:150px;overflow:hidden;text-overflow:ellipsis}
+.oflk.add{color:var(--mut);background:transparent;border-style:dashed}
+.oflkrow{display:flex;align-items:center;gap:7px;padding:8px 0;border-bottom:1px solid var(--line)}
+.oflkrow:last-child{border-bottom:0}
+.oflkn{flex:1;font-size:11.5px;font-weight:700;color:var(--tx);min-width:0;overflow:hidden;text-overflow:ellipsis}
+.oflkn span{display:block;font-weight:400;font-size:9.5px;color:var(--mut);direction:ltr;text-align:right}
+.bdg.act.del{color:var(--red);border-color:rgba(179,57,46,.25)}
+.oflklist{margin-top:8px}
+.ofwarn{background:rgba(179,57,46,.08);border:1px solid rgba(179,57,46,.22);color:var(--red);
+  font-size:11px;padding:9px 11px;border-radius:10px;margin-top:10px;line-height:1.6;font-weight:700}
+.ofdots{margin-top:12px}
+.ofpad{max-width:270px;margin-top:6px}
+.ofseg2 button{font-size:11px;padding:9px 2px}
+
+</style>
 </head>
 <body>
 <header id="hdr"></header>
@@ -5428,4 +5516,499 @@ function smMrow(){
     return _r.apply(this, arguments);
   };
 })();
+</script>
+
+<style>
+/* ===== إصلاحات فوق طبقة التصميم ===== */
+/* طبقة الشيت (المودال) كانت واخدة لون الكارت فبتغطي الشاشة كلها */
+.sheet{background:rgba(0,0,0,.55)!important;border:0!important;border-radius:0!important}
+html.dark .sheet{background:rgba(0,0,0,.72)!important}
+.sheet .card{background:var(--card)!important;border:0!important;border-top:1px solid var(--line)!important;
+  border-radius:16px 16px 0 0!important;max-height:88%!important;overflow-y:auto!important}
+
+</style>
+
+<script>
+/* ===== متابعة المكتب الفني — تاب مقفول بباسورد ===== */
+var OFK = 'sonbol_office_v1';
+var OF = { open: false };
+var OFR = null, OFTRIES = 0, OFUNTIL = 0, OFMODE = '', OFBUF = {};
+function ofRaw(){
+  try { return localStorage.getItem(OFK); } catch(e){ return null; }
+}
+function ofLoadRec(){
+  var r = null;
+  try { r = JSON.parse(ofRaw() || 'null'); } catch(e){ r = null; }
+  OFR = (r && r.hash) ? r : null;
+  return OFR;
+}
+function ofStoreRec(){
+  try {
+    if (OFR) localStorage.setItem(OFK, JSON.stringify(OFR));
+    else localStorage.removeItem(OFK);
+  } catch(e){}
+}
+function ofHash(p, salt){ return lkSha((salt || (OFR && OFR.salt) || '') + '|' + p); }
+function ofCheck(p){ return !!(OFR && OFR.hash && ofHash(p) === OFR.hash); }
+function ofLocked(){ return OFUNTIL && Date.now() < OFUNTIL; }
+function ofWait(){ return Math.ceil((OFUNTIL - Date.now()) / 1000); }
+function ofToday(){
+  var d = new Date();
+  var m = ('0' + (d.getMonth() + 1)).slice(-2), dd = ('0' + d.getDate()).slice(-2);
+  return d.getFullYear() + '-' + m + '-' + dd;
+}
+function ofErr(m){ var e = el('ofErr'); if (e) e.textContent = m || ''; }
+function ofPaint(){
+  var d = document.querySelectorAll('.ofdots');
+  for (var i = 0; i < d.length; i++){
+    var h = '';
+    for (var j = 0; j < 4; j++) h += '<span class="dot' + (j < (OFBUF.buf || '').length ? ' f' : '') + '"></span>';
+    d[i].innerHTML = h;
+  }
+}
+function ofDots(){ return '<div class="lkdots ofdots"></div><div class="oferr" id="ofErr"></div>'; }
+function ofPad(){
+  var keys = ['1','2','3','4','5','6','7','8','9','','0','del'], h = '<div class="lkpad ofpad">';
+  keys.forEach(function(k){
+    if (k === '') h += '<button class="pk blank"></button>';
+    else if (k === 'del') h += '<button class="pk del" onclick="ofKey(\'del\')">⌫</button>';
+    else h += '<button class="pk" onclick="ofKey(\'' + k + '\')">' + k + '</button>';
+  });
+  return h + '</div>';
+}
+function ofSheet(html){
+  openSheet(html);
+  setTimeout(function(){ ofPaint(); }, 30);
+}
+function ofKey(k){
+  if (ofLocked()){ ofErr('استنى ' + ofWait() + ' ثانية'); return; }
+  OFBUF.buf = OFBUF.buf || '';
+  if (k === 'del'){ OFBUF.buf = OFBUF.buf.slice(0, -1); ofPaint(); return; }
+  if (OFBUF.buf.length >= 4) return;
+  OFBUF.buf += k;
+  ofPaint(); ofErr('');
+  if (OFBUF.buf.length === 4) setTimeout(ofSubmit, 110);
+}
+function ofHead(title, sub){ return '<div class="sh-title">' + title + '</div><div class="sh-sub">' + sub + '</div>'; }
+function ofStart(){
+  ofLoadRec();
+  if (OFR && OF.open){ goTab('office'); return; }
+  if (!OFR){ ofSetupStart(); return; }
+  ofUnlockStart();
+}
+function ofSetupStart(){
+  OFMODE = 'setup1'; OFBUF = { buf: '' };
+  ofSheet(ofHead('متابعة المكتب الفني', 'التاب ده مقفول. حدّد ٤ أرقام تحفظها — بتتحفظ مشفّرة على الجهاز بس، ومش بتيجي في النسخة الاحتياطية.') + ofDots() + ofPad() +
+    '<div class="acts" style="margin-top:12px"><button class="btn ghost" onclick="ofCancel()">إلغاء</button></div>');
+}
+function ofUnlockStart(){
+  OFMODE = 'unlock'; OFBUF = { buf: '' };
+  ofSheet(ofHead('متابعة المكتب الفني', 'اكتب الـ٤ أرقام عشان تفتح التاب.') + ofDots() + ofPad() +
+    '<div class="acts" style="margin-top:12px"><button class="btn ghost" onclick="ofCancel()">إلغاء</button></div>');
+}
+function ofChgStart(){
+  if (!OF.open){ toast('افتح التاب الأول'); return; }
+  OFMODE = 'chg1'; OFBUF = { buf: '' };
+  ofSheet(ofHead('تغيير باسورد المكتب', 'اكتب الـ٤ أرقام الحالية الأول.') + ofDots() + ofPad() +
+    '<div class="acts" style="margin-top:12px"><button class="btn ghost" onclick="ofCancel()">إلغاء</button></div>');
+}
+function ofWipeStart(){
+  OFMODE = 'wipe'; OFBUF = {};
+  ofSheet('<div class="sh-title">مسح باسورد المكتب</div>' +
+    '<div class="sh-sub">ده الطريق الوحيد لو نسيت الأرقام. المسح بيشيل الباسورد بس — <b>ملاحظاتك وحالات التصميم والحصر بتفضل زي ما هي</b>.</div>' +
+    '<div class="ofwarn">أي حد يفتح الجهاز بعد المسح يقدر يدخل التاب ويشوف كل حاجة.</div>' +
+    '<div class="ofinp"><input id="ofPw" type="text" placeholder="اكتب كلمة: مسح" onkeydown="if(event.key===\'Enter\')ofGo()"></div>' +
+    '<div class="oferr" id="ofErr"></div>' +
+    '<div class="acts" style="margin-top:12px"><button class="btn danger" onclick="ofGo()">امسح الباسورد</button>' +
+    '<button class="btn ghost" onclick="ofCancel()">إلغاء</button></div>');
+}
+function ofCancel(){ OFMODE = ''; OFBUF = {}; closeSheet(); render(); }
+function ofGo(){
+  if (OFMODE !== 'wipe') return;
+  var inp = el('ofPw'), v = inp ? inp.value : '';
+  if (String(v).trim() !== 'مسح'){ ofErr('اكتب كلمة «مسح» بالظبط'); return; }
+  OFR = null; ofStoreRec(); OF.open = false; OFMODE = ''; closeSheet(); render();
+  toast('اتمسح باسورد المكتب');
+}
+function ofSubmit(){
+  var v = String(OFBUF.buf || '');
+  OFBUF.buf = '';
+  if (OFMODE === 'setup1'){
+    OFBUF.p = v; OFMODE = 'setup2';
+    ofSheet(ofHead('تأكيد الأرقام', 'اكتب نفس الـ٤ أرقام تاني.') + ofDots() + ofPad() +
+      '<div class="acts" style="margin-top:12px"><button class="btn ghost" onclick="ofCancel()">إلغاء</button></div>');
+    return;
+  }
+  if (OFMODE === 'setup2'){
+    if (v !== OFBUF.p){
+      OFMODE = 'setup1'; OFBUF = { buf: '' };
+      ofSheet(ofHead('الأرقام مش زي بعض', 'اكتب من الأول.') + ofDots() + ofPad() +
+        '<div class="acts" style="margin-top:12px"><button class="btn ghost" onclick="ofCancel()">إلغاء</button></div>');
+      return;
+    }
+    var salt = lkSalt();
+    OFR = { salt: salt, hash: ofHash(v, salt), setAt: new Date().toISOString() };
+    ofStoreRec(); OF.open = true; OFMODE = ''; OFBUF = {};
+    closeSheet(); render(); toast('اتحفظ الباسورد — التاب اتفتح');
+    return;
+  }
+  if (OFMODE === 'unlock'){
+    if (!ofCheck(v)){
+      OFTRIES++;
+      if (OFTRIES >= 5){ OFUNTIL = Date.now() + 30000; OFTRIES = 0; ofErr('٥ محاولات غلط — استنى ٣٠ ثانية'); }
+      else ofErr('الأرقام غلط (' + OFTRIES + ')');
+      ofPaint();
+      return;
+    }
+    OFTRIES = 0; OF.open = true; OFMODE = ''; closeSheet(); render(); toast('التاب اتفتح');
+    return;
+  }
+  if (OFMODE === 'chg1'){
+    if (!ofCheck(v)){ ofErr('الأرقام الحالية غلط'); ofPaint(); return; }
+    OFMODE = 'chg2';
+    ofSheet(ofHead('الأرقام الجديدة', 'اكتب ٤ أرقام جديدة.') + ofDots() + ofPad() +
+      '<div class="acts" style="margin-top:12px"><button class="btn ghost" onclick="ofCancel()">إلغاء</button></div>');
+    return;
+  }
+  if (OFMODE === 'chg2'){
+    OFBUF.p = v; OFMODE = 'chg3';
+    ofSheet(ofHead('تأكيد الأرقام الجديدة', 'اكتبهم تاني.') + ofDots() + ofPad() +
+      '<div class="acts" style="margin-top:12px"><button class="btn ghost" onclick="ofCancel()">إلغاء</button></div>');
+    return;
+  }
+  if (OFMODE === 'chg3'){
+    if (v !== OFBUF.p){ ofErr('الأرقام مش زي بعض'); OFMODE = 'chg2'; ofPaint(); return; }
+    var s2 = lkSalt();
+    OFR = { salt: s2, hash: ofHash(v, s2), setAt: new Date().toISOString() };
+    ofStoreRec(); OFMODE = ''; OFBUF = {}; closeSheet(); render(); toast('اتغير الباسورد');
+    return;
+  }
+}
+function ofLockNow(){ OF.open = false; goTab('projects'); toast('التاب اتقفل'); }
+
+/* ---------- البيانات ---------- */
+function ofAll(){ OV.office = OV.office || {}; return OV.office; }
+function ofGet(v){ return ofAll()[vkey(v)] || {}; }
+function ofSave(v, patch){
+  var o = ofAll(), k = vkey(v), had = o[k] || {}, nx = {};
+  for (var a in had) nx[a] = had[a];
+  for (var b in patch) nx[b] = patch[b];
+  nx.u = ofToday();
+  o[k] = nx; saveOV();
+  try { if (typeof pushLog === 'function') pushLog({ kind: 'office', p: v.project, vid: v.id, to: nx }); } catch(e){}
+  return nx;
+}
+function ofItemsOf(v){
+  var r = { basement: vBase(v) };
+  return smApplicable(r);
+}
+function ofDerived(v){
+  var n = villaRow(v), q = (n && n.q) || {}, items = ofItemsOf(v);
+  var noConc = [], noSteel = [], est = [];
+  items.forEach(function(it){
+    var o = q[it.key] || {};
+    var c = Number(o.c) || 0;
+    var s = (o.s === null || o.s === undefined || o.s === '') ? null : Number(o.s);
+    if (!(c > 0)){ noConc.push(it.ar); noSteel.push(it.ar); return; }
+    if (s === null || !(s > 0)) noSteel.push(it.ar);
+  });
+  var conc = noConc.length ? 'ناقص' : 'تم';
+  var steel = !noSteel.length ? 'فعلي' : (noSteel.length === items.length ? 'ناقص' : 'تقديري');
+  return { conc: conc, steel: steel, noConc: noConc, noSteel: noSteel, n: items.length, hasRow: !!n };
+}
+function ofState(v){
+  var o = ofGet(v), d = ofDerived(v), st = null;
+  try { st = stageOf(v); } catch(e){ st = null; }
+  return {
+    dsg: o.dsg || 'ناقص',
+    arc: o.arc || 'ناقص',
+    conc: o.conc || d.conc,
+    steel: o.steel || d.steel,
+    exec: (o.exec !== undefined && o.exec !== '') ? o.exec : (st && st.phrase ? st.phrase : ''),
+    execD: (o.execD !== undefined && o.execD !== '') ? o.execD : (st && st.d ? st.d : ''),
+    note: o.note || '',
+    upd: o.u || '',
+    derived: d,
+    auto: { conc: !o.conc, steel: !o.steel, dsg: !o.dsg, arc: !o.arc }
+  };
+}
+function ofNeeds(v){
+  var s = ofState(v);
+  return { dsg: s.dsg !== 'تم' || s.arc !== 'تم', takeoff: s.conc === 'ناقص' || s.steel === 'ناقص', exec: !s.exec };
+}
+
+/* ---------- الشاشة ---------- */
+var OFF = 'all';
+function ofSetFilter(f){ OFF = f; render(); }
+function ofMatch(v){
+  var s = ofState(v);
+  if (OFF === 'dsg') return s.dsg !== 'تم' || s.arc !== 'تم';
+  if (OFF === 'takeoff') return s.conc === 'ناقص' || s.steel === 'ناقص';
+  if (OFF === 'exec') return !s.exec;
+  return true;
+}
+function ofChip(txt, cls){ return '<span class="ofc ' + cls + '">' + txt + '</span>'; }
+function ofLine(v){
+  var s = ofState(v), h = '<div class="ofr2">';
+  function dsgChip(lbl, v){
+    var mark = v === 'تم' ? '✓' : (v === 'جاري' ? '⋯' : (v === 'متوقف' ? '⏸' : '✗'));
+    return ofChip(lbl + ' ' + mark, v === 'تم' ? 'y' : (v === 'ناقص' ? 'n' : 'w'));
+  }
+  h += dsgChip('إنشائي', s.dsg);
+  h += dsgChip('معماري', s.arc);
+  h += ofChip('خرسانة ' + (s.conc === 'تم' ? '✓' : '✗'), s.conc === 'تم' ? 'y' : 'n');
+  h += ofChip('حديد ' + (s.steel === 'فعلي' ? 'فعلي ✓' : (s.steel === 'تقديري' ? 'تقديري' : '✗')), s.steel === 'فعلي' ? 'y' : (s.steel === 'تقديري' ? 'w' : 'n'));
+  return h + '</div>';
+}
+function ofView(){
+  var rows = D.villas.filter(ofMatch);
+  var nAll = D.villas.length;
+  var nDsg = D.villas.filter(function(v){ var s = ofState(v); return s.dsg !== 'تم' || s.arc !== 'تم'; }).length;
+  var nTo = D.villas.filter(function(v){ var s = ofState(v); return s.conc === 'ناقص' || s.steel === 'ناقص'; }).length;
+  var nEx = D.villas.filter(function(v){ return !ofState(v).exec; }).length;
+  var h = '<div class="ofh"><div class="bk" onclick="goTab(\'projects\')">‹</div><h2>متابعة المكتب الفني</h2>' +
+    '<span class="n">' + rows.length + ' فيلا</span></div>';
+  h += '<div class="ofbar"><button class="ofb" onclick="ofChgStart()">تغيير الباسورد</button>' +
+    '<button class="ofb lock" onclick="ofLockNow()">اقفل التاب</button></div>';
+  h += '<div class="ofseg">' +
+    '<button class="' + (OFF === 'all' ? 'on' : '') + '" onclick="ofSetFilter(\'all\')">الكل (' + nAll + ')</button>' +
+    '<button class="' + (OFF === 'dsg' ? 'on' : '') + '" onclick="ofSetFilter(\'dsg\')">تصميم ناقص (' + nDsg + ')</button>' +
+    '<button class="' + (OFF === 'takeoff' ? 'on' : '') + '" onclick="ofSetFilter(\'takeoff\')">حصر ناقص (' + nTo + ')</button>' +
+    '<button class="' + (OFF === 'exec' ? 'on' : '') + '" onclick="ofSetFilter(\'exec\')">بدون موقف (' + nEx + ')</button></div>';
+  var by = {}, order = [];
+  rows.forEach(function(v){
+    if (!by[v.project]) { by[v.project] = { name: v.project, types: {}, order: [] }; order.push(v.project); }
+    var tp = vType(v) || '—';
+    if (!by[v.project].types[tp]) { by[v.project].types[tp] = []; by[v.project].order.push(tp); }
+    by[v.project].types[tp].push(v);
+  });
+  h += '<div class="oflist">';
+  var first = true;
+  order.forEach(function(pn){
+    var p = by[pn];
+    var pn2 = 0; p.order.forEach(function(t){ pn2 += p.types[t].length; });
+    h += '<details class="ofp"' + (first ? ' open' : '') + '><summary><span class="pn">' + esc(pn) + '</span>' +
+      '<span class="pc">' + pn2 + ' فيلا</span>' + ofLinkStrip('pr|' + pn, pn, 'sum') + '</summary>';
+    p.order.forEach(function(tp, ti){
+      var vs = p.types[tp];
+      h += '<details class="oft"' + (first && ti === 0 ? ' open' : '') + '><summary><span class="tn">' + esc(tp) + '</span>' +
+        '<span class="tc">' + vs.length + ' فيلا</span>' + ofLinkStrip('tp|' + pn + '|' + tp, pn + ' · ' + tp, 'sum') + '</summary>';
+      vs.forEach(function(v){
+        var s = ofState(v);
+        h += '<div class="ofrow" onclick="ofEdit(\'' + qs1(v.project) + '\',\'' + esc(v.id) + '\')">' +
+          '<div class="ofr1"><b>فيلا ' + esc(v.id) + '</b>' +
+          '<span class="ofupd">' + (s.upd ? fmtDate(s.upd) : '—') + '</span></div>' +
+          ofLine(v) +
+          (s.exec ? '<div class="ofr3">الموقف: ' + esc(s.exec) + (s.execD ? ' · ' + fmtDate(s.execD) : '') + '</div>' : '<div class="ofr3 miss">مفيش موقف مسجل</div>') +
+          (s.note ? '<div class="ofr4">' + esc(s.note) + '</div>' : '') +
+          ofLinkStrip('vl|' + v.project + '|' + v.id, 'فيلا ' + v.id + ' · ' + vType(v), 'row') +
+          '</div>';
+      });
+      h += '</details>';
+    });
+    h += '</details>';
+    first = false;
+  });
+  if (!rows.length) h += '<div class="ofempty">مفيش فلل في الفلتر ده.</div>';
+  return h + '</div>';
+}
+
+/* ---------- محرر الفيلا ---------- */
+var OFE = null;
+function ofEdit(p, id){
+  var v = null;
+  (byProj[p] || []).forEach(function(x){ if (String(x.id) === String(id)) v = x; });
+  if (!v) return;
+  var s = ofState(v);
+  OFE = { p: p, id: id, dsg: s.dsg, arc: s.arc, conc: s.conc, steel: s.steel, exec: s.exec, execD: s.execD, note: s.note };
+  ofEditPaint();
+}
+function ofEditPaint(){
+  var v = null;
+  (byProj[OFE.p] || []).forEach(function(x){ if (String(x.id) === String(OFE.id)) v = x; });
+  if (!v) return;
+  var s = ofState(v), d = s.derived;
+  function seg(name, val, opts){
+    return '<div class="ofseg2">' + opts.map(function(o){
+      return '<button class="' + (OFE[name] === o ? 'on' : '') + '" onclick="ofPick(\'' + name + '\',\'' + o + '\')">' + o + '</button>';
+    }).join('') + '</div>';
+  }
+  openSheet('<div class="sh-title">فيلا ' + esc(v.id) + ' · ' + esc(vType(v)) + '</div>' +
+    '<div class="sh-sub">' + esc(OFE.p) + ' · ' + (d.hasRow ? 'فيها حصر على السطر' : 'ملهاش سطر حصر') +
+    (s.upd ? ' · آخر تحديث ' + fmtDate(s.upd) : '') + '</div>' +
+    '<div class="ofsec"><label>تصميم إنشائي</label>' + seg('dsg', OFE.dsg, ['تم', 'جاري', 'متوقف', 'ناقص']) + '</div>' +
+    '<div class="ofsec"><label>تصميم معماري</label>' + seg('arc', OFE.arc, ['تم', 'جاري', 'متوقف', 'ناقص']) + '</div>' +
+    '<div class="ofsec"><label>حصر خرسانة</label>' + seg('conc', OFE.conc, ['تم', 'ناقص']) +
+    '<div class="ofhint">' + (d.conc === 'تم' ? 'كل بنود الخرسانة عندها رقم' : (d.noConc.length + ' بند من ' + d.n + ' لسه بدون خرسانة')) + '</div></div>' +
+    '<div class="ofsec"><label>حصر حديد</label>' + seg('steel', OFE.steel, ['فعلي', 'تقديري', 'ناقص']) +
+    '<div class="ofhint">' + (d.steel === 'فعلي' ? 'حديد مسجل فعلي' : (d.steel === 'تقديري' ? 'جزء من الحديد ناقص — التقديري بالمعدلات' : 'مفيش حديد مسجل')) + '</div></div>' +
+    '<div class="ofsec"><label>الموقف التنفيذي</label>' +
+    '<div class="ofinp"><input id="ofExec" type="text" value="' + esc(OFE.exec) + '" placeholder="مثال: سقف الدور الأول"></div>' +
+    '<div class="ofhint">' + (s.exec ? 'آخر تحديث ' + (s.execD ? fmtDate(s.execD) : '—') : 'لسه مفيش موقف من شيت') + '</div></div>' +
+    '<div class="ofsec"><label>اللينكات</label>' + ofLinkStrip('vl|' + v.project + '|' + v.id, 'فيلا ' + v.id + ' · ' + vType(v), 'in') + '</div>' +
+    '<div class="ofsec"><label>ملاحظة</label>' +
+    '<textarea id="ofNote" class="ofnote" rows="3" placeholder="أي حاجة تحب تفتكرها عن الفيلا">' + esc(OFE.note) + '</textarea></div>' +
+    '<div class="acts" style="margin-top:12px"><button class="btn" onclick="ofSaveEdit()">حفظ</button>' +
+    '<button class="btn ghost" onclick="ofResetDerived()">رجّع الافتراضي</button>' +
+    '<button class="btn ghost" onclick="closeSheet()">إلغاء</button></div>');
+}
+function ofPick(name, val){ OFE[name] = val; ofEditPaint(); }
+function ofResetDerived(){
+  var v = null;
+  (byProj[OFE.p] || []).forEach(function(x){ if (String(x.id) === String(OFE.id)) v = x; });
+  if (!v) return;
+  var d = ofDerived(v);
+  OFE.conc = d.conc; OFE.steel = d.steel; ofEditPaint();
+}
+function ofSaveEdit(){
+  var v = null;
+  (byProj[OFE.p] || []).forEach(function(x){ if (String(x.id) === String(OFE.id)) v = x; });
+  if (!v) return;
+  var ex = el('ofExec'), nt = el('ofNote');
+  ofSave(v, { dsg: OFE.dsg, arc: OFE.arc, conc: OFE.conc, steel: OFE.steel,
+    exec: ex ? ex.value : OFE.exec, note: nt ? nt.value : OFE.note });
+  closeSheet(); render(); toast('اتحفظت الفيلا ' + v.id);
+}
+function ofSettingsBlock(){
+  ofLoadRec();
+  var st = !OFR ? 'لسه مفيش باسورد' : (OF.open ? 'مفتوحة دلوقتي' : 'مقفولة');
+  return '<h3>متابعة المكتب الفني</h3>' +
+    '<p>تاب مخفي جواه مصفوفة المشاريع والتايبات والفلل: حالة التصميم (إنشائي ومعماري)، حالة الحصر (خرسانة وحديد)، الموقف التنفيذي، وملاحظة وتاريخ آخر تحديث. بيتفتح بباسورد بتحدده انت، والباسورد محفوظ مشفّر على الجهاز.</p>' +
+    '<div class="kv"><span>الحالة</span><span>' + st + '</span></div>' +
+    '<button class="btn" onclick="' + (OFR ? (OF.open ? 'ofLockNow()' : 'ofUnlockStart()') : 'ofSetupStart()') + '">' +
+    (!OFR ? 'حدّد باسورد المكتب الفني' : (OF.open ? 'اقفل التاب' : 'افتح التاب')) + '</button>' +
+    (OFR ? '<button class="btn ghost" onclick="ofWipeStart()">نسيت الباسورد — امسحه</button>' : '');
+}
+
+/* ---------- لينكات لكل مستوى (مشروع / تايب / فيلا) ---------- */
+var OFL = null;
+var OFLK_DROP = ['usp','si','utm_source','utm_medium','utm_campaign','utm_term','utm_content','hl','authuser','e','ved','sa','source','feature','pli','usp_','gclid','fbclid','_ga'];
+function ofLinks(key){ OV.links = OV.links || {}; return (OV.links[key] || []).slice(); }
+function ofLinksSet(key, arr){
+  OV.links = OV.links || {};
+  if (arr && arr.length) OV.links[key] = arr; else delete OV.links[key];
+  saveOV();
+}
+function ofCleanUrl(u){
+  var s = String(u || '').trim();
+  if (!s) return '';
+  if (!/^https?:\/\//i.test(s)) s = 'https://' + s;
+  var q = '', hash = '', qi = s.indexOf('?'), hi = s.indexOf('#');
+  if (hi >= 0){ hash = s.slice(hi); s = s.slice(0, hi); }
+  if (qi >= 0){ q = s.slice(qi + 1); s = s.slice(0, qi); }
+  if (q){
+    var keep = q.split('&').filter(function(kv){
+      var k = kv.split('=')[0].toLowerCase();
+      for (var i = 0; i < OFLK_DROP.length; i++){ if (k === OFLK_DROP[i]) return false; }
+      return true;
+    });
+    if (keep.length) s += '?' + keep.join('&');
+  }
+  return s + hash;
+}
+function ofHost(u){
+  var m = String(u || '').match(/^https?:\/\/([^\/]+)/i);
+  return m ? m[1].replace(/^www\./, '') : '';
+}
+function ofLinkStrip(key, label, mode){
+  var ls = ofLinks(key), m = mode || 'row';
+  if (m === 'row' && !ls.length) return '';
+  var h = '<div class="oflinks ' + m + '" onclick="event.stopPropagation()">';
+  ls.forEach(function(l){
+    h += '<a class="oflk" href="' + esc(l.u) + '" target="_blank" rel="noopener" title="' + esc(l.u) + '">' + esc(l.n || ofHost(l.u)) + '</a>';
+  });
+  if (m !== 'row') h += '<button class="oflk add" onclick="ofLinkSheet(\'' + qs1(key) + '\',\'' + qs1(label) + '\')">' + (m === 'sum' ? '+' : '+ لينك') + '</button>';
+  return h + '</div>';
+}
+function ofLinkSheet(key, label){
+  OFL = { key: key, label: label, idx: -1 };
+  ofLinkPaint();
+}
+function ofLinkPaint(){
+  var ls = ofLinks(OFL.key);
+  var h = '<div class="sh-title">اللينكات — ' + esc(OFL.label) + '</div>' +
+    '<div class="sh-sub">أي لينك بأي اسم: شوب دروينج، مجلد الدروينج، صور الموقع، جروب الورشة… بيتحفظ على الجهاز وبيشتغل من غير نت.</div>';
+  if (ls.length){
+    h += '<div class="oflklist">';
+    ls.forEach(function(l, i){
+      h += '<div class="oflkrow"><div class="oflkn">' + esc(l.n) + '<span>' + esc(ofHost(l.u)) + '</span></div>' +
+        '<button class="bdg act" onclick="ofLinkEdit(' + i + ')">تعديل</button>' +
+        '<button class="bdg act del" onclick="ofLinkDel(' + i + ')">مسح</button></div>';
+    });
+    h += '</div>';
+  } else {
+    h += '<div class="ofempty" style="padding:14px 0">مفيش لينكات هنا لسه.</div>';
+  }
+  h += '<div class="ofsec"><label>' + (OFL.idx >= 0 ? 'تعديل اللينك' : 'لينك جديد') + '</label>' +
+    '<div class="ofinp"><input id="ofLkNm" type="text" placeholder="الاسم (مثال: شوب دروينج)" value="' + esc(OFL.idx >= 0 ? ls[OFL.idx].n : '') + '"></div>' +
+    '<div class="ofinp"><input id="ofLkUrl" type="text" placeholder="https://…" value="' + esc(OFL.idx >= 0 ? ls[OFL.idx].u : '') + '"></div>' +
+    '<div class="ofhint" id="ofLkPrev">' + (OFL.idx >= 0 ? 'اللينك المحفوظ: ' + esc(ls[OFL.idx].u) : 'الصق اللينك — بنشيل الزيادة زي ?usp=sharing لوحدنا') + '</div></div>' +
+    '<div class="acts" style="margin-top:12px"><button class="btn" onclick="ofLinkSave()">حفظ اللينك</button>' +
+    '<button class="btn ghost" onclick="closeSheet()">إغلاق</button></div>';
+  openSheet(h);
+}
+function ofLinkEdit(i){ OFL.idx = i; ofLinkPaint(); }
+function ofLinkDel(i){
+  var ls = ofLinks(OFL.key);
+  ls.splice(i, 1);
+  ofLinksSet(OFL.key, ls);
+  OFL.idx = -1;
+  ofLinkPaint(); render(); toast('اتمسح اللينك');
+}
+function ofLinkSave(){
+  var nm = el('ofLkNm'), ur = el('ofLkUrl');
+  var name = nm ? nm.value.trim() : '', url = ur ? ofCleanUrl(ur.value) : '';
+  if (!url){ toast('اكتب اللينك الأول'); return; }
+  if (!/^https?:\/\/[^\s.]+\.[^\s]+/i.test(url)){ toast('اللينك مش مظبوط'); return; }
+  var ls = ofLinks(OFL.key);
+  if (!name) name = ofHost(url);
+  if (OFL.idx >= 0) ls[OFL.idx] = { n: name, u: url };
+  else ls.push({ n: name, u: url });
+  ofLinksSet(OFL.key, ls);
+  OFL.idx = -1;
+  ofLinkPaint(); render(); toast('اتحفظ اللينك');
+}
+
+(function(){
+  if (typeof render !== 'function') return;
+  ofLoadRec();
+  var _r = render, _h = header, _n = nav, _a = viewAbout, _gt = goTab;
+  header = function(){
+    var s = _h();
+    if (cur() && cur().t === 'office') s = s.replace('>حصر كميات الفلل<', '>متابعة المكتب الفني<');
+    return s;
+  };
+  nav = function(){
+    var s = _n();
+    if (OF.open){
+      var item = '<div class="' + (cur().t === 'office' ? 'on' : '') + '" onclick="goTab(\'office\')"><span class="ic">▤</span>المكتب</div>';
+      s = s.replace(/<div class="(on )?" onclick="goTab\('about'\)">/,
+        item + '<div class="$1" onclick="goTab(\'about\')">');
+    }
+    return s;
+  };
+  goTab = function(t){
+    if (t === 'office' && !OF.open){ ofStart(); return; }
+    return _gt.apply(this, arguments);
+  };
+  viewAbout = function(){
+    var s = _a.apply(this, arguments);
+    return s.replace('<h3>قفل التطبيق</h3>', ofSettingsBlock() + '<h3>قفل التطبيق</h3>');
+  };
+  render = function(){
+    var hh = cur();
+    if (hh && hh.t === 'office'){
+      if (!OF.open){ return _r.apply(this, arguments); }
+      document.body.classList.add('ofmode');
+      el('hdr').innerHTML = header();
+      el('view').innerHTML = '<div class="wrap">' + ofView() + '</div>';
+      el('nav').innerHTML = nav();
+      el('view').scrollTop = 0;
+      return;
+    }
+    document.body.classList.remove('ofmode');
+    return _r.apply(this, arguments);
+  };
+})();
+
 </script>
