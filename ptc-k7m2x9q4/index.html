@@ -415,6 +415,10 @@ html.dark input,html.dark textarea{color:#EDEDED}
 html.dark input::placeholder,html.dark textarea::placeholder{color:#A9A6A0}
 html.dark .ofinp input,html.dark .ofsec input,html.dark .ofsec textarea{background:#2A2D31;border-color:#4A4E54}
 
+/* ---- a modal always sits above the drawer, and a closed drawer never eats taps ---- */
+#sheet{z-index:80}
+#drwRoot:not(.on){pointer-events:none}
+
 </style>
 </head>
 <body>
