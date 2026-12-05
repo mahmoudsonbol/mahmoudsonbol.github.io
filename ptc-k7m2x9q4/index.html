@@ -3042,9 +3042,10 @@ function srPickLocal(v){
   var lr=(OV.localRows||{}), best=null, bestSteel=false;
   Object.keys(lr).forEach(function(nn){
     var r=lr[nn]||{}; if(!r.q) return;
-    if(String(r.project)!==String(v.project)) return;
-    var ids=(r.villas||[]).map(String);
-    if(ids.indexOf(String(v.id))<0) return;
+    var np=function(x){ return String(x||'').replace(/\s+/g,' ').trim().toUpperCase(); };
+    if(np(r.project)!==np(v.project)) return;
+    var ids=(r.villas||[]).map(np);
+    if(ids.indexOf(np(v.id))<0) return;
     var steel=0; ITEMS.forEach(function(it){ var o=r.q[it.key]||{}; if(o.s) steel++; });
     if(best===null || (steel && !bestSteel)){ best=+nn; bestSteel=!!steel; }
   });
