@@ -3243,8 +3243,20 @@ function aiRender() {
     : '<div style="font-size:12px;opacity:.7;line-height:1.8">اسأل عن أي مشروع أو تايب: «كام حديد سان سكوير ٢؟» · «قدّر البنود اللي مش محصورة» · «اشرح فرق حصر الـDXF».</div>';
   box.scrollTop = box.scrollHeight;
 }
+function aiClose() {
+  try { document.removeEventListener('keydown', aiEsc, true); document.removeEventListener('mousedown', aiOut, true); } catch (e) {}
+  try { closeSheet(); } catch (e) {}
+}
+function aiEsc(e) { if (e.key === 'Escape' || e.key === 'Esc') { aiClose(); } }
+function aiOut(e) {
+  var card = document.getElementById('sheetcard');
+  if (!card || !document.getElementById('aiMsgs')) return;
+  if (!card.contains(e.target)) aiClose();
+}
 function aiOpen() {
-  var h = '<div class="sh-title">مساعد SONBOL PTC</div>' +
+  var h = '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px">' +
+    '<div class="sh-title" style="margin:0">مساعد SONBOL PTC</div>' +
+    '<button type="button" id="aiX" aria-label="قفل" style="flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:#1c1c1c;color:#f3ecd8;border:1px solid #3a3428;font-size:16px;line-height:1;cursor:pointer">✕</button></div>' +
     '<div class="sh-sub">بيقرا بيانات التطبيق (المشاريع · التايبس · الحصر · المعدلات) ويجاوب منها. التقديرات بتتكتب «تقديري».</div>' +
     '<div id="aiMsgs" style="max-height:300px;overflow:auto;border:1px solid #2a2415;border-radius:10px;padding:8px;margin-bottom:8px"></div>' +
     '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">' +
@@ -3255,6 +3267,12 @@ function aiOpen() {
     '<button type="button" id="aiSend" style="background:#d4af37;color:#141414;border:0;border-radius:10px;padding:10px 14px;font-weight:700;font-family:inherit">اسأل</button></div>';
   openSheet(h);
   aiRender();
+  var xb = document.getElementById('aiX');
+  if (xb) { xb.onclick = function (e) { e.stopPropagation(); aiClose(); }; }
+  setTimeout(function () {
+    document.addEventListener('keydown', aiEsc, true);
+    document.addEventListener('mousedown', aiOut, true);
+  }, 80);
   document.getElementById('aiSend').onclick = function () { aiAsk(document.getElementById('aiQ').value); };
   document.getElementById('aiQ').addEventListener('keydown', function (e) { if (e.key === 'Enter') aiAsk(this.value); });
   [].forEach.call(document.querySelectorAll('.aiChip'), function (b) {
@@ -3286,6 +3304,7 @@ function aiButton() {
   document.body.appendChild(b);
 }
 setTimeout(aiButton, 320);
+
 
 
 
