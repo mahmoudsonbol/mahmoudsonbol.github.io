@@ -3240,6 +3240,8 @@ function aiContext(q) {
   L.push(gl.length ? ('بنود ناقصة حصر حديد في التطبيق (' + gl.length + '): ' + gl.slice(0, 15).map(function (g) { return g.project + ' ' + g.type + ' — ' + g.ar + ' (' + aiNum(g.c, 100) + ' م³)'; }).join(' · '))
                    : 'مفيش بنود ناقصة حصر حديد في التطبيق.');
   var sc2 = null; try { sc2 = aiScope(); } catch (e) {}
+  var mp = aiMatchProject(q);
+  if (mp) L.push('المشروع اللي السؤال بيخصه (مطابقة اسم عربي/لاتيني): ' + mp);
   L.push('الشاشة المفتوحة: ' + (sc2 ? sc2.label : 'الصفحة الرئيسية'));
   return L.join('\n').slice(0, 45000);
 }
@@ -3335,7 +3337,7 @@ function aiGapList(project, onlyType) {
       if (it.key === 'PC' || /^PC$/i.test(it.en || '')) return;
       var o = rq.q[it.key] || {};
       var c = Number(o.c) || 0;
-      if (c > 0 && (o.s === null || o.s === undefined || o.s === '')) res.push({ type: r.type || '', base: r.basement || '', ar: it.ar, c: c, key: it.key });
+      if (c > 0 && (o.s === null || o.s === undefined || o.s === '')) res.push({ project: r.project, type: r.type || '', base: r.basement || '', ar: it.ar, c: c, key: it.key });
     });
   });
   return res;
@@ -3476,6 +3478,7 @@ function aiButton() {
   document.body.appendChild(b);
 }
 setTimeout(aiButton, 320);
+
 
 
 
