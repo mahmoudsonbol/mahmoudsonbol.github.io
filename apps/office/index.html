@@ -1133,8 +1133,8 @@ function renderHome(root){
      (VIEWONLY?'<button class="btn" style="font-size:11px;min-height:36px" onclick="openWeek()">تقرير الأسبوع</button>':
        ('<button class="btn" style="font-size:11px;min-height:36px" onclick="openWeek()">تقرير الأسبوع</button> '+
         '<button class="btn" style="font-size:11px;min-height:36px" onclick="openSteel()">معدلات الحديد</button> '+
-        '<button class="btn" style="font-size:11px;min-height:36px" onclick="shareSheet()">لينك مشاهدة</button> '
-        '<button class="btn" style="font-size:11px;min-height:36px" onclick="permSheet()">مين يشوف إيه</button> '
+        '<button class="btn" style="font-size:11px;min-height:36px" onclick="shareSheet()">لينك مشاهدة</button> '+
+        '<button class="btn" style="font-size:11px;min-height:36px" onclick="permSheet()">مين يشوف إيه</button> '+
         '<button class="btn" style="font-size:11px;min-height:36px" onclick="openManual()">إضافة يدوية (استثناء)</button>'))+'</div>';
   if(!VIEWONLY) h+='<div style="text-align:center;margin:2px 0 10px"><span class="pmeta">بيتحدّث تلقائي من PTC · </span><button class="btn" style="font-size:10px;min-height:26px;padding:0 8px;opacity:.65" onclick="reloadData()">تحديث يدوي</button></div>';
   root.innerHTML=h;
