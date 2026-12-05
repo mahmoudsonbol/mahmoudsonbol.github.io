@@ -1469,6 +1469,38 @@ function villaTile(v){
 function openProject(name){ push({t:'project', p:name}); }
 function openVilla(p, id){ push({t:'villa', p:p, id:id}); }
 
+var RJ_PCT = 0.25, RJ_CHG = 0.20;
+function rjList() {
+  var out = [], rows = (typeof aiAllRows === 'function') ? aiAllRows() : localRows();
+  var rates = aiRates(), PCT = RJ_PCT, CHG = RJ_CHG, noSteel = 0;
+  Object.keys(rows).forEach(function (k) {
+    var r = rows[k], rq = rowQ(+k), nm0 = r.project + ' · ' + (r.type || '');
+    ITEMS.forEach(function (it) {
+      if (it.key === 'PC') return;
+      var o = rq.q[it.key] || {};
+      var c = Number(o.c) || 0;
+      var s = (o.s === null || o.s === undefined || o.s === '') ? null : Number(o.s);
+      var nm = nm0 + ' · ' + it.ar;
+      if (s !== null && s > 0 && !(c > 0)) { out.push({ sev: 1, txt: nm + ': حديد ' + aiNum(s, 100) + ' طن وخرسانة فاضية — راجعه' }); return; }
+      if (c > 0 && s === null) { noSteel++; return; }
+      if (c > 0 && s > 0 && rates[it.key]) {
+        var act = Math.round(s * 1000 / c), rt = rates[it.key];
+        if (Math.abs(act - rt) / rt > PCT) out.push({ sev: 1, txt: nm + ': حديدك ' + act + ' كجم/م³ والمعدل ' + rt + ' — راجعه' });
+      }
+      var pv = ((OV.dxf || {})[k] || {}).prev || {};
+      if (s !== null && pv[it.key] !== undefined && pv[it.key] !== null && Number(pv[it.key]) > 0) {
+        var old = Number(pv[it.key]);
+        if (Math.abs(s - old) / old > CHG) out.push({ sev: 2, txt: nm + ': الحديد اتغير من ' + aiNum(old, 100) + ' لـ ' + aiNum(s, 100) + ' طن' });
+      }
+      if (typeof aiSteelPartial === 'function' && aiSteelPartial(k, it.key)) out.push({ sev: 3, txt: nm + ': حديد جزئي من DXF — ماركات مش مربوطة' });
+    });
+  });
+  if (noSteel) out.push({ sev: 4, txt: noSteel + ' بند خرسانة لسه بدون حديد — دي اللي في القايمة فوق' });
+  var noRow = 0; D.villas.forEach(function (v) { if (!resolveRow(v)) noRow++; });
+  if (noRow) out.push({ sev: 5, txt: noRow + ' فيلا لسه ملهاش صف حصر أصلاً' });
+  out.sort(function (a, b) { return a.sev - b.sev; });
+  return out;
+}
 function tdInline(){
   var d = tdData();
   var h = '<div class="tdc"><div class="t"><h3>شغل النهاردة</h3>' +
@@ -1484,6 +1516,13 @@ function tdInline(){
     if (d.estN) h += '<div class="est">التقديري ' + aiNum(d.est, 100) + ' طن (تقديري — ' + d.estN + ' من ' + d.count + ' بند عندهم معدل)</div>';
   }
   if (d.otherProjects > 0) h += '<div class="sub">وفيه ' + d.otherProjects + ' مشروع تاني فيهم تايبات ناقصة.</div>';
+  var rv = rjList();
+  if (rv.length) {
+    h += '<div class="rv"><div class="rvh">راجع تاني <span>' + rv.length + '</span></div>';
+    rv.slice(0, 6).forEach(function (a) { h += '<div class="rvi">' + esc(a.txt) + '</div>'; });
+    if (rv.length > 6) h += '<div class="sub">و' + (rv.length - 6) + ' كمان.</div>';
+    h += '</div>';
+  }
   h += '<div class="cp"><div class="tx" id="tdcTxt">' + esc(tdCopyText(d)) + '</div><button type="button" id="tdcCopy">انسخ النص</button></div></div>';
   return h;
 }
@@ -4848,3 +4887,26 @@ header{background:#F7F7F5;border-bottom:1px solid #E7E5E0}
 .nav{background:#F7F7F5;border-top:1px solid #E7E5E0}
 body{color:#1A1A1A}
 </style>
+
+<style>
+.rv{margin-top:10px;border:1px solid #F0D9C4;background:#FEF8F2;border-radius:12px;padding:10px 11px}
+.rvh{font-size:12px;font-weight:800;color:#B45309;margin-bottom:6px}
+.rvh span{background:#B45309;color:#fff;border-radius:999px;padding:1px 7px;font-size:10.5px;margin-inline-start:4px}
+.rvi{font-size:11.5px;color:#4B4B4B;line-height:1.75;border-top:1px dashed #F0D9C4;padding:4px 0}
+.rvi:first-of-type{border-top:0}
+</style>
+<script>(function(){
+  if (typeof tdInline !== 'function') return;
+  var _t = tdInline;
+  tdInline = function () {
+    var s = _t.apply(this, arguments);
+    var rv = [];
+    try { rv = rjList(); } catch (e) { return s; }
+    if (!rv.length) return s;
+    var blk = '<div class="rv"><div class="rvh">راجع تاني <span>' + rv.length + '</span></div>';
+    rv.slice(0, 6).forEach(function (a) { blk += '<div class="rvi">' + esc(a.txt) + '</div>'; });
+    if (rv.length > 6) blk += '<div class="sub">و' + (rv.length - 6) + ' كمان.</div>';
+    blk += '</div>';
+    return s.replace('<div class="cp">', blk + '<div class="cp">');
+  };
+})();</script>
