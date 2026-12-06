@@ -9,104 +9,93 @@
  "prophets": [
   {
    "order": 1,
-   "name": "آدم عليه السلام",
+   "name": "آدم",
    "episodes": [
     {
      "n": 1,
-     "title": "آدم",
+     "title": "",
      "parts": [
       {
        "n": 1,
        "of": 3,
        "yt": "XgsikDS9B4A",
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep01_p1.mp4"
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep01_p1.mp4",
+       "tg": "https://t.me/qisas_anbiya/2"
       },
       {
        "n": 2,
        "of": 3,
        "yt": "NV2QV4-3CqY",
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep01_p2.mp4"
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep01_p2.mp4",
+       "tg": "https://t.me/qisas_anbiya/3"
       },
       {
        "n": 3,
        "of": 3,
        "yt": "pfSpvDI3i6s",
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep01_p3.mp4"
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep01_p3.mp4",
+       "tg": "https://t.me/qisas_anbiya/4"
       }
      ]
     },
     {
      "n": 2,
-     "title": "آدم ٢",
+     "title": "",
      "parts": [
       {
        "n": 1,
        "of": 4,
        "yt": "GaKL6C-Agk0",
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep02_p1.mp4"
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep02_p1.mp4",
+       "tg": "https://t.me/qisas_anbiya/5"
       },
       {
        "n": 2,
        "of": 4,
        "yt": "imUFy14Hy_4",
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep02_p2.mp4"
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep02_p2.mp4",
+       "tg": "https://t.me/qisas_anbiya/6"
       },
       {
        "n": 3,
        "of": 4,
        "yt": "znnQFNo14uo",
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep02_p3.mp4"
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep02_p3.mp4",
+       "tg": "https://t.me/qisas_anbiya/7"
       },
       {
        "n": 4,
        "of": 4,
        "yt": "5oNKNySuqW0",
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep02_p4.mp4"
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep02_p4.mp4",
+       "tg": "https://t.me/qisas_anbiya/8"
       }
      ]
     },
     {
      "n": 3,
-     "title": "آدم ٣",
+     "title": "",
      "parts": [
       {
        "n": 1,
        "of": 3,
        "yt": "MLtECJrH6M4",
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep03_p1.mp4"
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep03_p1.mp4",
+       "tg": "https://t.me/qisas_anbiya/9"
       },
       {
        "n": 2,
        "of": 3,
        "yt": "sI9M6CUQ06Y",
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep03_p2.mp4"
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep03_p2.mp4",
+       "tg": "https://t.me/qisas_anbiya/10"
       },
       {
        "n": 3,
        "of": 3,
        "yt": "QdWAV5HKwVE",
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep03_p3.mp4"
-      }
-     ]
-    },
-    {
-     "n": 4,
-     "title": "قابيل وهابيل",
-     "parts": [
-      {
-       "n": 1,
-       "of": 3,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep04_p1.mp4"
-      },
-      {
-       "n": 2,
-       "of": 3,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep04_p2.mp4"
-      },
-      {
-       "n": 3,
-       "of": 3,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep04_p3.mp4"
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep03_p3.mp4",
+       "tg": "https://t.me/qisas_anbiya/11"
       }
      ]
     }
@@ -114,26 +103,29 @@
   },
   {
    "order": 2,
-   "name": "شيث عليه السلام",
+   "name": "قابيل وهابيل",
    "episodes": [
     {
-     "n": 5,
-     "title": "شيث",
+     "n": 1,
+     "title": "",
      "parts": [
       {
        "n": 1,
        "of": 3,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep05_p1.mp4"
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep04_p1.mp4",
+       "tg": "https://t.me/qisas_anbiya/12"
       },
       {
        "n": 2,
        "of": 3,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep05_p2.mp4"
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep04_p2.mp4",
+       "tg": "https://t.me/qisas_anbiya/13"
       },
       {
        "n": 3,
        "of": 3,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep05_p3.mp4"
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep04_p3.mp4",
+       "tg": "https://t.me/qisas_anbiya/14"
       }
      ]
     }
@@ -141,78 +133,29 @@
   },
   {
    "order": 3,
-   "name": "نوح عليه السلام",
+   "name": "شيث",
    "episodes": [
     {
-     "n": 6,
-     "title": "نوح",
+     "n": 1,
+     "title": "",
      "parts": [
       {
        "n": 1,
        "of": 3,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep06_p1.mp4"
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep05_p1.mp4",
+       "tg": "https://t.me/qisas_anbiya/15"
       },
       {
        "n": 2,
        "of": 3,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep06_p2.mp4"
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep05_p2.mp4",
+       "tg": "https://t.me/qisas_anbiya/16"
       },
       {
        "n": 3,
        "of": 3,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep06_p3.mp4"
-      }
-     ]
-    },
-    {
-     "n": 7,
-     "title": "نوح ٢",
-     "parts": [
-      {
-       "n": 1,
-       "of": 4,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep07_p1.mp4"
-      },
-      {
-       "n": 2,
-       "of": 4,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep07_p2.mp4"
-      },
-      {
-       "n": 3,
-       "of": 4,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep07_p3.mp4"
-      },
-      {
-       "n": 4,
-       "of": 4,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep07_p4.mp4"
-      }
-     ]
-    },
-    {
-     "n": 8,
-     "title": "نوح ٣",
-     "parts": [
-      {
-       "n": 1,
-       "of": 4,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep08_p1.mp4"
-      },
-      {
-       "n": 2,
-       "of": 4,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep08_p2.mp4"
-      },
-      {
-       "n": 3,
-       "of": 4,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep08_p3.mp4"
-      },
-      {
-       "n": 4,
-       "of": 4,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep08_p4.mp4"
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep05_p3.mp4",
+       "tg": "https://t.me/qisas_anbiya/17"
       }
      ]
     }
@@ -220,31 +163,89 @@
   },
   {
    "order": 4,
-   "name": "هود عليه السلام",
+   "name": "نوح",
    "episodes": [
     {
-     "n": 9,
-     "title": "هود",
+     "n": 1,
+     "title": "",
+     "parts": [
+      {
+       "n": 1,
+       "of": 3,
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep06_p1.mp4",
+       "tg": "https://t.me/qisas_anbiya/18"
+      },
+      {
+       "n": 2,
+       "of": 3,
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep06_p2.mp4",
+       "tg": "https://t.me/qisas_anbiya/19"
+      },
+      {
+       "n": 3,
+       "of": 3,
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep06_p3.mp4",
+       "tg": "https://t.me/qisas_anbiya/20"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "title": "",
      "parts": [
       {
        "n": 1,
        "of": 4,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep09_p1.mp4"
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep07_p1.mp4",
+       "tg": "https://t.me/qisas_anbiya/21"
       },
       {
        "n": 2,
        "of": 4,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep09_p2.mp4"
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep07_p2.mp4",
+       "tg": "https://t.me/qisas_anbiya/22"
       },
       {
        "n": 3,
        "of": 4,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep09_p3.mp4"
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep07_p3.mp4",
+       "tg": "https://t.me/qisas_anbiya/23"
       },
       {
        "n": 4,
        "of": 4,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep09_p4.mp4"
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep07_p4.mp4",
+       "tg": "https://t.me/qisas_anbiya/24"
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "title": "",
+     "parts": [
+      {
+       "n": 1,
+       "of": 4,
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep08_p1.mp4",
+       "tg": "https://t.me/qisas_anbiya/25"
+      },
+      {
+       "n": 2,
+       "of": 4,
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep08_p2.mp4",
+       "tg": "https://t.me/qisas_anbiya/26"
+      },
+      {
+       "n": 3,
+       "of": 4,
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep08_p3.mp4",
+       "tg": "https://t.me/qisas_anbiya/27"
+      },
+      {
+       "n": 4,
+       "of": 4,
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep08_p4.mp4",
+       "tg": "https://t.me/qisas_anbiya/28"
       }
      ]
     }
@@ -252,31 +253,35 @@
   },
   {
    "order": 5,
-   "name": "صالح عليه السلام",
+   "name": "هود",
    "episodes": [
     {
-     "n": 10,
-     "title": "صالح",
+     "n": 1,
+     "title": "",
      "parts": [
       {
        "n": 1,
        "of": 4,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep10_p1.mp4"
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep09_p1.mp4",
+       "tg": "https://t.me/qisas_anbiya/29"
       },
       {
        "n": 2,
        "of": 4,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep10_p2.mp4"
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep09_p2.mp4",
+       "tg": "https://t.me/qisas_anbiya/30"
       },
       {
        "n": 3,
        "of": 4,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep10_p3.mp4"
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep09_p3.mp4",
+       "tg": "https://t.me/qisas_anbiya/31"
       },
       {
        "n": 4,
        "of": 4,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep10_p4.mp4"
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep09_p4.mp4",
+       "tg": "https://t.me/qisas_anbiya/32"
       }
      ]
     }
@@ -284,177 +289,35 @@
   },
   {
    "order": 6,
-   "name": "إبراهيم عليه السلام",
+   "name": "صالح",
    "episodes": [
     {
-     "n": 11,
-     "title": "إبراهيم",
-     "parts": [
-      {
-       "n": 1,
-       "of": 2,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep11_p1.mp4"
-      },
-      {
-       "n": 2,
-       "of": 2,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep11_p2.mp4"
-      }
-     ]
-    },
-    {
-     "n": 12,
-     "title": "إبراهيم ٢",
-     "parts": [
-      {
-       "n": 1,
-       "of": 3,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep12_p1.mp4"
-      },
-      {
-       "n": 2,
-       "of": 3,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep12_p2.mp4"
-      },
-      {
-       "n": 3,
-       "of": 3,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep12_p3.mp4"
-      }
-     ]
-    },
-    {
-     "n": 13,
-     "title": "إبراهيم ٣",
+     "n": 1,
+     "title": "",
      "parts": [
       {
        "n": 1,
        "of": 4,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep13_p1.mp4"
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep10_p1.mp4",
+       "tg": "https://t.me/qisas_anbiya/33"
       },
       {
        "n": 2,
        "of": 4,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep13_p2.mp4"
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep10_p2.mp4",
+       "tg": "https://t.me/qisas_anbiya/34"
       },
       {
        "n": 3,
        "of": 4,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep13_p3.mp4"
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep10_p3.mp4",
+       "tg": "https://t.me/qisas_anbiya/35"
       },
       {
        "n": 4,
        "of": 4,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep13_p4.mp4"
-      }
-     ]
-    },
-    {
-     "n": 14,
-     "title": "إبراهيم ٤",
-     "parts": [
-      {
-       "n": 1,
-       "of": 4,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep14_p1.mp4"
-      },
-      {
-       "n": 2,
-       "of": 4,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep14_p2.mp4"
-      },
-      {
-       "n": 3,
-       "of": 4,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep14_p3.mp4"
-      },
-      {
-       "n": 4,
-       "of": 4,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep14_p4.mp4"
-      }
-     ]
-    },
-    {
-     "n": 15,
-     "title": "إبراهيم ٥",
-     "parts": [
-      {
-       "n": 1,
-       "of": 6,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep15_p1.mp4"
-      },
-      {
-       "n": 2,
-       "of": 6,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep15_p2.mp4"
-      },
-      {
-       "n": 3,
-       "of": 6,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep15_p3.mp4"
-      },
-      {
-       "n": 4,
-       "of": 6,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep15_p4.mp4"
-      },
-      {
-       "n": 5,
-       "of": 6,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep15_p5.mp4"
-      },
-      {
-       "n": 6,
-       "of": 6,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep15_p6.mp4"
-      }
-     ]
-    },
-    {
-     "n": 16,
-     "title": "إبراهيم ٦",
-     "parts": [
-      {
-       "n": 1,
-       "of": 5,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep16_p1.mp4"
-      },
-      {
-       "n": 2,
-       "of": 5,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep16_p2.mp4"
-      },
-      {
-       "n": 3,
-       "of": 5,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep16_p3.mp4"
-      },
-      {
-       "n": 4,
-       "of": 5,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep16_p4.mp4"
-      },
-      {
-       "n": 5,
-       "of": 5,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep16_p5.mp4"
-      }
-     ]
-    },
-    {
-     "n": 17,
-     "title": "إبراهيم ٧",
-     "parts": [
-      {
-       "n": 1,
-       "of": 2,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep17_p1.mp4"
-      },
-      {
-       "n": 2,
-       "of": 2,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep17_p2.mp4"
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep10_p4.mp4",
+       "tg": "https://t.me/qisas_anbiya/36"
       }
      ]
     }
@@ -462,36 +325,203 @@
   },
   {
    "order": 7,
-   "name": "شعيب عليه السلام",
+   "name": "إبراهيم",
    "episodes": [
     {
-     "n": 18,
-     "title": "شعيب",
+     "n": 1,
+     "title": "",
+     "parts": [
+      {
+       "n": 1,
+       "of": 2,
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep11_p1.mp4",
+       "tg": "https://t.me/qisas_anbiya/37"
+      },
+      {
+       "n": 2,
+       "of": 2,
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep11_p2.mp4",
+       "tg": "https://t.me/qisas_anbiya/38"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "title": "",
+     "parts": [
+      {
+       "n": 1,
+       "of": 3,
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep12_p1.mp4",
+       "tg": "https://t.me/qisas_anbiya/39"
+      },
+      {
+       "n": 2,
+       "of": 3,
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep12_p2.mp4",
+       "tg": "https://t.me/qisas_anbiya/40"
+      },
+      {
+       "n": 3,
+       "of": 3,
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep12_p3.mp4",
+       "tg": "https://t.me/qisas_anbiya/41"
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "title": "",
+     "parts": [
+      {
+       "n": 1,
+       "of": 4,
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep13_p1.mp4",
+       "tg": "https://t.me/qisas_anbiya/42"
+      },
+      {
+       "n": 2,
+       "of": 4,
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep13_p2.mp4",
+       "tg": "https://t.me/qisas_anbiya/43"
+      },
+      {
+       "n": 3,
+       "of": 4,
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep13_p3.mp4",
+       "tg": "https://t.me/qisas_anbiya/44"
+      },
+      {
+       "n": 4,
+       "of": 4,
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep13_p4.mp4",
+       "tg": "https://t.me/qisas_anbiya/45"
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "title": "",
+     "parts": [
+      {
+       "n": 1,
+       "of": 4,
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep14_p1.mp4",
+       "tg": "https://t.me/qisas_anbiya/46"
+      },
+      {
+       "n": 2,
+       "of": 4,
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep14_p2.mp4",
+       "tg": "https://t.me/qisas_anbiya/47"
+      },
+      {
+       "n": 3,
+       "of": 4,
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep14_p3.mp4",
+       "tg": "https://t.me/qisas_anbiya/48"
+      },
+      {
+       "n": 4,
+       "of": 4,
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep14_p4.mp4",
+       "tg": "https://t.me/qisas_anbiya/49"
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "title": "",
+     "parts": [
+      {
+       "n": 1,
+       "of": 6,
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep15_p1.mp4",
+       "tg": "https://t.me/qisas_anbiya/50"
+      },
+      {
+       "n": 2,
+       "of": 6,
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep15_p2.mp4",
+       "tg": "https://t.me/qisas_anbiya/51"
+      },
+      {
+       "n": 3,
+       "of": 6,
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep15_p3.mp4",
+       "tg": "https://t.me/qisas_anbiya/52"
+      },
+      {
+       "n": 4,
+       "of": 6,
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep15_p4.mp4",
+       "tg": "https://t.me/qisas_anbiya/53"
+      },
+      {
+       "n": 5,
+       "of": 6,
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep15_p5.mp4",
+       "tg": "https://t.me/qisas_anbiya/54"
+      },
+      {
+       "n": 6,
+       "of": 6,
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep15_p6.mp4",
+       "tg": "https://t.me/qisas_anbiya/55"
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "title": "",
      "parts": [
       {
        "n": 1,
        "of": 5,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep18_p1.mp4"
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep16_p1.mp4",
+       "tg": "https://t.me/qisas_anbiya/56"
       },
       {
        "n": 2,
        "of": 5,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep18_p2.mp4"
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep16_p2.mp4",
+       "tg": "https://t.me/qisas_anbiya/57"
       },
       {
        "n": 3,
        "of": 5,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep18_p3.mp4"
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep16_p3.mp4",
+       "tg": "https://t.me/qisas_anbiya/58"
       },
       {
        "n": 4,
        "of": 5,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep18_p4.mp4"
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep16_p4.mp4",
+       "tg": "https://t.me/qisas_anbiya/59"
       },
       {
        "n": 5,
        "of": 5,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep18_p5.mp4"
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep16_p5.mp4",
+       "tg": "https://t.me/qisas_anbiya/60"
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "title": "",
+     "parts": [
+      {
+       "n": 1,
+       "of": 2,
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep17_p1.mp4",
+       "tg": "https://t.me/qisas_anbiya/61"
+      },
+      {
+       "n": 2,
+       "of": 2,
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep17_p2.mp4",
+       "tg": "https://t.me/qisas_anbiya/62"
       }
      ]
     }
@@ -499,149 +529,1537 @@
   },
   {
    "order": 8,
-   "name": "يوسف عليه السلام",
+   "name": "شعيب",
    "episodes": [
     {
-     "n": 19,
-     "title": "يوسف",
+     "n": 1,
+     "title": "",
      "parts": [
       {
        "n": 1,
        "of": 5,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep19_p1.mp4"
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep18_p1.mp4",
+       "tg": "https://t.me/qisas_anbiya/63"
       },
       {
        "n": 2,
        "of": 5,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep19_p2.mp4"
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep18_p2.mp4",
+       "tg": "https://t.me/qisas_anbiya/64"
       },
       {
        "n": 3,
        "of": 5,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep19_p3.mp4"
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep18_p3.mp4",
+       "tg": "https://t.me/qisas_anbiya/65"
       },
       {
        "n": 4,
        "of": 5,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep19_p4.mp4"
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep18_p4.mp4",
+       "tg": "https://t.me/qisas_anbiya/66"
       },
       {
        "n": 5,
        "of": 5,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep19_p5.mp4"
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep18_p5.mp4",
+       "tg": "https://t.me/qisas_anbiya/67"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 9,
+   "name": "يوسف",
+   "episodes": [
+    {
+     "n": 1,
+     "title": "",
+     "parts": [
+      {
+       "n": 1,
+       "of": 5,
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep19_p1.mp4",
+       "tg": "https://t.me/qisas_anbiya/68"
+      },
+      {
+       "n": 2,
+       "of": 5,
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep19_p2.mp4",
+       "tg": "https://t.me/qisas_anbiya/69"
+      },
+      {
+       "n": 3,
+       "of": 5,
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep19_p3.mp4",
+       "tg": "https://t.me/qisas_anbiya/70"
+      },
+      {
+       "n": 4,
+       "of": 5,
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep19_p4.mp4",
+       "tg": "https://t.me/qisas_anbiya/71"
+      },
+      {
+       "n": 5,
+       "of": 5,
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep19_p5.mp4",
+       "tg": "https://t.me/qisas_anbiya/72"
       }
      ]
     },
     {
-     "n": 20,
-     "title": "يوسف ٢",
+     "n": 2,
+     "title": "",
      "parts": [
       {
        "n": 1,
        "of": 7,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep20_p1.mp4"
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep20_p1.mp4",
+       "tg": "https://t.me/qisas_anbiya/73"
       },
       {
        "n": 2,
        "of": 7,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep20_p2.mp4"
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep20_p2.mp4",
+       "tg": "https://t.me/qisas_anbiya/74"
       },
       {
        "n": 3,
        "of": 7,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep20_p3.mp4"
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep20_p3.mp4",
+       "tg": "https://t.me/qisas_anbiya/75"
       },
       {
        "n": 4,
        "of": 7,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep20_p4.mp4"
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep20_p4.mp4",
+       "tg": "https://t.me/qisas_anbiya/76"
       },
       {
        "n": 5,
        "of": 7,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep20_p5.mp4"
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep20_p5.mp4",
+       "tg": "https://t.me/qisas_anbiya/77"
       },
       {
        "n": 6,
        "of": 7,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep20_p6.mp4"
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep20_p6.mp4",
+       "tg": "https://t.me/qisas_anbiya/78"
       },
       {
        "n": 7,
        "of": 7,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep20_p7.mp4"
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep20_p7.mp4",
+       "tg": "https://t.me/qisas_anbiya/79"
       }
      ]
     },
     {
-     "n": 21,
-     "title": "يوسف ٣",
+     "n": 3,
+     "title": "",
      "parts": [
       {
        "n": 1,
        "of": 7,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep21_p1.mp4"
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep21_p1.mp4",
+       "tg": "https://t.me/qisas_anbiya/80"
       },
       {
        "n": 2,
        "of": 7,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep21_p2.mp4"
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep21_p2.mp4",
+       "tg": "https://t.me/qisas_anbiya/81"
       },
       {
        "n": 3,
        "of": 7,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep21_p3.mp4"
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep21_p3.mp4",
+       "tg": "https://t.me/qisas_anbiya/82"
       },
       {
        "n": 4,
        "of": 7,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep21_p4.mp4"
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep21_p4.mp4",
+       "tg": "https://t.me/qisas_anbiya/83"
       },
       {
        "n": 5,
        "of": 7,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep21_p5.mp4"
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep21_p5.mp4",
+       "tg": "https://t.me/qisas_anbiya/84"
       },
       {
        "n": 6,
        "of": 7,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep21_p6.mp4"
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep21_p6.mp4",
+       "tg": "https://t.me/qisas_anbiya/85"
       },
       {
        "n": 7,
        "of": 7,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep21_p7.mp4"
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep21_p7.mp4",
+       "tg": "https://t.me/qisas_anbiya/86"
       }
      ]
     },
     {
-     "n": 22,
-     "title": "يوسف ٤",
+     "n": 4,
+     "title": "",
      "parts": [
       {
        "n": 1,
        "of": 5,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep22_p1.mp4"
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep22_p1.mp4",
+       "tg": "https://t.me/qisas_anbiya/87"
       },
       {
        "n": 2,
        "of": 5,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep22_p2.mp4"
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep22_p2.mp4",
+       "tg": "https://t.me/qisas_anbiya/88"
       },
       {
        "n": 3,
        "of": 5,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep22_p3.mp4"
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep22_p3.mp4",
+       "tg": "https://t.me/qisas_anbiya/89"
       },
       {
        "n": 4,
        "of": 5,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep22_p4.mp4"
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep22_p4.mp4",
+       "tg": "https://t.me/qisas_anbiya/90"
       },
       {
        "n": 5,
        "of": 5,
-       "dl": "https://qisas-anbiya-e2l.pages.dev/ep22_p5.mp4"
+       "dl": "https://qisas-anbiya-e2l.pages.dev/ep22_p5.mp4",
+       "tg": "https://t.me/qisas_anbiya/91"
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "title": "",
+     "parts": [
+      {
+       "n": 1,
+       "of": 10,
+       "tg": "https://t.me/qisas_anbiya/92"
+      },
+      {
+       "n": 2,
+       "of": 10,
+       "tg": "https://t.me/qisas_anbiya/93"
+      },
+      {
+       "n": 3,
+       "of": 10,
+       "tg": "https://t.me/qisas_anbiya/94"
+      },
+      {
+       "n": 4,
+       "of": 10,
+       "tg": "https://t.me/qisas_anbiya/97"
+      },
+      {
+       "n": 5,
+       "of": 10,
+       "tg": "https://t.me/qisas_anbiya/98"
+      },
+      {
+       "n": 6,
+       "of": 10,
+       "tg": "https://t.me/qisas_anbiya/99"
+      },
+      {
+       "n": 7,
+       "of": 10,
+       "tg": "https://t.me/qisas_anbiya/100"
+      },
+      {
+       "n": 8,
+       "of": 10,
+       "tg": "https://t.me/qisas_anbiya/101"
+      },
+      {
+       "n": 9,
+       "of": 10,
+       "tg": "https://t.me/qisas_anbiya/102"
+      },
+      {
+       "n": 10,
+       "of": 10,
+       "tg": "https://t.me/qisas_anbiya/103"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 10,
+   "name": "أيوب",
+   "episodes": [
+    {
+     "n": 1,
+     "title": "",
+     "parts": [
+      {
+       "n": 1,
+       "of": 6,
+       "tg": "https://t.me/qisas_anbiya/104"
+      },
+      {
+       "n": 2,
+       "of": 6,
+       "tg": "https://t.me/qisas_anbiya/105"
+      },
+      {
+       "n": 3,
+       "of": 6,
+       "tg": "https://t.me/qisas_anbiya/106"
+      },
+      {
+       "n": 4,
+       "of": 6,
+       "tg": "https://t.me/qisas_anbiya/107"
+      },
+      {
+       "n": 5,
+       "of": 6,
+       "tg": "https://t.me/qisas_anbiya/108"
+      },
+      {
+       "n": 6,
+       "of": 6,
+       "tg": "https://t.me/qisas_anbiya/109"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 11,
+   "name": "ذو الكفل وأصحاب الرس ويونس",
+   "episodes": [
+    {
+     "n": 1,
+     "title": "",
+     "parts": [
+      {
+       "n": 1,
+       "of": 5,
+       "tg": "https://t.me/qisas_anbiya/111"
+      },
+      {
+       "n": 2,
+       "of": 5,
+       "tg": "https://t.me/qisas_anbiya/112"
+      },
+      {
+       "n": 3,
+       "of": 5,
+       "tg": "https://t.me/qisas_anbiya/113"
+      },
+      {
+       "n": 4,
+       "of": 5,
+       "tg": "https://t.me/qisas_anbiya/114"
+      },
+      {
+       "n": 5,
+       "of": 5,
+       "tg": "https://t.me/qisas_anbiya/115"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 12,
+   "name": "موسى",
+   "episodes": [
+    {
+     "n": 1,
+     "title": "المولد والنشأة",
+     "parts": [
+      {
+       "n": 1,
+       "of": 6,
+       "tg": "https://t.me/qisas_anbiya/122"
+      },
+      {
+       "n": 2,
+       "of": 6,
+       "tg": "https://t.me/qisas_anbiya/123"
+      },
+      {
+       "n": 3,
+       "of": 6,
+       "tg": "https://t.me/qisas_anbiya/124"
+      },
+      {
+       "n": 4,
+       "of": 6,
+       "tg": "https://t.me/qisas_anbiya/125"
+      },
+      {
+       "n": 5,
+       "of": 6,
+       "tg": "https://t.me/qisas_anbiya/126"
+      },
+      {
+       "n": 6,
+       "of": 6,
+       "tg": "https://t.me/qisas_anbiya/127"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "title": "الرسالة",
+     "parts": [
+      {
+       "n": 1,
+       "of": 6,
+       "tg": "https://t.me/qisas_anbiya/128"
+      },
+      {
+       "n": 2,
+       "of": 6,
+       "tg": "https://t.me/qisas_anbiya/129"
+      },
+      {
+       "n": 3,
+       "of": 6,
+       "tg": "https://t.me/qisas_anbiya/130"
+      },
+      {
+       "n": 4,
+       "of": 6,
+       "tg": "https://t.me/qisas_anbiya/131"
+      },
+      {
+       "n": 5,
+       "of": 6,
+       "tg": "https://t.me/qisas_anbiya/132"
+      },
+      {
+       "n": 6,
+       "of": 6,
+       "tg": "https://t.me/qisas_anbiya/133"
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "title": "المواجهة",
+     "parts": [
+      {
+       "n": 1,
+       "of": 6,
+       "tg": "https://t.me/qisas_anbiya/134"
+      },
+      {
+       "n": 2,
+       "of": 6,
+       "tg": "https://t.me/qisas_anbiya/135"
+      },
+      {
+       "n": 3,
+       "of": 6,
+       "tg": "https://t.me/qisas_anbiya/136"
+      },
+      {
+       "n": 4,
+       "of": 6,
+       "tg": "https://t.me/qisas_anbiya/137"
+      },
+      {
+       "n": 5,
+       "of": 6,
+       "tg": "https://t.me/qisas_anbiya/138"
+      },
+      {
+       "n": 6,
+       "of": 6,
+       "tg": "https://t.me/qisas_anbiya/139"
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "title": "الذين آمنوا",
+     "parts": [
+      {
+       "n": 1,
+       "of": 6,
+       "tg": "https://t.me/qisas_anbiya/140"
+      },
+      {
+       "n": 2,
+       "of": 6,
+       "tg": "https://t.me/qisas_anbiya/141"
+      },
+      {
+       "n": 3,
+       "of": 6,
+       "tg": "https://t.me/qisas_anbiya/142"
+      },
+      {
+       "n": 4,
+       "of": 6,
+       "tg": "https://t.me/qisas_anbiya/143"
+      },
+      {
+       "n": 5,
+       "of": 6,
+       "tg": "https://t.me/qisas_anbiya/144"
+      },
+      {
+       "n": 6,
+       "of": 6,
+       "tg": "https://t.me/qisas_anbiya/145"
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "title": "هلاك فرعون",
+     "parts": [
+      {
+       "n": 1,
+       "of": 5,
+       "tg": "https://t.me/qisas_anbiya/146"
+      },
+      {
+       "n": 2,
+       "of": 5,
+       "tg": "https://t.me/qisas_anbiya/147"
+      },
+      {
+       "n": 3,
+       "of": 5,
+       "tg": "https://t.me/qisas_anbiya/148"
+      },
+      {
+       "n": 4,
+       "of": 5,
+       "tg": "https://t.me/qisas_anbiya/149"
+      },
+      {
+       "n": 5,
+       "of": 5,
+       "tg": "https://t.me/qisas_anbiya/150"
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "title": "بين موسى وبني إسرائيل",
+     "parts": [
+      {
+       "n": 1,
+       "of": 6,
+       "tg": "https://t.me/qisas_anbiya/151"
+      },
+      {
+       "n": 2,
+       "of": 6,
+       "tg": "https://t.me/qisas_anbiya/152"
+      },
+      {
+       "n": 3,
+       "of": 6,
+       "tg": "https://t.me/qisas_anbiya/153"
+      },
+      {
+       "n": 4,
+       "of": 6,
+       "tg": "https://t.me/qisas_anbiya/154"
+      },
+      {
+       "n": 5,
+       "of": 6,
+       "tg": "https://t.me/qisas_anbiya/155"
+      },
+      {
+       "n": 6,
+       "of": 6,
+       "tg": "https://t.me/qisas_anbiya/156"
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "title": "بين موسى وبني إسرائيل ٢",
+     "parts": [
+      {
+       "n": 1,
+       "of": 11,
+       "tg": "https://t.me/qisas_anbiya/157"
+      },
+      {
+       "n": 2,
+       "of": 11,
+       "tg": "https://t.me/qisas_anbiya/158"
+      },
+      {
+       "n": 3,
+       "of": 11,
+       "tg": "https://t.me/qisas_anbiya/159"
+      },
+      {
+       "n": 4,
+       "of": 11,
+       "tg": "https://t.me/qisas_anbiya/160"
+      },
+      {
+       "n": 5,
+       "of": 11,
+       "tg": "https://t.me/qisas_anbiya/161"
+      },
+      {
+       "n": 6,
+       "of": 11,
+       "tg": "https://t.me/qisas_anbiya/162"
+      },
+      {
+       "n": 7,
+       "of": 11,
+       "tg": "https://t.me/qisas_anbiya/163"
+      },
+      {
+       "n": 8,
+       "of": 11,
+       "tg": "https://t.me/qisas_anbiya/164"
+      },
+      {
+       "n": 9,
+       "of": 11,
+       "tg": "https://t.me/qisas_anbiya/165"
+      },
+      {
+       "n": 10,
+       "of": 11,
+       "tg": "https://t.me/qisas_anbiya/166"
+      },
+      {
+       "n": 11,
+       "of": 11,
+       "tg": "https://t.me/qisas_anbiya/167"
+      }
+     ]
+    },
+    {
+     "n": 8,
+     "title": "موسى والخضر",
+     "parts": [
+      {
+       "n": 1,
+       "of": 5,
+       "tg": "https://t.me/qisas_anbiya/168"
+      },
+      {
+       "n": 2,
+       "of": 5,
+       "tg": "https://t.me/qisas_anbiya/169"
+      },
+      {
+       "n": 3,
+       "of": 5,
+       "tg": "https://t.me/qisas_anbiya/170"
+      },
+      {
+       "n": 4,
+       "of": 5,
+       "tg": "https://t.me/qisas_anbiya/171"
+      },
+      {
+       "n": 5,
+       "of": 5,
+       "tg": "https://t.me/qisas_anbiya/172"
+      }
+     ]
+    },
+    {
+     "n": 9,
+     "title": "",
+     "parts": [
+      {
+       "n": 1,
+       "of": 6,
+       "tg": "https://t.me/qisas_anbiya/307"
+      },
+      {
+       "n": 2,
+       "of": 6,
+       "tg": "https://t.me/qisas_anbiya/308"
+      },
+      {
+       "n": 3,
+       "of": 6,
+       "tg": "https://t.me/qisas_anbiya/309"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 13,
+   "name": "يوشع بن نون",
+   "episodes": [
+    {
+     "n": 1,
+     "title": "",
+     "parts": [
+      {
+       "n": 1,
+       "of": 4,
+       "tg": "https://t.me/qisas_anbiya/173"
+      },
+      {
+       "n": 2,
+       "of": 4,
+       "tg": "https://t.me/qisas_anbiya/174"
+      },
+      {
+       "n": 3,
+       "of": 4,
+       "tg": "https://t.me/qisas_anbiya/175"
+      },
+      {
+       "n": 4,
+       "of": 4,
+       "tg": "https://t.me/qisas_anbiya/176"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 14,
+   "name": "حزقيل وإلياس واليسع",
+   "episodes": [
+    {
+     "n": 1,
+     "title": "",
+     "parts": [
+      {
+       "n": 1,
+       "of": 3,
+       "tg": "https://t.me/qisas_anbiya/177"
+      },
+      {
+       "n": 2,
+       "of": 3,
+       "tg": "https://t.me/qisas_anbiya/178"
+      },
+      {
+       "n": 3,
+       "of": 3,
+       "tg": "https://t.me/qisas_anbiya/179"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 15,
+   "name": "طالوت وجالوت",
+   "episodes": [
+    {
+     "n": 1,
+     "title": "",
+     "parts": [
+      {
+       "n": 1,
+       "of": 4,
+       "tg": "https://t.me/qisas_anbiya/183"
+      },
+      {
+       "n": 2,
+       "of": 4,
+       "tg": "https://t.me/qisas_anbiya/184"
+      },
+      {
+       "n": 3,
+       "of": 4,
+       "tg": "https://t.me/qisas_anbiya/185"
+      },
+      {
+       "n": 4,
+       "of": 4,
+       "tg": "https://t.me/qisas_anbiya/186"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 16,
+   "name": "داود",
+   "episodes": [
+    {
+     "n": 1,
+     "title": "",
+     "parts": [
+      {
+       "n": 1,
+       "of": 5,
+       "tg": "https://t.me/qisas_anbiya/191"
+      },
+      {
+       "n": 2,
+       "of": 5,
+       "tg": "https://t.me/qisas_anbiya/192"
+      },
+      {
+       "n": 3,
+       "of": 5,
+       "tg": "https://t.me/qisas_anbiya/193"
+      },
+      {
+       "n": 4,
+       "of": 5,
+       "tg": "https://t.me/qisas_anbiya/194"
+      },
+      {
+       "n": 5,
+       "of": 5,
+       "tg": "https://t.me/qisas_anbiya/195"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 17,
+   "name": "داود وسليمان",
+   "episodes": [
+    {
+     "n": 1,
+     "title": "",
+     "parts": [
+      {
+       "n": 1,
+       "of": 4,
+       "tg": "https://t.me/qisas_anbiya/197"
+      },
+      {
+       "n": 2,
+       "of": 4,
+       "tg": "https://t.me/qisas_anbiya/198"
+      },
+      {
+       "n": 3,
+       "of": 4,
+       "tg": "https://t.me/qisas_anbiya/199"
+      },
+      {
+       "n": 4,
+       "of": 4,
+       "tg": "https://t.me/qisas_anbiya/200"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 18,
+   "name": "سليمان",
+   "episodes": [
+    {
+     "n": 1,
+     "title": "",
+     "parts": [
+      {
+       "n": 1,
+       "of": 5,
+       "tg": "https://t.me/qisas_anbiya/201"
+      },
+      {
+       "n": 2,
+       "of": 5,
+       "tg": "https://t.me/qisas_anbiya/202"
+      },
+      {
+       "n": 3,
+       "of": 5,
+       "tg": "https://t.me/qisas_anbiya/203"
+      },
+      {
+       "n": 4,
+       "of": 5,
+       "tg": "https://t.me/qisas_anbiya/204"
+      },
+      {
+       "n": 5,
+       "of": 5,
+       "tg": "https://t.me/qisas_anbiya/205"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "title": "",
+     "parts": [
+      {
+       "n": 1,
+       "of": 5,
+       "tg": "https://t.me/qisas_anbiya/206"
+      },
+      {
+       "n": 2,
+       "of": 5,
+       "tg": "https://t.me/qisas_anbiya/207"
+      },
+      {
+       "n": 3,
+       "of": 5,
+       "tg": "https://t.me/qisas_anbiya/208"
+      },
+      {
+       "n": 4,
+       "of": 5,
+       "tg": "https://t.me/qisas_anbiya/209"
+      },
+      {
+       "n": 5,
+       "of": 5,
+       "tg": "https://t.me/qisas_anbiya/210"
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "title": "",
+     "parts": [
+      {
+       "n": 1,
+       "of": 4,
+       "tg": "https://t.me/qisas_anbiya/211"
+      },
+      {
+       "n": 2,
+       "of": 4,
+       "tg": "https://t.me/qisas_anbiya/212"
+      },
+      {
+       "n": 3,
+       "of": 4,
+       "tg": "https://t.me/qisas_anbiya/213"
+      },
+      {
+       "n": 4,
+       "of": 4,
+       "tg": "https://t.me/qisas_anbiya/214"
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "title": "",
+     "parts": [
+      {
+       "n": 1,
+       "of": 6,
+       "tg": "https://t.me/qisas_anbiya/215"
+      },
+      {
+       "n": 2,
+       "of": 6,
+       "tg": "https://t.me/qisas_anbiya/216"
+      },
+      {
+       "n": 3,
+       "of": 6,
+       "tg": "https://t.me/qisas_anbiya/217"
+      },
+      {
+       "n": 4,
+       "of": 6,
+       "tg": "https://t.me/qisas_anbiya/218"
+      },
+      {
+       "n": 5,
+       "of": 6,
+       "tg": "https://t.me/qisas_anbiya/219"
+      },
+      {
+       "n": 6,
+       "of": 6,
+       "tg": "https://t.me/qisas_anbiya/220"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 19,
+   "name": "عُزير",
+   "episodes": [
+    {
+     "n": 1,
+     "title": "",
+     "parts": [
+      {
+       "n": 1,
+       "of": 4,
+       "tg": "https://t.me/qisas_anbiya/221"
+      },
+      {
+       "n": 2,
+       "of": 4,
+       "tg": "https://t.me/qisas_anbiya/222"
+      },
+      {
+       "n": 3,
+       "of": 4,
+       "tg": "https://t.me/qisas_anbiya/223"
+      },
+      {
+       "n": 4,
+       "of": 4,
+       "tg": "https://t.me/qisas_anbiya/224"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 20,
+   "name": "ذي القرنين",
+   "episodes": [
+    {
+     "n": 1,
+     "title": "",
+     "parts": [
+      {
+       "n": 1,
+       "of": 4,
+       "tg": "https://t.me/qisas_anbiya/225"
+      },
+      {
+       "n": 2,
+       "of": 4,
+       "tg": "https://t.me/qisas_anbiya/226"
+      },
+      {
+       "n": 3,
+       "of": 4,
+       "tg": "https://t.me/qisas_anbiya/227"
+      },
+      {
+       "n": 4,
+       "of": 4,
+       "tg": "https://t.me/qisas_anbiya/228"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "title": "",
+     "parts": [
+      {
+       "n": 1,
+       "of": 7,
+       "tg": "https://t.me/qisas_anbiya/229"
+      },
+      {
+       "n": 2,
+       "of": 7,
+       "tg": "https://t.me/qisas_anbiya/230"
+      },
+      {
+       "n": 3,
+       "of": 7,
+       "tg": "https://t.me/qisas_anbiya/231"
+      },
+      {
+       "n": 4,
+       "of": 7,
+       "tg": "https://t.me/qisas_anbiya/232"
+      },
+      {
+       "n": 5,
+       "of": 7,
+       "tg": "https://t.me/qisas_anbiya/233"
+      },
+      {
+       "n": 6,
+       "of": 7,
+       "tg": "https://t.me/qisas_anbiya/234"
+      },
+      {
+       "n": 7,
+       "of": 7,
+       "tg": "https://t.me/qisas_anbiya/235"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 21,
+   "name": "أصحاب السبت",
+   "episodes": [
+    {
+     "n": 1,
+     "title": "",
+     "parts": [
+      {
+       "n": 1,
+       "of": 5,
+       "tg": "https://t.me/qisas_anbiya/236"
+      },
+      {
+       "n": 2,
+       "of": 5,
+       "tg": "https://t.me/qisas_anbiya/237"
+      },
+      {
+       "n": 3,
+       "of": 5,
+       "tg": "https://t.me/qisas_anbiya/238"
+      },
+      {
+       "n": 4,
+       "of": 5,
+       "tg": "https://t.me/qisas_anbiya/239"
+      },
+      {
+       "n": 5,
+       "of": 5,
+       "tg": "https://t.me/qisas_anbiya/240"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 22,
+   "name": "فتية الكهف",
+   "episodes": [
+    {
+     "n": 1,
+     "title": "",
+     "parts": [
+      {
+       "n": 1,
+       "of": 6,
+       "tg": "https://t.me/qisas_anbiya/241"
+      },
+      {
+       "n": 2,
+       "of": 6,
+       "tg": "https://t.me/qisas_anbiya/242"
+      },
+      {
+       "n": 3,
+       "of": 6,
+       "tg": "https://t.me/qisas_anbiya/243"
+      },
+      {
+       "n": 4,
+       "of": 6,
+       "tg": "https://t.me/qisas_anbiya/244"
+      },
+      {
+       "n": 5,
+       "of": 6,
+       "tg": "https://t.me/qisas_anbiya/245"
+      },
+      {
+       "n": 6,
+       "of": 6,
+       "tg": "https://t.me/qisas_anbiya/246"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 23,
+   "name": "صاحب الجنتين",
+   "episodes": [
+    {
+     "n": 1,
+     "title": "",
+     "parts": [
+      {
+       "n": 1,
+       "of": 6,
+       "tg": "https://t.me/qisas_anbiya/247"
+      },
+      {
+       "n": 2,
+       "of": 6,
+       "tg": "https://t.me/qisas_anbiya/248"
+      },
+      {
+       "n": 3,
+       "of": 6,
+       "tg": "https://t.me/qisas_anbiya/249"
+      },
+      {
+       "n": 4,
+       "of": 6,
+       "tg": "https://t.me/qisas_anbiya/250"
+      },
+      {
+       "n": 5,
+       "of": 6,
+       "tg": "https://t.me/qisas_anbiya/251"
+      },
+      {
+       "n": 6,
+       "of": 6,
+       "tg": "https://t.me/qisas_anbiya/252"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 24,
+   "name": "الأعمى والأبرص والأقرع",
+   "episodes": [
+    {
+     "n": 1,
+     "title": "",
+     "parts": [
+      {
+       "n": 1,
+       "of": 5,
+       "tg": "https://t.me/qisas_anbiya/253"
+      },
+      {
+       "n": 2,
+       "of": 5,
+       "tg": "https://t.me/qisas_anbiya/254"
+      },
+      {
+       "n": 3,
+       "of": 5,
+       "tg": "https://t.me/qisas_anbiya/255"
+      },
+      {
+       "n": 4,
+       "of": 5,
+       "tg": "https://t.me/qisas_anbiya/256"
+      },
+      {
+       "n": 5,
+       "of": 5,
+       "tg": "https://t.me/qisas_anbiya/257"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 25,
+   "name": "آل عمران",
+   "episodes": [
+    {
+     "n": 1,
+     "title": "",
+     "parts": [
+      {
+       "n": 1,
+       "of": 4,
+       "tg": "https://t.me/qisas_anbiya/258"
+      },
+      {
+       "n": 2,
+       "of": 4,
+       "tg": "https://t.me/qisas_anbiya/259"
+      },
+      {
+       "n": 3,
+       "of": 4,
+       "tg": "https://t.me/qisas_anbiya/260"
+      },
+      {
+       "n": 4,
+       "of": 4,
+       "tg": "https://t.me/qisas_anbiya/261"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 26,
+   "name": "مريم وزكريا ويحيى",
+   "episodes": [
+    {
+     "n": 1,
+     "title": "",
+     "parts": [
+      {
+       "n": 1,
+       "of": 5,
+       "tg": "https://t.me/qisas_anbiya/262"
+      },
+      {
+       "n": 2,
+       "of": 5,
+       "tg": "https://t.me/qisas_anbiya/263"
+      },
+      {
+       "n": 3,
+       "of": 5,
+       "tg": "https://t.me/qisas_anbiya/264"
+      },
+      {
+       "n": 4,
+       "of": 5,
+       "tg": "https://t.me/qisas_anbiya/265"
+      },
+      {
+       "n": 5,
+       "of": 5,
+       "tg": "https://t.me/qisas_anbiya/266"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "title": "",
+     "parts": [
+      {
+       "n": 1,
+       "of": 4,
+       "tg": "https://t.me/qisas_anbiya/267"
+      },
+      {
+       "n": 2,
+       "of": 4,
+       "tg": "https://t.me/qisas_anbiya/268"
+      },
+      {
+       "n": 3,
+       "of": 4,
+       "tg": "https://t.me/qisas_anbiya/269"
+      },
+      {
+       "n": 4,
+       "of": 4,
+       "tg": "https://t.me/qisas_anbiya/270"
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "title": "",
+     "parts": [
+      {
+       "n": 1,
+       "of": 5,
+       "tg": "https://t.me/qisas_anbiya/273"
+      },
+      {
+       "n": 2,
+       "of": 5,
+       "tg": "https://t.me/qisas_anbiya/274"
+      },
+      {
+       "n": 3,
+       "of": 5,
+       "tg": "https://t.me/qisas_anbiya/275"
+      },
+      {
+       "n": 4,
+       "of": 5,
+       "tg": "https://t.me/qisas_anbiya/276"
+      },
+      {
+       "n": 5,
+       "of": 5,
+       "tg": "https://t.me/qisas_anbiya/277"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 27,
+   "name": "مريم وزكريا وعيسى",
+   "episodes": [
+    {
+     "n": 1,
+     "title": "",
+     "parts": [
+      {
+       "n": 1,
+       "of": 4,
+       "tg": "https://t.me/qisas_anbiya/278"
+      },
+      {
+       "n": 2,
+       "of": 4,
+       "tg": "https://t.me/qisas_anbiya/279"
+      },
+      {
+       "n": 3,
+       "of": 4,
+       "tg": "https://t.me/qisas_anbiya/280"
+      },
+      {
+       "n": 4,
+       "of": 4,
+       "tg": "https://t.me/qisas_anbiya/281"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "title": "",
+     "parts": [
+      {
+       "n": 1,
+       "of": 4,
+       "tg": "https://t.me/qisas_anbiya/282"
+      },
+      {
+       "n": 2,
+       "of": 4,
+       "tg": "https://t.me/qisas_anbiya/283"
+      },
+      {
+       "n": 3,
+       "of": 4,
+       "tg": "https://t.me/qisas_anbiya/284"
+      },
+      {
+       "n": 4,
+       "of": 4,
+       "tg": "https://t.me/qisas_anbiya/285"
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "title": "",
+     "parts": [
+      {
+       "n": 1,
+       "of": 5,
+       "tg": "https://t.me/qisas_anbiya/286"
+      },
+      {
+       "n": 2,
+       "of": 5,
+       "tg": "https://t.me/qisas_anbiya/287"
+      },
+      {
+       "n": 3,
+       "of": 5,
+       "tg": "https://t.me/qisas_anbiya/288"
+      },
+      {
+       "n": 4,
+       "of": 5,
+       "tg": "https://t.me/qisas_anbiya/289"
+      },
+      {
+       "n": 5,
+       "of": 5,
+       "tg": "https://t.me/qisas_anbiya/290"
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "title": "",
+     "parts": [
+      {
+       "n": 1,
+       "of": 5,
+       "tg": "https://t.me/qisas_anbiya/291"
+      },
+      {
+       "n": 2,
+       "of": 5,
+       "tg": "https://t.me/qisas_anbiya/292"
+      },
+      {
+       "n": 3,
+       "of": 5,
+       "tg": "https://t.me/qisas_anbiya/293"
+      },
+      {
+       "n": 4,
+       "of": 5,
+       "tg": "https://t.me/qisas_anbiya/294"
+      },
+      {
+       "n": 5,
+       "of": 5,
+       "tg": "https://t.me/qisas_anbiya/295"
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "title": "",
+     "parts": [
+      {
+       "n": 1,
+       "of": 3,
+       "tg": "https://t.me/qisas_anbiya/296"
+      },
+      {
+       "n": 2,
+       "of": 3,
+       "tg": "https://t.me/qisas_anbiya/297"
+      },
+      {
+       "n": 3,
+       "of": 3,
+       "tg": "https://t.me/qisas_anbiya/298"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "order": 28,
+   "name": "رفع عيسى والبشارة بأحمد صلى الله عليه وسلم",
+   "episodes": [
+    {
+     "n": 1,
+     "title": "",
+     "parts": [
+      {
+       "n": 1,
+       "of": 5,
+       "tg": "https://t.me/qisas_anbiya/299"
+      },
+      {
+       "n": 2,
+       "of": 5,
+       "tg": "https://t.me/qisas_anbiya/300"
+      },
+      {
+       "n": 3,
+       "of": 5,
+       "tg": "https://t.me/qisas_anbiya/301"
+      },
+      {
+       "n": 4,
+       "of": 5,
+       "tg": "https://t.me/qisas_anbiya/302"
+      },
+      {
+       "n": 5,
+       "of": 5,
+       "tg": "https://t.me/qisas_anbiya/303"
       }
      ]
     }
