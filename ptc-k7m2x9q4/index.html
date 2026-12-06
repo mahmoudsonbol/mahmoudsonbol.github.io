@@ -1482,16 +1482,40 @@ function nextCopyNum(){
 }
 function localRowsCount(){ return Object.keys(localRows()).length; }
 function villaRow(v){ var n = resolveRow(v); return n ? rowQ(n) : null; }
+function typeRefRow(p, t, b){
+  var lr = localRows(), ln = Object.keys(lr);
+  for (var i = 0; i < ln.length; i++){
+    var r = lr[ln[i]];
+    if (r && r.project === p && r.type === t && (!b || r.basement === b)) return +ln[i];
+  }
+  for (var j = 0; j < ROWS.length; j++){
+    var r2 = ROWS[j];
+    if (r2.local) continue;
+    if (r2.project === p && r2.type === t) return r2.n;
+  }
+  return null;
+}
+function villaRowEff(v){
+  var n = resolveRow(v);
+  if (n) return rowQ(n);
+  if (typeof ofNoType === 'function' && ofNoType(v)) return null;
+  var tn = typeRefRow(v.project, vType(v), vBase(v));
+  if (tn == null) return null;
+  var r = rowQ(tn);
+  r.inherited = true; r.inhRow = tn;
+  return r;
+}
 function projStats(name){
-  var vs = byProj[name] || [], nq = 0, tc = 0, ts = 0, kn = 0, q = {};
+  var vs = byProj[name] || [], nq = 0, nInh = 0, tc = 0, ts = 0, kn = 0, q = {};
   ITEMS.forEach(function(it){ q[it.key] = 0; });
   vs.forEach(function(v){
-    var r = villaRow(v);
+    var own = villaRow(v), r = own || villaRowEff(v);
     if (!r) return;
-    nq++; tc += r.totalC; ts += r.totalS; if (r.steelKnown) kn = 1;
+    if (own) nq++; else nInh++;
+    tc += r.totalC; ts += r.totalS; if (r.steelKnown) kn = 1;
     ITEMS.forEach(function(it){ q[it.key] += (r.q[it.key].c || 0); });
   });
-  return {nVillas:vs.length, nQs:nq, totalC:tc, totalS:ts, steelKnown:!!kn, q:q};
+  return {nVillas:vs.length, nQs:nq, nInh:nInh, totalC:tc, totalS:ts, steelKnown:!!kn, q:q};
 }
 
 /* ---------- execution status ---------- */
@@ -1522,7 +1546,7 @@ function execReportsText(){
   return uniq.join(' · ');
 }
 function execTotals(v){
-  var n = resolveRow(v), r = n ? rowQ(n) : null;
+  var n = resolveRow(v), r = n ? rowQ(n) : villaRowEff(v);
   var ex = exOf(v), done = 0, prog = 0, doneN = 0, exq = 0;
   ITEMS.forEach(function(it){
     if (naItem(v, it.key)) return;
@@ -1718,6 +1742,7 @@ function projCard(p){
   return '<div class="pcard" onclick="openProject(\'' + qs1(p.name) + '\')">' +
     '<div class="pmain"><div class="pname">' + esc(p.name) + '</div>' +
     '<div class="pmeta">' + st.nVillas + ' فيلا · ' + (st.nQs ? st.nQs + ' فيها حصر' : 'لسه مفيش حصر') +
+    (st.nInh ? ' · ' + st.nInh + ' بأرقام التايب' : '') +
     (pe.staged ? ' · إنجاز خرسانة ' + pe.pct + '%' + (pe.late ? ' · متأخر ' + pe.late : '') : ' · مفيش موقف') +
     (pe.cem ? ' · أسمنت ' + cemT(pe.cem) + ' طن' : '') + '</div>' +
     '<div class="pbar"><i style="width:' + (pe.staged ? pe.pct : 0) + '%"></i></div></div><div class="chev">‹</div></div>';
@@ -1980,14 +2005,15 @@ function viewVilla(){
   var h = cur(), v = null;
   (byProj[h.p] || []).forEach(function(x){ if (x.id === h.id) v = x; });
   if (!v) return '<div class="empty">الفيلا مش موجودة</div>';
-  var n = resolveRow(v), r = n ? rowQ(n) : null;
+  var n = resolveRow(v), r = n ? rowQ(n) : villaRowEff(v), inh = (!n && !!r);
   var s = '<div class="back" onclick="back()"><span>›</span> ' + esc(h.p) + '</div>' +
     '<div class="ptitle">فيلا ' + esc(v.id) + ' — ' + esc(vType(v)) + '</div>' +
-    '<div class="psub">' + (r ? (isCopyRow(n) ? 'حصر منقول من فيلا ' + esc((QS[n] || {}).from || '') + ' — مش من الشيت'
-      : (isLocalRow(n) ? 'حصر مضاف من التطبيق للنوع ده' : 'سطر الحصر رقم ' + n + ' في TYPES QS')) : 'مفيش سطر حصر للفيلا دي') + '</div>' +
+    '<div class="psub">' + (r ? (inh ? 'مفيش حصر مستورد للفيلا — الأرقام دي من حصر التايب ' + esc(vType(v))
+      : (isCopyRow(n) ? 'حصر منقول من فيلا ' + esc((QS[n] || {}).from || '') + ' — مش من الشيت'
+      : (isLocalRow(n) ? 'حصر مضاف من التطبيق للنوع ده' : 'سطر الحصر رقم ' + n + ' في TYPES QS'))) : 'مفيش سطر حصر للفيلا دي') + '</div>' +
     '<div class="badges"><div class="bdg gold">' + esc(vBase(v)) + '</div>' +
       (v.flag ? '<div class="bdg">' + esc(v.flag) + '</div>' : '') +
-      (r ? (isCopyRow(n) ? '<div class="bdg gold">حصر منقول</div>' : (isLocalRow(n) ? '<div class="bdg gold">حصر مضاف من التطبيق</div>' : '<div class="bdg">حصر موجود ✓</div>')) : '<div class="bdg dim">لسه</div>') +
+      (r ? (inh ? '<div class="bdg gold">موروث من التايب</div>' : (isCopyRow(n) ? '<div class="bdg gold">حصر منقول</div>' : (isLocalRow(n) ? '<div class="bdg gold">حصر مضاف من التطبيق</div>' : '<div class="bdg">حصر موجود ✓</div>'))) : '<div class="bdg dim">لسه</div>') +
       (vEdited(v) ? '<div class="bdg act">معدّل</div>' : '') +
       '<div class="bdg act" onclick="openTypeSheet()">تغيير النوع</div>' +
       '<div class="bdg act" onclick="openExportSheet()">تصدير</div>' +
@@ -2039,9 +2065,14 @@ function viewVilla(){
     s += '<div class="acts" style="padding:0 16px"><button class="btn ghost" style="margin-top:0" onclick="delLocalQs()">امسح الحصر اللي ضفته للنوع ده</button></div>' +
       '<div class="hint" style="border-color:var(--tx)">الحصر ده مضاف من التطبيق مش من الشيت — بيتطبق على ' + ((OV.localRows[n] || {}).villas || []).length + ' فيلا من النوع ' + esc(vType(v)) + ' في ' + esc(h.p) + '.</div>';
   }
-  s += '<div class="hint">اضغط على أي بند عشان تضيف أو تعدّل الخرسانة والحديد. ' +
-    (same > 1 ? 'التعديل بيتطبق على سطر النوع، يعني على ' + same + ' فلل في المشروع.' : 'التعديل بيتطبق على سطر النوع بتاع الفيلا دي.') +
-    '</div>';
+  if (inh){
+    s += '<div class="hint" style="border-color:var(--tx)">الأرقام دي موروثة من حصر التايب ' + esc(vType(v)) +
+      ' — مفيش حصر مستورد للفيلا دي، فمفيش تعديل هنا. أي حصر يتستورد للفيلا هياخد أرقامه هو.</div>';
+  } else {
+    s += '<div class="hint">اضغط على أي بند عشان تضيف أو تعدّل الخرسانة والحديد. ' +
+      (same > 1 ? 'التعديل بيتطبق على سطر النوع، يعني على ' + same + ' فلل في المشروع.' : 'التعديل بيتطبق على سطر النوع بتاع الفيلا دي.') +
+      '</div>';
+  }
   return s;
 }
 
@@ -2672,8 +2703,11 @@ function typeStats(){
   D.villas.forEach(function(v){
     var t = vType(v), o = map[t] = map[t] || {type:t, n:0, nq:0, c:0, s:0, projs:{}};
     o.n++;
-    var r = villaRow(v);
-    if (r){ o.nq++; o.c += r.totalC; o.s += r.totalS; o.projs[v.project] = (o.projs[v.project] || 0) + r.totalC; }
+    var own = villaRow(v), r = own || villaRowEff(v);
+    if (r){
+      if (own) o.nq++; else o.inh = (o.inh || 0) + 1;
+      o.c += r.totalC; o.s += r.totalS; o.projs[v.project] = (o.projs[v.project] || 0) + r.totalC;
+    }
   });
   return Object.keys(map).sort().map(function(k){ return map[k]; });
 }
@@ -3490,7 +3524,7 @@ function srProjHTML(s){
   var h=cur(); if(!h||h.t!=='ptotals') return s;
   var q={}; ITEMS.forEach(function(it){ q[it.key]={c:0,s:0}; });
   (byProj[h.p]||[]).forEach(function(v){
-    var r=villaRow(v); if(!r) return;
+    var r=villaRow(v)||villaRowEff(v); if(!r) return;
     ITEMS.forEach(function(it){ q[it.key].c+=(r.q[it.key].c||0); q[it.key].s+=(r.q[it.key].s||0); });
   });
   var X=srRow(q); s=s.replace('<span>إجمالي الحديد</span>','<span>إجمالي المحصور</span>');
