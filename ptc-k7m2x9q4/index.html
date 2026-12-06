@@ -120,6 +120,24 @@ td.num .pen{color:var(--gold);font-size:9px;margin-inline-start:4px}
 .res .rs{font-size:9.5px;color:var(--mut);margin-top:2px}
 .dot{width:6px;height:6px;border-radius:50%;background:var(--tx);flex:0 0 auto}
 .dot.g{background:var(--line)}
+.tgrp{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-bottom:9px}
+.tgrp-h{display:flex;align-items:baseline;gap:8px}
+.tgrp-h .tnm{font-size:13px;color:var(--tx);font-weight:700;line-height:1.45;word-break:break-word}
+.tgrp-h .tvol{margin-inline-start:auto;white-space:nowrap;text-align:center;padding-inline-start:8px;line-height:1.15}
+.tgrp-h .tvol b{display:block;font-size:12.5px;font-weight:800;color:var(--gold-l);direction:ltr;font-variant-numeric:tabular-nums}
+.tgrp-h .tvol small{display:block;font-size:9.5px;color:var(--mut);margin-top:1px}
+.tgrp-m{font-size:9.5px;color:var(--mut);margin-top:3px;line-height:1.6}
+.tgrp-v{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.vpill{font-size:11.5px;padding:5px 10px;border-radius:8px;border:1px solid var(--line2);color:var(--gold-l);
+  background:var(--card);direction:ltr;font-variant-numeric:tabular-nums;cursor:pointer;line-height:1.3}
+.vpill.no{color:var(--mut);border-style:dashed}
+.vpill:active{background:var(--soft)}
+.tchips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:9px}
+.tchips .tg{font-size:10.5px;padding:6px 11px;border-radius:14px;border:1px solid var(--line2);
+  color:var(--tx);background:var(--card);cursor:pointer;line-height:1.5}
+.tchips .tg i{font-style:normal;color:var(--mut);font-size:9.5px}
+.tleg{margin:12px 16px 0;font-size:9.5px;color:var(--mut);line-height:1.8}
+.tstrip .tg:active{background:var(--soft)}
 .about{padding:4px 16px 20px;font-size:11.5px;color:var(--ink2);line-height:2}
 .about h3{font-size:12px;color:var(--gold-l);margin:14px 0 4px;font-weight:700}
 .about .kv{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--soft);padding:6px 0;font-size:11px}
@@ -940,7 +958,7 @@ var OV = loadOV();
 refreshAsOf();
 materializeLocal();
 materializeCopies();
-var state = { stack: [{t:'projects'}], filter: 'all', q: '', pf: '', edit: false, totalsMode: 'project', villaTab: 'qs', followMode: 'missing' };
+var state = { stack: [{t:'projects'}], filter: 'all', q: '', pf: '', smode: 'villa', edit: false, totalsMode: 'project', villaTab: 'qs', followMode: 'missing' };
 
 /* ---------- persistence ---------- */
 function loadOV(){
@@ -2478,20 +2496,93 @@ function setPF(p){
     var i = el('q'); if (i) i.focus();
   }, 30);
 }
+/* ---------- search: villas / types (separate modes) ---------- */
+function searchScope(){
+  return D.villas.filter(function(v){ return !state.pf || v.project === state.pf; });
+}
+function typeGroupsOf(list){
+  var map = {}, order = [];
+  list.forEach(function(v){
+    var t = vType(v), k = v.project + '\u0001' + t, g = map[k];
+    if (!g){ g = map[k] = {type:t, project:v.project, items:[], nq:0, c:0}; order.push(g); }
+    var r = villaRow(v);
+    if (r){ g.nq++; g.c += r.totalC; }
+    g.items.push({v:v, has:!!r});
+  });
+  order.forEach(function(g){
+    g.items.sort(function(a, b){
+      var na = parseFloat(a.v.id), nb = parseFloat(b.v.id);
+      if (isFinite(na) && isFinite(nb) && na !== nb) return na - nb;
+      return String(a.v.id) < String(b.v.id) ? -1 : 1;
+    });
+  });
+  var pord = {};
+  D.projects.forEach(function(p, i){ pord[typeof p === 'string' ? p : p.name] = i; });
+  order.sort(function(a, b){
+    var ia = pord[a.project], ib = pord[b.project];
+    if (ia === undefined) ia = 999;
+    if (ib === undefined) ib = 999;
+    if (ia !== ib) return ia - ib;
+    if (a.type !== b.type) return a.type < b.type ? -1 : 1;
+    return 0;
+  });
+  return order;
+}
+function typeGroupsMatch(q){
+  var all = typeGroupsOf(searchScope());
+  if (!q) return all;
+  return all.filter(function(g){ return g.type.toLowerCase().indexOf(q) >= 0; });
+}
+var SEARCH_TG = [];
+function setSMode(m){
+  if (state.smode === m) return;
+  state.smode = m; render(true);
+  setTimeout(function(){ var i = el('q'); if (i) i.focus(); }, 20);
+}
+function showType(i){
+  var g = SEARCH_TG[i]; if (!g) return;
+  state.smode = 'type'; state.pf = g.project; state.q = g.type; render(true);
+}
+function viewSearchTypes(q){
+  var groups = typeGroupsMatch(q);
+  SEARCH_TG = groups;
+  var nv = 0; groups.forEach(function(g){ nv += g.items.length; });
+  var s = '<div class="psub" style="padding-top:8px">' + (state.pf ? esc(state.pf) + ' · ' : '') +
+    groups.length + ' نوع · ' + nv + ' فيلا' + (q ? ' لـ «' + esc(state.q) + '»' : '') + '</div>';
+  if (!groups.length) return s + '<div class="empty"><b>مفيش نوع بالاسم ده</b>اكتب جزء من اسم النوع، أو اختار المشروع من فوق وشوف أنواعه.</div>';
+  s += '<div class="list" style="padding-top:6px">';
+  groups.forEach(function(g){
+    s += '<div class="tgrp"><div class="tgrp-h"><div class="tnm">' + esc(g.type) + '</div>' +
+      (g.c ? '<div class="tvol"><b>' + fmt(g.c) + '</b><small>م³</small></div>' : '') + '</div>' +
+      '<div class="tgrp-m">' + esc(g.project) + ' · ' + g.items.length + ' فيلا · ' + g.nq + ' فيها حصر</div>' +
+      '<div class="tgrp-v">' + g.items.map(function(it){
+        return '<div class="vpill' + (it.has ? '' : ' no') + '" onclick="openVilla(decodeURIComponent(\'' +
+          encodeURIComponent(it.v.project) + '\'),decodeURIComponent(\'' + encodeURIComponent(it.v.id) + '\'))">' +
+          esc(it.v.id) + '</div>';
+      }).join('') + '</div></div>';
+  });
+  s += '</div><div class="tleg">اضغط على رقم الفيلا تفتحها · الدهبي ليها حصر · المتقطع لسه من غير حصر.</div>';
+  return s;
+}
 function viewSearch(){
   var q = state.q.trim().toLowerCase();
-  var s = '<div class="searchbox"><span class="ic">⌕</span>' +
-    '<input id="q" placeholder="' + (state.pf ? 'رقم الفيلا أو النوع' : 'رقم فيلا أو اسم مشروع أو نوع') + '" value="' + esc(state.q) + '" oninput="onSearch(this.value)"></div>';
+  var isType = state.smode === 'type';
+  var s = '<div class="seg"><div class="' + (isType ? '' : 'on') + '" onclick="setSMode(\'villa\')">بحث الفلل</div>' +
+    '<div class="' + (isType ? 'on' : '') + '" onclick="setSMode(\'type\')">بحث الأنواع</div></div>';
+  s += '<div class="searchbox"><span class="ic">⌕</span>' +
+    '<input id="q" placeholder="' + (isType ? 'اسم أو جزء من اسم النوع (مثال: TYPE A)' : (state.pf ? 'رقم الفيلا' : 'رقم فيلا أو اسم مشروع')) +
+    '" value="' + esc(state.q) + '" oninput="onSearch(this.value)"></div>';
   var names = D.projects.map(function(p){ return typeof p === 'string' ? p : p.name; });
   s += '<div class="pfrow"><div class="pfchip' + (!state.pf ? ' on' : '') + '" onclick="setPF(\'\')">كل المشاريع</div>' +
     names.map(function(n){
       return '<div class="pfchip' + (state.pf === n ? ' on' : '') + '" onclick="setPF(\'' + qs1(n) + '\')">' + esc(n) + '</div>';
     }).join('') + '</div>';
-  if (!q && !state.pf) return s + '<div class="hint">اختار المشروع من فوق واكتب رقم الفيلا، أو اكتب رقم الفيلا أو النوع على طول.</div>';
+  if (isType) return s + viewSearchTypes(q);
+  if (!q && !state.pf) return s + '<div class="hint">اكتب رقم الفيلا أو اسم المشروع. ولو عايز تدوّر على تايب معيّن وتطلع فلله، حوّل على «بحث الأنواع» فوق.</div>';
   var res = D.villas.filter(function(v){
     if (state.pf && v.project !== state.pf) return false;
     if (!q) return true;
-    return String(v.id).toLowerCase().indexOf(q) >= 0 || v.project.toLowerCase().indexOf(q) >= 0 || vType(v).toLowerCase().indexOf(q) >= 0;
+    return String(v.id).toLowerCase().indexOf(q) >= 0 || v.project.toLowerCase().indexOf(q) >= 0;
   });
   res.sort(function(a, b){
     if (a.project !== b.project) return a.project < b.project ? -1 : 1;
@@ -2499,8 +2590,23 @@ function viewSearch(){
     if (isFinite(na) && isFinite(nb) && na !== nb) return na - nb;
     return String(a.id) < String(b.id) ? -1 : 1;
   });
+  var tHits = q ? typeGroupsMatch(q) : [];
   s += '<div class="psub" style="padding-top:8px">' + (state.pf ? esc(state.pf) + ' · ' : '') + res.length + ' نتيجة' +
-    (state.pf && q ? ' لـ «' + esc(state.q) + '»' : '') + '</div><div style="padding:6px 0 0">';
+    (state.pf && q ? ' لـ «' + esc(state.q) + '»' : '') + '</div>';
+  if (!res.length){
+    if (tHits.length){
+      SEARCH_TG = tHits;
+      return s + '<div class="empty"><b>مفيش فيلا بالرقم أو الاسم ده</b>' +
+        'بس فيه أنواع فيها «' + esc(state.q) + '» — دوس على النوع تشوف فلله كلها:' +
+        '<div class="tchips">' + tHits.slice(0, 10).map(function(g, i){
+          return '<span class="tg" onclick="showType(' + i + ')">' +
+            (state.pf ? '' : esc(g.project) + ' · ') + esc(g.type) + ' <i>· ' + g.items.length + ' فيلا</i></span>';
+        }).join('') + '</div></div>';
+    }
+    return s + '<div class="empty"><b>مفيش فيلا بالرقم أو الاسم ده</b>' +
+      'لو بتدوّر على تايب، حوّل على «بحث الأنواع» فوق.</div>';
+  }
+  s += '<div style="padding:6px 0 0">';
   res.slice(0, 80).forEach(function(v){
     var has = !!villaRow(v);
     s += '<div class="res" onclick="openVilla(\'' + qs1(v.project) + '\',\'' + esc(v.id) + '\')">' +
