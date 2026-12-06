@@ -1482,16 +1482,42 @@ function nextCopyNum(){
 }
 function localRowsCount(){ return Object.keys(localRows()).length; }
 function villaRow(v){ var n = resolveRow(v); return n ? rowQ(n) : null; }
+function ofNormTxt(x){
+  return String(x == null ? '' : x).toUpperCase().replace(/[\u0623\u0625\u0622]/g, '\u0627')
+    .replace(/[\u0640]/g, '').replace(/\s+/g, ' ').trim();
+}
+function ofNormType(x){ return ofNormTxt(x).replace(/TYPE\s*0*(\d+)/g, 'TYPE $1'); }
+function ofProjMatch(a, b){
+  var A = ofNormTxt(a), B = ofNormTxt(b);
+  if (!A || !B) return false;
+  if (A === B) return true;
+  var sh = A.length < B.length ? A : B, lg = A.length < B.length ? B : A;
+  if (lg.indexOf(sh) === 0 && lg.charAt(sh.length) === ' ') return true;
+  return false;
+}
+function ofTypeMatch(a, b){ return ofNormType(a) === ofNormType(b); }
+function ofTakeoffRows(p, t){
+  var out = [];
+  try {
+    (typeof ROWS !== 'undefined' ? ROWS : []).forEach(function(r){
+      if (!r) return;
+      if (!ofProjMatch(r.project, p)) return;
+      if (!ofTypeMatch(r.type, t)) return;
+      out.push(r);
+    });
+  } catch(e){ return []; }
+  return out;
+}
 function typeRefRow(p, t, b){
   var lr = localRows(), ln = Object.keys(lr);
   for (var i = 0; i < ln.length; i++){
     var r = lr[ln[i]];
-    if (r && r.project === p && r.type === t && (!b || r.basement === b)) return +ln[i];
+    if (r && ofProjMatch(r.project, p) && ofTypeMatch(r.type, t) && (!b || !r.basement || r.basement === b)) return +ln[i];
   }
   for (var j = 0; j < ROWS.length; j++){
     var r2 = ROWS[j];
     if (r2.local) continue;
-    if (r2.project === p && r2.type === t) return r2.n;
+    if (ofProjMatch(r2.project, p) && ofTypeMatch(r2.type, t)) return r2.n;
   }
   return null;
 }
@@ -6048,12 +6074,7 @@ var OFTREV = 1, OFTK = {}, OFQK = {};
 function ofTypeQty(p, t){
   var k = p + '|' + t, hit = OFQK[k];
   if (hit && hit.rev === OFTREV) return hit.v;
-  var rows = [];
-  try {
-    (typeof ROWS !== 'undefined' ? ROWS : []).forEach(function(r){
-      if (r && String(r.project) === String(p) && String(r.type || '') === String(t)) rows.push(r);
-    });
-  } catch(e){ rows = []; }
+  var rows = ofTakeoffRows(p, t);
   var out = [];
   try {
     ITEMS.forEach(function(it){
@@ -6078,13 +6099,8 @@ function ofTypeQty(p, t){
 function ofTypeTakeoff(p, t){
   var k = p + '|' + t, hit = OFTK[k];
   if (hit && hit.rev === OFTREV) return hit.v;
-  var rows = [];
-  try {
-    (typeof ROWS !== 'undefined' ? ROWS : []).forEach(function(r){
-      if (r && String(r.project) === String(p) && String(r.type || '') === String(t)) rows.push(r);
-    });
-  } catch(e){ rows = []; }
-  var anyC = false, allC = true, anyS = false, allS = true;
+  var rows = ofTakeoffRows(p, t);
+  var anyC = false, anyS = false;
   rows.forEach(function(r){
     var rq = null;
     try { rq = rowQ(r.n); } catch(e){ rq = null; }
@@ -6094,16 +6110,26 @@ function ofTypeTakeoff(p, t){
       var q = rq.q[it.key] || {};
       var c = Number(q.c) || 0;
       var sv = (q.s === null || q.s === undefined || q.s === '') ? null : Number(q.s);
-      if (c > 0) anyC = true; else allC = false;
-      if (sv !== null && sv > 0) anyS = true; else allS = false;
+      if (c > 0) anyC = true;
+      if (sv !== null && sv > 0) anyS = true;
     });
   });
   var shop = false;
-  try { shop = ofLinks('tp|' + p + '|' + t).some(function(x){ return /شوب|shop/i.test(String((x && x.n) || '')); }); } catch(e){ shop = false; }
+  try {
+    shop = ofLinks('tp|' + p + '|' + t).some(function(x){ return /شوب|shop/i.test(String((x && x.n) || '')); });
+    if (!shop){
+      Object.keys(OV.links || {}).forEach(function(k){
+        if (shop || k.indexOf('tp|') !== 0) return;
+        var parts = k.split('|'), kp = parts[1], kt = parts[2];
+        if (!ofProjMatch(kp, p) || !ofTypeMatch(kt, t)) return;
+        if ((OV.links[k] || []).some(function(x){ return /شوب|shop/i.test(String((x && x.n) || '')); })) shop = true;
+      });
+    }
+  } catch(e){ shop = false; }
   var v = {
     rows: rows.length,
-    conc: (rows.length && anyC && allC) ? 'تم' : 'ناقص',
-    steel: (rows.length && anyS && allS) ? 'تم' : 'ناقص',
+    conc: anyC ? 'تم' : 'ناقص',
+    steel: anyS ? 'تم' : 'ناقص',
     shop: shop ? 'تم' : 'ناقص'
   };
   OFTK[k] = { rev: OFTREV, v: v };
