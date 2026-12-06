@@ -222,6 +222,7 @@ function render(){
           +watchBtn
           +'<a class="btn tk" href="'+esc(DATA.channels.tiktok)+'" target="_blank" rel="noopener">'+tkIcon+' تيك توك</a>'
           +'<a class="btn fb" href="'+esc(DATA.channels.facebook)+'" target="_blank" rel="noopener">'+fbIcon+' فيسبوك</a>'
+          +(pt.tg?'<a class="btn tk" style="background:#229ed9" href="'+esc(pt.tg)+'" target="_blank" rel="noopener">تيليجرام</a>':'')
           +'</div>';
       });
       let dlRow='';
@@ -241,6 +242,23 @@ function render(){
     });
     html+='<section class="prophet"><h2><span class="ord">'+String(p.order).padStart(2,'0')+'</span>'
       +esc(p.name)+' <span class="cnt" style="color:var(--muted);font-size:13px;font-weight:400">'+total+' جزء</span></h2>'+eps+'</section>';
+  });
+  (DATA.series||[]).forEach((s,si)=>{
+    let eps=''; let total=0;
+    s.episodes.forEach(ep=>{
+      total+=ep.parts.length;
+      let rows='';
+      ep.parts.forEach(pt=>{
+        rows+='<div class="part">'
+          +'<span class="pn">الجزء '+pt.n+' من '+pt.of+'</span>'
+          +(pt.tg?'<a class="btn tk" style="background:#229ed9" href="'+esc(pt.tg)+'" target="_blank" rel="noopener">تيليجرام</a>':'')
+          +'</div>';
+      });
+      eps+='<div class="ep"><h3>الحلقة '+ep.n+': '+esc(ep.title)+' <span class="cnt">'+ep.parts.length+' أجزاء</span></h3>'+rows+'</div>';
+    });
+    html+='<section class="prophet"><h2><span class="ord">'+String(DATA.prophets.length+si+1).padStart(2,'0')+'</span>'
+      +esc(s.name)+' <span class="cnt" style="color:var(--muted);font-size:13px;font-weight:400">'+total+' جزء</span></h2>'
+      +(s.note?'<div class="note" style="margin:0 0 10px">'+esc(s.note)+'</div>':'')+eps+'</section>';
   });
   app.innerHTML=html||'<div class="err">لا توجد حلقات بعد</div>';
   $('#chans').innerHTML=
