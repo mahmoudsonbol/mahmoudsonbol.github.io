@@ -322,6 +322,40 @@ td.num .pen{color:var(--gold);font-size:9px;margin-inline-start:4px}
 .ofr3{font-size:10.5px;color:var(--ink2);margin-top:5px}
 .ofr3.miss{color:var(--mut)}
 .ofr4{font-size:10.5px;color:var(--mut);margin-top:3px;line-height:1.5}
+.offiles{display:flex;align-items:center;gap:6px;margin-top:6px;flex-wrap:wrap;padding-inline-end:46px}
+.offiles .oflbl{font-size:9.5px;color:var(--mut);font-weight:700;flex:0 0 auto}
+.offiles .ofpath{font-size:10.5px;color:var(--pri);direction:ltr;text-align:left;flex:1;min-width:0;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:var(--soft);border:1px solid var(--line);
+  border-radius:8px;padding:4px 8px}
+.offiles .ofpath.no{color:var(--mut);background:transparent;border-style:dashed}
+.offiles .ofact{font-size:10px;font-weight:700;border:1px solid var(--line);background:var(--card);color:var(--tx);
+  border-radius:8px;padding:4px 10px;font-family:inherit;cursor:pointer;flex:0 0 auto}
+.offiles .ofact.go{background:var(--pri);border-color:var(--pri);color:#fff}
+.oftbl{margin-top:10px;max-height:52vh;overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.oftbl .fthead{display:flex;gap:8px;padding:7px 11px;background:var(--soft);color:var(--mut);font-size:9.5px;
+  font-weight:700;position:sticky;top:0;z-index:1}
+.oftbl .fthead span:first-child{width:44px}
+.oftbl .fthead span:nth-child(2){width:56px}
+.oftbl .fthead span:nth-child(3){flex:1.1;min-width:0}
+.oftbl .fthead span:nth-child(4){flex:1.2;min-width:0}
+.oftbl .fthead span:nth-child(5){flex:1;min-width:0}
+.oftbl .ftrow{padding:8px 11px;border-bottom:1px solid var(--line)}
+.oftbl .ftrow:last-child{border-bottom:0}
+.oftbl .ft1{display:flex;align-items:center;gap:8px}
+.oftbl .ft1 b{font-size:12.5px;color:var(--tx);font-weight:800;min-width:34px}
+.oftbl .ftt{font-size:10px;color:var(--pri);font-weight:700}
+.oftbl .ft2{font-size:10.5px;color:var(--pri);direction:ltr;text-align:left;margin-top:4px;line-height:1.55;
+  word-break:break-all;background:var(--soft);border:1px solid var(--line);border-radius:7px;padding:3px 7px}
+.oftbl .ft2.no{color:var(--mut);font-style:italic;direction:rtl;text-align:right;background:transparent;border-style:dashed}
+.oftbl .cpc{margin-inline-start:auto;border:1px solid var(--line);background:var(--card);color:var(--tx);
+  border-radius:7px;padding:3px 9px;font-family:inherit;font-size:9.5px;font-weight:700;cursor:pointer}
+.oftbl .ftst{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.oftbl .stg{font-size:9.5px;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--mut)}
+.oftbl .stg.ok{color:#177A45;border-color:rgba(23,122,69,.35);background:rgba(23,122,69,.10)}
+.oftbl .stg.warn{color:#9A6100;border-color:rgba(154,97,0,.35);background:rgba(154,97,0,.10)}
+.oftbl .stg.bad{color:#A33A3A;border-color:rgba(163,58,58,.35);background:rgba(163,58,58,.10)}
+.oftbl .ftn{font-size:10.5px;color:var(--tx);margin-top:5px;padding:5px 9px;border-radius:9px;background:var(--soft);border:1px dashed var(--line);line-height:1.5}
+.oftbl .ftn b{color:var(--mut);font-weight:700;font-size:9.5px;margin-inline-end:5px}
 .ofempty{padding:24px 12px;text-align:center;color:var(--mut);font-size:12px}
 /* sheet bits */
 .ofinp{position:relative;margin-top:10px}
@@ -3109,16 +3143,18 @@ function saveXlsx(name, rows){
   } catch(e){ toast('التصدير مش متاح'); }
 }
 function printCss(){
-  return 'body{font-family:"Noto Kufi Arabic","Noto Sans Arabic",sans-serif;color:#FFFFFF;padding:18px;direction:rtl}' +
-    'h1{font-size:19px;color:var(--tx);margin:0 0 2px}' +
-    'h2{font-size:13px;margin:10px 0 2px;color:#F2F2F2}' +
-    '.meta{font-size:10.5px;color:#B0B0B0;margin-bottom:10px}' +
-    'table{width:100%;border-collapse:collapse;font-size:10.5px}' +
-    'th{background:var(--card);color:var(--tx);padding:5px 4px;text-align:right;font-size:9.5px}' +
-    'td{border-bottom:1px solid #D9D9D9;padding:4px;text-align:right}' +
+  return 'body{font-family:"Noto Kufi Arabic","Noto Sans Arabic",sans-serif;color:#111;background:#fff;padding:18px;direction:rtl}' +
+    'h1{font-size:19px;color:#111;margin:0 0 2px}' +
+    'h2{font-size:13px;margin:10px 0 2px;color:#222}' +
+    '.meta{font-size:10.5px;color:#555;margin-bottom:10px}' +
+    'table{width:100%;border-collapse:collapse;font-size:10.5px;table-layout:fixed}' +
+    'th{background:#EFEFEF;color:#111;padding:5px 4px;text-align:right;font-size:9.5px;border-bottom:1px solid #999}' +
+    'td{border-bottom:1px solid #DDD;padding:4px;text-align:right;word-break:break-all}' +
     'td.n{direction:ltr;text-align:left;font-variant-numeric:tabular-nums}' +
-    '.tot{font-weight:700;background:#0A0A0A}' +
-    '.foot{margin-top:14px;font-size:9px;color:#9A9A9A;display:flex;justify-content:space-between}';
+    'td.st{font-size:9.5px;line-height:1.55;color:#333}' +
+    '.tot{font-weight:700;background:#F4F4F4}' +
+    '.foot{margin-top:14px;font-size:9px;color:#666;display:flex;justify-content:space-between}' +
+    '@media print{body{padding:0}}';
 }
 function printVillaHtml(p, id){
   var v = null; (byProj[p] || []).forEach(function(x){ if (x.id === id) v = x; });
@@ -5967,9 +6003,28 @@ function ofState(v){
     exec: (o.exec !== undefined && o.exec !== '') ? o.exec : (st && st.phrase ? st.phrase : ''),
     execD: (o.execD !== undefined && o.execD !== '') ? o.execD : (st && st.d ? st.d : ''),
     note: o.note || '',
+    files: o.files || '',
     upd: o.u || '',
     derived: d,
     auto: { conc: !o.conc, steel: !o.steel, dsg: !o.dsg, arc: !o.arc }
+  };
+}
+function ofStCls(v){
+  if (v === 'تم' || v === 'فعلي') return 'ok';
+  if (v === 'ناقص' || v === 'متوقف') return 'bad';
+  return 'warn';
+}
+function ofStSum(s){
+  var dsg = (s.dsg === 'تم' && s.arc === 'تم') ? 'تم'
+    : ((s.dsg === 'متوقف' || s.arc === 'متوقف') ? 'متوقف'
+    : ((s.dsg === 'جاري' || s.arc === 'جاري') ? 'جاري' : 'ناقص'));
+  var tk = (s.conc === 'تم' && s.steel === 'فعلي') ? 'تم'
+    : ((s.conc === 'ناقص' && s.steel === 'ناقص') ? 'ناقص' : 'جزئي');
+  return {
+    dsg: dsg, tk: tk,
+    txt: 'تصميم ' + dsg + ' · حصر ' + tk + (s.exec ? ' · موقف: ' + s.exec : ''),
+    full: 'تصميم: ' + dsg + ' (إنشائي ' + s.dsg + ' · معماري ' + s.arc + ') · حصر: ' + tk +
+      ' (خرسانة ' + s.conc + ' · حديد ' + s.steel + ')' + (s.exec ? ' · موقف: ' + s.exec : '')
   };
 }
 function ofNeeds(v){
@@ -6000,6 +6055,152 @@ function ofLine(v){
   h += ofChip('حديد ' + (s.steel === 'فعلي' ? 'فعلي ✓' : (s.steel === 'تقديري' ? 'تقديري' : '✗')), s.steel === 'فعلي' ? 'y' : (s.steel === 'تقديري' ? 'w' : 'n'));
   return h + '</div>';
 }
+function ofFindVilla(p, id){
+  var v = null;
+  (byProj[p] || []).forEach(function(x){ if (String(x.id) === String(id)) v = x; });
+  return v;
+}
+function ofFilesHref(u){
+  var s = String(u || '').trim();
+  if (!s) return '';
+  if (/^https?:\/\//i.test(s)) return s;
+  if (/^file:\/\//i.test(s)) return s;
+  if (s.indexOf('\\\\') === 0) return 'file:' + s.replace(/\\/g, '/');
+  if (/^[a-zA-Z]:[\\\/]/.test(s)) return 'file:///' + s.replace(/\\/g, '/');
+  if (s.indexOf('//') === 0) return 'file:' + s;
+  return 'https://' + s;
+}
+function ofCopyFallback(txt, done){
+  try {
+    var ta = document.createElement('textarea');
+    ta.value = txt; ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    var ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    if (ok) done(); else toast('مقدرتش أنسخ — حدد المسار بإيدك');
+  } catch(e){ toast('مقدرتش أنسخ — حدد المسار بإيدك'); }
+}
+function ofCopyFiles(p, id){
+  var v = ofFindVilla(p, id); if (!v) return;
+  var f = String(ofState(v).files || '').trim();
+  if (!f) return;
+  var done = function(){ toast('اتنسخ ✓'); };
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(f).then(done, function(){ ofCopyFallback(f, done); });
+      return;
+    }
+  } catch(e){}
+  ofCopyFallback(f, done);
+}
+function ofOpenFiles(p, id){
+  var v = ofFindVilla(p, id); if (!v) return;
+  var f = String(ofState(v).files || '').trim();
+  if (!f) return;
+  var w = null;
+  try { w = window.open(ofFilesHref(f), '_blank'); } catch(e){ w = null; }
+  if (!w) toast('المتصفح منع فتح المسار — دوس «نسخ» والصقه في ويندوز');
+}
+function ofFilesRow(v, s){
+  var f = String(s.files || '').trim();
+  if (!f) return '<div class="offiles" onclick="event.stopPropagation()"><span class="oflbl">الملفات</span>' +
+    '<span class="ofpath no">مفيش مكان ملفات</span></div>';
+  return '<div class="offiles" onclick="event.stopPropagation()"><span class="oflbl">الملفات</span>' +
+    '<span class="ofpath" title="' + esc(f) + '">' + esc(f) + '</span>' +
+    '<button class="ofact" onclick="ofCopyFiles(\'' + qs1(v.project) + '\',\'' + esc(v.id) + '\')">نسخ</button>' +
+    '<button class="ofact go" onclick="ofOpenFiles(\'' + qs1(v.project) + '\',\'' + esc(v.id) + '\')">فتح</button></div>';
+}
+function ofCopyText(t){
+  var done = function(){ toast('اتنسخ ✓'); };
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(String(t || '')).then(done, function(){ ofCopyFallback(String(t || ''), done); });
+      return;
+    }
+  } catch(e){}
+  ofCopyFallback(String(t || ''), done);
+}
+var OFP = '';
+function ofFilesRowsFor(p){
+  var vs = (byProj[p] || []).slice();
+  vs.sort(function(a, b){
+    var na = parseFloat(a.id), nb = parseFloat(b.id);
+    if (isFinite(na) && isFinite(nb) && na !== nb) return na - nb;
+    return String(a.id) < String(b.id) ? -1 : 1;
+  });
+  return vs.map(function(v){
+    var st = ofState(v), sum = ofStSum(st);
+    return { id: String(v.id), type: vType(v) || '—', files: String(st.files || '').trim(),
+      dsg: st.dsg, arc: st.arc, conc: st.conc, steel: st.steel, exec: st.exec || '',
+      note: String(st.note || '').trim(), sum: sum };
+  });
+}
+function ofFilesPick(){
+  var h = '<div class="sh-title">جدول فلل المشروع</div>' +
+    '<div class="sh-sub">اختار المشروع: كل فيلا بحالتها (تصميم / حصر / موقف) ومكان ملفاتها وملاحظاتها، وتقدر تطبعه أو تصدّره Excel.</div><div class="tlist">';
+  D.projects.forEach(function(pp){
+    var pn = typeof pp === 'string' ? pp : pp.name;
+    var rows = ofFilesRowsFor(pn), miss = rows.filter(function(r){ return !r.files; }).length;
+    h += '<div class="trow" onclick="ofFilesSheet(\'' + qs1(pn) + '\')"><div class="tt">' + esc(pn) + '</div>' +
+      '<div class="tn">' + rows.length + ' فيلا · ' + (rows.length - miss) + ' عليها مسار</div></div>';
+  });
+  h += '</div><div class="acts"><button class="btn ghost" onclick="closeSheet()">إلغاء</button></div>';
+  openSheet(h);
+}
+function ofFilesSheet(p){
+  OFP = p;
+  var rows = ofFilesRowsFor(p), miss = rows.filter(function(r){ return !r.files; }).length;
+  var nDone = rows.filter(function(r){ return r.sum.dsg === 'تم' && r.sum.tk === 'تم'; }).length;
+  var h = '<div class="sh-title">جدول فلل المشروع — ' + esc(p) + '</div>' +
+    '<div class="sh-sub">' + rows.length + ' فيلا · ' + (rows.length - miss) + ' عليها مسار · ' + miss + ' من غير مسار · ' +
+    nDone + ' خلصوا تصميم وحصر</div>' +
+    '<div class="oftbl"><div class="fthead"><span>الفيلا</span><span>التايب</span><span>الحالة</span><span>مكان الملفات</span><span>ملاحظات</span></div>' +
+    rows.map(function(r){
+      var st = r.sum;
+      return '<div class="ftrow"><div class="ft1"><b>' + esc(r.id) + '</b><span class="ftt">' + esc(r.type) + '</span>' +
+        (r.files ? '<button class="cpc" onclick="ofCopyText(\'' + esc(r.files).replace(/'/g, "\\'") + '\')">نسخ</button>' : '') +
+        '</div>' +
+        '<div class="ftst"><span class="stg ' + ofStCls(st.dsg) + '">تصميم: ' + esc(st.dsg) + '</span>' +
+        '<span class="stg ' + ofStCls(st.tk) + '">حصر: ' + esc(st.tk) + '</span>' +
+        (r.exec ? '<span class="stg">موقف: ' + esc(r.exec) + '</span>' : '') + '</div>' +
+        '<div class="ft2' + (r.files ? '' : ' no') + '">' + esc(r.files || 'لسه من غير مسار') + '</div>' +
+        (r.note ? '<div class="ftn"><b>ملاحظة</b>' + esc(r.note) + '</div>' : '') + '</div>';
+    }).join('') + '</div>' +
+    '<div class="acts"><button class="btn" onclick="ofFilesPrint()">طباعة / PDF</button>' +
+    '<button class="btn ghost" onclick="ofFilesXlsx()">Excel</button></div>' +
+    '<div class="acts"><button class="btn ghost" onclick="closeSheet()">تم</button></div>';
+  openSheet(h);
+}
+function ofFilesPrintHtml(p){
+  var rows = ofFilesRowsFor(p), miss = rows.filter(function(r){ return !r.files; }).length;
+  return '<html dir="rtl"><head><meta charset="utf-8"><title>جدول فلل — ' + esc(p) + '</title><style>' + printCss() + '</style></head><body>' +
+    '<h1>SONBOL PTC</h1><div class="meta">حالة المكتب الفني ومكان ملفات المشروع على شير الشركة — إعداد Eng/Mahmoud Sonbol</div>' +
+    '<h2>' + esc(p) + '</h2><div class="meta">' + rows.length + ' فيلا · ' + (rows.length - miss) + ' عليها مسار · ' + miss +
+    ' من غير مسار · ' + new Date().toLocaleDateString('ar-EG') + '</div>' +
+    '<table><colgroup><col style="width:8%"><col style="width:12%"><col style="width:26%"><col style="width:37%"><col style="width:17%"></colgroup>' +
+    '<thead><tr><th>الفيلا</th><th>التايب</th><th>الحالة</th><th>مكان الملفات</th><th>ملاحظات</th></tr></thead><tbody>' +
+    rows.map(function(r){
+      return '<tr><td>' + esc(r.id) + '</td><td>' + esc(r.type) + '</td>' +
+        '<td class="st">تصميم: ' + esc(r.sum.dsg) + '<br>حصر: ' + esc(r.sum.tk) + (r.exec ? '<br>موقف: ' + esc(r.exec) : '') + '</td>' +
+        '<td style="direction:ltr;text-align:left">' + esc(r.files || '—') + '</td>' +
+        '<td>' + esc(r.note || '—') + '</td></tr>';
+    }).join('') + '</tbody></table></body></html>';
+}
+function ofFilesPrint(){
+  if (!OFP) return;
+  doPrint(ofFilesPrintHtml(OFP), 'جدول فلل ' + OFP);
+}
+function ofFilesXlsx(){
+  if (!OFP) return;
+  var rows = ofFilesRowsFor(OFP), miss = rows.filter(function(r){ return !r.files; }).length;
+  var out = [['SONBOL PTC'], ['حالة المكتب الفني ومكان ملفات المشروع على الشير'], ['المشروع', OFP],
+    ['التاريخ', new Date().toLocaleDateString('ar-EG')],
+    ['عدد الفلل', rows.length], ['عليها مسار', rows.length - miss], ['من غير مسار', miss], [],
+    ['الفيلا', 'التايب', 'الحالة', 'مكان الملفات', 'ملاحظات']];
+  rows.forEach(function(r){ out.push([r.id, r.type, r.sum.full, r.files || '', r.note || '']); });
+  var safe = String(OFP).replace(/[\\\/:*?"<>|]+/g, '-').replace(/\s+/g, ' ').trim() || 'project';
+  saveXlsx('جدول فلل - ' + safe + '.xlsx', out);
+}
 function ofView(){
   var rows = D.villas.filter(ofMatch);
   var nAll = D.villas.length;
@@ -6009,7 +6210,8 @@ function ofView(){
   var h = '<div class="ofh"><div class="bk" onclick="goTab(\'projects\')">‹</div><h2>متابعة المكتب الفني</h2>' +
     '<span class="n">' + rows.length + ' فيلا</span></div>';
   h += '<div class="ofbar"><button class="ofb" onclick="ofChgStart()">تغيير الباسورد</button>' +
-    '<button class="ofb lock" onclick="ofLockNow()">اقفل التاب</button></div>';
+    '<button class="ofb lock" onclick="ofLockNow()">اقفل التاب</button></div>' +
+    '<div class="ofbar"><button class="ofb" onclick="ofFilesPick()">▤ مكان ملفات المشاريع (جدول / طباعة / Excel)</button></div>';
   h += '<div class="ofseg">' +
     '<button class="' + (OFF === 'all' ? 'on' : '') + '" onclick="ofSetFilter(\'all\')">الكل (' + nAll + ')</button>' +
     '<button class="' + (OFF === 'dsg' ? 'on' : '') + '" onclick="ofSetFilter(\'dsg\')">تصميم ناقص (' + nDsg + ')</button>' +
@@ -6028,7 +6230,9 @@ function ofView(){
     var p = by[pn];
     var pn2 = 0; p.order.forEach(function(t){ pn2 += p.types[t].length; });
     h += '<details class="ofp"' + (first ? ' open' : '') + '><summary><span class="pn">' + esc(pn) + '</span>' +
-      '<span class="pc">' + pn2 + ' فيلا</span>' + ofLinkStrip('pr|' + pn, pn, 'sum') + '</summary>';
+      '<span class="pc">' + pn2 + ' فيلا</span>' +
+      '<button class="oflk add" onclick="event.preventDefault();event.stopPropagation();ofFilesSheet(\'' + qs1(pn) + '\')">جدول الملفات</button>' +
+      ofLinkStrip('pr|' + pn, pn, 'sum') + '</summary>';
     p.order.forEach(function(tp, ti){
       var vs = p.types[tp];
       h += '<details class="oft"' + (first && ti === 0 ? ' open' : '') + '><summary><span class="tn">' + esc(tp) + '</span>' +
@@ -6041,6 +6245,7 @@ function ofView(){
           ofLine(v) +
           (s.exec ? '<div class="ofr3">الموقف: ' + esc(s.exec) + (s.execD ? ' · ' + fmtDate(s.execD) : '') + '</div>' : '<div class="ofr3 miss">مفيش موقف مسجل</div>') +
           (s.note ? '<div class="ofr4">' + esc(s.note) + '</div>' : '') +
+          ofFilesRow(v, s) +
           ofLinkStrip('vl|' + v.project + '|' + v.id, 'فيلا ' + v.id + ' · ' + vType(v), 'row') +
           '</div>';
       });
@@ -6060,7 +6265,7 @@ function ofEdit(p, id){
   (byProj[p] || []).forEach(function(x){ if (String(x.id) === String(id)) v = x; });
   if (!v) return;
   var s = ofState(v);
-  OFE = { p: p, id: id, dsg: s.dsg, arc: s.arc, conc: s.conc, steel: s.steel, exec: s.exec, execD: s.execD, note: s.note };
+  OFE = { p: p, id: id, dsg: s.dsg, arc: s.arc, conc: s.conc, steel: s.steel, exec: s.exec, execD: s.execD, note: s.note, files: s.files };
   ofEditPaint();
 }
 function ofEditPaint(){
@@ -6085,6 +6290,9 @@ function ofEditPaint(){
     '<div class="ofsec"><label>الموقف التنفيذي</label>' +
     '<div class="ofinp"><input id="ofExec" type="text" value="' + esc(OFE.exec) + '" placeholder="مثال: سقف الدور الأول"></div>' +
     '<div class="ofhint">' + (s.exec ? 'آخر تحديث ' + (s.execD ? fmtDate(s.execD) : '—') : 'لسه مفيش موقف من شيت') + '</div></div>' +
+    '<div class="ofsec"><label>مكان الملفات على الشير</label>' +
+    '<div class="ofinp"><input id="ofFiles" type="text" value="' + esc(OFE.files || '') + '" placeholder="\\\\server\\folder\\villa"></div>' +
+    '<div class="ofhint">مسار الشبكة عند الشركة أو لينك درايف — بيتحفظ ويتزامن مع الأكونت، وبيظهر في قايمة المتابعة بزرار نسخ وفتح.</div></div>' +
     '<div class="ofsec"><label>اللينكات</label>' + ofLinkStrip('vl|' + v.project + '|' + v.id, 'فيلا ' + v.id + ' · ' + vType(v), 'in') + '</div>' +
     '<div class="ofsec"><label>ملاحظة</label>' +
     '<textarea id="ofNote" class="ofnote" rows="3" placeholder="أي حاجة تحب تفتكرها عن الفيلا">' + esc(OFE.note) + '</textarea></div>' +
@@ -6104,9 +6312,10 @@ function ofSaveEdit(){
   var v = null;
   (byProj[OFE.p] || []).forEach(function(x){ if (String(x.id) === String(OFE.id)) v = x; });
   if (!v) return;
-  var ex = el('ofExec'), nt = el('ofNote');
+  var ex = el('ofExec'), nt = el('ofNote'), fl = el('ofFiles');
   ofSave(v, { dsg: OFE.dsg, arc: OFE.arc, conc: OFE.conc, steel: OFE.steel,
-    exec: ex ? ex.value : OFE.exec, note: nt ? nt.value : OFE.note });
+    exec: ex ? ex.value : OFE.exec, note: nt ? nt.value : OFE.note,
+    files: fl ? fl.value.trim() : (OFE.files || '') });
   closeSheet(); render(); toast('اتحفظت الفيلا ' + v.id);
 }
 function ofSettingsBlock(){
