@@ -1,5 +1,5 @@
 /* بصائر — service worker موحّد: الصفحات والنصوص والمصحف والقرآن والخطوط + وسائط محفوظة */
-const VERSION = 'v7';
+const VERSION = 'v8';
 const SHELL = 'qasas-shell-' + VERSION;
 const MEDIA = 'qasas-media-v1';
 const VIDEO = 'qasas-video-v1';
@@ -13,7 +13,7 @@ const SHELL_FILES = [
   '/app/data.json', '/app/feed-stories.xml', '/app/hub-bg.css',
   '/app/hub.webmanifest', '/app/manifest.webmanifest', '/app/player-manifest.json',
   '/app/player-192.png', '/app/player-512.png', '/app/player-maskable-512.png',
-  '/app/icon.svg', '/app/basaer-qr.svg', '/app/offline.js', '/app/tgplay.js',
+  '/app/icon.svg', '/app/icon-192.png', '/app/icon-512.png', '/app/icon-maskable-512.png', '/app/apple-touch-icon.png', '/app/basaer-qr.svg', '/app/offline.js', '/app/tgplay.js',
   '/app/stats.html', '/app/count.js'
 ];
 
