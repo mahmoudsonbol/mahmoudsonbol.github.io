@@ -1522,20 +1522,41 @@ function ofVillaRows(v){
   } catch(e){}
   return out;
 }
+function ofRawVillaRows(v){
+  var out = [];
+  try {
+    var lr = localRows(), id = String(v.id);
+    Object.keys(lr).forEach(function(k){
+      var r = lr[k];
+      if (!r) return;
+      if ((r.villas || []).map(String).indexOf(id) < 0) return;
+      if (!ofProjMatch(r.project, v.project)) return;
+      out.push(r);
+    });
+  } catch(e){}
+  try {
+    var cr = copyRows()[vkey(v)];
+    if (cr) out.push(cr);
+  } catch(e){}
+  try {
+    var rn = resolveRow(v);
+    if (rn != null && QS[rn]) out.push(QS[rn]);
+  } catch(e){}
+  return out;
+}
 function ofRowAny(r, which){
   if (!r || !r.q) return false;
   try {
-    var hit = false;
-    smApplicable(r).forEach(function(it){
-      if (hit) return;
-      var o = r.q[it.key] || {};
+    var q = r.q, hit = false;
+    for (var k in q){
+      var o = q[k] || {};
       if (which === 's'){
         var sv = (o.s === null || o.s === undefined || o.s === '') ? 0 : ofNum(o.s);
-        if (sv > 0) hit = true;
+        if (sv > 0){ hit = true; break; }
       } else {
-        if (ofNum(o.c) > 0) hit = true;
+        if (ofNum(o.c) > 0){ hit = true; break; }
       }
-    });
+    }
     return hit;
   } catch(e){ return false; }
 }
@@ -3440,6 +3461,7 @@ window.__export = {
 };
 
 function render(keepFocus){
+  try { for (var _k in OFTK) delete OFTK[_k]; for (var _k2 in OFQK) delete OFQK[_k2]; } catch(e){}
   var h = cur(), html = '';
   if (h.t === 'projects') html = viewProjects();
   else if (h.t === 'project') html = viewProject();
@@ -6155,24 +6177,23 @@ function ofTypeTakeoff(p, t){
     });
   } catch(e){}
   var anyC = false, anyS = false;
-  function scanQ(q, items){
+  function scanQ(q){
     if (!q) return;
-    items.forEach(function(it){
-      var o = q[it.key] || {};
+    for (var k in q){
+      var o = q[k] || {};
       if (ofNum(o.c) > 0) anyC = true;
       var sv = (o.s === null || o.s === undefined || o.s === '') ? null : ofNum(o.s);
       if (sv !== null && sv > 0) anyS = true;
-    });
+    }
   }
   rows.forEach(function(r){
     var rq = null;
     try { rq = rowQ(r.n); } catch(e){ rq = null; }
     if (!rq || !rq.q) return;
-    var items = [];
-    try { items = smApplicable(r); } catch(e){ items = ITEMS; }
-    scanQ(rq.q, items);
+    scanQ(rq.q);
+    try { if (QS[r.n] && QS[r.n].q) scanQ(QS[r.n].q); } catch(e){}
   });
-  extra.forEach(function(qq){ scanQ(qq.q, ITEMS); });
+  extra.forEach(function(qq){ scanQ(qq.q); });
   var shop = false;
   try {
     shop = ofLinks('tp|' + p + '|' + t).some(function(x){ return /شوب|shop/i.test(String((x && x.n) || '')); });
@@ -6241,7 +6262,15 @@ function ofState(v){
   try { ownR = villaRowEff(v); } catch(e){ ownR = null; }
   var ownC = ofRowAny(ownR, 'c'), ownS = ofRowAny(ownR, 's');
   if (ownR && !ownC && ofNum(ownR.totalC) > 0) ownC = true;
-  if (ownR && !ownS && ownR.steelKnown && ofNum(ownR.totalS) > 0) ownS = true;
+  if (ownR && !ownS && ofNum(ownR.totalS) > 0) ownS = true;
+  if (!ownC || !ownS){
+    try {
+      ofRawVillaRows(v).forEach(function(rr){
+        if (!ownC && ofRowAny(rr, 'c')) ownC = true;
+        if (!ownS && ofRowAny(rr, 's')) ownS = true;
+      });
+    } catch(e){}
+  }
   if (!ownC || !ownS){
     try {
       ofVillaRows(v).forEach(function(rr){
