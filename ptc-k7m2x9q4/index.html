@@ -1496,6 +1496,45 @@ function ofProjMatch(a, b){
   return false;
 }
 function ofTypeMatch(a, b){ return ofNormType(a) === ofNormType(b); }
+function ofNum(x){
+  if (x === null || x === undefined) return 0;
+  var t = String(x).replace(/[\u0660-\u0669]/g, function(d){ return String(d.charCodeAt(0) - 0x0660); })
+    .replace(/[,\s]/g, '');
+  var v = Number(t);
+  return isFinite(v) ? v : 0;
+}
+function ofVillaRows(v){
+  var out = [];
+  try {
+    var lr = localRows(), id = String(v.id);
+    Object.keys(lr).forEach(function(k){
+      var r = lr[k];
+      if (!r) return;
+      var ids = (r.villas || []).map(String);
+      if (ids.indexOf(id) < 0) return;
+      if (!ofProjMatch(r.project, v.project)) return;
+      out.push(rowQ(+k));
+    });
+  } catch(e){}
+  return out;
+}
+function ofRowAny(r, which){
+  if (!r || !r.q) return false;
+  try {
+    var hit = false;
+    smApplicable(r).forEach(function(it){
+      if (hit) return;
+      var o = r.q[it.key] || {};
+      if (which === 's'){
+        var sv = (o.s === null || o.s === undefined || o.s === '') ? 0 : ofNum(o.s);
+        if (sv > 0) hit = true;
+      } else {
+        if (ofNum(o.c) > 0) hit = true;
+      }
+    });
+    return hit;
+  } catch(e){ return false; }
+}
 function ofTakeoffRows(p, t){
   var out = [];
   try {
@@ -6085,8 +6124,8 @@ function ofTypeQty(p, t){
         if (!rq || !rq.q) return;
         if (smApplicable(r).map(function(x){ return x.key; }).indexOf(it.key) < 0) return;
         var q = rq.q[it.key] || {};
-        var cv = Number(q.c) || 0;
-        var sv = (q.s === null || q.s === undefined || q.s === '') ? null : Number(q.s);
+        var cv = ofNum(q.c);
+        var sv = (q.s === null || q.s === undefined || q.s === '') ? null : ofNum(q.s);
         c += cv; if (cv > 0) nc++;
         if (sv !== null){ s += sv; ns++; }
       });
@@ -6100,6 +6139,18 @@ function ofTypeTakeoff(p, t){
   var k = p + '|' + t, hit = OFTK[k];
   if (hit && hit.rev === OFTREV) return hit.v;
   var rows = ofTakeoffRows(p, t);
+  try {
+    var seenN = {};
+    rows.forEach(function(r){ seenN[r.n] = 1; });
+    (byProj[p] || []).forEach(function(v){
+      if (!ofTypeMatch(vType(v), t)) return;
+      var n = resolveRow(v);
+      if (n == null || seenN[n]) return;
+      var rr = QS[n];
+      if (!rr) return;
+      seenN[n] = 1; rows.push(rr);
+    });
+  } catch(e){}
   var anyC = false, anyS = false;
   rows.forEach(function(r){
     var rq = null;
@@ -6108,8 +6159,8 @@ function ofTypeTakeoff(p, t){
     var items = smApplicable(r);
     items.forEach(function(it){
       var q = rq.q[it.key] || {};
-      var c = Number(q.c) || 0;
-      var sv = (q.s === null || q.s === undefined || q.s === '') ? null : Number(q.s);
+      var c = ofNum(q.c);
+      var sv = (q.s === null || q.s === undefined || q.s === '') ? null : ofNum(q.s);
       if (c > 0) anyC = true;
       if (sv !== null && sv > 0) anyS = true;
     });
@@ -6178,11 +6229,22 @@ function ofState(v){
   var noT = ofNoType(v);
   var tk = noT ? { rows: 0, conc: 'ناقص', steel: 'ناقص', shop: 'ناقص' } : ofTypeTakeoff(v.project, vType(v));
   var tFrom = noT ? '' : 'type';
+  var ownR = null;
+  try { ownR = villaRowEff(v); } catch(e){ ownR = null; }
+  var ownC = ofRowAny(ownR, 'c'), ownS = ofRowAny(ownR, 's');
+  if (!ownC || !ownS){
+    try {
+      ofVillaRows(v).forEach(function(rr){
+        if (!ownC && ofRowAny(rr, 'c')) ownC = true;
+        if (!ownS && ofRowAny(rr, 's')) ownS = true;
+      });
+    } catch(e){}
+  }
   return {
     dsg: fD.v || 'ناقص', dsgFrom: fD.from,
     arc: fA.v || 'ناقص', arcFrom: fA.from,
-    conc: tk.conc, concFrom: tFrom,
-    steel: tk.steel, steelFrom: tFrom,
+    conc: ownC ? 'تم' : tk.conc, concFrom: ownC ? 'villa' : tFrom,
+    steel: ownS ? 'تم' : tk.steel, steelFrom: ownS ? 'villa' : tFrom,
     shop: tk.shop, shopFrom: tFrom,
     exec: (o.exec !== undefined && o.exec !== '') ? o.exec : (st && st.phrase ? st.phrase : ''),
     execD: (o.execD !== undefined && o.execD !== '') ? o.execD : (st && st.d ? st.d : ''),
