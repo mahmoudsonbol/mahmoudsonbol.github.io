@@ -5763,6 +5763,13 @@ html.dark .sheet{background:rgba(0,0,0,.72)!important}
 <script>
 /* ===== متابعة المكتب الفني — تاب مقفول بباسورد ===== */
 var OFK = 'sonbol_office_v1';
+var OFFICE_EMAIL = 'mahmoudsonbol356@gmail.com';
+function ofAllowed(){
+  try {
+    var s = (typeof SB !== 'undefined' && SB && SB.sess) ? SB.sess : null;
+    return !!(s && String(s.email || '').trim().toLowerCase() === OFFICE_EMAIL);
+  } catch(e){ return false; }
+}
 var OF = { open: false };
 var OFR = null, OFTRIES = 0, OFUNTIL = 0, OFMODE = '', OFBUF = {};
 function ofRaw(){
@@ -5824,6 +5831,7 @@ function ofKey(k){
 function ofHead(title, sub, step){ return (step ? '<div class="ofstep">' + step + '</div>' : '') + '<div class="sh-title">' + title + '</div><div class="sh-sub">' + sub + '</div>'; }
 function ofStart(){
   ofLoadRec();
+  if (!ofAllowed()){ toast('تاب المكتب الفني بيظهر بأكونت المكتب بس'); return; }
   if (OFR && OF.open){ goTab('office'); return; }
   if (!OFR){ ofSetupStart(); return; }
   ofUnlockStart();
@@ -6102,6 +6110,7 @@ function ofSaveEdit(){
   closeSheet(); render(); toast('اتحفظت الفيلا ' + v.id);
 }
 function ofSettingsBlock(){
+  if (!ofAllowed()) return '';
   ofLoadRec();
   var st = !OFR ? 'لسه مفيش باسورد' : (OF.open ? 'مفتوحة دلوقتي' : 'مقفولة');
   return '<h3>متابعة المكتب الفني</h3>' +
@@ -6212,7 +6221,7 @@ function ofLinkSave(){
   };
   nav = function(){
     var s = _n();
-    if (OF.open){
+    if (OF.open && ofAllowed()){
       var item = '<div class="' + (cur().t === 'office' ? 'on' : '') + '" onclick="goTab(\'office\')"><span class="ic">▤</span>المكتب</div>';
       s = s.replace(/<div class="(on )?" onclick="goTab\('about'\)">/,
         item + '<div class="$1" onclick="goTab(\'about\')">');
@@ -6220,6 +6229,7 @@ function ofLinkSave(){
     return s;
   };
   goTab = function(t){
+    if (t === 'office' && !ofAllowed()){ toast('تاب المكتب الفني بيظهر بأكونت المكتب بس'); return; }
     if (t === 'office' && !OF.open){ ofStart(); return; }
     return _gt.apply(this, arguments);
   };
@@ -6230,6 +6240,7 @@ function ofLinkSave(){
   render = function(){
     var hh = cur();
     if (hh && hh.t === 'office'){
+      if (!ofAllowed()){ state.stack = [{t:'projects'}]; return _r.apply(this, arguments); }
       if (!OF.open){ return _r.apply(this, arguments); }
       document.body.classList.add('ofmode');
       el('hdr').innerHTML = header();
@@ -6261,7 +6272,10 @@ function drwItems(){
     ['about', '⚙', 'الإعدادات', 'النسخ الاحتياطي والقفل']
   ];
   /* عناصر بقت جاهزة بس: طلبية الحديد بتظهر لما شاشتها تكون متسطبة */
-  return items.filter(function(it){ return it[0] !== 'rebar' || typeof rbView === 'function'; });
+  return items.filter(function(it){
+    if (it[0] === 'office' && !ofAllowed()) return false;
+    return it[0] !== 'rebar' || typeof rbView === 'function';
+  });
 }
 function drwCur(){
   var t = cur() ? cur().t : 'projects';
