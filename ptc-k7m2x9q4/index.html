@@ -1397,13 +1397,13 @@ function resolveRow(v){
   var t = vType(v), b = vBase(v), best = null, lr = localRows(), ln = Object.keys(lr);
   for (var q = 0; q < ln.length; q++){
     var lrow = lr[ln[q]];
-    if (lrow.project !== v.project || lrow.type !== t || lrow.basement !== b) continue;
+    if (!ofProjMatch(lrow.project, v.project) || !ofTypeMatch(lrow.type, t) || lrow.basement !== b) continue;
     if ((lrow.villas || []).indexOf(String(v.id)) >= 0) return +ln[q];
   }
   for (var i = 0; i < ROWS.length; i++){
     var r = ROWS[i];
     if (r.local) continue;
-    if (r.project !== v.project || r.type !== t) continue;
+    if (!ofProjMatch(r.project, v.project) || !ofTypeMatch(r.type, t)) continue;
     var pl = plotsOf(r);
     if (pl.length){
       if (pl.indexOf(String(v.id)) < 0) continue;
@@ -1515,6 +1515,10 @@ function ofVillaRows(v){
       if (!ofProjMatch(r.project, v.project)) return;
       out.push(rowQ(+k));
     });
+  } catch(e){}
+  try {
+    var cr = copyRows()[vkey(v)];
+    if (cr && cr.q) out.push(cr);
   } catch(e){}
   return out;
 }
@@ -6139,32 +6143,36 @@ function ofTypeTakeoff(p, t){
   var k = p + '|' + t, hit = OFTK[k];
   if (hit && hit.rev === OFTREV) return hit.v;
   var rows = ofTakeoffRows(p, t);
+  var extra = [];
   try {
     var seenN = {};
     rows.forEach(function(r){ seenN[r.n] = 1; });
     (byProj[p] || []).forEach(function(v){
       if (!ofTypeMatch(vType(v), t)) return;
       var n = resolveRow(v);
-      if (n == null || seenN[n]) return;
-      var rr = QS[n];
-      if (!rr) return;
-      seenN[n] = 1; rows.push(rr);
+      if (n != null && !seenN[n] && QS[n]){ seenN[n] = 1; rows.push(QS[n]); }
+      ofVillaRows(v).forEach(function(qq){ if (qq && qq.q) extra.push(qq); });
     });
   } catch(e){}
   var anyC = false, anyS = false;
+  function scanQ(q, items){
+    if (!q) return;
+    items.forEach(function(it){
+      var o = q[it.key] || {};
+      if (ofNum(o.c) > 0) anyC = true;
+      var sv = (o.s === null || o.s === undefined || o.s === '') ? null : ofNum(o.s);
+      if (sv !== null && sv > 0) anyS = true;
+    });
+  }
   rows.forEach(function(r){
     var rq = null;
     try { rq = rowQ(r.n); } catch(e){ rq = null; }
     if (!rq || !rq.q) return;
-    var items = smApplicable(r);
-    items.forEach(function(it){
-      var q = rq.q[it.key] || {};
-      var c = ofNum(q.c);
-      var sv = (q.s === null || q.s === undefined || q.s === '') ? null : ofNum(q.s);
-      if (c > 0) anyC = true;
-      if (sv !== null && sv > 0) anyS = true;
-    });
+    var items = [];
+    try { items = smApplicable(r); } catch(e){ items = ITEMS; }
+    scanQ(rq.q, items);
   });
+  extra.forEach(function(qq){ scanQ(qq.q, ITEMS); });
   var shop = false;
   try {
     shop = ofLinks('tp|' + p + '|' + t).some(function(x){ return /شوب|shop/i.test(String((x && x.n) || '')); });
@@ -6232,6 +6240,8 @@ function ofState(v){
   var ownR = null;
   try { ownR = villaRowEff(v); } catch(e){ ownR = null; }
   var ownC = ofRowAny(ownR, 'c'), ownS = ofRowAny(ownR, 's');
+  if (ownR && !ownC && ofNum(ownR.totalC) > 0) ownC = true;
+  if (ownR && !ownS && ownR.steelKnown && ofNum(ownR.totalS) > 0) ownS = true;
   if (!ownC || !ownS){
     try {
       ofVillaRows(v).forEach(function(rr){
