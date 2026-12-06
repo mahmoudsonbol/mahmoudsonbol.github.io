@@ -425,6 +425,43 @@ html.dark .ofinp input,html.dark .ofsec input,html.dark .ofsec textarea{backgrou
 html.dark .ofstep{color:#8FD3B0;background:rgba(143,211,176,.14);border-color:rgba(143,211,176,.30)}
 
 </style>
+<style>
+/* ===== طلبية الحديد بالمقاسات ===== */
+.rbhero{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 10px}
+.rbhero .t{font-size:11px;color:var(--mut);font-weight:700}
+.rbhero .v{font-size:30px;font-weight:800;color:var(--tx);line-height:1.15;letter-spacing:-.5px}
+.rbhero .v small{font-size:12px;font-weight:700;color:var(--mut);margin-inline-start:4px}
+.rbkpis{display:flex;gap:8px;margin-top:10px}
+.rbkpi{flex:1;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.rbkpi b{display:block;font-size:14px;color:var(--tx);font-weight:800}
+.rbkpi span{font-size:10px;color:var(--mut)}
+.rbtbl{width:100%;border-collapse:collapse;font-size:11.5px}
+.rbtbl th{font-size:10px;color:var(--mut);font-weight:700;text-align:right;padding:7px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+.rbtbl td{padding:8px 6px;border-bottom:1px solid var(--line);color:var(--tx);white-space:nowrap}
+.rbtbl td.n{direction:ltr;text-align:left;font-variant-numeric:tabular-nums}
+.rbtbl tr:last-child td{border-bottom:0}
+.rbdia{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:22px;border-radius:7px;
+  background:var(--pri-soft);color:var(--pri);border:1px solid var(--line);font-weight:800;font-size:11px;direction:ltr}
+.rbtot{background:var(--soft);font-weight:800}
+.rbsrc{font-size:9px;color:var(--mut);border:1px solid var(--line);border-radius:20px;padding:1px 7px}
+.rbsrc.dxf{color:var(--pri);border-color:var(--line);background:var(--pri-soft)}
+.rbcmp{margin-top:10px;font-size:11px;color:var(--ink2);background:var(--soft);border:1px solid var(--line);
+  border-radius:12px;padding:10px 12px;line-height:1.7}
+.rbcmp b{color:var(--tx)}
+.rbdias{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.rbdias button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:20px;
+  padding:7px 13px;font-size:12px;font-family:inherit;font-weight:800;cursor:pointer;direction:ltr}
+.rbdias button.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.rbrow{display:flex;gap:8px}
+.rbrow>div{flex:1}
+.rbcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.rbcard h4{margin:0 0 4px;font-size:13px;color:var(--tx);font-weight:800}
+.rbcard p{margin:0;font-size:11px;color:var(--mut);line-height:1.6}
+.rbln{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:11.5px}
+.rbln:last-child{border-bottom:0}
+.rbln .x{margin-inline-start:auto;border:0;background:none;color:var(--red);font-size:15px;cursor:pointer;padding:0 4px}
+
+</style>
 </head>
 <body>
 <header id="hdr"></header>
@@ -6094,13 +6131,15 @@ function drwItems(){
     ['projects', '▦', 'المشاريع', 'كل المشاريع والفلل'],
     ['search', '⌕', 'بحث', 'دور على مارك أو فيلا'],
     ['totals', '∑', 'الإجماليات', 'خرسانة وحديد وأسمنت'],
+    ['rebar', '⌗', 'طلبية الحديد', 'أقطار وأطوال وأوزان'],
     ['missing', '⚑', 'المتابعة', 'بدون حصر · الموقف · الطلبيات'],
     ['office', '▤', 'متابعة المكتب الفني', (typeof OFR !== 'undefined' && OFR && (typeof OF !== 'undefined' && OF.open) ? 'مفتوحة' : 'مقفولة بكود')],
     ['log', '≡', 'سجل التعديلات', 'كل اللي اتغير'],
     ['account', '⇄', 'تبديل الحساب', 'الحسابات على الجهاز'],
     ['about', '⚙', 'الإعدادات', 'النسخ الاحتياطي والقفل']
   ];
-  return items;
+  /* عناصر بقت جاهزة بس: طلبية الحديد بتظهر لما شاشتها تكون متسطبة */
+  return items.filter(function(it){ return it[0] !== 'rebar' || typeof rbView === 'function'; });
 }
 function drwCur(){
   var t = cur() ? cur().t : 'projects';
@@ -6271,5 +6310,164 @@ function drwBoot(){
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', drwBoot);
 else drwBoot();
 setTimeout(drwBoot, 400); setTimeout(drwBoot, 1500);
+
+</script>
+
+<script>
+/* ===== نسخة احتياطية: تصدير واستيراد كل بيانات التطبيق ===== */
+var BKP = { pending: null };
+
+function bkKeys(){
+  var out = [];
+  try {
+    for (var i = 0; i < localStorage.length; i++){
+      var k = localStorage.key(i);
+      if (k && k.indexOf('sonbol_') === 0) out.push(k);
+    }
+  } catch(e){}
+  return out.sort();
+}
+function bkCounts(){
+  var o = {};
+  try { o = JSON.parse(localStorage.getItem('sonbol_ptc_v1') || '{}') || {}; } catch(e){ o = {}; }
+  var rows = o.rows ? Object.keys(o.rows).length : 0;
+  var villas = o.villas ? Object.keys(o.villas).length : 0;
+  var logs = (o.log && o.log.length) || 0;
+  var loc = (o.localRows && Object.keys(o.localRows).length) || 0;
+  return { rows: rows, villas: villas, log: logs, local: loc };
+}
+function bkExport(){
+  var pack = { app: 'SONBOL PTC', kind: 'backup', version: 1, at: new Date().toISOString(), keys: {} };
+  bkKeys().forEach(function(k){
+    var v = localStorage.getItem(k);
+    try { pack.keys[k] = JSON.parse(v); } catch(e){ pack.keys[k] = v; }
+  });
+  var d = new Date();
+  function p2(n){ return ('0' + n).slice(-2); }
+  var name = 'sonbol-ptc-backup-' + d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()) +
+    '-' + p2(d.getHours()) + p2(d.getMinutes()) + '.json';
+  var blob = new Blob([JSON.stringify(pack, null, 1)], { type: 'application/json' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url; a.download = name;
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); }, 1500);
+  try { OV.lastBk = pack.at; saveOV(); } catch(e){}
+  bkMsg('اتنزلت نسخة: ' + name + ' — ' + (Object.keys(pack.keys).length) + ' مجموعة بيانات');
+  setTimeout(function(){ render(); }, 400);
+}
+function bkMsg(t){
+  var m = el('bkMsg'); if (m) m.textContent = t || '';
+}
+function bkPick(input){
+  var f = input && input.files && input.files[0];
+  if (!f){ return; }
+  var rd = new FileReader();
+  rd.onload = function(){
+    var pack = null;
+    try { pack = JSON.parse(rd.result); } catch(e){ bkMsg('الملف مش JSON صالح'); input.value = ''; return; }
+    if (!pack || !pack.keys || !pack.keys['sonbol_ptc_v1']){ bkMsg('الملف مش نسخة من التطبيق'); input.value = ''; return; }
+    BKP.pending = pack;
+    var c = { rows: 0, villas: 0, log: 0 };
+    try {
+      var o = pack.keys['sonbol_ptc_v1'];
+      c.rows = o.rows ? Object.keys(o.rows).length : 0;
+      c.villas = o.villas ? Object.keys(o.villas).length : 0;
+      c.log = (o.log && o.log.length) || 0;
+    } catch(e){}
+    var when = '';
+    try { when = new Date(pack.at).toLocaleString('ar-EG'); } catch(e){ when = pack.at || ''; }
+    openSheet('<div class="sh-title">استيراد نسخة احتياطية</div>' +
+      '<div class="sh-sub">الملف بتاريخ ' + esc(when) + ' · فيه ' + Object.keys(pack.keys).length + ' مجموعة بيانات.</div>' +
+      '<div class="ofhint" style="margin-top:10px">' +
+        '<b>النسخة فيها:</b> ' + c.rows + ' سطر حصر معدّل · ' + c.villas + ' فيلا معدّلة · ' + c.log + ' حركة في السجل.' +
+      '</div>' +
+      '<div class="ofwarn" style="margin-top:10px">الاستبدال بيمسح اللي على الجهاز دلوقتي ويحط مكانه اللي في الملف. الدمج بيضيف الناقص بس ومش بيمسح حاجة.</div>' +
+      '<div class="acts" style="margin-top:12px">' +
+        '<button class="btn danger" onclick="bkApply(\'replace\')">استبدال كل البيانات</button>' +
+        '<button class="btn" onclick="bkApply(\'merge\')">دمج</button>' +
+        '<button class="btn ghost" onclick="closeSheet()">إلغاء</button>' +
+      '</div>');
+    input.value = '';
+  };
+  rd.readAsText(f);
+}
+function bkDeepMerge(a, b){
+  /* a = الموجود، b = الجاي من الملف — بنضيف الناقص بس */
+  if (Array.isArray(a) && Array.isArray(b)){
+    var seen = {}, out = a.slice();
+    a.forEach(function(x){ try { seen[JSON.stringify(x)] = 1; } catch(e){} });
+    b.forEach(function(x){
+      var k = '';
+      try { k = JSON.stringify(x); } catch(e){}
+      if (k && !seen[k]){ seen[k] = 1; out.push(x); }
+    });
+    return out;
+  }
+  if (a && b && typeof a === 'object' && typeof b === 'object'){
+    Object.keys(b).forEach(function(k){
+      if (!(k in a)) a[k] = b[k];
+      else a[k] = bkDeepMerge(a[k], b[k]);
+    });
+    return a;
+  }
+  return (a === undefined || a === null || a === '') ? b : a;
+}
+function bkApply(mode){
+  var pack = BKP.pending;
+  if (!pack){ closeSheet(); return; }
+  var n = 0;
+  try {
+    if (mode === 'replace'){
+      bkKeys().forEach(function(k){ if (!(k in pack.keys)) localStorage.removeItem(k); });
+      Object.keys(pack.keys).forEach(function(k){
+        var v = pack.keys[k];
+        localStorage.setItem(k, typeof v === 'string' ? v : JSON.stringify(v));
+        n++;
+      });
+    } else {
+      Object.keys(pack.keys).forEach(function(k){
+        if (k === 'sonbol_master_v1') return;            /* بيانات المصدر مش بتتدمج */
+        var cur = null;
+        try { cur = JSON.parse(localStorage.getItem(k) || 'null'); } catch(e){ cur = null; }
+        if (cur === null || cur === undefined){
+          var v = pack.keys[k];
+          localStorage.setItem(k, typeof v === 'string' ? v : JSON.stringify(v));
+        } else {
+          var merged = bkDeepMerge(cur, pack.keys[k]);
+          localStorage.setItem(k, JSON.stringify(merged));
+        }
+        n++;
+      });
+    }
+    BKP.pending = null;
+    closeSheet();
+    toast((mode === 'replace' ? 'اترجعت النسخة' : 'اتدمجت النسخة') + ' — ' + n + ' مجموعة');
+    setTimeout(function(){ location.reload(); }, 900);
+  } catch(e){
+    bkMsg('فشل الاستيراد: ' + e.message);
+  }
+}
+
+/* بطاقة النسخة الاحتياطية في الإعدادات */
+(function(){
+  if (typeof viewAbout !== 'function') return;
+  var _a = viewAbout;
+  viewAbout = function(){
+    var last = '';
+    try { if (OV.lastBk){ last = new Date(OV.lastBk).toLocaleString('ar-EG'); } } catch(e){}
+    var card = '<div class="rbcard" style="margin-top:10px"><h4>نسخة احتياطية</h4>' +
+      '<p>تصدير كل حاجة في ملف واحد: المشاريع، الحصر والتعديلات، الموقف التنفيذي، متابعة المكتب الفني، الأكونتات، والإعدادات.</p>' +
+      '<div style="display:flex;gap:8px;margin-top:10px">' +
+        '<button class="btn" style="margin-top:0" onclick="bkExport()">تصدير نسخة (JSON)</button>' +
+        '<button class="btn ghost" style="margin-top:0" onclick="document.getElementById(\'bkFile\').click()">استيراد من ملف</button>' +
+      '</div>' +
+      '<input type="file" id="bkFile" accept=".json,application/json" style="display:none" onchange="bkPick(this)">' +
+      '<div class="ofhint" id="bkMsg" style="margin-top:8px">' + (last ? 'آخر نسخة اتصدّرت: ' + esc(last) : 'لسه مفيش نسخة اتصدّرت من الجهاز ده.') + '</div>' +
+      '</div>';
+    var s = _a.apply(this, arguments);
+    return s.replace('<div class="ptitle">عن التطبيق</div>', '<div class="ptitle">عن التطبيق</div>' + card);
+  };
+})();
 
 </script>
