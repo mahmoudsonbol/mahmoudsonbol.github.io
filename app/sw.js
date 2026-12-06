@@ -1,5 +1,5 @@
 /* بصائر — service worker موحّد: الصفحات والنصوص والمصحف والقرآن والخطوط + وسائط محفوظة */
-const VERSION = 'v8';
+const VERSION = 'v9';
 const SHELL = 'qasas-shell-' + VERSION;
 const MEDIA = 'qasas-media-v1';
 const VIDEO = 'qasas-video-v1';
@@ -13,6 +13,8 @@ const SHELL_FILES = [
   '/app/data.json', '/app/feed-stories.xml', '/app/hub-bg.css',
   '/app/hub.webmanifest', '/app/manifest.webmanifest', '/app/player-manifest.json',
   '/app/player-192.png', '/app/player-512.png', '/app/player-maskable-512.png',
+  '/app/talween.html', '/app/vendor/pdf.min.js', '/app/vendor/pdf.worker.min.js',
+  '/app/talween/covers/b-0cb9fc09.jpg', '/app/talween/covers/b-d2ee2975.jpg', '/app/talween/covers/b-87f726d6.jpg', '/app/talween/covers/b-7ed183e7.jpg', '/app/talween/covers/b-c8ff24bb.jpg', '/app/talween/covers/b-3bb65848.jpg', '/app/talween/covers/b-98d8bb17.jpg', '/app/talween/covers/b-88350b0d.jpg', '/app/talween/covers/b-c4ec9a54.jpg', '/app/talween/covers/b-56d79ae5.jpg', '/app/talween/covers/b-b5a81907.jpg', '/app/talween/covers/b-5fca623f.jpg', '/app/talween/covers/b-bb2feaf0.jpg', '/app/talween/covers/b-c080a303.jpg', '/app/talween/covers/b-fdd86d09.jpg', '/app/talween/covers/b-5e6dc390.jpg', '/app/talween/covers/b-68b1521c.jpg', '/app/talween/covers/b-39248f56.jpg', '/app/talween/covers/b-f415a0a1.jpg', '/app/talween/covers/b-d4eaf3d5.jpg', '/app/talween/covers/b-551aa568.jpg', '/app/talween/covers/b-15911c6f.jpg', '/app/talween/covers/b-22e92f55.jpg',
   '/app/icon.svg', '/app/icon-192.png', '/app/icon-512.png', '/app/icon-maskable-512.png', '/app/apple-touch-icon.png', '/app/basaer-qr.svg', '/app/offline.js', '/app/tgplay.js',
   '/app/stats.html', '/app/count.js'
 ];

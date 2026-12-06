@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>أنشطة وتلوين — قصص الأنبياء</title>
+<meta name="description" content="كتب أنشطة وتلوين قصص الأنبياء — لوّن على الشاشة أو اطبع النسخة الورقية">
+<meta name="theme-color" content="#0d3b2e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="أنشطة وتلوين">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  :root{--bg:#0b211a;--card:#123128;--card2:#0f2b22;--line:#1d4a3c;--gold:#d8b45a;--gold2:#b8933d;--txt:#f2ede1;--muted:#a8bfb4}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",Arial,sans-serif;min-height:100vh}
+  header{background:linear-gradient(160deg,#0d3b2e,#0b211a);border-bottom:2px solid var(--gold2);padding:18px 16px 14px;text-align:center;position:sticky;top:0;z-index:5}
+  header h1{font-size:23px;color:var(--gold);margin:0;letter-spacing:.5px}
+  header p{color:var(--muted);font-size:12.5px;margin:6px 0 0}
+  .sadaqa{color:var(--gold);opacity:.9}
+  main{max-width:900px;margin:0 auto;padding:14px 14px 40px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+  .bk{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;text-decoration:none;color:inherit;display:block}
+  .bk:active{border-color:var(--gold2)}
+  .bk img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;display:block;background:#0a1f18}
+  .bk .t{padding:9px 10px 11px}
+  .bk .t b{display:block;font-size:13px;line-height:1.45;color:var(--txt)}
+  .bk .t span{font-size:10.5px;color:var(--muted)}
+  .bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+  .bar .bk2{background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:8px 12px;font-size:13px;font-family:inherit;cursor:pointer}
+  .bar h2{font-size:15px;margin:0;flex:1;min-width:120px;color:var(--gold)}
+  .pg{display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px}
+  .pg button{background:none;border:0;color:var(--txt);font-size:16px;padding:2px 8px;cursor:pointer}
+  .pg span{font-size:12.5px;color:var(--muted);direction:ltr;padding:0 4px}
+  .stage{position:relative;background:#fff;border-radius:12px;overflow:hidden;line-height:0;border:1px solid var(--line)}
+  .stage canvas{display:block;width:100%;height:auto;touch-action:none}
+  #fg{position:absolute;inset:0}
+  .tools{margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}
+  .pal{display:flex;flex-wrap:wrap;gap:7px}
+  .sw{width:30px;height:30px;border-radius:50%;border:2px solid #00000033;cursor:pointer;padding:0}
+  .sw.on{outline:3px solid var(--gold);outline-offset:2px}
+  .row2{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .row2 button{background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:8px 12px;font-size:12.5px;font-family:inherit;cursor:pointer}
+  .row2 button.on{background:var(--gold);color:#1c1c1c;border-color:var(--gold)}
+  .row2 .sp{flex:1}
+  .hint{font-size:11px;color:var(--muted);margin-top:8px;line-height:1.7}
+  footer{text-align:center;color:var(--muted);font-size:12px;padding:18px 12px 30px;border-top:1px solid var(--line);margin-top:20px}
+  footer a{color:var(--gold);text-decoration:none}
+  .loading{padding:30px;text-align:center;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <h1>أنشطة وتلوين</h1>
+  <p>كتب أنشطة وتلوين قصص الأنبياء — لوّن على الشاشة أو اطبع النسخة الورقية</p>
+  <p class="sadaqa">صدقة جارية عن د/أسماء سنبل</p>
+</header>
+<main>
+  <div id="grid" class="grid"></div>
+  <section id="viewer" style="display:none">
+    <div class="bar">
+      <button class="bk2" onclick="closeBook()">› رجوع</button>
+      <h2 id="vTitle"></h2>
+      <div class="pg">
+        <button onclick="prevPage()" aria-label="السابق">›</button>
+        <span id="pgNum">1 / 10</span>
+        <button onclick="nextPage()" aria-label="التالي">‹</button>
+      </div>
+    </div>
+    <div class="stage"><canvas id="bg"></canvas><canvas id="fg"></canvas></div>
+    <div class="tools">
+      <div class="pal" id="pal"></div>
+      <div class="row2">
+        <button id="bEraser" onclick="setEraser()">ممحاة</button>
+        <button onclick="undo()">تراجع</button>
+        <button onclick="clearAll()">مسح التلوين</button>
+        <span class="sp"></span>
+        <button onclick="savePng()">حفظ الصورة</button>
+        <button onclick="printPage()">اطبع</button>
+        <a class="row2" href="#" id="pdfLink" target="_blank" rel="noopener" style="text-decoration:none"><button>الملف PDF</button></a>
+      </div>
+      <div class="hint">لوّن بإصبعك أو بالماوس. «حفظ الصورة» بينزّل اللي لوّنته، و«اطبع» بيطبع الصفحة فاضية للتلوين بالقلم.</div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="sadaqa" style="color:var(--gold);font-size:13px">صدقة جارية عن د/أسماء سنبل</div>
+  <div style="margin-top:4px">Eng /Mahmoud Sonbol</div>
+  <div style="margin-top:12px"><a href="./">تطبيق قصص الأنبياء</a> · <a href="podcast.html">بودكاست</a></div>
+</footer>
+<script src="vendor/pdf.min.js"></script>
+<script>
+var BOOKS = [{"id": "b-0cb9fc09", "t": "آل عمران ومريم في المحراب", "p": 10}, {"id": "b-d2ee2975", "t": "الأعمى والأبرص والأقرع ونعمة الله", "p": 10}, {"id": "b-87f726d6", "t": "صاحب الجنتين والبستانان", "p": 10}, {"id": "b-7ed183e7", "t": "مريم وزكريا ويحيى ودعاء المحراب", "p": 10}, {"id": "b-c8ff24bb", "t": "أصحاب الرّس", "p": 10}, {"id": "b-3bb65848", "t": "سيدنا آدم عليه السلام", "p": 10}, {"id": "b-98d8bb17", "t": "سيدنا أيوب عليه السلام", "p": 10}, {"id": "b-88350b0d", "t": "سيدنا إبراهيم عليه السلام", "p": 10}, {"id": "b-c4ec9a54", "t": "سيدنا حزقيل عليه السلام", "p": 10}, {"id": "b-56d79ae5", "t": "ذو القرنين والسد العظيم", "p": 10}, {"id": "b-b5a81907", "t": "سيدنا ذو الكفل عليه السلام", "p": 10}, {"id": "b-5fca623f", "t": "أصحاب السبت وقرية البحر", "p": 10}, {"id": "b-bb2feaf0", "t": "سيدنا شعيب عليه السلام", "p": 10}, {"id": "b-c080a303", "t": "سيدنا شيث عليه السلام", "p": 10}, {"id": "b-fdd86d09", "t": "سيدنا صالح عليه السلام", "p": 10}, {"id": "b-5e6dc390", "t": "سيدنا موسى عليه السلام", "p": 10}, {"id": "b-68b1521c", "t": "سيدنا نوح عليه السلام", "p": 10}, {"id": "b-39248f56", "t": "سيدنا هود عليه السلام", "p": 10}, {"id": "b-f415a0a1", "t": "سيدنا يوسف عليه السلام", "p": 10}, {"id": "b-d4eaf3d5", "t": "سيدنا يوشع بن نون", "p": 10}, {"id": "b-551aa568", "t": "سيدنا يونس عليه السلام", "p": 10}, {"id": "b-15911c6f", "t": "طالوت الملك الصالح", "p": 10}, {"id": "b-22e92f55", "t": "فتية الكهف ونومهم 309 سنة", "p": 10}];
+var pdfjsLib = window['pdfjsLib'];
+if (pdfjsLib && pdfjsLib.GlobalWorkerOptions) pdfjsLib.GlobalWorkerOptions.workerSrc = 'vendor/pdf.worker.min.js';
+
+var COLORS = ['#e63946','#f4a261','#ffd166','#8ac926','#2a9d8f','#00a8e8','#4361ee','#9d4edd','#ff70a6','#ffffff','#111111','#8d5524','#c68642','#f5deb3','#b5b5b5','#ff8c00'];
+var ST = { id:null, page:1, pages:10, doc:null, color:'#e63946', size:14, eraser:false, strokes:[], drawing:false };
+
+function renderGrid(){
+  var g = document.getElementById('grid');
+  g.innerHTML = BOOKS.map(function(b){
+    return '<a class="bk" href="#b=' + b.id + '">' +
+      '<img loading="lazy" src="talween/covers/' + b.id + '.jpg" alt="' + esc(b.t) + '">' +
+      '<div class="t"><b>' + esc(b.t) + '</b><span>' + b.p + ' صفحات</span></div></a>';
+  }).join('');
+}
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function byId(id){ for (var i=0;i<BOOKS.length;i++) if (BOOKS[i].id===id) return BOOKS[i]; return null; }
+
+function openBook(id){
+  var b = byId(id); if (!b) { location.hash=''; return; }
+  ST.id = id; ST.page = 1; ST.pages = b.p || 10; ST.strokes = [];
+  document.getElementById('grid').style.display = 'none';
+  document.getElementById('viewer').style.display = 'block';
+  document.getElementById('vTitle').textContent = b.t;
+  document.getElementById('pdfLink').href = 'talween/pdf/' + id + '.pdf';
+  document.getElementById('pdfLink').setAttribute('download','');
+  loadPage();
+}
+function closeBook(){
+  ST.id = null; ST.doc = null;
+  document.getElementById('viewer').style.display = 'none';
+  document.getElementById('grid').style.display = 'grid';
+  location.hash = '';
+  window.scrollTo({top:0});
+}
+function nextPage(){ if (ST.page < ST.pages){ ST.page++; ST.strokes=[]; loadPage(); } }
+function prevPage(){ if (ST.page > 1){ ST.page--; ST.strokes=[]; loadPage(); } }
+
+function fitCanvas(){
+  var stage = document.querySelector('.stage');
+  var w = stage.clientWidth || 360;
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var vp = ST.pageVp;
+  var h = Math.round(w * (vp.height / vp.width));
+  ['bg','fg'].forEach(function(k){
+    var c = document.getElementById(k);
+    c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
+    c.style.height = h + 'px';
+  });
+  return {w:w, h:h, dpr:dpr};
+}
+
+function loadPage(){
+  var url = 'talween/pdf/' + ST.id + '.pdf';
+  document.getElementById('pgNum').textContent = ST.page + ' / ' + ST.pages;
+  var go = function(doc){
+    ST.doc = doc;
+    doc.getPage(ST.page).then(function(page){
+      var base = page.getViewport({scale:1});
+      ST.pageVp = base;
+      var dims = fitCanvas();
+      var scale = (dims.w * dims.dpr) / base.width;
+      var vp = page.getViewport({scale:scale});
+      var bg = document.getElementById('bg');
+      var ctx = bg.getContext('2d');
+      ctx.fillStyle = '#fff'; ctx.fillRect(0,0,bg.width,bg.height);
+      page.render({canvasContext: ctx, viewport: vp}).promise.then(function(){
+        clearOverlay();
+        window.__pageBitmap = null;
+      });
+    });
+  };
+  if (ST.doc && ST.docUrl === url){ go(ST.doc); return; }
+  if (!pdfjsLib){ return; }
+  pdfjsLib.getDocument({url:url, disableRange:true, disableStream:true}).promise.then(function(doc){ ST.docUrl = url; go(doc); });
+}
+
+function clearOverlay(){
+  var fg = document.getElementById('fg');
+  fg.getContext('2d').clearRect(0,0,fg.width,fg.height);
+  ST.strokes = [];
+}
+function pt(e){
+  var c = document.getElementById('fg'), r = c.getBoundingClientRect();
+  var x = (e.clientX - r.left) * (c.width / r.width);
+  var y = (e.clientY - r.top) * (c.height / r.height);
+  return {x:x, y:y};
+}
+function strokeStart(e){
+  if (!ST.id) return;
+  ST.drawing = true;
+  var p = pt(e);
+  ST.strokes.push({c: ST.color, s: ST.size * (document.getElementById('fg').width / 390), e: ST.eraser, pts:[p]});
+  drawStroke(ST.strokes[ST.strokes.length-1]);
+  e.preventDefault();
+}
+function strokeMove(e){
+  if (!ST.drawing) return;
+  var s = ST.strokes[ST.strokes.length-1]; if (!s) return;
+  s.pts.push(pt(e)); drawStroke(s); e.preventDefault();
+}
+function strokeEnd(){ ST.drawing = false; }
+function drawStroke(s){
+  var fg = document.getElementById('fg'), ctx = fg.getContext('2d');
+  ctx.save();
+  ctx.globalCompositeOperation = s.e ? 'destination-out' : 'source-over';
+  ctx.strokeStyle = s.c; ctx.lineWidth = s.s; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.beginPath();
+  if (s.pts.length === 1){ ctx.arc(s.pts[0].x, s.pts[0].y, s.s/2, 0, Math.PI*2); ctx.fillStyle = s.c; ctx.fill(); }
+  else {
+    ctx.moveTo(s.pts[0].x, s.pts[0].y);
+    for (var i=1;i<s.pts.length;i++) ctx.lineTo(s.pts[i].x, s.pts[i].y);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+function redraw(){
+  var fg = document.getElementById('fg'), ctx = fg.getContext('2d');
+  ctx.clearRect(0,0,fg.width,fg.height);
+  ST.strokes.forEach(drawStroke);
+}
+function undo(){ ST.strokes.pop(); redraw(); }
+function clearAll(){ clearOverlay(); }
+function setColor(c){ ST.color = c; ST.eraser = false; document.getElementById('bEraser').classList.remove('on');
+  [].forEach.call(document.querySelectorAll('.sw'), function(b){ b.classList.toggle('on', b.getAttribute('data-c')===c); }); }
+function setEraser(){ ST.eraser = true; document.getElementById('bEraser').classList.add('on'); }
+
+function savePng(){
+  var bg = document.getElementById('bg'), fg = document.getElementById('fg');
+  var out = document.createElement('canvas');
+  out.width = bg.width; out.height = bg.height;
+  var ctx = out.getContext('2d');
+  ctx.drawImage(bg,0,0); ctx.drawImage(fg,0,0);
+  var b = byId(ST.id);
+  var a = document.createElement('a');
+  a.download = 'talween-' + (b ? b.t : 'page') + '-p' + ST.page + '.png';
+  a.href = out.toDataURL('image/png');
+  document.body.appendChild(a); a.click(); a.remove();
+}
+function printPage(){
+  var bg = document.getElementById('bg');
+  var w = window.open('', '_blank');
+  if (!w) return;
+  w.document.write('<!doctype html><html dir="rtl"><head><meta charset="utf-8"><title>طباعة — ' +
+    esc((byId(ST.id)||{}).t || '') + '</title><style>@page{size:A4;margin:8mm}body{margin:0}img{width:100%;display:block}</style></head>' +
+    '<body><img src="' + bg.toDataURL('image/png') + '" onload="setTimeout(function(){window.print()},300)"></body></html>');
+  w.document.close();
+}
+
+/* ---- events ---- */
+(function(){
+  var fg = document.getElementById('fg');
+  fg.addEventListener('pointerdown', strokeStart);
+  fg.addEventListener('pointermove', strokeMove);
+  fg.addEventListener('pointerup', strokeEnd);
+  fg.addEventListener('pointercancel', strokeEnd);
+  fg.addEventListener('pointerleave', strokeEnd);
+  var pal = document.getElementById('pal');
+  pal.innerHTML = COLORS.map(function(c){ return '<button class="sw" data-c="' + c + '" style="background:' + c + '" onclick="setColor(\'' + c + '\')"></button>'; }).join('');
+  setColor(COLORS[0]);
+  window.addEventListener('resize', function(){ if (ST.id){ var dims = fitCanvas(); if (ST.doc) loadPage(); } });
+  window.addEventListener('hashchange', route);
+  renderGrid(); route();
+})();
+function route(){
+  var h = location.hash || '';
+  if (h.indexOf('#b=') === 0){ openBook(h.slice(3)); }
+  else if (ST.id){ closeBook(); }
+}
+</script>
+</body>
+</html>
