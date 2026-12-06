@@ -372,6 +372,11 @@ td.num .pen{color:var(--gold);font-size:9px;margin-inline-start:4px}
 .oferr{color:var(--red);font-size:11.5px;margin-top:7px;min-height:14px}
 .ofsec{margin-top:14px}
 .ofsec label{display:block;font-size:11.5px;font-weight:700;color:var(--tx);margin-bottom:6px}
+.ofq{width:100%;border-collapse:collapse;font-size:10.5px;margin-top:6px}
+.ofq th{background:var(--soft);color:var(--mut);font-size:9px;font-weight:700;padding:5px 6px;text-align:right;border-bottom:1px solid var(--line)}
+.ofq td{padding:4px 6px;border-bottom:1px solid var(--line);color:var(--tx)}
+.ofq td.n{direction:ltr;text-align:left;font-variant-numeric:tabular-nums}
+.ofq tr.tot td{font-weight:800;background:var(--soft)}
 .ofro{display:flex;align-items:center;gap:8px;padding:9px 11px;border:1px solid var(--line);border-radius:10px;
   background:var(--soft);margin-top:4px}
 .ofro b{font-size:12.5px;color:var(--tx);font-weight:800}
@@ -6005,7 +6010,37 @@ function ofTSave(p, t, patch){
 }
 function ofNoType(v){ var t = String(vType(v) == null ? '' : vType(v)).trim(); return (!t || t === '\u2014'); }
 function ofTypeRec(v){ return ofNoType(v) ? {} : ofTGet(v.project, vType(v)); }
-var OFTREV = 1, OFTK = {};
+var OFTREV = 1, OFTK = {}, OFQK = {};
+function ofTypeQty(p, t){
+  var k = p + '|' + t, hit = OFQK[k];
+  if (hit && hit.rev === OFTREV) return hit.v;
+  var rows = [];
+  try {
+    (typeof ROWS !== 'undefined' ? ROWS : []).forEach(function(r){
+      if (r && String(r.project) === String(p) && String(r.type || '') === String(t)) rows.push(r);
+    });
+  } catch(e){ rows = []; }
+  var out = [];
+  try {
+    ITEMS.forEach(function(it){
+      var c = 0, s = 0, nc = 0, ns = 0;
+      rows.forEach(function(r){
+        var rq = null;
+        try { rq = rowQ(r.n); } catch(e){ rq = null; }
+        if (!rq || !rq.q) return;
+        if (smApplicable(r).map(function(x){ return x.key; }).indexOf(it.key) < 0) return;
+        var q = rq.q[it.key] || {};
+        var cv = Number(q.c) || 0;
+        var sv = (q.s === null || q.s === undefined || q.s === '') ? null : Number(q.s);
+        c += cv; if (cv > 0) nc++;
+        if (sv !== null){ s += sv; ns++; }
+      });
+      out.push({ ar: it.ar || it.key, c: c, s: s, nc: nc, ns: ns });
+    });
+  } catch(e){ out = []; }
+  OFQK[k] = { rev: OFTREV, v: out };
+  return out;
+}
 function ofTypeTakeoff(p, t){
   var k = p + '|' + t, hit = OFTK[k];
   if (hit && hit.rev === OFTREV) return hit.v;
@@ -6380,6 +6415,20 @@ function ofTypePaint(){
     '<div class="ofsec"><label>شوب دروينج</label>' +
     '<div class="ofro"><b>' + esc(tk.shop) + '</b><span class="oftg">أوتوماتيك</span></div>' +
     '<div class="ofhint">«تم» لما يكون على التايب لينك اسمه شوب دروينج.</div></div>' +
+    '<div class="ofsec"><label>أرقام حصر التايب</label>' +
+    (function(){
+      var qs = ofTypeQty(OFT.p, OFT.t);
+      if (!qs.length || !tk.rows) return '<div class="ofhint">مفيش سطور حصر على التايب — مفيش أرقام.</div>';
+      var hh = '<table class="ofq"><thead><tr><th>البند</th><th>خرسانة (م³)</th><th>حديد (طن)</th></tr></thead><tbody>';
+      qs.forEach(function(x){
+        hh += '<tr><td>' + esc(x.ar) + '</td><td class="n">' + (x.c ? x.c.toFixed(2) : '—') + '</td><td class="n">' + (x.ns ? x.s.toFixed(2) : '—') + '</td></tr>';
+      });
+      var tc = 0, ts = 0;
+      qs.forEach(function(x){ tc += x.c; ts += x.s; });
+      hh += '<tr class="tot"><td>الإجمالي</td><td class="n">' + tc.toFixed(2) + '</td><td class="n">' + ts.toFixed(2) + '</td></tr>';
+      return hh + '</tbody></table>';
+    })() +
+    '<div class="ofhint">الفيلا بتاخد أرقام التايب دي افتراضيًا، ولو الاستيراد كتب لها رقم خاص بيها فهو اللي يغلب.</div></div>' +
     '<div class="ofsec"><label>ملاحظة التايب</label>' +
     '<textarea id="ofTNote" class="ofnote" rows="3" placeholder="ملاحظة تنزل على كل فلل التايب">' + esc(OFT.note) + '</textarea>' +
     '<div class="ofhint">بتظهر تحت كل فيلا في التايب، إلا اللي ليها ملاحظة خاصة.</div></div>' +
