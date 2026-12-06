@@ -343,6 +343,7 @@ td.num .pen{color:var(--gold);font-size:9px;margin-inline-start:4px}
 .oftbl .fthead span:nth-child(3){flex:1.1;min-width:0}
 .oftbl .fthead span:nth-child(4){flex:1.2;min-width:0}
 .oftbl .fthead span:nth-child(5){flex:1;min-width:0}
+.oftbl .ftsub{padding:6px 11px;font-size:9px;color:var(--mut);background:var(--soft);border-bottom:1px solid var(--line);line-height:1.5}
 .oftbl .ftrow{padding:8px 11px;border-bottom:1px solid var(--line)}
 .oftbl .ftrow:last-child{border-bottom:0}
 .oftbl .ft1{display:flex;align-items:center;gap:8px}
@@ -371,6 +372,9 @@ td.num .pen{color:var(--gold);font-size:9px;margin-inline-start:4px}
 .oferr{color:var(--red);font-size:11.5px;margin-top:7px;min-height:14px}
 .ofsec{margin-top:14px}
 .ofsec label{display:block;font-size:11.5px;font-weight:700;color:var(--tx);margin-bottom:6px}
+.ofro{display:flex;align-items:center;gap:8px;padding:9px 11px;border:1px solid var(--line);border-radius:10px;
+  background:var(--soft);margin-top:4px}
+.ofro b{font-size:12.5px;color:var(--tx);font-weight:800}
 .ofseg2{display:flex;gap:6px}
 .ofseg2 button{flex:1;border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:10px;
   padding:9px 4px;font-size:11.5px;font-family:inherit;font-weight:700;cursor:pointer}
@@ -3156,6 +3160,9 @@ function printCss(){
     'td{border-bottom:1px solid #DDD;padding:4px;text-align:right;word-break:break-all}' +
     'td.n{direction:ltr;text-align:left;font-variant-numeric:tabular-nums}' +
     'td.st{font-size:9.5px;line-height:1.55;color:#333}' +
+    'table.t8{font-size:9.5px}' +
+    'table.t8 th{font-size:8.5px;padding:4px 3px}' +
+    'table.t8 td{padding:4px 3px}' +
     '.tot{font-weight:700;background:#F4F4F4}' +
     '.foot{margin-top:14px;font-size:9px;color:#666;display:flex;justify-content:space-between}' +
     '@media print{body{padding:0}}';
@@ -6036,12 +6043,14 @@ function ofState(v){
     if (String(type == null ? '' : type).trim() !== '') return { v: type, from: 'type' };
     return { v: '', from: '' };
   }
-  var fD = pick(o.dsg, tr.dsg), fA = pick(o.arc, tr.arc), fF = pick(o.files, tr.files), fN = pick(o.note, tr.note);
+  var fD = pick(o.dsg, tr.dsg), fA = pick(o.arc, tr.arc), fC = pick(o.conc, tr.conc),
+      fS = pick(o.steel, tr.steel), fH = pick(o.shop, tr.shop), fF = pick(o.files, tr.files), fN = pick(o.note, tr.note);
   return {
     dsg: fD.v || 'ناقص', dsgFrom: fD.from,
     arc: fA.v || 'ناقص', arcFrom: fA.from,
-    conc: o.conc || d.conc,
-    steel: o.steel || d.steel,
+    conc: fC.v || 'ناقص', concFrom: fC.from,
+    steel: fS.v || 'ناقص', steelFrom: fS.from,
+    shop: fH.v || 'ناقص', shopFrom: fH.from,
     exec: (o.exec !== undefined && o.exec !== '') ? o.exec : (st && st.phrase ? st.phrase : ''),
     execD: (o.execD !== undefined && o.execD !== '') ? o.execD : (st && st.d ? st.d : ''),
     note: fN.v || '', noteFrom: fN.from,
@@ -6049,7 +6058,7 @@ function ofState(v){
     type: vType(v) || '\u2014', typeRec: tr, noType: ofNoType(v),
     upd: o.u || '',
     derived: d,
-    auto: { conc: !o.conc, steel: !o.steel, dsg: !o.dsg, arc: !o.arc }
+    auto: { conc: !o.conc, steel: !o.steel, shop: !o.shop, dsg: !o.dsg, arc: !o.arc }
   };
 }
 function ofStCls(v){
@@ -6061,13 +6070,13 @@ function ofStSum(s){
   var dsg = (s.dsg === 'تم' && s.arc === 'تم') ? 'تم'
     : ((s.dsg === 'متوقف' || s.arc === 'متوقف') ? 'متوقف'
     : ((s.dsg === 'جاري' || s.arc === 'جاري') ? 'جاري' : 'ناقص'));
-  var tk = (s.conc === 'تم' && s.steel === 'فعلي') ? 'تم'
+  var tk = (s.conc === 'تم' && s.steel === 'تم') ? 'تم'
     : ((s.conc === 'ناقص' && s.steel === 'ناقص') ? 'ناقص' : 'جزئي');
   return {
     dsg: dsg, tk: tk,
     txt: 'تصميم ' + dsg + ' · حصر ' + tk + (s.exec ? ' · موقف: ' + s.exec : ''),
     full: 'تصميم: ' + dsg + ' (إنشائي ' + s.dsg + ' · معماري ' + s.arc + ') · حصر: ' + tk +
-      ' (خرسانة ' + s.conc + ' · حديد ' + s.steel + ')' + (s.exec ? ' · موقف: ' + s.exec : '')
+      ' (خرسانة ' + s.conc + ' · حديد ' + s.steel + ' · شوب دروينج ' + s.shop + ')' + (s.exec ? ' · موقف: ' + s.exec : '')
   };
 }
 function ofNeeds(v){
@@ -6088,16 +6097,18 @@ function ofMatch(v){
 function ofChip(txt, cls){ return '<span class="ofc ' + cls + '">' + txt + '</span>'; }
 function ofLine(v){
   var s = ofState(v), h = '<div class="ofr2">';
-  function dsgChip(lbl, v){
-    var mark = v === 'تم' ? '✓' : (v === 'جاري' ? '⋯' : (v === 'متوقف' ? '⏸' : '✗'));
-    return ofChip(lbl + ' ' + mark, v === 'تم' ? 'y' : (v === 'ناقص' ? 'n' : 'w'));
+  function stChip(lbl, val){
+    var mark = val === 'تم' ? '✓' : (val === 'جاري' ? '⋯' : (val === 'متوقف' ? '⏸' : '✗'));
+    return ofChip(lbl + ' ' + mark, val === 'تم' ? 'y' : (val === 'ناقص' ? 'n' : 'w'));
   }
-  h += dsgChip('إنشائي', s.dsg);
-  h += dsgChip('معماري', s.arc);
-  h += ofChip('خرسانة ' + (s.conc === 'تم' ? '✓' : '✗'), s.conc === 'تم' ? 'y' : 'n');
-  h += ofChip('حديد ' + (s.steel === 'فعلي' ? 'فعلي ✓' : (s.steel === 'تقديري' ? 'تقديري' : '✗')), s.steel === 'فعلي' ? 'y' : (s.steel === 'تقديري' ? 'w' : 'n'));
+  h += stChip('إنشائي', s.dsg);
+  h += stChip('معماري', s.arc);
+  h += stChip('خرسانة', s.conc);
+  h += stChip('حديد', s.steel);
+  h += stChip('شوب', s.shop);
   if (s.noType) h += '<span class="oftg w">⚠ التايب مش مسجّل في الشيت</span>';
-  else if (s.dsgFrom === 'type' || s.arcFrom === 'type') h += '<span class="oftg">التصميم من التايب</span>';
+  else if (s.dsgFrom === 'type' || s.arcFrom === 'type' || s.concFrom === 'type' ||
+           s.steelFrom === 'type' || s.shopFrom === 'type') h += '<span class="oftg">الحالة من التايب</span>';
   return h + '</div>';
 }
 function ofFindVilla(p, id){
@@ -6181,7 +6192,9 @@ function ofFilesRowsFor(p){
     var st = ofState(v), sum = ofStSum(st);
     return { id: String(v.id), type: vType(v) || '\u2014', files: String(st.files || '').trim(),
       filesFrom: st.filesFrom, noteFrom: st.noteFrom, typeRec: st.typeRec, noType: st.noType,
-      dsg: st.dsg, arc: st.arc, conc: st.conc, steel: st.steel, exec: st.exec || '',
+      dsg: st.dsg, arc: st.arc, conc: st.conc, steel: st.steel, shop: st.shop,
+      dsgFrom: st.dsgFrom, arcFrom: st.arcFrom, concFrom: st.concFrom, steelFrom: st.steelFrom, shopFrom: st.shopFrom,
+      exec: st.exec || '',
       note: String(st.note || '').trim(), sum: sum };
   });
 }
@@ -6205,14 +6218,19 @@ function ofFilesSheet(p){
     '<div class="sh-sub">' + rows.length + ' فيلا · ' + (rows.length - miss) + ' عليها مسار · ' + miss + ' من غير مسار · ' +
     nDone + ' خلصوا تصميم وحصر</div>' +
     '<div class="oftbl"><div class="fthead"><span>الفيلا</span><span>التايب</span><span>الحالة</span><span>مكان الملفات</span><span>ملاحظات</span></div>' +
+    '<div class="ftsub">الحالة: تصميم (إنشائي/معماري) · خرسانة · حديد · شوب دروينج — واللي موروث من التايب مكتوب جنبه</div>' +
     rows.map(function(r){
       var st = r.sum;
       return '<div class="ftrow"><div class="ft1"><b>' + esc(r.id) + '</b><span class="ftt">' + esc(r.type) + '</span>' +
         (r.files ? '<button class="cpc" onclick="ofCopyText(\'' + esc(r.files).replace(/'/g, "\\'") + '\')">نسخ</button>' : '') +
         '</div>' +
-        '<div class="ftst"><span class="stg ' + ofStCls(st.dsg) + '">تصميم: ' + esc(st.dsg) + '</span>' +
-        '<span class="stg ' + ofStCls(st.tk) + '">حصر: ' + esc(st.tk) + '</span>' +
-        (r.exec ? '<span class="stg">موقف: ' + esc(r.exec) + '</span>' : '') + '</div>' +
+        '<div class="ftst"><span class="stg ' + ofStCls(r.dsg) + '">تصميم: ' + esc(r.dsg) + '</span>' +
+        '<span class="stg ' + ofStCls(r.conc) + '">خرسانة: ' + esc(r.conc) + '</span>' +
+        '<span class="stg ' + ofStCls(r.steel) + '">حديد: ' + esc(r.steel) + '</span>' +
+        '<span class="stg ' + ofStCls(r.shop) + '">شوب: ' + esc(r.shop) + '</span>' +
+        (r.exec ? '<span class="stg">موقف: ' + esc(r.exec) + '</span>' : '') +
+        ((r.dsgFrom === 'type' || r.concFrom === 'type' || r.steelFrom === 'type' || r.shopFrom === 'type')
+          ? '<span class="oftg">الحالة من التايب</span>' : '') + '</div>' +
         '<div class="ft2' + (r.files ? '' : ' no') + '">' + esc(r.files || (r.noType ? 'مفيش تايب في الشيت — مفيش وراثة' : 'لسه من غير مسار')) +
         (r.noType ? ' <span class="oftg w">⚠ مفيش تايب</span>' : (r.filesFrom === 'type' ? ' <span class="oftg">من التايب</span>' : '')) + '</div>' +
         (r.note ? '<div class="ftn"><b>ملاحظة</b>' + (r.noteFrom === 'type' ? '<span class="oftg">من التايب</span> ' : '') + esc(r.note) + '</div>' : '') + '</div>';
@@ -6224,20 +6242,26 @@ function ofFilesSheet(p){
 }
 function ofFilesPrintHtml(p){
   var rows = ofFilesRowsFor(p), miss = rows.filter(function(r){ return !r.files; }).length;
+  function mk(from){ return from === 'type' ? ' <span style="font-size:7.5px;color:#777;white-space:nowrap">(من التايب)</span>' : ''; }
   return '<html dir="rtl"><head><meta charset="utf-8"><title>جدول فلل — ' + esc(p) + '</title><style>' + printCss() + '</style></head><body>' +
-    '<h1>SONBOL PTC</h1><div class="meta">حالة المكتب الفني ومكان ملفات المشروع على شير الشركة — إعداد Eng/Mahmoud Sonbol</div>' +
+    '<h1>SONBOL PTC</h1><div class="meta">متابعة المكتب الفني: التصميم والحصر والشوب دروينج ومكان الملفات — إعداد Eng/Mahmoud Sonbol</div>' +
     '<h2>' + esc(p) + '</h2><div class="meta">' + rows.length + ' فيلا · ' + (rows.length - miss) + ' عليها مسار · ' + miss +
     ' من غير مسار · ' + new Date().toLocaleDateString('ar-EG') + '</div>' +
-    '<table><colgroup><col style="width:8%"><col style="width:12%"><col style="width:26%"><col style="width:37%"><col style="width:17%"></colgroup>' +
-    '<thead><tr><th>الفيلا</th><th>التايب</th><th>الحالة</th><th>مكان الملفات</th><th>ملاحظات</th></tr></thead><tbody>' +
+    '<table class="t8"><colgroup><col style="width:6%"><col style="width:10%"><col style="width:9%"><col style="width:8%">' +
+    '<col style="width:8%"><col style="width:9%"><col style="width:29%"><col style="width:21%"></colgroup>' +
+    '<thead><tr><th>الفيلا</th><th>التايب</th><th>تصميم</th><th>خرسانة</th><th>حديد</th><th>شوب دروينج</th><th>مكان الملفات</th><th>ملاحظات</th></tr></thead><tbody>' +
     rows.map(function(r){
       return '<tr><td>' + esc(r.id) + '</td><td>' + esc(r.type) + '</td>' +
-        '<td class="st">تصميم: ' + esc(r.sum.dsg) + '<br>حصر: ' + esc(r.sum.tk) + (r.exec ? '<br>موقف: ' + esc(r.exec) : '') + '</td>' +
+        '<td class="st">' + esc(r.dsg) + mk(r.dsgFrom) + '</td>' +
+        '<td class="st">' + esc(r.conc) + mk(r.concFrom) + '</td>' +
+        '<td class="st">' + esc(r.steel) + mk(r.steelFrom) + '</td>' +
+        '<td class="st">' + esc(r.shop) + mk(r.shopFrom) + '</td>' +
         '<td style="direction:ltr;text-align:left">' + esc(r.files || '—') +
         (r.noType ? ' <span style="font-size:8px;color:#A33A3A">(مفيش تايب في الشيت)</span>'
-          : (r.filesFrom === 'type' ? ' <span style="font-size:8px;color:#777">(من التايب)</span>' : '')) + '</td>' +
+          : (r.filesFrom === 'type' ? ' <span style="font-size:8px;color:#777;white-space:nowrap">(من التايب)</span>' : '')) + '</td>' +
         '<td>' + esc(r.note || '—') +
-        (r.noteFrom === 'type' ? ' <span style="font-size:8px;color:#777">(من التايب)</span>' : '') + '</td></tr>';
+        (r.noteFrom === 'type' ? ' <span style="font-size:8px;color:#777;white-space:nowrap">(من التايب)</span>' : '') +
+        (r.exec ? '<br><span style="font-size:8px;color:#555">موقف: ' + esc(r.exec) + '</span>' : '') + '</td></tr>';
     }).join('') + '</tbody></table></body></html>';
 }
 function ofFilesPrint(){
@@ -6250,10 +6274,12 @@ function ofFilesXlsx(){
   var out = [['SONBOL PTC'], ['حالة المكتب الفني ومكان ملفات المشروع على الشير'], ['المشروع', OFP],
     ['التاريخ', new Date().toLocaleDateString('ar-EG')],
     ['عدد الفلل', rows.length], ['عليها مسار', rows.length - miss], ['من غير مسار', miss], [],
-    ['الفيلا', 'التايب', 'الحالة', 'مكان الملفات', 'ملاحظات']];
-  rows.forEach(function(r){ out.push([r.id, r.type, r.sum.full,
-    r.files ? (r.files + (r.filesFrom === 'type' ? ' (من التايب)' : '')) : (r.noType ? '(مفيش تايب في الشيت)' : ''),
-    r.note ? (r.note + (r.noteFrom === 'type' ? ' (من التايب)' : '')) : '']); });
+    ['الفيلا', 'التايب', 'تصميم', 'خرسانة', 'حديد', 'شوب دروينج', 'مكان الملفات', 'ملاحظات']];
+  function tg(from){ return from === 'type' ? ' (من التايب)' : ''; }
+  rows.forEach(function(r){ out.push([r.id, r.type,
+    r.dsg + tg(r.dsgFrom), r.conc + tg(r.concFrom), r.steel + tg(r.steelFrom), r.shop + tg(r.shopFrom),
+    r.files ? (r.files + tg(r.filesFrom)) : (r.noType ? '(مفيش تايب في الشيت)' : ''),
+    (r.note ? r.note + tg(r.noteFrom) : '') + (r.exec ? ' | موقف: ' + r.exec : '')]); });
   var safe = String(OFP).replace(/[\\\/:*?"<>|]+/g, '-').replace(/\s+/g, ' ').trim() || 'project';
   saveXlsx('جدول فلل - ' + safe + '.xlsx', out);
 }
@@ -6263,7 +6289,7 @@ function ofTypePick(){
   var groups = typeGroupsOf(D.villas).filter(function(g){ return String(g.type || '').trim() && g.type !== '\u2014'; });
   var nNo = D.villas.filter(ofNoType).length;
   var h = '<div class="sh-title">بيانات التايب</div>' +
-    '<div class="sh-sub">أي حاجة تحطها هنا بتنزل أوتوماتيك على كل فلل نفس التايب (مكان الملفات، الملاحظات، حالة التصميم). الفيلا اللي ليها قيمة خاصة بيها هي اللي تغلب.</div><div class="tlist">';
+    '<div class="sh-sub">أي حاجة تحطها هنا بتنزل أوتوماتيك على كل فلل نفس التايب: مكان الملفات، الملاحظات، التصميم (إنشائي/معماري)، حصر خرسانة، حصر حديد، شوب دروينج. الفيلا اللي ليها حالة خاصة بيها هي اللي تغلب.</div><div class="tlist">';
   groups.forEach(function(g){
     var tr = ofTGet(g.project, g.type);
     var nInh = g.items.filter(function(it){ return !String(ofGet(it.v).files || '').trim() && String(tr.files || '').trim(); }).length;
@@ -6280,7 +6306,8 @@ function ofTypePick(){
 }
 function ofTypeSheet(p, t){
   var tr = ofTGet(p, t);
-  OFT = { p: p, t: t, files: tr.files || '', note: tr.note || '', dsg: tr.dsg || '', arc: tr.arc || '' };
+  OFT = { p: p, t: t, files: tr.files || '', note: tr.note || '', dsg: tr.dsg || '', arc: tr.arc || '',
+    conc: tr.conc || '', steel: tr.steel || '', shop: tr.shop || '' };
   ofTypePaint();
 }
 function ofTypeGrab(){
@@ -6305,6 +6332,9 @@ function ofTypePaint(){
     '<div class="ofhint">المسار ده بيظهر أوتوماتيك تحت كل فيلا في التايب. الفيلا اللي ليها مسار خاص بيفضل هو اللي يغلب.</div></div>' +
     '<div class="ofsec"><label>حالة التصميم — إنشائي</label>' + seg('dsg') + '</div>' +
     '<div class="ofsec"><label>حالة التصميم — معماري</label>' + seg('arc') + '</div>' +
+    '<div class="ofsec"><label>حصر خرسانة</label>' + seg('conc') + '</div>' +
+    '<div class="ofsec"><label>حصر حديد</label>' + seg('steel') + '</div>' +
+    '<div class="ofsec"><label>شوب دروينج</label>' + seg('shop') + '</div>' +
     '<div class="ofsec"><label>ملاحظة التايب</label>' +
     '<textarea id="ofTNote" class="ofnote" rows="3" placeholder="ملاحظة تنزل على كل فلل التايب">' + esc(OFT.note) + '</textarea>' +
     '<div class="ofhint">بتظهر تحت كل فيلا في التايب، إلا اللي ليها ملاحظة خاصة.</div></div>' +
@@ -6317,7 +6347,7 @@ function ofTypeSave(){
   ofTypeGrab();
   var t = OFT.t;
   ofTSave(OFT.p, t, { files: String(OFT.files || '').trim(), note: String(OFT.note || '').trim(),
-    dsg: OFT.dsg || '', arc: OFT.arc || '' });
+    dsg: OFT.dsg || '', arc: OFT.arc || '', conc: OFT.conc || '', steel: OFT.steel || '', shop: OFT.shop || '' });
   closeSheet(); render(); toast('اتحفظت بيانات التايب ' + t);
 }
 
@@ -6388,7 +6418,8 @@ function ofEdit(p, id){
   (byProj[p] || []).forEach(function(x){ if (String(x.id) === String(id)) v = x; });
   if (!v) return;
   var s = ofState(v);
-  OFE = { p: p, id: id, dsg: s.dsg, arc: s.arc, conc: s.conc, steel: s.steel, exec: s.exec, execD: s.execD, note: s.note, files: s.files };
+  OFE = { p: p, id: id, dsg: s.dsg, arc: s.arc, conc: s.conc, steel: s.steel, shop: s.shop,
+    exec: s.exec, execD: s.execD, note: s.note, files: s.files };
   ofEditPaint();
 }
 function ofEditPaint(){
@@ -6408,10 +6439,14 @@ function ofEditPaint(){
     (s.dsgFrom === 'type' ? '<div class="ofhint">موروث من التايب ' + esc(vType(v)) + '</div>' : '') + '</div>' +
     '<div class="ofsec"><label>تصميم معماري</label>' + seg('arc', OFE.arc, ['تم', 'جاري', 'متوقف', 'ناقص']) +
     (s.arcFrom === 'type' ? '<div class="ofhint">موروث من التايب ' + esc(vType(v)) + '</div>' : '') + '</div>' +
-    '<div class="ofsec"><label>حصر خرسانة</label>' + seg('conc', OFE.conc, ['تم', 'ناقص']) +
-    '<div class="ofhint">' + (d.conc === 'تم' ? 'كل بنود الخرسانة عندها رقم' : (d.noConc.length + ' بند من ' + d.n + ' لسه بدون خرسانة')) + '</div></div>' +
-    '<div class="ofsec"><label>حصر حديد</label>' + seg('steel', OFE.steel, ['فعلي', 'تقديري', 'ناقص']) +
-    '<div class="ofhint">' + (d.steel === 'فعلي' ? 'حديد مسجل فعلي' : (d.steel === 'تقديري' ? 'جزء من الحديد ناقص — التقديري بالمعدلات' : 'مفيش حديد مسجل')) + '</div></div>' +
+    '<div class="ofsec"><label>حصر خرسانة</label>' + seg('conc', OFE.conc, ['تم', 'جاري', 'متوقف', 'ناقص']) +
+    '<div class="ofhint">' + (s.concFrom === 'type' ? 'موروث من التايب ' + esc(vType(v)) + ' · ' : '') +
+    'من حصر الفيلا على السطر (للعرض بس): ' + (d.conc === 'تم' ? 'كل البنود عندها رقم' : (d.noConc.length + ' بند من ' + d.n + ' بدون خرسانة')) + '</div></div>' +
+    '<div class="ofsec"><label>حصر حديد</label>' + seg('steel', OFE.steel, ['تم', 'جاري', 'متوقف', 'ناقص']) +
+    '<div class="ofhint">' + (s.steelFrom === 'type' ? 'موروث من التايب ' + esc(vType(v)) + ' · ' : '') +
+    'من حصر الفيلا على السطر (للعرض بس): ' + (d.steel === 'فعلي' ? 'حديد مسجل فعلي' : (d.steel === 'تقديري' ? 'جزء من الحديد ناقص' : 'مفيش حديد مسجل')) + '</div></div>' +
+    '<div class="ofsec"><label>شوب دروينج</label>' + seg('shop', OFE.shop, ['تم', 'جاري', 'متوقف', 'ناقص']) +
+    (s.shopFrom === 'type' ? '<div class="ofhint">موروث من التايب ' + esc(vType(v)) + '</div>' : '') + '</div>' +
     '<div class="ofsec"><label>الموقف التنفيذي</label>' +
     '<div class="ofinp"><input id="ofExec" type="text" value="' + esc(OFE.exec) + '" placeholder="مثال: سقف الدور الأول"></div>' +
     '<div class="ofhint">' + (s.exec ? 'آخر تحديث ' + (s.execD ? fmtDate(s.execD) : '—') : 'لسه مفيش موقف من شيت') + '</div></div>' +
@@ -6431,7 +6466,7 @@ function ofEditPaint(){
       ? 'الملاحظة موروثة من التايب ' + esc(vType(v)) + ' — الكتابة هنا بتخص الفيلا دي بس.'
       : 'ملاحظة الفيلا نفسها.') + '</div></div>' +
     '<div class="acts" style="margin-top:12px"><button class="btn" onclick="ofSaveEdit()">حفظ</button>' +
-    '<button class="btn ghost" onclick="ofResetDerived()">رجّع الافتراضي</button>' +
+    '<button class="btn ghost" onclick="ofResetDerived()">رجّع لحالة التايب</button>' +
     '<button class="btn ghost" onclick="closeSheet()">إلغاء</button></div>');
 }
 function ofPick(name, val){ OFE[name] = val; ofEditPaint(); }
@@ -6439,8 +6474,14 @@ function ofResetDerived(){
   var v = null;
   (byProj[OFE.p] || []).forEach(function(x){ if (String(x.id) === String(OFE.id)) v = x; });
   if (!v) return;
-  var d = ofDerived(v);
-  OFE.conc = d.conc; OFE.steel = d.steel; ofEditPaint();
+  var tr = ofTypeRec(v);
+  OFE.dsg = String(tr.dsg || '').trim() || 'ناقص';
+  OFE.arc = String(tr.arc || '').trim() || 'ناقص';
+  OFE.conc = String(tr.conc || '').trim() || 'ناقص';
+  OFE.steel = String(tr.steel || '').trim() || 'ناقص';
+  OFE.shop = String(tr.shop || '').trim() || 'ناقص';
+  ofEditPaint();
+  toast('رجعت لحالة التايب — دوس حفظ');
 }
 function ofSaveEdit(){
   var v = null;
@@ -6452,13 +6493,15 @@ function ofSaveEdit(){
   var fV = String(own.files || '').trim(), nV = String(own.note || '').trim();
   var fNew = fl ? fl.value.trim() : String(OFE.files || '').trim();
   var nNew = nt ? nt.value.trim() : String(OFE.note || '').trim();
-  var patch = { conc: OFE.conc, steel: OFE.steel, exec: ex ? ex.value : OFE.exec };
+  var patch = { exec: ex ? ex.value : OFE.exec };
   // مكان الملفات: لو القيمة زي التايب ومفيش استثناء قديم، سيبها موروثة
   if (!(fNew === fT && !fV)) patch.files = fNew;
   if (!(nNew === nT && !nV)) patch.note = nNew;
-  // التصميم: لو القيمة زي التايب ومفيش استثناء قديم، سيبها موروثة
-  if (!(OFE.dsg === String(tr.dsg || '').trim() && !String(own.dsg || '').trim())) patch.dsg = OFE.dsg;
-  if (!(OFE.arc === String(tr.arc || '').trim() && !String(own.arc || '').trim())) patch.arc = OFE.arc;
+  // الحالات: لو القيمة زي التايب ومفيش استثناء قديم، سيبها موروثة
+  ['dsg', 'arc', 'conc', 'steel', 'shop'].forEach(function(k){
+    var tv = String(tr[k] || '').trim(), ov = String(own[k] || '').trim();
+    if (!(OFE[k] === tv && !ov)) patch[k] = OFE[k];
+  });
   ofSave(v, patch);
   closeSheet(); render(); toast('اتحفظت الفيلا ' + v.id);
 }
