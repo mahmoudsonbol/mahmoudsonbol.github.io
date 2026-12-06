@@ -3813,14 +3813,27 @@ function aiAsk(q) {
     .catch(function (e) { AI_MSGS[AI_MSGS.length - 1].txt = 'مش قادر أوصل للسيرفر: ' + e.message; aiRender(); });
 }
 function aiButton() {
-  if (document.getElementById('aiBtn')) return;
+  if (document.getElementById('aiBtn')) { aiBtnSync(); return; }
   var b = document.createElement('button');
   b.id = 'aiBtn'; b.type = 'button'; b.textContent = '🤖 مساعد';
-  b.style.cssText = 'position:fixed;bottom:140px;left:12px;z-index:9000;background:var(--card);color:var(--tx);border:1px solid #111111;border-radius:22px;padding:10px 16px;font-weight:700;font-family:inherit;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.08)';
+  b.setAttribute('aria-label', 'مساعد SONBOL');
   b.onclick = aiOpen;
   document.body.appendChild(b);
+  aiBtnSync();
 }
+function aiBtnSync(){
+  var b = document.getElementById('aiBtn'); if (!b) return;
+  var g = document.getElementById('sbgate');
+  var onGate = !!(g && g.classList.contains('on'));
+  b.style.display = onGate ? 'none' : '';
+}
+(function(){
+  var sh = window.sbGateShow, hd = window.sbGateHide;
+  if (sh) window.sbGateShow = function(h){ sh(h); aiBtnSync(); };
+  if (hd) window.sbGateHide = function(){ hd(); aiBtnSync(); };
+})();
 setTimeout(aiButton, 320);
+setInterval(function(){ try{ aiBtnSync(); }catch(e){} }, 1500);
 
 
 
@@ -4936,7 +4949,10 @@ input,textarea,select{color:var(--tx);background:var(--soft);border:1px solid va
 .actrow{display:flex;gap:8px;padding:10px 14px 0}
 .actrow button{flex:1;background:var(--tx);color:var(--card);border:0;border-radius:12px;padding:11px;font-family:inherit;font-weight:800;font-size:12.5px}
 .actrow button.ghost{background:var(--card);color:var(--tx);border:1px solid var(--line)}
-#aiBtn,#dxfBtn{display:none !important}
+#dxfBtn{display:none !important}
+#aiBtn{display:flex !important;align-items:center;gap:6px;position:fixed;left:auto;right:12px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:9000;background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:22px;padding:9px 14px;font:800 12.5px/1 inherit;box-shadow:0 4px 14px rgba(0,0,0,.16);max-width:46vw}
+#aiBtn:active{transform:scale(.97)}
+#sbgate.on~#aiBtn{display:none !important}
 .fnav{left:8px;bottom:calc(66px + env(safe-area-inset-bottom))}
 .fnav button{width:38px;height:38px;border-radius:19px;border:1px solid var(--line);background:var(--card);color:var(--tx);font-size:16px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
 .qtools{grid-template-columns:1fr 1fr;gap:8px;margin:10px 14px 4px}
@@ -5043,7 +5059,10 @@ tbody tr:active{background:var(--soft)}
 .actrow{display:flex;gap:8px;padding:10px 14px 0}
 .actrow button{flex:1;background:var(--tx);color:var(--card);border:0;border-radius:12px;padding:11px;font-family:inherit;font-weight:800;font-size:12.5px}
 .actrow button.ghost{background:var(--card);color:var(--tx);border:1px solid var(--line)}
-#aiBtn,#dxfBtn{display:none !important}
+#dxfBtn{display:none !important}
+#aiBtn{display:flex !important;align-items:center;gap:6px;position:fixed;left:auto;right:12px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:9000;background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:22px;padding:9px 14px;font:800 12.5px/1 inherit;box-shadow:0 4px 14px rgba(0,0,0,.16);max-width:46vw}
+#aiBtn:active{transform:scale(.97)}
+#sbgate.on~#aiBtn{display:none !important}
 .fnav{left:8px;bottom:calc(66px + env(safe-area-inset-bottom))}
 .fnav button{width:38px;height:38px;border-radius:19px;border:1px solid var(--line);background:var(--card);color:var(--tx);font-size:16px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
 .qtools{grid-template-columns:1fr 1fr;gap:8px;margin:10px 14px 4px}
