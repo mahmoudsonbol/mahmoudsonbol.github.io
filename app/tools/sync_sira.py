@@ -42,7 +42,7 @@ def collect(pages=12):
 def build(posts):
     eps = {}
     for pid, v in sorted(posts.items()):
-        m = re.search(r'السيرة النبوية\s*\|\s*الحلقة\s*([0-9٠-٩]+)\s*:\s*([^|]+)\|\s*الجزء\s*([0-9٠-٩]+)\s*من\s*([0-9٠-٩]+)', v)
+        m = re.search(r'السيرة النبوية\s*\|\s*الحلقة\s*([0-9٠-٩]+)\s*:?\s*\|?\s*([^|]+)\|\s*الجزء\s*([0-9٠-٩]+)\s*من\s*([0-9٠-٩]+)', v)
         if not m:
             continue
         title = m.group(2).strip().replace('ﷺ', 'صلى الله عليه وسلم')
