@@ -3573,21 +3573,26 @@ function dxfReview(res){
   var v=curVilla(), n=resolveRow(v);
   var combos={}, order=[];
   res.rows.forEach(function(r){
+    // التصنيف جاي جاهز من الموديول: r.group (سقف/عمود) و r.flight (S1..S4). مفيش اشتقاق من ملاحظة الصبّ هنا.
     var k=r.group+'|'+r.floor;
-    if(!combos[k]){ combos[k]={kg:0,n:0,label:r.group+' · '+r.floor}; order.push(k); }
+    if(!combos[k]){ combos[k]={kg:0,n:0,label:r.group+' · '+r.floor,fl:{}}; order.push(k); }
     combos[k].kg+=r.weightKg; combos[k].n++;
+    if(r.flight) combos[k].fl[r.flight]=(combos[k].fl[r.flight]||0)+1;
   });
+  var fw=(res.flightCheck&&res.flightCheck.warnings)||[];
   var h='<div class="sh-title">مراجعة حصر الـDXF</div>';
   h+='<div class="sh-sub">'+esc(vType(v))+' · '+esc(vBase(v))+' · سطر النوع '+n+'<br>'+
      res.rows.length+' صف · الإجمالي <b>'+(res.grandTotalKg/1000).toFixed(3)+' طن</b>'+
      ' · النطاق '+ (res.rangeKg.low/1000).toFixed(2)+'–'+(res.rangeKg.high/1000).toFixed(2)+' طن</div>';
+  if(fw.length){ h+='<div class="field" style="border:1px solid #DC2626;border-radius:10px;padding:8px 10px"><label style="color:#DC2626">تحذير قلبات السلّم</label><ul style="font-size:11.5px;line-height:1.7;padding-inline-start:18px;margin:0">'+fw.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul></div>'; }
   h+='<div class="field" style="display:block"><label>وزّع الإجماليات على بنود الحصر</label>';
   order.forEach(function(k){ var c=combos[k]; var d=DXFDEF[k]||'';
-    h+='<div style="display:block;width:100%;margin:10px 0"><div style="font-size:12px;margin-bottom:4px">'+esc(c.label)+' <span style="opacity:.7">('+c.n+' ماركة · '+(c.kg/1000).toFixed(3)+' طن)</span></div><select class="dxfMap" data-k="'+esc(k)+'" style="display:block;width:100%;box-sizing:border-box">'+dxfItemOpts(d)+'</select></div>';
+    var fls=Object.keys(c.fl).sort(); var flTxt=fls.length?(' · '+(fls.map(function(f){return f+'×'+c.fl[f];}).join(' '))):'';
+    h+='<div style="display:block;width:100%;margin:10px 0"><div style="font-size:12px;margin-bottom:4px">'+esc(c.label)+flTxt+' <span style="opacity:.7">('+c.n+' ماركة · '+(c.kg/1000).toFixed(3)+' طن)</span></div><select class="dxfMap" data-k="'+esc(k)+'" style="display:block;width:100%;box-sizing:border-box">'+dxfItemOpts(d)+'</select></div>';
   });
   h+='</div>';
-  h+='<div class="field"><label>الصفوف ('+res.rows.length+')</label><div style="max-height:230px;overflow:auto;border:1px solid var(--line);border-radius:10px"><table style="width:100%;font-size:10.5px;border-collapse:collapse"><thead><tr style="position:sticky;top:0;background:var(--card)"><th>#</th><th>العنصر</th><th>الدور</th><th>قطر</th><th>عدد</th><th>طول</th><th>كجم</th></tr></thead><tbody>';
-  res.rows.forEach(function(r,i){ h+='<tr><td>'+r.mark+'</td><td>'+esc(r.element)+'</td><td>'+esc(r.floor)+'</td><td>'+r.dia+'</td><td>'+r.totalCount+'</td><td>'+r.lengthMm+'</td><td>'+r.weightKg+'</td></tr>'; });
+  h+='<div class="field"><label>الصفوف ('+res.rows.length+')</label><div style="max-height:230px;overflow:auto;border:1px solid var(--line);border-radius:10px"><table style="width:100%;font-size:10.5px;border-collapse:collapse"><thead><tr style="position:sticky;top:0;background:var(--card)"><th>#</th><th>العنصر</th><th>الدور</th><th>القلبة</th><th>قطر</th><th>عدد</th><th>طول</th><th>كجم</th></tr></thead><tbody>';
+  res.rows.forEach(function(r,i){ h+='<tr><td>'+r.mark+'</td><td>'+esc(r.element)+'</td><td>'+esc(r.floor)+'</td><td>'+esc(r.flight||'—')+'</td><td>'+r.dia+'</td><td>'+r.totalCount+'</td><td>'+r.lengthMm+'</td><td>'+r.weightKg+'</td></tr>'; });
   h+='</tbody></table></div></div>';
   if(res.notes&&res.notes.length){ h+='<div class="field"><label>تنبيهات</label><ul style="font-size:11.5px;line-height:1.7;padding-inline-start:18px;margin:0">'+res.notes.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul></div>'; }
   h+='<div style="display:flex;gap:8px;margin-top:10px"><button type="button" id="dxfGo" style="flex:1;background:#111111;color:#FFFFFF;border:0;border-radius:12px;padding:11px;font-weight:700;font-family:inherit">املأ الحصر</button><button type="button" id="dxfNo" style="flex:1;background:#F2F2F2;color:var(--tx);border:1px solid #D9D9D9;border-radius:12px;padding:11px;font-family:inherit">إلغاء</button></div>';
@@ -3602,11 +3607,15 @@ function dxfReview(res){
 }
 function dxfApply(res,map){
   var v=curVilla(); var n=resolveRow(v); if(!v||!n){ toast('مفيش سطر حصر'); return; }
-  var byItem={}, marks={}, unmapped=0, unmappedKg=0;
+  var byItem={}, marks={}, unmapped=0, unmappedKg=0, flights={};
   res.rows.forEach(function(r){
-    var k=map[r.group+'|'+r.floor];
+    // التصنيف بيتقرا من الصف نفسه (row.group = سقف/عمود، row.flight = S1..S4) زي ما الموديول طلّعه.
+    // مفيش أي إعادة اشتقاق من ملاحظة الصبّ (cast with the SLAB/COLUMNS) هنا.
+    var grp=r.group||'', fl=r.flight||'';
+    var k=map[grp+'|'+r.floor];
     if(!k){ unmapped++; unmappedKg+=r.weightKg||0; return; }
     byItem[k]=(byItem[k]||0)+r.weightKg; marks[k]=(marks[k]||0)+1;
+    if(fl){ flights[k]=flights[k]||{}; flights[k][fl]=(flights[k][fl]||0)+r.weightKg; }
   });
   var applied=[], updated=[], skipped=[], before={}, after={}, partial={};
   Object.keys(byItem).forEach(function(k){
@@ -3625,6 +3634,7 @@ function dxfApply(res,map){
   rec.prev=rec.prev||{}; rec.dxf=rec.dxf||{};
   applied.concat(updated).forEach(function(k){ rec.prev[k]=before[k]; rec.dxf[k]=after[k]; });
   rec.marks=marks; rec.partial=partial; rec.unmapped=unmapped; rec.unmappedKg=Math.round(unmappedKg);
+  rec.flights=flights; rec.flightWarnings=(res.flightCheck&&res.flightCheck.warnings)||[];
   rec.at = Date.now(); rec.villa = v.id; rec.project = v.project; rec.rows = res.rows.length; rec.totalKg = res.grandTotalKg;
   OV.dxf[n] = rec;
   saveOV(); closeSheet(); render();
@@ -3632,6 +3642,8 @@ function dxfApply(res,map){
   if(updated.length) msg+=' · اتحدّث '+updated.length;
   if(skipped.length) msg+=' · اتساب '+skipped.length+' (نفس القيمة أو أكبر)';
   if(unmapped) msg+=' · '+unmapped+' ماركة مش مربوطة = حصر جزئي';
+  var fwn=((res.flightCheck&&res.flightCheck.warnings)||[]).length;
+  if(fwn) msg+=' · ⚠ '+fwn+' تحذير قلبة (شوف المراجعة)';
   toast(msg);
 }
 setTimeout(dxfButton,300);

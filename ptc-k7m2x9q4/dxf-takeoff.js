@@ -3,9 +3,11 @@
  *   const res = await DxfTakeoff.runInWorker(arrayBufferOrText, onProgress);
  *   // أو بدون Worker: DxfTakeoff.analyze(text)
  * الناتج: { rows, totalsByElement, totalsByGroup, grandTotalKg, rangeKg:{low,high}, notes }
- * كل صف: {element, group, floor, detail, mark, count, mult, totalCount, dia, spacing, lengthMm, weightKg, flags}
+ * كل صف: {element, group, floor, flight, detail, mark, count, mult, totalCount, dia, spacing, lengthMm, weightKg, flags}
  *   element = نوع العنصر زي الرسم (قاعدة/كمرة أرضية/عمود/كمرة/سلّم-عمود/سلّم-سقف)
  *   group   = بعد قاعدة محمود: سلالم الأعمدة تتعد عمود، سلالم السقف تتعد سقف.
+ *   flight  = اسم القلبة من عنوان التفصيلة (S1..S4). التجميع منها: S3 → سقف، أي قلبة تانية → أعمدة،
+ *             وملاحظة الصبّ fallback بس لو القلبة مش مسمّاة. flightCheck.warnings بتحذّر لو نمط الدور ناقص.
  */
 function __dxfTakeoffCore(root) {
   'use strict';
@@ -51,10 +53,21 @@ function __dxfTakeoffCore(root) {
     return t.replace(/\\P/g, ' ').replace(/\{?\\[A-Za-z][^;]*;/g, '').replace(/[{}]/g, '').replace(/%%[cC]/g, 'Ø').trim();
   }
 
+  // اسم القلبة من عنوان التفصيلة: STAIR RFT S3 / STAIR S4 → S3 / S4
+  function flightOf(s) {
+    const m = String(s || '').match(/STAIR\s*(?:RFT\s*)?S(\d+)/i);
+    return m ? 'S' + m[1] : null;
+  }
   function catOf(s) {
     if (/RFT FOR \( F\d/.test(s)) return 'footing';
     if (/GROUND BEAMS/.test(s)) return 'groundbeam';
-    if (/STAIR/.test(s)) return /cast with the SLAB/i.test(s) ? 'stair-slab' : 'stair-col';
+    if (/STAIR/.test(s)) {
+      // قاعدة محمود: التجميع من اسم القلبة في عنوان التفصيلة — S3 بند السقف، وأي قلبة تانية بند الأعمدة.
+      // ملاحظة الصبّ (cast with the SLAB/COLUMNS) تبقى fallback بس لو القلبة مش مسمّاة S1..S4.
+      const fl = flightOf(s);
+      if (fl) return fl === 'S3' ? 'stair-slab' : 'stair-col';
+      return /cast with the SLAB/i.test(s) ? 'stair-slab' : 'stair-col';
+    }
     if (/WITH STAIRS|BM-\d/.test(s)) return 'beam';
     if (/RFT FOR \( (C|PC)/.test(s)) return 'column';
     return null;
@@ -94,9 +107,32 @@ function __dxfTakeoffCore(root) {
       const s = titles.filter(t => inF(f, t.x, t.y)).map(t => t.t).join(' | ');
       const cat = catOf(s);
       const m = s.match(/(?:NO\.|NUM)\s*=\s*(\d+)/);
-      finfo.set(f, { cat, mult: m ? parseInt(m[1], 10) : 1, s, floor: floorOf(s, cat) });
+      finfo.set(f, { cat, mult: m ? parseInt(m[1], 10) : 1, s, floor: floorOf(s, cat), flight: flightOf(s) });
     }
     const catFrames = frames.filter(f => finfo.get(f).cat);
+
+    // تحقق صريح من نمط القلبات لكل دور: S1+S2+S3 أو S4+S2+S3. لو ناقص → تحذير، ومفيش تخمين.
+    const flightsByFloor = {}, noFlightFloors = {};
+    for (const f of frames) {
+      const fi = finfo.get(f);
+      if (!fi || !fi.cat || !/^stair-/.test(fi.cat)) continue;
+      if (fi.flight) (flightsByFloor[fi.floor] = flightsByFloor[fi.floor] || []).push(fi.flight);
+      else if (/STAIR\s*RFT/i.test(fi.s)) noFlightFloors[fi.floor] = (noFlightFloors[fi.floor] || 0) + 1;
+      // تفصيلات زي «RFT FOR (B2) WITH STAIRS» مش قلبة أصلًا: بتفضل تتصنّف زي الأول ومش داخلة في التحقق.
+    }
+    const flightWarnings = [];
+    for (const flr of Object.keys(flightsByFloor)) {
+      const set = Array.from(new Set(flightsByFloor[flr])).sort();
+      flightsByFloor[flr] = set;
+      const miss = [];
+      if (set.indexOf('S2') < 0) miss.push('S2');
+      if (set.indexOf('S3') < 0) miss.push('S3');
+      if (set.indexOf('S1') < 0 && set.indexOf('S4') < 0) miss.push('S1 أو S4');
+      if (miss.length) flightWarnings.push('⚠ دور ' + flr + ': ناقص ' + miss.join(' + ') + ' — اتحسب الموجود بس، راجع الرسم.');
+    }
+    for (const flr of Object.keys(noFlightFloors)) {
+      flightWarnings.push('⚠ دور ' + flr + ': ' + noFlightFloors[flr] + ' تفصيلة سلّم من غير اسم قلبة S1..S4 — اتصنّفت من ملاحظة الصبّ (fallback).');
+    }
     function ginfo(x, y) {
       for (const f of frames) if (inF(f, x, y)) { const fi = finfo.get(f); if (fi.cat) return { f, fi, fallback: false }; }
       // فريم صغير برا الإطار الكبير (زي مقاطع القواعد): أقرب إطار له تصنيف في نفس عمود X
@@ -131,7 +167,7 @@ function __dxfTakeoffCore(root) {
       if (L === null) { noLen++; notes.push('ماركة من غير طول، اتتجاهلت: ' + s); continue; }
       rows.push({
         mark: parseInt(m[1], 10), count: parseInt(m[2], 10), dia: parseInt(m[4], 10), type: m[3],
-        spacing: m[5] || '', lengthMm: L, cat: g.fi.cat, mult: g.fi.mult, floor: g.fi.floor,
+        spacing: m[5] || '', lengthMm: L, cat: g.fi.cat, mult: g.fi.mult, floor: g.fi.floor, flight: g.fi.flight || '',
         detail: g.fi.s.split(' | ').find(x => /DETAIL|STAIR|GROUND BEAMS/.test(x)) || '', frame: g.f, x: t.x, y: t.y, fallback: g.fallback
       });
     }
@@ -150,7 +186,7 @@ function __dxfTakeoffCore(root) {
       const flags = [];
       if (r.fallback) flags.push('starter/مقطع القاعدة: الرسم بيقول STARTERS ليست في الـBBS');
       return {
-        element: ELEMENT_AR[r.cat], group: GROUP_AR[r.cat], floor: r.floor, detail: r.detail.slice(0, 70), mark: r.mark,
+        element: ELEMENT_AR[r.cat], group: GROUP_AR[r.cat], floor: r.floor, flight: r.flight || '', detail: r.detail.slice(0, 70), mark: r.mark,
         count: r.count, mult: r.mult, totalCount: r.count * r.mult, dia: r.dia, spacing: r.spacing, lengthMm: r.lengthMm,
         weightKg: Math.round(w(r) * 100) / 100, flags
       };
@@ -165,8 +201,10 @@ function __dxfTakeoffCore(root) {
     notes.push('الضرب في NO. بيتم من عنوان التفصيلة (NO. أو NUM)، ومحتاج تأكيد مهندس إنه بيضرب كل ماركات التفصيلة.');
     notes.push('كانات العمود في ترميزين (قديم وجديد، مثال 35-37 و369/370) ممكن يتكرروا: الدقة ±15% تقريباً في الأعمدة.');
     if (unplaced || noLen) notes.push('اتتجاهل ' + unplaced + ' ماركة برا التفاصيل و' + noLen + ' من غير طول.');
+    for (const wmsg of flightWarnings) notes.push(wmsg);
     return {
       rows: out, totalsByElement: sum('element'), totalsByGroup: sum('group'), grandTotalKg: grand,
+      flightCheck: { byFloor: flightsByFloor, warnings: flightWarnings },
       rangeKg: { low: Math.round(low), high: Math.round(high) }, markTextsParsed: rows.length, notes
     };
   }
