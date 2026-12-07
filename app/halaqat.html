@@ -187,6 +187,9 @@ const D={"updated":"2026-12-07","channels":{"telegram":"https://t.me/qisas_anbiy
   if(D.kahf&&D.kahf.length){t+='<details class="prophet"><summary>تفسير سورة الكهف <span class="cnt">'+D.kahf.length+' حلقة · الجزء 15 من القرآن</span></summary><div class="ep"><div class="parts">';
   for(const ep of D.kahf){t+='<div class="part" data-s="تفسير الكهف حلقة '+ep.n+'"><span class="pn">الحلقة '+ep.n+' <span style="color:var(--gold2)">(الآيات '+ep.from+'-'+ep.to+')</span></span><span>'+partLinks(ep,'تفسير سورة الكهف | الحلقة '+ep.n+' (الآيات '+ep.from+'-'+ep.to+')')+'</span></div>';}
   t+='</div></div></details>';}
+  if(D.maryam&&D.maryam.length){t+='<details class="prophet"><summary>تفسير سورة مريم <span class="cnt">'+D.maryam.length+' حلقة · الجزء 16 من القرآن</span></summary><div class="ep"><div class="parts">';
+  for(const ep of D.maryam){t+='<div class="part" data-s="تفسير مريم حلقة '+ep.n+'"><span class="pn">الحلقة '+ep.n+' <span style="color:var(--gold2)">(الآيات '+ep.from+'-'+ep.to+')</span></span><span>'+partLinks(ep,'تفسير سورة مريم | الحلقة '+ep.n+' (الآيات '+ep.from+'-'+ep.to+')')+'</span></div>';}
+  t+='</div></div></details>';}
   if(D.muminun&&D.muminun.length){t+='<details class="prophet"><summary>تفسير سورة المؤمنون <span class="cnt">'+D.muminun.length+' حلقة · الجزء 18 من القرآن</span></summary><div class="ep"><div class="parts">';
   for(const ep of D.muminun){t+='<div class="part" data-s="تفسير المؤمنون حلقة '+ep.n+'"><span class="pn">الحلقة '+ep.n+' <span style="color:var(--gold2)">(الآيات '+ep.from+'-'+ep.to+')</span></span><span>'+partLinks(ep,'تفسير سورة المؤمنون | الحلقة '+ep.n+' (الآيات '+ep.from+'-'+ep.to+')')+'</span></div>';}
   t+='</div></div></details>';}
