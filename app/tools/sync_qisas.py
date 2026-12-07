@@ -91,16 +91,9 @@ def group(rows):
     out = []
     for name, rs in by.items():
         rs.sort(key=lambda r: r['pid'])
-        # شيل نسخ الـPDF المكرّرة (نفس رقم الجزء موجود في بوست فيديو)
-        seen = set()
-        keep = []
-        for r in sorted(rs, key=lambda r: (r['pdf'], r['pid'])):
-            k = r['part']
-            if r['pdf'] and k in seen:
-                continue
-            seen.add(k)
-            keep.append(r)
-        keep.sort(key=lambda r: r['pid'])
+        # بوستات PDF = «القصة كاملة» لكل نبي، مش جزء من الأجزاء
+        pdfrow = next((r for r in sorted(rs, key=lambda r: r['pid']) if r['pdf']), None)
+        keep = [r for r in sorted(rs, key=lambda r: r['pid']) if not r['pdf']]
         eps, cur = [], None
         prev = 0
         for r in keep:
@@ -115,7 +108,7 @@ def group(rows):
             prev = max(prev, r['part'])
         for e in eps:
             e['parts'].sort(key=lambda r: r['part'])
-        out.append((name, eps))
+        out.append((name, eps, pdfrow))
     return out
 
 def main():
@@ -123,10 +116,11 @@ def main():
     posts = collect()
     rows = parse(posts)
     grouped = group(rows)
-    total_parts = sum(len(e['parts']) for _, eps in grouped for e in eps)
-    print('بوستات: %d · أجزاء: %d · أسماء: %d' % (len(posts), total_parts, len(grouped)))
-    for name, eps in grouped:
-        print('  %-30s حلقات=%-2d أجزاء=%-3d' % (name, len(eps), sum(len(e['parts']) for e in eps)))
+    total_parts = sum(len(e['parts']) for _, eps, _ in grouped for e in eps)
+    n_pdf = sum(1 for _, _, pdf in grouped if pdf)
+    print('بوستات: %d · أجزاء: %d · أسماء: %d · PDF قصة كاملة: %d' % (len(posts), total_parts, len(grouped), n_pdf))
+    for name, eps, pdf in grouped:
+        print('  %-30s حلقات=%-2d أجزاء=%-3d%s' % (name, len(eps), sum(len(e['parts']) for e in eps), '  +PDF' if pdf else ''))
     if dry:
         return 0
     d = json.load(open(OUT, encoding='utf-8'))
@@ -139,8 +133,10 @@ def main():
                 if m:
                     old[(int(m.group(1)), int(m.group(2)))] = pt
     prophets = []
-    for i, (name, eps) in enumerate(grouped):
+    for i, (name, eps, pdfrow) in enumerate(grouped):
         P = {'order': i + 1, 'name': name, 'episodes': []}
+        if pdfrow:
+            P['pdf'] = {'tg': 'https://t.me/%s/%d' % (CH, pdfrow['pid'])}
         for j, e in enumerate(eps):
             parts = []
             for r in e['parts']:
@@ -162,7 +158,7 @@ def main():
         prophets.append(P)
     d['prophets'] = prophets
     json.dump(d, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    print('اتكتب: %d نبي · %d جزء' % (len(prophets), total_parts))
+    print('اتكتب: %d نبي · %d جزء · %d PDF' % (len(prophets), total_parts, sum(1 for p in prophets if p.get('pdf'))))
     return 0
 
 if __name__ == '__main__':

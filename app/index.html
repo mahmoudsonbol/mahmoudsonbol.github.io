@@ -240,8 +240,10 @@ function render(){
       }
       eps+='<div class="ep"><h3>'+esc(ep.title)+' <span class="cnt">'+ep.parts.length+' أجزاء</span></h3>'+rows+dlRow+'</div>';
     });
+    let pdfRow='';
+    if(p.pdf&&p.pdf.tg)pdfRow='<div class="part"><span class="pn">PDF</span><a class="btn tk" style="background:#229ed9" href="'+esc(p.pdf.tg)+'" target="_blank" rel="noopener">القصة كاملة PDF</a></div>';
     html+='<section class="prophet"><h2><span class="ord">'+String(p.order).padStart(2,'0')+'</span>'
-      +esc(p.name)+' <span class="cnt" style="color:var(--muted);font-size:13px;font-weight:400">'+total+' جزء</span></h2>'+eps+'</section>';
+      +esc(p.name)+' <span class="cnt" style="color:var(--muted);font-size:13px;font-weight:400">'+total+' جزء</span></h2>'+pdfRow+eps+'</section>';
   });
   (DATA.series||[]).forEach((s,si)=>{
     let eps=''; let total=0;
