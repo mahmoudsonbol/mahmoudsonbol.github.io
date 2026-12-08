@@ -3748,8 +3748,8 @@ function dxfReview(res){
   };
 }
 function dxfApply(res,map){
-  var v=curVilla(); var n=resolveRow(v); if(!v||!n){ toast('مفيش سطر حصر'); return; }
-  var byItem={}, marks={}, unmapped=0, unmappedKg=0, flights={};
+  var v=curVilla(); var n=resolveRow(v); if(!v||n===null||n===undefined){ toast('مفيش سطر حصر'); return; }
+  var byItem={}, byItemDia={}, marks={}, unmapped=0, unmappedKg=0, flights={};
   res.rows.forEach(function(r){
     // التصنيف بيتقرا من الصف نفسه (row.group = سقف/عمود، row.flight = S1..S4) زي ما الموديول طلّعه.
     // مفيش أي إعادة اشتقاق من ملاحظة الصبّ (cast with the SLAB/COLUMNS) هنا.
@@ -3757,6 +3757,7 @@ function dxfApply(res,map){
     var k=map[grp+'|'+r.floor];
     if(!k){ unmapped++; unmappedKg+=r.weightKg||0; return; }
     byItem[k]=(byItem[k]||0)+r.weightKg; marks[k]=(marks[k]||0)+1;
+    if(r.dia&&r.weightKg){ byItemDia[k]=byItemDia[k]||{}; byItemDia[k]['T'+r.dia]=(byItemDia[k]['T'+r.dia]||0)+r.weightKg; }
     if(fl){ flights[k]=flights[k]||{}; flights[k][fl]=(flights[k][fl]||0)+r.weightKg; }
   });
   var applied=[], updated=[], skipped=[], before={}, after={}, partial={};
@@ -3776,6 +3777,7 @@ function dxfApply(res,map){
   rec.prev=rec.prev||{}; rec.dxf=rec.dxf||{};
   applied.concat(updated).forEach(function(k){ rec.prev[k]=before[k]; rec.dxf[k]=after[k]; });
   rec.marks=marks; rec.partial=partial; rec.unmapped=unmapped; rec.unmappedKg=Math.round(unmappedKg);
+  rec.diaByItem=byItemDia;
   rec.flights=flights; rec.flightWarnings=(res.flightCheck&&res.flightCheck.warnings)||[];
   rec.at = Date.now(); rec.villa = v.id; rec.project = v.project; rec.rows = res.rows.length; rec.totalKg = res.grandTotalKg;
   OV.dxf[n] = rec;
@@ -4715,20 +4717,23 @@ function ordDate(ts){ var d = new Date(ts); return d.getDate() + '/' + (d.getMon
 function ordCompute(){
   var prev = ordPrev(), seen = {}, ord0 = null, blocks = [], dias = {};
   ORD.blocks.forEach(function(b){
-    var P = ordParse(b), B = {p:b.p, rows:[], net:{}, unknown:P.unknown, missing:[], edited:[], skipped:0};
+    var P = ordParse(b), B = {p:b.p, rows:[], net:{}, unknown:P.unknown, missing:[], edited:[], skipped:0, dxfSrc:0};
     P.vs.forEach(function(v){
-      var n = resolveRow(v), r = n ? (OV.localRows || {})[n] : null;
+      var n = resolveRow(v), r = (n === null || n === undefined) ? null : (OV.localRows || {})[n];
       var hasAny = false;
       b.items.forEach(function(k){
         var key = b.p + '|' + v.id + '|' + k;
         if (seen[key]){ B.skipped++; return; }
-        if (!r || !r.dia){ if (B.missing.indexOf(v.id) < 0) B.missing.push(v.id); return; }
-        var d = r.dia[k]; if (!d) return;
-        seen[key] = 1; hasAny = true; if (!ord0) ord0 = r.ord;
+        var dd = (r && r.dia) || null, fromDxf = false;
+        if (!dd && OV.dxf && OV.dxf[n] && OV.dxf[n].diaByItem && OV.dxf[n].diaByItem[k]){ dd = OV.dxf[n].diaByItem; fromDxf = true; }
+        if (!dd){ if (B.missing.indexOf(v.id) < 0) B.missing.push(v.id); return; }
+        var d = dd[k]; if (!d) return;
+        seen[key] = 1; hasAny = true; if (!ord0) ord0 = r && r.ord;
+        if (fromDxf) B.dxfSrc = 1;
         var tot = 0; for (var dk in d){ B.net[dk] = (B.net[dk] || 0) + d[dk]; dias[dk] = 1; tot += d[dk]; }
         var ov = OV.rows[n] && OV.rows[n][k];
         if (ov && ov.s !== undefined && B.edited.indexOf(k) < 0) B.edited.push(k);
-        B.rows.push({v:String(v.id), type:vType(v), base:vBase(v), item:k, d:d, tot:tot, prev:prev[key] || null});
+        B.rows.push({v:String(v.id), type:vType(v), base:vBase(v), item:k, d:d, tot:tot, prev:prev[key] || null, src:fromDxf ? 'dxf' : 'xls'});
       });
     });
     blocks.push(B);
@@ -4749,10 +4754,14 @@ function ordCompute(){
   blocks.forEach(function(B){ B.calc = calc(B.net); for (var k in B.net) grand[k] = (grand[k] || 0) + B.net[k]; });
   return {blocks:blocks, w:w, len:len, dl:dl, grand:calc(grand), nLines:blocks.reduce(function(a, B){ return a + B.rows.length; }, 0)};
 }
-function ordTbl(C){
-  var h = '<table style="width:100%;font-size:11px;margin-top:6px;border-collapse:collapse;direction:ltr"><tr style="color:var(--mut)"><td>Ø</td><td>net kg</td><td>order kg</td><td>kg/bar</td><td>bars</td></tr>';
-  C.rows.forEach(function(r){ h += '<tr><td>' + r.d + '</td><td>' + fmt(Math.round(r.net * 10) / 10) + '</td><td>' + fmt(Math.round(r.ord * 10) / 10) + '</td><td>' + fmt(Math.round(r.kpb * 100) / 100) + '</td><td><b>' + r.bars + '</b></td></tr>'; });
-  return h + '<tr style="font-weight:700"><td>Total</td><td>' + fmt(Math.round(C.tn * 10) / 10) + '</td><td>' + fmt(Math.round(C.to * 10) / 10) + '</td><td></td><td>' + C.tb + '</td></tr></table>';
+function ordTbl(C, len){
+  var L = (len || (ORD && ORD.len) || 12);
+  var h = '<div style="font-size:10px;color:var(--mut);margin-top:8px">طول السيخ ' + L + ' م · الأرقام كجم إلا خانة الطن</div>' +
+    '<table style="width:100%;font-size:11px;margin-top:2px;border-collapse:collapse;direction:ltr;table-layout:fixed">' +
+    '<colgroup><col style="width:15%"><col style="width:20%"><col style="width:20%"><col style="width:14%"><col style="width:17%"><col style="width:14%"></colgroup>' +
+    '<tr style="color:var(--mut)"><td>Ø</td><td>net</td><td>order</td><td>ton</td><td>kg/bar</td><td>bars</td></tr>';
+  C.rows.forEach(function(r){ h += '<tr><td>' + r.d + '</td><td>' + fmt(Math.round(r.net * 10) / 10) + '</td><td>' + fmt(Math.round(r.ord * 10) / 10) + '</td><td>' + (Math.round(r.ord) / 1000).toFixed(3) + '</td><td>' + fmt(Math.round(r.kpb * 100) / 100) + '</td><td><b>' + r.bars + '</b></td></tr>'; });
+  return h + '<tr style="font-weight:700"><td>Total</td><td>' + fmt(Math.round(C.tn * 10) / 10) + '</td><td>' + fmt(Math.round(C.to * 10) / 10) + '</td><td>' + (Math.round(C.to) / 1000).toFixed(3) + '</td><td></td><td>' + C.tb + '</td></tr></table>';
 }
 function ordShow(){
   var R = ordCompute();
@@ -4770,22 +4779,51 @@ function ordShow(){
     if (b.p && P.vs.length){
       h += '<div class="sh-sub" style="margin-top:8px">البنود: <a onclick="ordAllItems(' + i + ',true)" style="color:var(--tx)">الكل</a> · <a onclick="ordAllItems(' + i + ',false)" style="color:var(--tx)">ولا واحد</a></div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">' +
         ordItems().map(function(x){ return '<label style="font-size:11px;border:1px solid var(--line);border-radius:8px;padding:4px 8px"><input type="checkbox" ' + (b.items.indexOf(x.key) >= 0 ? 'checked ' : '') + 'onchange="ordTogItem(' + i + ',\'' + x.key + '\',this.checked)"> ' + esc(x.ar) + '</label>'; }).join('') + '</div>';
+      if (B.dxfSrc) h += '<div style="font-size:11px;margin-top:6px;color:var(--tx)">ℹ مقاسات بعض البنود جاية من حصر DXF (مش من شيت الحديد)</div>';
       if (B.missing.length) h += '<div style="color:#DC2626;font-size:11px;margin-top:6px">✗ مفيش تفاصيل مقاسات للفلل: ' + esc(B.missing.join(', ')) + ' (استورد شيت الحديد ليها)</div>';
       if (B.edited.length) h += '<div style="color:var(--tx);font-size:11px;margin-top:6px">! بنود طنها معدّل يدوي (المقاسات من الشيت): ' + esc(B.edited.join(', ')) + '</div>';
       if (B.skipped) h += '<div style="color:var(--tx);font-size:11px;margin-top:6px">! ' + B.skipped + ' بند مكرر جوه الطلبية دي اتحسب مرة واحدة</div>';
       var dups = B.rows.filter(function(r){ return r.prev; });
       dups.forEach(function(r){ h += '<div style="background:#E5E5E5;color:var(--tx);font-size:11px;margin-top:4px;padding:4px 6px;border-radius:6px">⚠ فيلا ' + esc(r.v) + ' · ' + esc(ordItemEn(r.item)) + ' اتطلب قبل كده في «' + esc(r.prev.name) + '» ' + ordDate(r.prev.ts) + '</div>'; });
-      if (B.calc.rows.length) h += ordTbl(B.calc);
+      if (B.calc.rows.length) h += ordTbl(B.calc, R.len);
     }
     h += '<div class="acts"><button class="btn ghost" onclick="ordDelBlock(' + i + ')">شيل المشروع ده</button></div></div>';
   });
   h += '<div class="acts"><button class="btn ghost" onclick="ordAddBlock()">+ مشروع تاني</button></div>';
   var has = R.nLines > 0;
-  if (has && R.blocks.length > 1){ h += '<div class="sh-title" style="margin-top:12px">إجمالي كل المشاريع</div>' + ordTbl(R.grand); }
+  if (has && R.blocks.length > 1){ h += '<div class="sh-title" style="margin-top:12px">إجمالي كل المشاريع</div>' + ordTbl(R.grand, R.len); }
   h += '<div class="field"><label>اسم الطلبية<input id="ord_n" value="' + esc(ORD.name) + '" placeholder="مثلا طلبية 3" onchange="ordUpd()"></label></div>' +
     '<label style="font-size:11px;display:block;margin-top:8px"><input id="ord_r" type="checkbox" ' + (ORD.rec ? 'checked ' : '') + 'onchange="ordUpd()"> سجّل الطلبية في التطبيق (عشان يحذرك لو بند اتطلب تاني)</label></div>';
-  h += '<div class="acts">' + (has ? '<button class="btn" onclick="ordXlsx()">طلّع Excel</button><button class="btn ghost" onclick="ordCopy()">نسخ النص</button>' : '') + '<button class="btn ghost" onclick="closeSheet()">إغلاق</button></div>';
+  h += '<div class="acts">' + (has ? '<button class="btn" onclick="ordXlsx()">طلّع Excel</button><button class="btn ghost" onclick="ordPrint()">طباعة / PDF</button><button class="btn ghost" onclick="ordCopy()">نسخ النص</button>' : '') + '<button class="btn ghost" onclick="closeSheet()">إغلاق</button></div>';
   openSheet(h);
+}
+function ordPrintHtml(R){
+  var dl = R.dl, h = '<html dir="rtl"><head><meta charset="utf-8"><style>' + printCss() + '</style></head><body>' +
+    '<h1>SONBOL PTC</h1><div class="meta">طلبية حديد بالمقاسات — إعداد Eng/Mahmoud Sonbol · ' + ordDate(new Date()) + '</div>' +
+    '<h2>' + esc(ORD.name || 'طلبية حديد') + '</h2>' +
+    '<div class="meta">هالك ' + R.w + '% · طول السيخ ' + R.len + ' م · ' + R.nLines + ' سطر</div>';
+  function tbl(C){
+    var t = '<table><thead><tr><th>القطر Ø</th><th>صافي (كجم)</th><th>بالهالك (كجم)</th><th>بالطن</th><th>كجم/سيخ</th><th>عدد الأسياخ</th></tr></thead><tbody>';
+    C.rows.forEach(function(r){
+      t += '<tr><td class="n">Ø' + r.d + '</td><td class="n">' + fmt(Math.round(r.net * 10) / 10) + '</td><td class="n">' + fmt(Math.round(r.ord * 10) / 10) + '</td><td class="n">' + (Math.round(r.ord) / 1000).toFixed(3) + '</td><td class="n">' + fmt(Math.round(r.kpb * 100) / 100) + '</td><td class="n"><b>' + r.bars + '</b></td></tr>';
+    });
+    t += '<tr class="tot"><td>الإجمالي</td><td class="n">' + fmt(Math.round(C.tn * 10) / 10) + '</td><td class="n">' + fmt(Math.round(C.to * 10) / 10) + '</td><td class="n">' + (Math.round(C.to) / 1000).toFixed(3) + '</td><td></td><td class="n">' + C.tb + '</td></tr></tbody></table>';
+    return t;
+  }
+  R.blocks.forEach(function(B){
+    if (!B.calc.rows.length) return;
+    var vs = {}, its = {};
+    B.rows.forEach(function(r){ vs[r.v] = 1; its[ordItemEn(r.item)] = 1; });
+    h += '<h2>' + esc(B.p) + ' — فلل ' + esc(Object.keys(vs).join(', ')) + '</h2>' +
+      '<div class="meta">' + esc(Object.keys(its).join(' + ')) + (B.dxfSrc ? ' · بعض المقاسات من حصر DXF' : '') + '</div>' + tbl(B.calc);
+  });
+  if (R.blocks.length > 1) h += '<h2>إجمالي كل المشاريع</h2>' + tbl(R.grand);
+  h += '<div class="foot"><span>SONBOL PTC</span><span>' + esc(ORD.name || '') + '</span></div></body></html>';
+  return h;
+}
+function ordPrint(){
+  ordRead(); var R = ordCompute(); if (!R.nLines){ toast('مفيش بيانات'); return; }
+  doPrint(ordPrintHtml(R), 'steel-order');
 }
 function ordText(R){
   var t = 'طلبية حديد' + (ORD.name ? ' — ' + ORD.name : '') + '\nهالك ' + R.w + '% · طول السيخ ' + R.len + ' م\n';
