@@ -241,6 +241,9 @@ const D={"updated":"2026-12-09","channels":{"telegram":"https://t.me/qisas_anbiy
   if(D.yasin&&D.yasin.length){t+='<details class="prophet"><summary>تفسير سورة يس <span class="cnt">'+D.yasin.length+' حلقة · الجزء 22–23 من القرآن</span></summary><div class="ep"><div class="parts">';
   for(const ep of D.yasin){t+='<div class="part" data-s="تفسير يس حلقة '+ep.n+'"><span class="pn">الحلقة '+ep.n+' <span style="color:var(--gold2)">(الآيات '+ep.from+'-'+ep.to+')</span></span><span>'+partLinks(ep,'تفسير سورة يس | الحلقة '+ep.n+' (الآيات '+ep.from+'-'+ep.to+')')+'</span></div>';}
   t+='</div></div></details>';}
+  if(D.saffat&&D.saffat.length){t+='<details class="prophet"><summary>تفسير سورة الصافات <span class="cnt">'+D.saffat.length+' حلقة · الجزء 23 من القرآن</span></summary><div class="ep"><div class="parts">';
+  for(const ep of D.saffat){t+='<div class="part" data-s="تفسير الصافات حلقة '+ep.n+'"><span class="pn">الحلقة '+ep.n+' <span style="color:var(--gold2)">(الآيات '+ep.from+'-'+ep.to+')</span></span><span>'+partLinks(ep,'تفسير سورة الصافات | الحلقة '+ep.n+' (الآيات '+ep.from+'-'+ep.to+')')+'</span></div>';}
+  t+='</div></div></details>';}
   document.getElementById('tafsir').innerHTML = t;
   // qisas
   let q='';
