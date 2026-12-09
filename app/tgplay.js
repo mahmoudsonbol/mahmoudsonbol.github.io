@@ -89,7 +89,7 @@
       var m = RE.exec(a.getAttribute('href') || '');
       if (!m) return;
       // لينكات الفهارس مش حلقات — مفيش زرار تشغيل عليها
-      if (a.closest && a.closest('#idxcard')) return;
+      if (a.closest && a.closest('#idxcard,.idx')) return;
       var row = rowOf(a);
       if (!row || row.querySelector('.' + BTN)) return;
       var b = document.createElement('button');
