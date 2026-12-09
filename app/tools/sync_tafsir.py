@@ -181,8 +181,11 @@ def main():
     open(HALAQAT, 'w', encoding='utf-8').write(txt)
     # قائمة السور في hub
     hub = open(HUB, encoding='utf-8').read()
-    lst = 'var SERIES=[' + ','.join('["%s","تفسير سورة %s",%d]' % (k, dict((x[1], x[0]) for x in SURAHS)[k], c)
-                                    for k in order for c in [dict((x[1], x[2]) for x in SURAHS)[k]]) + '];'
+    names = dict((x[1], x[0]) for x in SURAHS)
+    ayahs = dict((x[1], x[2]) for x in SURAHS)
+    # من D نفسها مش من سور الدفعة دي — عشان أي سورة ملهاش بوستات جديدة متتشالش من SERIES
+    lst = 'var SERIES=[' + ','.join('["%s","تفسير سورة %s",%d]' % (k, names[k], ayahs[k])
+                                    for k in names if D.get(k)) + '];'
     hub = re.sub(r'var SERIES=\[.*?\];', lst, hub, count=1, flags=re.S)
     open(HUB, 'w', encoding='utf-8').write(hub)
     print('اتكتب: %d سورة · %d حلقة (اتحفظ درايف/يوتيوب لـ%d حلقة)' % (len(order), total, merged))
