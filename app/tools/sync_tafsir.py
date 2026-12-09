@@ -194,7 +194,9 @@ def main():
                                     for k in names if D.get(k)) + '];'
     hub = re.sub(r'var SERIES=\[.*?\];', lst, hub, count=1, flags=re.S)
     open(HUB, 'w', encoding='utf-8').write(hub)
-    print('اتكتب: %d سورة · %d حلقة (اتحفظ درايف/يوتيوب لـ%d حلقة)' % (len(order), total, merged))
+    nsu = sum(1 for k in names if D.get(k))
+    neps = sum(len(D[k]) for k in names if D.get(k))
+    print('اتكتب: %d سورة · %d حلقة (اتحفظ درايف/يوتيوب لـ%d حلقة) [السحب الحالي: %d سورة · %d حلقة]' % (nsu, neps, merged, len(order), total))
     return 0
 
 if __name__ == '__main__':
