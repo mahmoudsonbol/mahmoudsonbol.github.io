@@ -253,6 +253,9 @@ const D={"updated":"2026-12-09","channels":{"telegram":"https://t.me/qisas_anbiy
   if(D.ghafir&&D.ghafir.length){t+='<details class="prophet"><summary>تفسير سورة غافر <span class="cnt">'+D.ghafir.length+' حلقة · الجزء 24 من القرآن</span></summary><div class="ep"><div class="parts">';
   for(const ep of D.ghafir){t+='<div class="part" data-s="تفسير غافر حلقة '+ep.n+'"><span class="pn">الحلقة '+ep.n+' <span style="color:var(--gold2)">(الآيات '+ep.from+'-'+ep.to+')</span></span><span>'+partLinks(ep,'تفسير سورة غافر | الحلقة '+ep.n+' (الآيات '+ep.from+'-'+ep.to+')')+'</span></div>';}
   t+='</div></div></details>';}
+  if(D.fussilat&&D.fussilat.length){t+='<details class="prophet"><summary>تفسير سورة فصلت <span class="cnt">'+D.fussilat.length+' حلقة · الجزء 24–25 من القرآن</span></summary><div class="ep"><div class="parts">';
+  for(const ep of D.fussilat){t+='<div class="part" data-s="تفسير فصلت حلقة '+ep.n+'"><span class="pn">الحلقة '+ep.n+' <span style="color:var(--gold2)">(الآيات '+ep.from+'-'+ep.to+')</span></span><span>'+partLinks(ep,'تفسير سورة فصلت | الحلقة '+ep.n+' (الآيات '+ep.from+'-'+ep.to+')')+'</span></div>';}
+  t+='</div></div></details>';}
   document.getElementById('tafsir').innerHTML = t;
   // qisas
   let q='';
