@@ -174,6 +174,12 @@ def main():
                         e2[f] = o[f]
                 merged += 1
             arr.append(e2)
+        # حماية: لو السحب رجّع ناقص (بوستات قديمة مش ظاهرة) منرميش حلقات موجودة أصلاً
+        have = set(x['n'] for x in arr)
+        for n in sorted(old):
+            if n not in have:
+                arr.append(old[n])
+        arr.sort(key=lambda x: x['n'])
         D[k] = arr
     D['updated'] = time.strftime('%Y-%m-%d')
     i0 = txt.index('const D=')
