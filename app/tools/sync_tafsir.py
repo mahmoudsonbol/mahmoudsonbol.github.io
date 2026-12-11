@@ -68,6 +68,8 @@ def num(s):
     m = re.search(r'\d+', s)
     return int(m.group()) if m else None
 
+BAD = set()
+
 def collect(max_pages=60):
     posts, before = {}, None
     for _ in range(max_pages):
@@ -77,9 +79,15 @@ def collect(max_pages=60):
         if not ids:
             break
         for j in range(1, len(parts) - 1, 2):
-            b = re.sub(r'<br\s*/?>', '\n', parts[j + 1])
+            seg = parts[j + 1]
+            b = re.sub(r'<br\s*/?>', '\n', seg)
             b = re.sub(r'<[^>]+>', ' ', b)
             posts[int(parts[j])] = re.sub(r'\s+', ' ', html.unescape(b))
+            # الردود وملفات الترجمة (.srt) بتتحط كردود تحت الحلقة وبتشيل نفس نص العنوان،
+            # فلازم تتستبعد: اللينك لازم يفضل على بوست الفيديو نفسه.
+            if ('tgme_widget_message_reply' in seg or 'tgme_widget_message_document' in seg
+                    or '.srt' in seg.lower()):
+                BAD.add(int(parts[j]))
         before = min(ids)
         time.sleep(0.35)
         if before <= 1:
@@ -92,6 +100,8 @@ P2 = re.compile(r'تفسير\s+سورة\s+(.+?)\s*\|\s*الحلقة\s*([0-9٠-٩
 def parse(posts):
     by = collections.OrderedDict()
     for pid in sorted(posts):
+        if pid in BAD:
+            continue
         t = posts[pid]
         m = P1.search(t)
         if m:
@@ -153,7 +163,7 @@ def main():
     posts = collect()
     by = parse(posts)
     total = sum(len(v) for v in by.values())
-    print('بوستات: %d · سور: %d · حلقات: %d' % (len(posts), len(by), total))
+    print('بوستات: %d (اتستبعد %d رد/ملف) · سور: %d · حلقات: %d' % (len(posts), len(BAD), len(by), total))
     order = [k for k in (x[1] for x in SURAHS) if k in by]
     for k in order:
         print('  %-10s %d حلقة' % (k, len(by[k])))
