@@ -1,5 +1,5 @@
 /* بصائر — service worker موحّد: الصفحات والنصوص والمصحف والقرآن والخطوط + وسائط محفوظة */
-const VERSION = 'v184';
+const VERSION = 'v185';
 const SHELL = 'qasas-shell-' + VERSION;
 const MEDIA = 'qasas-media-v1';
 const VIDEO = 'qasas-video-v1';
