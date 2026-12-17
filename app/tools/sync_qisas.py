@@ -132,11 +132,24 @@ def main():
                 m = re.search(r'ep(\d+)_p(\d+)\.mp4', pt.get('dl', '') or '')
                 if m:
                     old[(int(m.group(1)), int(m.group(2)))] = pt
+    # حقول بتتحفظ من الداتا الحالية: pdf القصة، تاريخ الإضافة، وأي yt/dl مربوط بالجزء نفسه
+    oldP = {p['name']: p for p in d.get('prophets', [])}
+    oldPdf = {n: p['pdf'] for n, p in oldP.items() if p.get('pdf')}
+    oldAdded = {n: p['added'] for n, p in oldP.items() if p.get('added')}
+    oldParts = {}
+    for n, p in oldP.items():
+        for ei, e in enumerate(p['episodes']):
+            for pt in e['parts']:
+                oldParts[(n, ei, pt['n'])] = pt
     prophets = []
     for i, (name, eps, pdfrow) in enumerate(grouped):
         P = {'order': i + 1, 'name': name, 'episodes': []}
-        if pdfrow:
+        if name in oldPdf:
+            P['pdf'] = oldPdf[name]
+        elif pdfrow:
             P['pdf'] = {'tg': 'https://t.me/%s/%d' % (CH, pdfrow['pid'])}
+        if name in oldAdded:
+            P['added'] = oldAdded[name]
         for j, e in enumerate(eps):
             parts = []
             for r in e['parts']:
@@ -148,6 +161,8 @@ def main():
                 o = None
                 if r['label'].startswith('h'):
                     o = old.get((int(r['label'][1:]), r['part']))
+                if not o:
+                    o = oldParts.get((name, j, r['part']))
                 if o:
                     for k in ('yt', 'dl', 'of'):
                         if o.get(k) and not pt.get(k):
