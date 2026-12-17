@@ -434,7 +434,7 @@ function plinks(p){
   var h='';
   if(p.tg)h+=lk('tg',p.tg,'تيليجرام','tg');
   if(p.drive)h+=lk('dr',p.drive,'Drive','dr');
-  if(p.yt)h+=lk('yt',p.yt,'يوتيوب','yt');
+  if(p.yt)h+=lk('yt',/^https?:/.test(p.yt)?p.yt:'https://youtu.be/'+p.yt,'يوتيوب','yt');
   return h;
 }
 function extractD(txt){
@@ -920,8 +920,10 @@ function renderHome(){seedNew();
     var a=D[x[0]]||[];if(!a.length)return;var e=a[a.length-1];
     h+='<div class="new"><div class="h"><b>'+x[1].replace('تفسير ','')+' · الحلقة '+e.n+badge('t|'+x[0]+'|'+e.n)+' <span style="color:var(--mut);font-weight:400;font-size:12px">('+ayaRng(e.from,e.to)+')</span></b><i>تفسير</i></div><div class="links">'+plinks(e)+'</div></div>';
   });
-  var lp=D.prophets[D.prophets.length-1],le=lp.episodes[lp.episodes.length-1],lpt=le.parts[le.parts.length-1];
-  h+='<div class="new"><div class="h"><b>'+esc(lp.name)+' · الحلقة '+le.n+' · الجزء '+lpt.n+badge('q|'+le.n+'|'+lpt.n)+'</b><i>قصص</i></div><div class="links">'+plinks(lpt)+'</div></div>';
+  var qnw=D.prophets.filter(function(p){return p.added}).sort(function(a,b){return a.added<b.added?1:(a.added>b.added?-1:0)}).slice(0,3);
+  if(!qnw.length)qnw=[D.prophets[D.prophets.length-1]];
+  qnw.forEach(function(lp){var le=lp.episodes[lp.episodes.length-1],lpt=le.parts[le.parts.length-1];
+  h+='<div class="new"><div class="h"><b>'+esc(lp.name)+' · الحلقة '+le.n+' · الجزء '+lpt.n+badge('q|'+le.n+'|'+lpt.n)+'</b><i>قصص</i></div><div class="links">'+plinks(lpt)+'</div></div>';});
   var pl=PODS.stories.length?PODS.stories[0]:null;
   if(pl)h+='<div class="new"><div class="h"><b>بودكاست: '+esc(pl.title)+'</b><i>صوت</i></div><div class="links">'+lk('gd','podcast.html','استمع','go')+'</div></div>';
   if((X.projects||[]).length)h+='<h2>مشاريع وأفكار</h2>'+xprojects();
