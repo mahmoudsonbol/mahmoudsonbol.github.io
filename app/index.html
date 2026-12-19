@@ -202,7 +202,11 @@ async function scanDownloads(){
 function render(){
   const app=$('#app');
   let html='';
+  const OLDN={};
+  DATA.prophets.forEach(p=>(p.old||[]).forEach(n=>{OLDN[n]=1}));
+  const arN=n=>String(n).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
   DATA.prophets.forEach((p,pi)=>{
+    if(OLDN[p.name])return;
     let eps=''; let total=0;
     p.episodes.forEach((ep,ei)=>{
       total+=ep.parts.length;
@@ -243,8 +247,26 @@ function render(){
     let pdfRow='';
     if(p.pdf&&p.pdf.file)pdfRow='<div class="part"><span class="pn">PDF</span><a class="btn tk" style="background:#c0392b" href="'+esc(encodeURI(p.pdf.file))+'" target="_blank" rel="noopener">افتح القصة PDF</a>'+(p.pdf.tg?' <a class="btn tk" style="background:#229ed9" href="'+esc(p.pdf.tg)+'" target="_blank" rel="noopener">نسخة تيليجرام</a>':'')+'</div>';
     else if(p.pdf&&p.pdf.tg)pdfRow='<div class="part"><span class="pn">PDF</span><a class="btn tk" style="background:#229ed9" href="'+esc(p.pdf.tg)+'" target="_blank" rel="noopener">القصة كاملة PDF</a></div>';
+    let oldHtml='';
+    if(p.old&&p.old.length){
+      const olds=p.old.map(n=>DATA.prophets.find(q=>q.name===n)).filter(Boolean);
+      let oc=0; olds.forEach(o=>{oc+=o.episodes.length});
+      oldHtml='<div class="note" style="margin:16px 0 6px;font-weight:700;color:var(--muted)">النسخة القديمة — '+arN(oc)+' حلقة</div>';
+      olds.forEach(o=>{
+        let oeps='';
+        o.episodes.forEach(ep=>{
+          let rows='';
+          ep.parts.forEach(pt=>{
+            rows+='<div class="part"><span class="pn">الجزء '+pt.n+' من '+pt.of+'</span>'
+              +(pt.tg?'<a class="btn tk" style="background:#229ed9" href="'+esc(pt.tg)+'" target="_blank" rel="noopener">تيليجرام</a>':'')+'</div>';
+          });
+          oeps+='<div class="ep"><h3>الحلقة '+ep.n+' <span class="cnt">'+ep.parts.length+' أجزاء</span></h3>'+rows+'</div>';
+        });
+        oldHtml+='<details style="margin:8px 0 0"><summary style="cursor:pointer;font-weight:600">'+esc(o.name)+'</summary>'+oeps+'</details>';
+      });
+    }
     html+='<section class="prophet"><h2><span class="ord">'+String(p.order).padStart(2,'0')+'</span>'
-      +esc(p.name)+' <span class="cnt" style="color:var(--muted);font-size:13px;font-weight:400">'+total+' جزء</span></h2>'+pdfRow+eps+'</section>';
+      +esc(p.name)+' <span class="cnt" style="color:var(--muted);font-size:13px;font-weight:400">'+total+' جزء</span></h2>'+pdfRow+eps+oldHtml+'</section>';
   });
   (DATA.series||[]).forEach((s,si)=>{
     let eps=''; let total=0;

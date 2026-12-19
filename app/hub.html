@@ -930,7 +930,7 @@ function renderHome(){seedNew();
   if((X.projects||[]).length)h+='<h2>مشاريع وأفكار</h2>'+xprojects();
   h+='<h2>ادخل على</h2><div class="grid">'
    +'<a class="tile" data-go="tafsir"><b>التفسير</b><span>'+nT+' حلقة، ' +SERIES.filter(function(x){return (D[x[0]]||[]).length}).length+' سور</span></a>'
-   +'<a class="tile" data-go="qisas"><b>قصص الأنبياء</b><span>'+D.prophets.length+' نبي</span></a>'
+   +'<a class="tile" data-go="qisas"><b>قصص الأنبياء</b><span>'+D.prophets.filter(function(p){return !D.prophets.some(function(q){return (q.old||[]).indexOf(p.name)>=0})}).length+' نبي</span></a>'
    +'<a class="tile" data-go="idx"><b>🗂 الفهارس</b><span>فهرس كل سورة على تيليجرام</span></a>'
    +'<a class="tile" data-go="kids"><b>قصص للأطفال</b><span>'+nK+' نبي</span></a>'
    +'<a class="tile" data-go="radio"><b>📻 راديو بصائر</b><span>تشغيل متواصل بدون ما تختار</span></a>'
@@ -987,7 +987,10 @@ function renderTafsir(){
 function renderQisas(){
   seedNew();
   var h=pmEntry()+'<h2>قصص الأنبياء</h2><div class="note">كل نبي، حلقاته وأجزاؤه بالروابط.</div>';
+  var OLD={};D.prophets.forEach(function(p){(p.old||[]).forEach(function(n){OLD[n]=1})});
+  var arN=function(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})};
   D.prophets.forEach(function(p){
+    if(OLD[p.name])return;
     var np=0;p.episodes.forEach(function(e){np+=e.parts.length});
     var hdQ=ls('hub_heard',[]),hcQ=0;p.episodes.forEach(function(e){e.parts.forEach(function(pt){if(hdQ.indexOf('قصص|'+p.name+' '+(e.title||'')+' حلقة '+e.n+' جزء '+pt.n)>=0)hcQ++})});
     h+='<details><summary>'+esc(p.name)+'<span class="c">'+p.episodes.length+' حلقة / '+np+' جزء'+(hcQ?' · سمعت '+hcQ:'')+'</span></summary><div class="rows">';
@@ -1000,6 +1003,22 @@ function renderQisas(){
         h+=addIdx('قصص',p.name+' '+(e.title||'')+' حلقة '+e.n+' جزء '+pt.n,r);
       });
     });
+    if(p.old&&p.old.length){
+      var olds=p.old.map(function(n){return D.prophets.filter(function(q){return q.name===n})[0]}).filter(Boolean);
+      var oc=0;olds.forEach(function(o){oc+=o.episodes.length});
+      h+='<div class="sub" style="margin-top:16px;color:var(--mut)">النسخة القديمة — '+arN(oc)+' حلقة</div>';
+      h+='<div class="note" style="margin:0 0 8px;font-size:12px">القصص القديمة اللي كانت على تيليجرام (مريم وزكريا ويحيى وعيسى) — سايبينها زي ما هي.</div>';
+      olds.forEach(function(o){
+        h+='<details style="margin:6px 0 0"><summary style="font-size:14px">'+esc(o.name)+'<span class="c">'+o.episodes.length+' حلقة</span></summary><div class="rows">';
+        if(o.pdf){h+='<div class="row"><span class="n">PDF</span><span class="links">'+plinks(o.pdf)+'</span></div>'}
+        o.episodes.forEach(function(e){
+          e.parts.forEach(function(pt){
+            h+='<div class="row"><span class="n">الحلقة '+e.n+' <em>· الجزء '+pt.n+'</em></span><span class="links">'+plinks(pt)+'</span></div>';
+          });
+        });
+        h+='</div></details>';
+      });
+    }
     h+='</div></details>';
   });
   if(D.seerah&&D.seerah.length){
