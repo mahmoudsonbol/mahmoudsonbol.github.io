@@ -9,10 +9,10 @@
 <link rel="icon" type="image/png" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="PTC">
+<meta name="apple-mobile-web-app-title" content="LAKE PALM">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#FFFFFF">
-<title>PTC</title>
+<title>LAKE PALM</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 
@@ -536,7 +536,7 @@ html.dark .ofstep{color:#8FD3B0;background:rgba(143,211,176,.14);border-color:rg
 <div class="toast" id="toast"></div>
 <script src="dxf-takeoff.js"></script>
 <script>(function(){var c=null;try{c=JSON.parse(localStorage.getItem('sonbol_master_v1')||'null')}catch(e){}window.__ONLINE=true;window.__HAS_CACHE=!!(c&&c.villas&&c.villas.length);window.__DATA__=c||{meta:{"source": "", "preparedBy": "", "extracted": "", "items": [{"key": "PC", "ar": "خرسانة عادية", "en": "PC"}, {"key": "RC", "ar": "خرسانة مسلحة", "en": "RC"}, {"key": "BASECOL", "ar": "أعمدة وسلم البدروم", "en": "BASE COL"}, {"key": "SOG", "ar": "بلاطة الأرضية (الدكة)", "en": "SOG"}, {"key": "BASEFLOOR", "ar": "سقف البدروم", "en": "BASE FLOOR", "note": "مع قلبة السلم الثالثة"}, {"key": "GRCOL", "ar": "أعمدة وسلم الأرضي", "en": "GR COL"}, {"key": "GRFLOOR", "ar": "سقف الأرضي", "en": "GR FLOOR", "note": "مع قلبة السلم الثالثة"}, {"key": "FIRSTCOL", "ar": "أعمدة وسلم الدور الأول", "en": "FIRST COL"}, {"key": "FIRSTFLOOR", "ar": "سقف الدور الأول", "en": "FIRST FLOOR", "note": "مع قلبة السلم الثالثة"}, {"key": "ROOFCOL", "ar": "أعمدة وسلم السطح", "en": "ROOF COL"}, {"key": "ROOFFLOOR", "ar": "سقف السطح", "en": "ROOF FLOOR", "note": "مع قلبة السلم الثالثة"}], "steelEntered": false},projects:[],villas:[],qsRows:{},exec:{}};})();</script>
-<script>/* Minimal XLSX reader for the SONBOL PTC in-app import.
+<script>/* Minimal XLSX reader for the LAKE PALM in-app import.
    Depends on DecompressionStream('deflate-raw') (Chrome/Edge 103+, Android WebView 103+).
    Exposes: xlsxRead(arrayBuffer) -> {sheets:[{name, rows:[{r, cells:{A:'..'}}]}], shared:n}
    and helpers: colIdx('AA') -> 26, cellAt(row,'C') */
@@ -642,7 +642,7 @@ async function xlsxRead(buf){
   return {sheets:sheets, shared:shared};
 }
 </script>
-<script>/* SONBOL PTC - execution-status import: read a dated status workbook and turn each
+<script>/* LAKE PALM - execution-status import: read a dated status workbook and turn each
    villa's Arabic stage phrase into item states. Layout B = the 7-sheet summary workbook
    (one sheet per project, header row contains "رقم الفيلا", stage in "الموقف التنفيذى الحالى",
    schedule date in "الموقف بالنسبة للجدول الزمنى", report date in a DATE cell above the header).
@@ -1208,8 +1208,8 @@ function lkShow(mode){
   LKmode = mode || 'unlock';
   LKbuf = '';
   var bio = (LKmode === 'unlock' && lkOn() && LK.bio && lkBioAvail());
-  var html = '<div class="lklogo">S</div>' +
-    '<div class="lkt">SONBOL PTC</div>' +
+  var html = '<div class="lklogo">L</div>' +
+    '<div class="lkt">LAKE PALM</div>' +
     '<div class="lks">' + (LKmode === 'unlock' ? 'اكتب الباسورد 4 أرقام' : '') + '</div>' +
     '<div class="lkdots"></div>' +
     '<div class="lkerr"></div>' +
@@ -1812,8 +1812,8 @@ function saveExec(key){
 /* ---------- views ---------- */
 function header(){
   var h = cur(), titles = {projects:'حصر كميات الفلل', search:'بحث', totals:'الإجماليات', missing:'المتابعة', log:'سجل التعديلات', about:'الإعدادات'};
-  return '<div class="hrow"><div class="mark">S</div><div><div class="htitle">SONBOL PTC</div>' +
-    '<div class="hsub">' + (titles[h.t] || 'حصر كميات الفلل') + '</div>' +
+  return '<div class="hrow"><div class="mark">L</div><div>' +
+    '<div class="htitle">' + (titles[h.t] || 'حصر كميات الفلل') + '</div>' +
     '<div class="hname">Eng/Mahmoud Sonbol</div></div>' +
     editPill() +
     '<div class="ibtn" onclick="push({t:\'about\'})">⚙</div></div>';
@@ -2564,7 +2564,7 @@ function viewExecDash(){
   return s + '</div>';
 }
 function overviewRows(){
-  var rows = [['SONBOL PTC'], ['ملخص المشاريع — الموقف التنفيذي'], ['محدّث', EXEC_ASOF || ''],
+  var rows = [['LAKE PALM'], ['ملخص المشاريع — الموقف التنفيذي'], ['محدّث', EXEC_ASOF || ''],
     ['شيتات الموقف', EXEC_REPORTS.map(function(r){ return r.d; }).filter(function(x, i, a){ return a.indexOf(x) === i; }).join(' / ')], []];
   rows.push(['المشروع', 'فلل', 'بموقف', 'خلصت', 'متأخرة', 'منفذ م³', 'إجمالي م³', 'إنجاز %', 'أسمنت طن أدنى', 'أسمنت طن أقصى', 'أسمنت متبقي أدنى', 'أسمنت متبقي أقصى']);
   D.projects.forEach(function(p){
@@ -2577,7 +2577,7 @@ function overviewRows(){
 }
 function printOverviewHtml(){
   var h = '<html dir="rtl"><head><meta charset="utf-8"><style>' + printCss() + '</style></head><body>' +
-    '<h1>SONBOL PTC</h1><div class="meta">ملخص المشاريع — الموقف التنفيذي · محدّث ' + fmtDate(EXEC_ASOF) + '</div>' +
+    '<h1>LAKE PALM</h1><div class="meta">ملخص المشاريع — الموقف التنفيذي · محدّث ' + fmtDate(EXEC_ASOF) + '</div>' +
     '<table><thead><tr><th>المشروع</th><th>فلل</th><th>بموقف</th><th>خلصت</th><th>متأخرة</th><th>منفذ م³</th><th>إجمالي م³</th><th>إنجاز</th><th>أسمنت طن</th><th>أسمنت متبقي طن</th></tr></thead><tbody>';
   D.projects.forEach(function(p){
     var e = projExec(p.name);
@@ -2585,7 +2585,7 @@ function printOverviewHtml(){
       '</td><td class="n">' + e.late + '</td><td class="n">' + fmt(e.exq) + '</td><td class="n">' + fmt(e.tot) + '</td><td class="n">' + e.pct + '%</td>' +
       '<td class="n">' + cemT(e.cem) + '</td><td class="n">' + cemT(e.cemRem) + '</td></tr>';
   });
-  h += '</tbody></table><div class="foot"><span>SONBOL PTC</span><span>' + fmtDate(EXEC_ASOF) + '</span></div></body></html>';
+  h += '</tbody></table><div class="foot"><span>LAKE PALM</span><span>' + fmtDate(EXEC_ASOF) + '</span></div></body></html>';
   return h;
 }
 function exportOverview(){
@@ -2864,7 +2864,7 @@ function viewAbout(){
   D.villas.forEach(function(v){ if (villaRow(v)) nq++; });
   return '<div class="back" onclick="back()"><span>›</span> رجوع</div><div class="ptitle">عن التطبيق</div>' +
     '<div class="about">' +
-    '<h3>SONBOL PTC — الإعدادات</h3><p>حصر كميات الفلل — عرض وتعديل كميات الخرسانة والحديد لكل فيلا.<br>' +
+    '<h3>LAKE PALM — الإعدادات</h3><p>حصر كميات الفلل — عرض وتعديل كميات الخرسانة والحديد لكل فيلا.<br>' +
     'من هنا: قفل التطبيق بالباسورد والبصمة، النسخة الاحتياطية، استيراد شيت الموقف، ومعلومات النسخة.</p>' +
     '<h3>المصدر</h3>' +
     '<div class="kv"><span>الملف</span><span>TOTAL VILLAS PROJECT QS.xlsx</span></div>' +
@@ -3094,13 +3094,13 @@ function impRemove(d){
   toast('اتمسح استيراد ' + d);
 }
 function backupText(){
-  return JSON.stringify({app:'SONBOL PTC', v:6, savedAt:new Date().toISOString(), rows:OV.rows, villas:OV.villas, exec:OV.exec, imp:OV.imp || null, localRows:OV.localRows || {}, copyRows:OV.copyRows || {}, orders:OV.orders || [], log:OV.log || []}, null, 1);
+  return JSON.stringify({app:'LAKE PALM', v:6, savedAt:new Date().toISOString(), rows:OV.rows, villas:OV.villas, exec:OV.exec, imp:OV.imp || null, localRows:OV.localRows || {}, copyRows:OV.copyRows || {}, orders:OV.orders || [], log:OV.log || []}, null, 1);
 }
 function backupNow(){
   var txt = backupText();
-  try { if (window.NativeApp && NativeApp.share){ NativeApp.share(txt, 'SONBOL PTC backup'); toast('جاهزة — اختار تبعتها فين'); return; } } catch(e){}
+  try { if (window.NativeApp && NativeApp.share){ NativeApp.share(txt, 'LAKE PALM backup'); toast('جاهزة — اختار تبعتها فين'); return; } } catch(e){}
   try { navigator.clipboard.writeText(txt); toast('اتنقلت للحافظة'); return; } catch(e){}
-  try { if (navigator.share){ navigator.share({title:'SONBOL PTC backup', text:txt}); return; } } catch(e){}
+  try { if (navigator.share){ navigator.share({title:'LAKE PALM backup', text:txt}); return; } } catch(e){}
   openSheet('<div class="sh-title">نسخة احتياطية</div><div class="sh-sub">انسخ النص ده واحفظه</div>' +
     '<textarea id="bk" style="width:100%;height:220px;margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:9px;color:var(--tx);font-size:10px;padding:8px;direction:ltr">' + esc(txt) + '</textarea>' +
     '<div class="acts"><button class="btn ghost" onclick="closeSheet()">تم</button></div>');
@@ -3209,9 +3209,9 @@ function b64(u8){
 function itemHeader(it){ return it.ar + ' ' + it.en; }
 function villaRows(p, id){
   var v = null; (byProj[p] || []).forEach(function(x){ if (x.id === id) v = x; });
-  if (!v) return [['SONBOL PTC'], ['الفيلا مش موجودة']];
+  if (!v) return [['LAKE PALM'], ['الفيلا مش موجودة']];
   var n = resolveRow(v), r = n ? rowQ(n) : null;
-  var rows = [['SONBOL PTC'], ['حصر كميات فيلا'], ['المشروع', p], ['الفيلا', String(v.id)],
+  var rows = [['LAKE PALM'], ['حصر كميات فيلا'], ['المشروع', p], ['الفيلا', String(v.id)],
     ['النوع', vType(v)], ['البيزمنت', vBase(v)], ['سطر الحصر في TYPES QS', n ? n : 'مفيش']];
   rows.push([]);
   var cvr = cemVilla(v);
@@ -3237,7 +3237,7 @@ function projectRows(p){
   head.push('الحديد طن');
   head.push('أسمنت طن أدنى');
   head.push('أسمنت طن أقصى');
-  var rows = [['SONBOL PTC'], ['حصر كميات المشروع'], ['المشروع', p],
+  var rows = [['LAKE PALM'], ['حصر كميات المشروع'], ['المشروع', p],
     ['عدد الفلل', vs.length], ['فيها حصر', st.nQs], ['التاريخ', new Date().toLocaleDateString('ar-EG')], []];
   rows.push(head);
   vs.forEach(function(v){
@@ -3301,7 +3301,7 @@ function printVillaHtml(p, id){
   var v = null; (byProj[p] || []).forEach(function(x){ if (x.id === id) v = x; });
   var n = resolveRow(v), r = n ? rowQ(n) : null;
   var h = '<html dir="rtl"><head><meta charset="utf-8"><style>' + printCss() + '</style></head><body>' +
-    '<h1>SONBOL PTC</h1><div class="meta">حصر كميات فيلا — إعداد Eng/Mahmoud Sonbol</div>' +
+    '<h1>LAKE PALM</h1><div class="meta">حصر كميات فيلا — إعداد Eng/Mahmoud Sonbol</div>' +
     '<h2>' + esc(p) + ' — فيلا ' + esc(v.id) + '</h2>' +
     '<div class="meta">النوع: ' + esc(vType(v)) + ' · ' + esc(vBase(v)) + ' · سطر الحصر: ' + (n ? n : 'مفيش') +
     ' · ' + new Date().toLocaleDateString('ar-EG') + '</div>';
@@ -3317,13 +3317,13 @@ function printVillaHtml(p, id){
   h += '<tr class="tot"><td>الإجمالي</td><td class="n">' + fmt(r.totalC) + '</td><td class="n">' + (r.steelKnown ? fmt(r.totalS) : '—') +
     '</td><td class="n"></td><td class="n">' + cemT(cvp && cvp.tot) + '</td></tr>' +
     '<tr class="tot"><td>أسمنت متبقي</td><td class="n"></td><td class="n"></td><td class="n"></td><td class="n">' + cemT(cvp && cvp.rem) + '</td></tr>';
-  h += '</tbody></table><div class="foot"><span>SONBOL PTC</span><span>' + esc(p) + ' · فيلا ' + esc(v.id) + '</span></div></body></html>';
+  h += '</tbody></table><div class="foot"><span>LAKE PALM</span><span>' + esc(p) + ' · فيلا ' + esc(v.id) + '</span></div></body></html>';
   return h;
 }
 function printProjectHtml(p){
   var vs = byProj[p] || [], st = projStats(p);
   var h = '<html dir="rtl"><head><meta charset="utf-8"><style>' + printCss() + '</style></head><body>' +
-    '<h1>SONBOL PTC</h1><div class="meta">حصر كميات المشروع — إعداد Eng/Mahmoud Sonbol</div>' +
+    '<h1>LAKE PALM</h1><div class="meta">حصر كميات المشروع — إعداد Eng/Mahmoud Sonbol</div>' +
     '<h2>' + esc(p) + '</h2><div class="meta">' + vs.length + ' فيلا · ' + st.nQs + ' فيها حصر · ' +
     new Date().toLocaleDateString('ar-EG') + '</div><table><thead><tr><th>فيلا</th><th>النوع</th><th>البيزمنت</th>' +
     '<th>خرسانة م³</th><th>حديد طن</th><th>أسمنت طن</th></tr></thead><tbody>';
@@ -3336,7 +3336,7 @@ function printProjectHtml(p){
   var ctp2 = cemProject(p);
   h += '<tr class="tot"><td>الإجمالي</td><td></td><td></td><td class="n">' + fmt(st.totalC) + '</td><td class="n">' +
     (st.steelKnown ? fmt(st.totalS) : '—') + '</td><td class="n">' + cemT(ctp2.tot) + '</td></tr></tbody></table>' +
-    '<div class="foot"><span>SONBOL PTC</span><span>' + esc(p) + '</span></div></body></html>';
+    '<div class="foot"><span>LAKE PALM</span><span>' + esc(p) + '</span></div></body></html>';
   return h;
 }
 function doPrint(html, job){
@@ -3354,7 +3354,7 @@ function openExportSheet(){
     '<div class="acts"><button class="btn" onclick="doExportXlsx()">ملف Excel (xlsx)</button></div>' +
     '<div class="acts"><button class="btn ghost" onclick="doExportPdf()">PDF (طباعة / حفظ PDF)</button></div>' +
     '<div class="acts"><button class="btn ghost" onclick="closeSheet()">إلغاء</button></div>' +
-    '<div class="sh-sub" style="margin-top:10px">ملف الإكسل بيتحفظ في مجلد Downloads ← SONBOL PTC. الـ PDF بيطلع من شاشة الطباعة: اختار «حفظ كـ PDF».</div>');
+    '<div class="sh-sub" style="margin-top:10px">ملف الإكسل بيتحفظ في مجلد Downloads ← LAKE PALM. الـ PDF بيطلع من شاشة الطباعة: اختار «حفظ كـ PDF».</div>');
 }
 function doExportXlsx(){
   var h = cur();
@@ -3385,7 +3385,7 @@ function orderRows(project, villa){
     if (villa && o.villa !== villa) return false;
     return true;
   });
-  var rows = [['SONBOL PTC'], ['ملخص طلبية الحديد'], ['التاريخ', new Date().toLocaleDateString('ar-EG')],
+  var rows = [['LAKE PALM'], ['ملخص طلبية الحديد'], ['التاريخ', new Date().toLocaleDateString('ar-EG')],
     ['محدّث من شيت الموقف', EXEC_ASOF || '']];
   if (project) rows.push(['المشروع', project]);
   if (villa) rows.push(['الفيلا', villa]);
@@ -3427,7 +3427,7 @@ function doOrderPdf(){
     return true;
   });
   var html = '<html dir="rtl"><head><meta charset="utf-8"><style>' + printCss() + '</style></head><body>' +
-    '<h1>SONBOL PTC</h1><div class="meta">ملخص طلبية الحديد — إعداد Eng/Mahmoud Sonbol · ' + new Date().toLocaleDateString('ar-EG') + '</div>' +
+    '<h1>LAKE PALM</h1><div class="meta">ملخص طلبية الحديد — إعداد Eng/Mahmoud Sonbol · ' + new Date().toLocaleDateString('ar-EG') + '</div>' +
     (a.p ? '<h2>' + esc(a.p) + (a.v ? ' — فيلا ' + esc(a.v) : '') + '</h2>' : '') +
     '<div class="meta">' + ords.length + ' طلب · محدّث من شيت الموقف ' + fmtDate(EXEC_ASOF) + '</div>' +
     '<table><thead><tr><th>البند</th><th>عدد الفلل</th><th>حديد طن</th><th>أسمنت طن (أدنى – أقصى)</th></tr></thead><tbody>';
@@ -3443,7 +3443,7 @@ function doOrderPdf(){
       '</td><td class="n">' + fmt(o.vol) + '</td><td class="n">' + (o.steel ? fmt(o.steel) : '—') +
       '</td><td class="n">' + cemT(o.cem) + '</td></tr>';
   });
-  html += '</tbody></table><div class="foot"><span>SONBOL PTC</span><span>' + ords.length + ' طلب</span></div></body></html>';
+  html += '</tbody></table><div class="foot"><span>LAKE PALM</span><span>' + ords.length + ' طلب</span></div></body></html>';
   doPrint(html, 'Steel order');
   closeSheet();
 }
@@ -3885,7 +3885,7 @@ function aiOut(e) {
 }
 function aiOpen() {
   var h = '<div style="position:relative;padding-right:46px">' +
-    '<div class="sh-title" style="margin:0">مساعد SONBOL PTC</div>' +
+    '<div class="sh-title" style="margin:0">مساعد LAKE PALM</div>' +
     '<button type="button" id="aiX" aria-label="قفل" style="position:absolute;top:-4px;right:0;width:34px;height:34px;border-radius:50%;background:#F2F2F2;color:var(--tx);border:1px solid var(--line);font-size:16px;line-height:1;cursor:pointer">✕</button></div>' +
     '<div class="sh-sub">بيقرا بيانات التطبيق (المشاريع · التايبس · الحصر · المعدلات) ويجاوب منها. التقديرات بتتكتب «تقديري».</div>' +
     '<div id="aiMsgs" style="max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:8px;margin-bottom:8px"></div>' +
@@ -4270,7 +4270,7 @@ function tdButton() {
 if (!window.__ONLINE) lkInit();
 </script>
 <script>
-/* SONBOL PTC 2.1 - QS sheet import (concrete "Site" table + steel "by floor" table).
+/* LAKE PALM 2.1 - QS sheet import (concrete "Site" table + steel "by floor" table).
    Writes into OV.localRows exactly like the add-QS sheet. Needs xlsxRead (above). */
 var QI = {parsed:[], groups:[], busy:false, sel:null};
 var QI_LV = [['BASEMENT','BASECOL','BASEFLOOR'],['GROUND','GRCOL','GRFLOOR'],['FIRST','FIRSTCOL','FIRSTFLOOR'],['ROOF','ROOFCOL','ROOFFLOOR']];
@@ -4799,7 +4799,7 @@ function ordShow(){
 }
 function ordPrintHtml(R){
   var dl = R.dl, h = '<html dir="rtl"><head><meta charset="utf-8"><style>' + printCss() + '</style></head><body>' +
-    '<h1>SONBOL PTC</h1><div class="meta">طلبية حديد بالمقاسات — إعداد Eng/Mahmoud Sonbol · ' + ordDate(new Date()) + '</div>' +
+    '<h1>LAKE PALM</h1><div class="meta">طلبية حديد بالمقاسات — إعداد Eng/Mahmoud Sonbol · ' + ordDate(new Date()) + '</div>' +
     '<h2>' + esc(ORD.name || 'طلبية حديد') + '</h2>' +
     '<div class="meta">هالك ' + R.w + '% · طول السيخ ' + R.len + ' م · ' + R.nLines + ' سطر</div>';
   function tbl(C){
@@ -4818,7 +4818,7 @@ function ordPrintHtml(R){
       '<div class="meta">' + esc(Object.keys(its).join(' + ')) + (B.dxfSrc ? ' · بعض المقاسات من حصر DXF' : '') + '</div>' + tbl(B.calc);
   });
   if (R.blocks.length > 1) h += '<h2>إجمالي كل المشاريع</h2>' + tbl(R.grand);
-  h += '<div class="foot"><span>SONBOL PTC</span><span>' + esc(ORD.name || '') + '</span></div></body></html>';
+  h += '<div class="foot"><span>LAKE PALM</span><span>' + esc(ORD.name || '') + '</span></div></body></html>';
   return h;
 }
 function ordPrint(){
@@ -4982,7 +4982,7 @@ function fnBack(){
 </style>
 <div id="sbgate"><div class="box" id="sbbox"></div></div>
 <script>
-/* SONBOL PTC 3.0 - online layer (Supabase). Config: put the project URL and the anon/publishable key below,
+/* LAKE PALM 3.0 - online layer (Supabase). Config: put the project URL and the anon/publishable key below,
    or leave the placeholders and the app asks for them once on this device. */
 var SB_CFG = {url:'https://stvzkjfbeyaswtibgpmc.supabase.co', key:'sb_publishable_DkaG6q3CUHQKh1WWju5e9Q_Ps6gO0VV'};
 var SB = {sess:null, busy:false, pushing:false, seq:0, lastSync:null, err:'', pending:false, tm:null};
@@ -5038,7 +5038,7 @@ async function sbToken(){
 function sbGateShow(html){ el('sbbox').innerHTML = html; el('sbgate').className = 'on'; }
 function sbGateHide(){ el('sbgate').className = ''; }
 function sbGateCfg(msg){
-  sbGateShow('<h1>SONBOL PTC</h1><p>أول مرة على الجهاز ده: اكتب بيانات المشروع (من Supabase > Project Settings > API).</p>' +
+  sbGateShow('<h1>LAKE PALM</h1><p>أول مرة على الجهاز ده: اكتب بيانات المشروع (من Supabase > Project Settings > API).</p>' +
     '<input id="sb_u" placeholder="Project URL  https://xxxx.supabase.co">' +
     '<input id="sb_k" placeholder="anon / publishable key">' +
     '<div class="er" id="sb_e">' + esc(msg || '') + '</div><button onclick="sbSaveCfg()">حفظ</button>');
@@ -5051,7 +5051,7 @@ function sbSaveCfg(){
 }
 function sbGateLogin(msg){
   var flash = sbLS('sonbol_flash'); if (flash){ msg = msg || flash; sbLS('sonbol_flash', null); }
-  sbGateShow('<h1>SONBOL PTC</h1><p>ادخل بالإيميل والباسورد.</p>' +
+  sbGateShow('<h1>LAKE PALM</h1><p>ادخل بالإيميل والباسورد.</p>' +
     '<input id="sb_em" type="email" autocomplete="username" placeholder="الإيميل" value="' + esc(sbLS('sonbol_sb_user') || '') + '">' +
     '<input id="sb_pw" type="password" autocomplete="current-password" placeholder="الباسورد" onkeydown="if(event.key===\'Enter\')sbDoLogin()">' +
     '<div class="er" id="sb_e">' + esc(msg || '') + '</div><button id="sb_go" onclick="sbDoLogin()">دخول</button>');
@@ -5067,12 +5067,12 @@ async function sbDoLogin(){
 function sbAfterLogin(){
   IS_EDITOR = false;
   if (window.__HAS_CACHE || window.__EMBEDDED){ sbGateHide(); render(); }
-  else sbGateShow('<h1>SONBOL PTC</h1><p>بحمّل البيانات…</p>');
+  else sbGateShow('<h1>LAKE PALM</h1><p>بحمّل البيانات…</p>');
   sbSync();
 }
 function sbFail(msg){
   SB.err = msg;
-  if (!window.__HAS_CACHE && !window.__EMBEDDED) sbGateShow('<h1>SONBOL PTC</h1><div class="er">' + esc(msg) + '</div><button onclick="sbSync(true)">إعادة المحاولة</button><button class="g" onclick="sbLogout()">خروج</button>');
+  if (!window.__HAS_CACHE && !window.__EMBEDDED) sbGateShow('<h1>LAKE PALM</h1><div class="er">' + esc(msg) + '</div><button onclick="sbSync(true)">إعادة المحاولة</button><button class="g" onclick="sbLogout()">خروج</button>');
 }
 function sbLogout(force, msg){
   if (!force && sbLS('sonbol_ov_dirty') === '1' && !window.confirm('فيه تعديلات لسه ماترفعتش للسيرفر وهتضيع لو خرجت. تخرج برضه؟')) return;
@@ -5099,7 +5099,7 @@ async function sbSync(manual){
     if (rr.status === 401){ sbLogout(true, 'انتهت الجلسة، ادخل تاني.'); return; }
     if (!rr.ok){ sbFail('مشكلة في السيرفر (' + rr.status + '). اتأكد إن ملف SQL اتنفذ.'); return; }
     var role = rr.json || null;
-    if (!role){ sbGateShow('<h1>SONBOL PTC</h1><div class="er">الحساب ده لسه ماتفعلش. كلم صاحب التطبيق.</div><button class="g" onclick="sbLogout()">خروج</button>'); return; }
+    if (!role){ sbGateShow('<h1>LAKE PALM</h1><div class="er">الحساب ده لسه ماتفعلش. كلم صاحب التطبيق.</div><button class="g" onclick="sbLogout()">خروج</button>'); return; }
     SB.sess.role = role; sbSessSave(SB.sess); IS_EDITOR = role === 'editor';
     var m = await sbReq('GET', '/rest/v1/app_data?select=key,rev', undefined, tok);
     if (m.net){ sbFail('أوفلاين'); return; }
@@ -5107,7 +5107,7 @@ async function sbSync(manual){
     var revs = {}; (m.json || []).forEach(function(x){ revs[x.key] = x.rev; });
     var reload = false;
     if (!window.__EMBEDDED){
-      if (!revs.master){ sbGateShow('<h1>SONBOL PTC</h1><div class="er">' + (IS_EDITOR ? 'لسه مفيش بيانات على السيرفر. افتح ملف الإعداد (setup) وارفع البيانات.' : 'لسه مفيش بيانات على السيرفر. كلم صاحب التطبيق.') + '</div><button class="g" onclick="sbLogout()">خروج</button>'); return; }
+      if (!revs.master){ sbGateShow('<h1>LAKE PALM</h1><div class="er">' + (IS_EDITOR ? 'لسه مفيش بيانات على السيرفر. افتح ملف الإعداد (setup) وارفع البيانات.' : 'لسه مفيش بيانات على السيرفر. كلم صاحب التطبيق.') + '</div><button class="g" onclick="sbLogout()">خروج</button>'); return; }
       if (+sbLS('sonbol_master_rev') !== revs.master || !window.__HAS_CACHE){
         var g = await sbReq('GET', '/rest/v1/app_data?select=value,rev&key=eq.master', undefined, tok);
         if (!g.ok || !g.json || !g.json[0]){ sbFail('مقدرتش أقرا البيانات'); return; }
@@ -5202,7 +5202,7 @@ function sbStatusHtml(){
   if (!SB.sess){ sbGateLogin(); return; }
   IS_EDITOR = SB.sess.role === 'editor';
   if (window.__HAS_CACHE || window.__EMBEDDED){ render(); sbSync(); }
-  else { sbGateShow('<h1>SONBOL PTC</h1><p>بحمّل البيانات…</p>'); sbSync(); }
+  else { sbGateShow('<h1>LAKE PALM</h1><p>بحمّل البيانات…</p>'); sbSync(); }
   window.addEventListener('online', function(){ sbSync(); });
   setInterval(function(){ if (sbLS('sonbol_ov_dirty') === '1') sbPush(); }, 60000);
   document.addEventListener('visibilitychange', function(){ if (!document.hidden) sbSync(); });
@@ -6516,7 +6516,7 @@ function ofFilesPrintHtml(p){
   var rows = ofFilesRowsFor(p), miss = rows.filter(function(r){ return !r.files; }).length;
   function mk(from){ return from === 'type' ? ' <span style="font-size:7.5px;color:#777;white-space:nowrap">(من التايب)</span>' : ''; }
   return '<html dir="rtl"><head><meta charset="utf-8"><title>جدول فلل — ' + esc(p) + '</title><style>' + printCss() + '</style></head><body>' +
-    '<h1>SONBOL PTC</h1><div class="meta">متابعة المكتب الفني: التصميم والحصر والشوب دروينج ومكان الملفات — إعداد Eng/Mahmoud Sonbol</div>' +
+    '<h1>LAKE PALM</h1><div class="meta">متابعة المكتب الفني: التصميم والحصر والشوب دروينج ومكان الملفات — إعداد Eng/Mahmoud Sonbol</div>' +
     '<h2>' + esc(p) + '</h2><div class="meta">' + rows.length + ' فيلا · ' + (rows.length - miss) + ' عليها مسار · ' + miss +
     ' من غير مسار · ' + new Date().toLocaleDateString('ar-EG') + '</div>' +
     '<table class="t8"><colgroup><col style="width:6%"><col style="width:10%"><col style="width:9%"><col style="width:8%">' +
@@ -6543,7 +6543,7 @@ function ofFilesPrint(){
 function ofFilesXlsx(){
   if (!OFP) return;
   var rows = ofFilesRowsFor(OFP), miss = rows.filter(function(r){ return !r.files; }).length;
-  var out = [['SONBOL PTC'], ['حالة المكتب الفني ومكان ملفات المشروع على الشير'], ['المشروع', OFP],
+  var out = [['LAKE PALM'], ['حالة المكتب الفني ومكان ملفات المشروع على الشير'], ['المشروع', OFP],
     ['التاريخ', new Date().toLocaleDateString('ar-EG')],
     ['عدد الفلل', rows.length], ['عليها مسار', rows.length - miss], ['من غير مسار', miss], [],
     ['الفيلا', 'التايب', 'تصميم', 'خرسانة', 'حديد', 'شوب دروينج', 'مكان الملفات', 'ملاحظات']];
@@ -6989,7 +6989,7 @@ function drwActive(){
 function drwHtml(){
   var a = drwAcct(), t = drwCur();
   var h = '<div class="drwov" id="drwOv" onclick="drwClose()"></div><aside class="drw" id="drw">' +
-    '<div class="drwh"><div class="mark">S</div><div><div class="drwt">SONBOL PTC</div>' +
+    '<div class="drwh"><div class="mark">L</div><div><div class="drwt">LAKE PALM</div>' +
     '<div class="drws">Eng/Mahmoud Sonbol</div></div><button class="drwx" onclick="drwClose()">✕</button></div>' +
     '<div class="drwacct" onclick="drwGo(\'account\')"><div class="drwa1">' + esc(a.n) + '</div>' +
     '<div class="drwa2">' + esc(a.s) + '</div><span class="drwchev">‹</span></div><div class="drwlist">';
@@ -7161,7 +7161,7 @@ function bkCounts(){
   return { rows: rows, villas: villas, log: logs, local: loc };
 }
 function bkExport(){
-  var pack = { app: 'SONBOL PTC', kind: 'backup', version: 1, at: new Date().toISOString(), keys: {} };
+  var pack = { app: 'LAKE PALM', kind: 'backup', version: 1, at: new Date().toISOString(), keys: {} };
   bkKeys().forEach(function(k){
     var v = localStorage.getItem(k);
     try { pack.keys[k] = JSON.parse(v); } catch(e){ pack.keys[k] = v; }
