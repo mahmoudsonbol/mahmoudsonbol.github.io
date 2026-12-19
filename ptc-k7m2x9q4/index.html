@@ -1209,7 +1209,6 @@ function lkShow(mode){
   LKbuf = '';
   var bio = (LKmode === 'unlock' && lkOn() && LK.bio && lkBioAvail());
   var html = '<div class="lklogo">L</div>' +
-    '<div class="lkt">LAKE PALM</div>' +
     '<div class="lks">' + (LKmode === 'unlock' ? 'اكتب الباسورد 4 أرقام' : '') + '</div>' +
     '<div class="lkdots"></div>' +
     '<div class="lkerr"></div>' +
@@ -2577,7 +2576,7 @@ function overviewRows(){
 }
 function printOverviewHtml(){
   var h = '<html dir="rtl"><head><meta charset="utf-8"><style>' + printCss() + '</style></head><body>' +
-    '<h1>LAKE PALM</h1><div class="meta">ملخص المشاريع — الموقف التنفيذي · محدّث ' + fmtDate(EXEC_ASOF) + '</div>' +
+    '<div class="meta">ملخص المشاريع — الموقف التنفيذي · محدّث ' + fmtDate(EXEC_ASOF) + '</div>' +
     '<table><thead><tr><th>المشروع</th><th>فلل</th><th>بموقف</th><th>خلصت</th><th>متأخرة</th><th>منفذ م³</th><th>إجمالي م³</th><th>إنجاز</th><th>أسمنت طن</th><th>أسمنت متبقي طن</th></tr></thead><tbody>';
   D.projects.forEach(function(p){
     var e = projExec(p.name);
@@ -3301,7 +3300,7 @@ function printVillaHtml(p, id){
   var v = null; (byProj[p] || []).forEach(function(x){ if (x.id === id) v = x; });
   var n = resolveRow(v), r = n ? rowQ(n) : null;
   var h = '<html dir="rtl"><head><meta charset="utf-8"><style>' + printCss() + '</style></head><body>' +
-    '<h1>LAKE PALM</h1><div class="meta">حصر كميات فيلا — إعداد Eng/Mahmoud Sonbol</div>' +
+    '<div class="meta">حصر كميات فيلا — إعداد Eng/Mahmoud Sonbol</div>' +
     '<h2>' + esc(p) + ' — فيلا ' + esc(v.id) + '</h2>' +
     '<div class="meta">النوع: ' + esc(vType(v)) + ' · ' + esc(vBase(v)) + ' · سطر الحصر: ' + (n ? n : 'مفيش') +
     ' · ' + new Date().toLocaleDateString('ar-EG') + '</div>';
@@ -3323,7 +3322,7 @@ function printVillaHtml(p, id){
 function printProjectHtml(p){
   var vs = byProj[p] || [], st = projStats(p);
   var h = '<html dir="rtl"><head><meta charset="utf-8"><style>' + printCss() + '</style></head><body>' +
-    '<h1>LAKE PALM</h1><div class="meta">حصر كميات المشروع — إعداد Eng/Mahmoud Sonbol</div>' +
+    '<div class="meta">حصر كميات المشروع — إعداد Eng/Mahmoud Sonbol</div>' +
     '<h2>' + esc(p) + '</h2><div class="meta">' + vs.length + ' فيلا · ' + st.nQs + ' فيها حصر · ' +
     new Date().toLocaleDateString('ar-EG') + '</div><table><thead><tr><th>فيلا</th><th>النوع</th><th>البيزمنت</th>' +
     '<th>خرسانة م³</th><th>حديد طن</th><th>أسمنت طن</th></tr></thead><tbody>';
@@ -3427,7 +3426,7 @@ function doOrderPdf(){
     return true;
   });
   var html = '<html dir="rtl"><head><meta charset="utf-8"><style>' + printCss() + '</style></head><body>' +
-    '<h1>LAKE PALM</h1><div class="meta">ملخص طلبية الحديد — إعداد Eng/Mahmoud Sonbol · ' + new Date().toLocaleDateString('ar-EG') + '</div>' +
+    '<div class="meta">ملخص طلبية الحديد — إعداد Eng/Mahmoud Sonbol · ' + new Date().toLocaleDateString('ar-EG') + '</div>' +
     (a.p ? '<h2>' + esc(a.p) + (a.v ? ' — فيلا ' + esc(a.v) : '') + '</h2>' : '') +
     '<div class="meta">' + ords.length + ' طلب · محدّث من شيت الموقف ' + fmtDate(EXEC_ASOF) + '</div>' +
     '<table><thead><tr><th>البند</th><th>عدد الفلل</th><th>حديد طن</th><th>أسمنت طن (أدنى – أقصى)</th></tr></thead><tbody>';
@@ -4799,7 +4798,7 @@ function ordShow(){
 }
 function ordPrintHtml(R){
   var dl = R.dl, h = '<html dir="rtl"><head><meta charset="utf-8"><style>' + printCss() + '</style></head><body>' +
-    '<h1>LAKE PALM</h1><div class="meta">طلبية حديد بالمقاسات — إعداد Eng/Mahmoud Sonbol · ' + ordDate(new Date()) + '</div>' +
+    '<div class="meta">طلبية حديد بالمقاسات — إعداد Eng/Mahmoud Sonbol · ' + ordDate(new Date()) + '</div>' +
     '<h2>' + esc(ORD.name || 'طلبية حديد') + '</h2>' +
     '<div class="meta">هالك ' + R.w + '% · طول السيخ ' + R.len + ' م · ' + R.nLines + ' سطر</div>';
   function tbl(C){
@@ -5038,7 +5037,7 @@ async function sbToken(){
 function sbGateShow(html){ el('sbbox').innerHTML = html; el('sbgate').className = 'on'; }
 function sbGateHide(){ el('sbgate').className = ''; }
 function sbGateCfg(msg){
-  sbGateShow('<h1>LAKE PALM</h1><p>أول مرة على الجهاز ده: اكتب بيانات المشروع (من Supabase > Project Settings > API).</p>' +
+  sbGateShow('<p>أول مرة على الجهاز ده: اكتب بيانات المشروع (من Supabase > Project Settings > API).</p>' +
     '<input id="sb_u" placeholder="Project URL  https://xxxx.supabase.co">' +
     '<input id="sb_k" placeholder="anon / publishable key">' +
     '<div class="er" id="sb_e">' + esc(msg || '') + '</div><button onclick="sbSaveCfg()">حفظ</button>');
@@ -5051,7 +5050,7 @@ function sbSaveCfg(){
 }
 function sbGateLogin(msg){
   var flash = sbLS('sonbol_flash'); if (flash){ msg = msg || flash; sbLS('sonbol_flash', null); }
-  sbGateShow('<h1>LAKE PALM</h1><p>ادخل بالإيميل والباسورد.</p>' +
+  sbGateShow('<p>ادخل بالإيميل والباسورد.</p>' +
     '<input id="sb_em" type="email" autocomplete="username" placeholder="الإيميل" value="' + esc(sbLS('sonbol_sb_user') || '') + '">' +
     '<input id="sb_pw" type="password" autocomplete="current-password" placeholder="الباسورد" onkeydown="if(event.key===\'Enter\')sbDoLogin()">' +
     '<div class="er" id="sb_e">' + esc(msg || '') + '</div><button id="sb_go" onclick="sbDoLogin()">دخول</button>');
@@ -5067,12 +5066,12 @@ async function sbDoLogin(){
 function sbAfterLogin(){
   IS_EDITOR = false;
   if (window.__HAS_CACHE || window.__EMBEDDED){ sbGateHide(); render(); }
-  else sbGateShow('<h1>LAKE PALM</h1><p>بحمّل البيانات…</p>');
+  else sbGateShow('<p>بحمّل البيانات…</p>');
   sbSync();
 }
 function sbFail(msg){
   SB.err = msg;
-  if (!window.__HAS_CACHE && !window.__EMBEDDED) sbGateShow('<h1>LAKE PALM</h1><div class="er">' + esc(msg) + '</div><button onclick="sbSync(true)">إعادة المحاولة</button><button class="g" onclick="sbLogout()">خروج</button>');
+  if (!window.__HAS_CACHE && !window.__EMBEDDED) sbGateShow('<div class="er">' + esc(msg) + '</div><button onclick="sbSync(true)">إعادة المحاولة</button><button class="g" onclick="sbLogout()">خروج</button>');
 }
 function sbLogout(force, msg){
   if (!force && sbLS('sonbol_ov_dirty') === '1' && !window.confirm('فيه تعديلات لسه ماترفعتش للسيرفر وهتضيع لو خرجت. تخرج برضه؟')) return;
@@ -5099,7 +5098,7 @@ async function sbSync(manual){
     if (rr.status === 401){ sbLogout(true, 'انتهت الجلسة، ادخل تاني.'); return; }
     if (!rr.ok){ sbFail('مشكلة في السيرفر (' + rr.status + '). اتأكد إن ملف SQL اتنفذ.'); return; }
     var role = rr.json || null;
-    if (!role){ sbGateShow('<h1>LAKE PALM</h1><div class="er">الحساب ده لسه ماتفعلش. كلم صاحب التطبيق.</div><button class="g" onclick="sbLogout()">خروج</button>'); return; }
+    if (!role){ sbGateShow('<div class="er">الحساب ده لسه ماتفعلش. كلم صاحب التطبيق.</div><button class="g" onclick="sbLogout()">خروج</button>'); return; }
     SB.sess.role = role; sbSessSave(SB.sess); IS_EDITOR = role === 'editor';
     var m = await sbReq('GET', '/rest/v1/app_data?select=key,rev', undefined, tok);
     if (m.net){ sbFail('أوفلاين'); return; }
@@ -5107,7 +5106,7 @@ async function sbSync(manual){
     var revs = {}; (m.json || []).forEach(function(x){ revs[x.key] = x.rev; });
     var reload = false;
     if (!window.__EMBEDDED){
-      if (!revs.master){ sbGateShow('<h1>LAKE PALM</h1><div class="er">' + (IS_EDITOR ? 'لسه مفيش بيانات على السيرفر. افتح ملف الإعداد (setup) وارفع البيانات.' : 'لسه مفيش بيانات على السيرفر. كلم صاحب التطبيق.') + '</div><button class="g" onclick="sbLogout()">خروج</button>'); return; }
+      if (!revs.master){ sbGateShow('<div class="er">' + (IS_EDITOR ? 'لسه مفيش بيانات على السيرفر. افتح ملف الإعداد (setup) وارفع البيانات.' : 'لسه مفيش بيانات على السيرفر. كلم صاحب التطبيق.') + '</div><button class="g" onclick="sbLogout()">خروج</button>'); return; }
       if (+sbLS('sonbol_master_rev') !== revs.master || !window.__HAS_CACHE){
         var g = await sbReq('GET', '/rest/v1/app_data?select=value,rev&key=eq.master', undefined, tok);
         if (!g.ok || !g.json || !g.json[0]){ sbFail('مقدرتش أقرا البيانات'); return; }
@@ -5202,7 +5201,7 @@ function sbStatusHtml(){
   if (!SB.sess){ sbGateLogin(); return; }
   IS_EDITOR = SB.sess.role === 'editor';
   if (window.__HAS_CACHE || window.__EMBEDDED){ render(); sbSync(); }
-  else { sbGateShow('<h1>LAKE PALM</h1><p>بحمّل البيانات…</p>'); sbSync(); }
+  else { sbGateShow('<p>بحمّل البيانات…</p>'); sbSync(); }
   window.addEventListener('online', function(){ sbSync(); });
   setInterval(function(){ if (sbLS('sonbol_ov_dirty') === '1') sbPush(); }, 60000);
   document.addEventListener('visibilitychange', function(){ if (!document.hidden) sbSync(); });
@@ -6516,7 +6515,7 @@ function ofFilesPrintHtml(p){
   var rows = ofFilesRowsFor(p), miss = rows.filter(function(r){ return !r.files; }).length;
   function mk(from){ return from === 'type' ? ' <span style="font-size:7.5px;color:#777;white-space:nowrap">(من التايب)</span>' : ''; }
   return '<html dir="rtl"><head><meta charset="utf-8"><title>جدول فلل — ' + esc(p) + '</title><style>' + printCss() + '</style></head><body>' +
-    '<h1>LAKE PALM</h1><div class="meta">متابعة المكتب الفني: التصميم والحصر والشوب دروينج ومكان الملفات — إعداد Eng/Mahmoud Sonbol</div>' +
+    '<div class="meta">متابعة المكتب الفني: التصميم والحصر والشوب دروينج ومكان الملفات — إعداد Eng/Mahmoud Sonbol</div>' +
     '<h2>' + esc(p) + '</h2><div class="meta">' + rows.length + ' فيلا · ' + (rows.length - miss) + ' عليها مسار · ' + miss +
     ' من غير مسار · ' + new Date().toLocaleDateString('ar-EG') + '</div>' +
     '<table class="t8"><colgroup><col style="width:6%"><col style="width:10%"><col style="width:9%"><col style="width:8%">' +
