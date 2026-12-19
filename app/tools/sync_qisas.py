@@ -171,6 +171,16 @@ def main():
                 parts.append(pt)
             P['episodes'].append({'n': j + 1, 'title': e['title'] or '', 'parts': parts})
         prophets.append(P)
+    # نبي موجود في الداتا ومالوش أي بوست على القناة (قصص نزلت على يوتيوب بس) — يتحفظ زي ما هو
+    have = {x['name'] for x in prophets}
+    for nm, oldp in oldP.items():
+        if nm in have:
+            continue
+        parts = [pt for e in oldp['episodes'] for pt in e['parts']]
+        if parts and all(pt.get('yt') and not pt.get('tg') for pt in parts):
+            keep = json.loads(json.dumps(oldp))
+            keep['order'] = len(prophets) + 1
+            prophets.append(keep)
     d['prophets'] = prophets
     json.dump(d, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print('اتكتب: %d نبي · %d جزء · %d PDF' % (len(prophets), total_parts, sum(1 for p in prophets if p.get('pdf'))))
