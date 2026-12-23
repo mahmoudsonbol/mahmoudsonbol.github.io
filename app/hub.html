@@ -1013,7 +1013,7 @@ function renderIdx(){
 function renderTafsir(){
   seedNew();
   var nser=SERIES.filter(function(x){return (D[x[0]]||[]).length}).length;
-  var h='<h2>التفسير</h2><div class="note">كل سورة وحلقاتها، بروابط تيليجرام ودرايف، والسلاسل الجديدة على يوتيوب.</div><div class="links" style="margin-bottom:10px"><a class="lk gd" data-go="idx">🗂 الفهارس</a></div>';
+  var h='<h2>التفسير</h2><div class="note">تلاوة الشيخ محمد صديق المنشاوي — كل سورة وحلقاتها، بروابط تيليجرام ودرايف، والسلاسل الجديدة على يوتيوب.</div><div class="links" style="margin-bottom:10px"><a class="lk gd" data-go="idx">🗂 الفهارس</a></div>';
   h+='<details class="mapbox" id="mapbox"><summary>خريطة المصحف<span class="c">'+nser+' سور متاحة</span></summary>'
     +'<div class="note">كل سورة ليها تفسير لحد دلوقتي. الخط الذهبي = نسبة اللي اتغطى من آيات السورة، و✓ = عدد الحلقات اللي سمعتها.</div>'
     +'<div class="mgrid">'+mapHTML()+'</div></details>';
