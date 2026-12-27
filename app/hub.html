@@ -276,6 +276,7 @@ nav{bottom:var(--nvoff,0px)!important;transform:translateZ(0)}
   <section class="tab" id="t-fav"></section>
   <section class="tab" id="t-certs"></section>
   <section class="tab" id="t-hifz"></section>
+  <section class="tab" id="t-track"></section>
   <section class="tab" id="t-salah"></section>
   <section class="tab" id="t-more"></section>
   <section class="tab" id="t-ram"></section>
@@ -991,6 +992,7 @@ function renderHome(){seedNew();
    +'<a class="tile" data-go="pray"><b>تعليم الصلاة للأطفال</b><span>خطوة بخطوة بالصور والكتابة</span></a>'
    +'<a class="tile" data-go="certs"><b>شهاداتي</b><span>شهادة لأي سؤال أو إنجاز + تحميل PDF</span></a>'
    +'<a class="tile" data-go="hifz"><b>تحفيظ القرآن</b><span>خطة يومية بالصفحة والآية</span></a>'
+   +'<a class="tile" data-go="track"><b>متابعتي</b><span>التفسير والحفظ والمراجعة والقصص — علامة «تم» وشريط تقدم</span></a>'
    +'<a class="tile" data-go="ram"><b>رمضان</b><span>عدّاد، ختمة 30 يوم، أدعية</span></a>'
    +'<a class="tile" data-go="salah"><b>الصلاة والتذكير</b><span>مواقيت، قبلة، أذان وتنبيهات</span></a>'
    +'<a class="tile" href="player.html"><b>المشغل بدون نت</b><span>كمّل من حيث وقفت</span></a>'
@@ -1797,7 +1799,7 @@ function renderAll(){
   
 
 
-(function(){var d=document,items=[['home','الرئيسية'],['tafsir','التفسير'],['idx','الفهارس'],['qisas','القصص'],['kids','الأطفال'],['pod','البودكاست'],['fav','المفضلة والتقدم'],['certs','شهاداتي'],['hifz','الحفظ'],['salah','الصلاة'],['ram','رمضان'],['pray','تعليم الصلاة'],['pmap','خريطة الأنبياء'],['mushaf','المصحف المسموع'],['newmuslim','المسلم الجديد'],['halal','دليل الحلال والحرام'],['asma','أسماء الله الحسنى'],['mushaf-history','تاريخ المصحف'],['more','المزيد']];
+(function(){var d=document,items=[['home','الرئيسية'],['tafsir','التفسير'],['idx','الفهارس'],['qisas','القصص'],['kids','الأطفال'],['pod','البودكاست'],['fav','المفضلة والتقدم'],['certs','شهاداتي'],['hifz','الحفظ'],['track','متابعتي'],['salah','الصلاة'],['ram','رمضان'],['pray','تعليم الصلاة'],['pmap','خريطة الأنبياء'],['mushaf','المصحف المسموع'],['newmuslim','المسلم الجديد'],['halal','دليل الحلال والحرام'],['asma','أسماء الله الحسنى'],['mushaf-history','تاريخ المصحف'],['more','المزيد']];
  var sh=d.createElement('div');sh.id='menusheet';sh.innerHTML='<div class="mbox"><div class="mtop"><b>كل الأقسام</b><button type="button" data-mclose="1" aria-label="إغلاق">✕</button></div><div class="mgrid">'+items.map(function(x){return '<button type="button" data-mgo="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div></div>';d.body.appendChild(sh);
  d.addEventListener('click',function(e){var b=e.target.closest('#menubtn');if(b){sh.classList.add('on');return}
   var g=e.target.closest('[data-mgo]');if(g){sh.classList.remove('on');var mv=g.getAttribute('data-mgo');if(mv==='mushaf-history'){location.href='mushaf.html';return}show(mv);window.scrollTo(0,0);return}
@@ -2765,6 +2767,236 @@ if(full){document.body.classList.add('bfull');document.body.classList.toggle('bk
 else if(m==='kids'||m==='adults'){document.body.classList.toggle('bkid',m==='kids');openGate(m==='kids'?'kids':'adults')}
 else{openGate('choose')}
 window.__bg={open:openGate,close:closeGate,mode:function(){return ls(K,null)},render:render};
+})();
+</script>
+
+<script>
+/* ===== متابعتي: خطط التفسير والحفظ والمراجعة والقصص ===== */
+(function(){
+var START='2026-12-28',KEY='hub_track_v1';
+var DEF={tafsir:42,hifz:202,rev:202,qasas:32};
+var TOT={tafsir:1667,hifz:604,rev:604,qasas:32};
+function pad(n){return (n<10?'0':'')+n}
+function ar(x){return String(x).replace(/[0-9]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'[+c]})}
+function addDays(s,n){var p=s.split('-'),d=new Date(+p[0],+p[1]-1,+p[2]+n,12);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function rng(a,b){return a===b?ar(a):ar(a)+' إلى '+ar(b)}
+function todayISO(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+var WD=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+function dName(s){var p=s.split('-');return WD[new Date(+p[0],+p[1]-1,+p[2],12).getDay()]}
+function dShort(s){var p=s.split('-');return ar(+p[2])+'/'+ar(+p[1])+'/'+ar(p[0])}
+function E(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function load(){var o=ls(KEY,{});if(!o||typeof o!=='object'||Array.isArray(o))o={};if(!o.done||typeof o.done!=='object')o.done={};if(!o.goal||typeof o.goal!=='object')o.goal={};return o}
+function save(o){sv(KEY,o)}
+function goalOf(st,k){var v=+((st.goal||{})[k]);if(!(v>=1))v=DEF[k];if(v>1200)v=1200;return v}
+
+/* ⚠️ التوزيع هنا حسابي على الأعداد (١٦٦٧ حلقة · ٦٠٤ صفحة · ٣٢ جزء).
+   بيانات الأسامي/المدى الحقيقية هتجي من وكيل الجدول وتتحط في TRACK مباشرة. */
+function spread(total,days,label,extra){
+  var out=[],cur=1;
+  for(var i=0;i<days;i++){
+    var a=cur,b=Math.min(total,Math.round((i+1)*total/days));if(b<a)b=a;cur=b+1;
+    var l=[];
+    if(label)l.push(label(a,b));
+    if(extra)l=extra(i,a,b,l);
+    out.push({d:addDays(START,i),t:label?label(a,b).t||'':'' ,l:l});
+  }
+  return out;
+}
+function mkTafsir(g){
+  var out=[],cur=1;
+  for(var i=0;i<g;i++){
+    var a=cur,b=Math.min(TOT.tafsir,Math.round((i+1)*TOT.tafsir/g));if(b<a)b=a;cur=b+1;
+    out.push({d:addDays(START,i),t:'الحلقات '+rng(a,b),l:[['الورد اليومي','ساعتين و١٤ دقيقة'],['التقدم','حلقة '+ar(b)+' من '+ar(TOT.tafsir)]]});
+  }
+  return out;
+}
+function mkHifz(g){
+  var out=[],cur=1;
+  for(var i=0;i<g;i++){
+    var a=cur,b=Math.min(TOT.hifz,Math.round((i+1)*TOT.hifz/g));if(b<a)b=a;cur=b+1;
+    out.push({d:addDays(START,i),t:(b-a+1)+' صفحة · من ص '+ar(a)+' إلى ص '+ar(b),l:[['مع تفسيرهم','نفس الصفحات من خطة التفسير','g'],['مراجعة أمس','ص '+ar(Math.max(1,a-(b-a+1)))+' إلى ص '+ar(Math.max(1,a-1)),'o']]});
+  }
+  return out;
+}
+function mkQasas(g){
+  var out=[],cur=1;
+  for(var i=0;i<g;i++){
+    var a=cur,b=Math.min(TOT.qasas,Math.round((i+1)*TOT.qasas/g));if(b<a)b=a;cur=b+1;
+    out.push({d:addDays(START,i),t:'الجزء '+rng(a,b)+' من '+ar(TOT.qasas),l:[['السلسلة','قصص الأنبياء والسيرة','g']]});
+  }
+  return out;
+}
+function mkRev(g){
+  var hz=mkHifz(g),out=[];
+  for(var i=0;i<hz.length;i++){
+    var a=hz[i].t.match(/من ص ([٠-٩]+)/),b=hz[i].t.match(/إلى ص ([٠-٩]+)/);
+    var f=a?+a[1].replace(/[٠-٩]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'.indexOf(c)}):1;
+    var t=b?+b[1].replace(/[٠-٩]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'.indexOf(c)}):f;
+    var l3=(f-3>=1)?('ص '+rng(f-3,f-1)):'لسه بدري';var l7=(f-7>=1)?('ص '+rng(f-7,f-5)):'لسه بدري';
+    out.push({d:hz[i].d,t:'مراجعة ص '+rng(f,t),l:[['بعد يوم','الصفحات اللي حفظتها امبارح'],['بعد ٣ أيام',l3],['بعد ٧ أيام',l7]]});
+  }
+  return out;
+}
+var META={
+  tafsir:{n:'التفسير',ic:'📖',sub:'بترتيب المصحف · الورد اليومي ساعتين و١٤ دقيقة'},
+  hifz:{n:'الحفظ',ic:'🎯',sub:'حفظ مع تفسير نفس الصفحات'},
+  rev:{n:'المراجعة',ic:'🔁',sub:'الجدول المتباعد ١-٣-٧ للصفحات المحفوظة'},
+  qasas:{n:'القصص والسيرة',ic:'🌿',sub:'قصص الأنبياء + السيرة'}
+};
+var ORD=['tafsir','hifz','rev','qasas'],cur='tafsir',scrolled={},TRACK={};
+function buildAll(st){
+  var g={};ORD.forEach(function(k){g[k]=goalOf(st,k)});
+  g.rev=g.hifz;
+  TRACK={tafsir:mkTafsir(g.tafsir),hifz:mkHifz(g.hifz),rev:mkRev(g.rev),qasas:mkQasas(g.qasas)};
+  return TRACK;
+}
+function g(i){return document.getElementById(i)}
+function on(st,k,d){var m=(st.done||{})[k];return !!(m&&m[d])}
+function stat(st,k){
+  var it=TRACK[k]||[],m=(st.done||{})[k]||{},t=todayISO(),done=0,left=0,td=null,nx=null;
+  it.forEach(function(x){if(m[x.d])done++;else{if(x.d>=t)left++;if(!nx)nx=x}});
+  for(var i=0;i<it.length;i++)if(it[i].d===t){td=it[i];break}
+  return {done:done,total:it.length,left:left,td:td,nx:nx,pct:it.length?Math.round(done*100/it.length):0};
+}
+var CSS='<style id="trkcss">'
++'.trkhero{background:linear-gradient(170deg,#1d1808,#100e07);border:1px solid var(--gold3);border-radius:16px;padding:14px;margin:10px 0 12px}'
++'.trkhero .big{display:flex;align-items:baseline;gap:8px}.trkhero .big b{font-size:28px;color:var(--gold2);line-height:1;font-variant-numeric:tabular-nums}.trkhero .big span{font-size:12px;color:var(--mut)}'
++'.trkbar{height:10px;border-radius:99px;background:#242424;overflow:hidden;margin:9px 0 4px}.trkbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8a6f1f,var(--gold2));transition:width .3s}'
++'.trkbar.sm{height:6px;margin:7px 0 0}'
++'.trkchips{display:flex;gap:6px;overflow:auto;padding:2px 0 8px;-webkit-overflow-scrolling:touch}'
++'.trkchips button{flex:0 0 auto;border:1px solid var(--line);background:var(--card2);color:var(--mut);font-family:inherit;font-size:12.5px;padding:8px 12px;border-radius:99px;cursor:pointer;white-space:nowrap}'
++'.trkchips button.on{border-color:var(--gold3);color:var(--gold2);background:#d4af371f}'
++'.trktoday{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:9px 11px;margin:0 0 8px}'
++'.trktoday .nm{font-size:12.5px;color:var(--gold2);font-weight:700;display:flex;align-items:center;gap:6px}'
++'.trktoday .nm em{font-style:normal;margin-inline-start:auto;font-size:11px;color:var(--mut);font-weight:400}'
++'.trktoday .tx{font-size:12.5px;color:var(--txt);margin-top:2px;line-height:1.55}'
++'.trkgoal{background:var(--card2);border:1px solid var(--line);border-radius:13px;padding:11px;margin:0 0 10px}'
++'.trkgoal .lbl{font-size:12.5px;color:var(--mut);margin-bottom:7px}'
++'.trkgoal .rw{display:flex;gap:7px;align-items:center}'
++'.trkgoal input{flex:0 0 84px;width:84px;background:#0e0e0e;border:1px solid var(--gold3);border-radius:10px;color:var(--gold2);font-family:inherit;font-size:16px;padding:9px;text-align:center;font-variant-numeric:tabular-nums}'
++'.trkgoal button{flex:1 1 auto;border:1px solid var(--gold3);background:#d4af3722;color:var(--gold2);border-radius:10px;padding:10px;font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer}'
++'.trkgoal .hint{font-size:11px;color:var(--mut);margin-top:7px;line-height:1.5}'
++'.trkrow{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:10px 11px;margin:0 0 9px;display:flex;gap:10px;align-items:flex-start;transition:background .2s,border-color .2s}'
++'.trkrow.today{border-color:var(--gold);box-shadow:0 0 0 1px #d4af3733 inset}'
++'.trkrow.done{background:linear-gradient(170deg,#0e2417,#0a1a11);border-color:#2f7d4f}'
++'.trkrow.done .trkh{color:#6fd6a0}'
++'.trkck{flex:0 0 auto;width:42px;display:flex;flex-direction:column;align-items:center;gap:4px}'
++'.trkck input{position:absolute;opacity:0;width:0;height:0}'
++'.trkck label{width:36px;height:36px;border-radius:11px;border:1px solid var(--line);background:#0e0e0e;display:grid;place-items:center;cursor:pointer;color:var(--mut);font-size:16px}'
++'.trkrow.done .trkck label{background:#2f7d4f;border-color:#3f9c63;color:#eafff2}'
++'.trkck .n{font-size:10px;color:var(--mut);font-variant-numeric:tabular-nums}'
++'.trkbd{flex:1 1 auto;min-width:0}'
++'.trkdt{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin-bottom:2px}'
++'.trkdt b{color:var(--txt);font-size:12.5px}'
++'.trkdt .pill{font-size:10px;border:1px solid var(--gold3);color:var(--gold2);border-radius:99px;padding:1px 7px}'
++'.trkrow.done .trkdt .pill{border-color:#2f7d4f;color:#6fd6a0}'
++'.trkh{font-size:14px;color:var(--gold2);font-weight:700;line-height:1.5}'
++'.trkl{font-size:12px;color:var(--mut);margin-top:1px}.trkl b{color:#cbbf9f}.trkl.g b{color:#6fd6a0}.trkl.o b{color:#e0a04a}'
++'.trkbtn{width:100%;padding:12px;border-radius:12px;border:1px solid #7a2b24;background:#1a0f0d;color:#ff9d90;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;margin-top:6px}'
++'.trkbtn.c{border-color:var(--line);background:var(--card2);color:var(--mut)}'
++'.trkask{margin-top:8px;padding:10px;border:1px dashed #7a2b24;border-radius:12px;background:#160d0b}'
++'.trkask p{margin:0 0 8px;font-size:12px;color:#ffb4a8;line-height:1.6}'
++'.trkask .two{display:flex;gap:8px}.trkask .two .trkbtn{margin:0}'
++'</style>';
+function chips(st){
+  return '<div class="trkchips">'+ORD.map(function(k){
+    var s=stat(st,k);
+    return '<button type="button" data-trkgo="'+k+'"'+(k===cur?' class="on"':'')+'>'+META[k].ic+' '+META[k].n+' · '+ar(s.pct)+'٪</button>';
+  }).join('')+'</div>';
+}
+function summary(st){
+  var allDone=0,allTotal=0,tISO=todayISO(),tds=[];
+  ORD.forEach(function(k){var s=stat(st,k);allDone+=s.done;allTotal+=s.total;if(s.td)tds.push([k,s])});
+  var pct=allTotal?Math.round(allDone*100/allTotal):0;
+  var h='<div class="trkhero"><div class="big"><b>'+ar(pct)+'٪</b><span>'+ar(allDone)+' من '+ar(allTotal)+' ورد · باقي '+ar(allTotal-allDone)+'</span></div>'
+   +'<div class="trkbar"><i style="width:'+pct+'%"></i></div></div>';
+  h+='<h2>النهارده عندك</h2>';
+  if(!tds.length)h+='<div class="note">مفيش ورد مخصص للنهارده — الخطة بتبدأ '+dName(START)+' '+dShort(START)+'.</div>';
+  tds.forEach(function(p){
+    var k=p[0],s=p[1],done=on(st,k,s.td.d);
+    h+='<div class="trktoday"><div class="nm">'+META[k].ic+' '+META[k].n+'<em>'+(done?'تم ✓':'لسه')+'</em></div><div class="tx">'+(done?'<span style="color:#6fd6a0">خلصت ورد النهارده</span> · ':'')+E(s.td.t)+'</div></div>';
+  });
+  return h;
+}
+function goalBox(st,k){
+  var gv=goalOf(st,k),per=TOT[k]/gv;
+  var unit=k==='tafsir'?'حلقة':k==='qasas'?'جزء':'صفحة';
+  return '<div class="trkgoal"><div class="lbl">هدفي: أخلص '+META[k].n+' في</div><div class="rw">'
+   +'<input type="number" inputmode="numeric" min="1" max="1200" value="'+gv+'" data-trkgin="'+k+'" aria-label="عدد أيام '+META[k].n+'">'
+   +'<button type="button" data-trkapply="'+k+'">وزّع الورد</button></div>'
+   +'<div class="hint">يعني حوالي '+ar(Math.max(1,Math.round(per)))+' '+unit+' في اليوم · من '+dShort(START)+' إلى '+dShort(addDays(START,gv-1))+'</div></div>';
+}
+function listHtml(st,k){
+  var it=TRACK[k]||[],tISO=todayISO(),s=stat(st,k),m=META[k],h='';
+  h+='<div class="trkhero"><div class="big"><b>'+ar(s.pct)+'٪</b><span>'+ar(s.done)+' من '+ar(s.total)+' · باقي '+ar(s.left)+'</span></div><div class="trkbar"><i style="width:'+s.pct+'%"></i></div><div style="font-size:11.5px;color:var(--mut);margin-top:6px">'+m.sub+'</div></div>';
+  h+=(k==='rev')?'<div class="trkgoal"><div class="lbl">المراجعة ماشية على خطة الحفظ</div><div class="hint">الجدول المتباعد ١-٣-٧ بيتولد من صفحات الحفظ. غيّر أيام الحفظ وهو يتبني لوحده.</div></div>':goalBox(st,k);
+  h+='<h2>أيام '+m.n+'</h2>';
+  if(!it.length)h+='<div class="note">مفيش أيام في التبويب ده لحد الآن.</div>';
+  it.forEach(function(x,i){
+    var dn=on(st,k,x.d),isT=x.d===tISO;
+    h+='<div class="trkrow'+(dn?' done':'')+(isT?' today':'')+'" data-trkd="'+x.d+'">'
+     +'<div class="trkck"><input type="checkbox" id="trk-'+k+'-'+i+'" data-trkk="'+k+'" data-trkday="'+x.d+'"'+(dn?' checked':'')+' aria-label="تم '+dShort(x.d)+'"><label for="trk-'+k+'-'+i+'">'+(dn?'✓':'○')+'</label><span class="n">'+ar(i+1)+'</span></div>'
+     +'<div class="trkbd"><div class="trkdt"><b>'+dName(x.d)+'</b><span>'+dShort(x.d)+'</span>'+(isT?'<span class="pill">النهارده</span>':'')+'</div>'
+     +'<div class="trkh">'+E(x.t)+'</div>'
+     +(x.l||[]).map(function(p){return '<div class="trkl'+(p[2]==='g'?' g':p[2]==='o'?' o':'')+'">'+E(p[0])+': <b>'+E(p[1])+'</b></div>'}).join('')
+     +'</div></div>';
+  });
+  h+='<button type="button" class="trkbtn" data-trkreset="'+k+'">تصفير تقدم '+m.n+'</button>'
+   +'<div class="trkask" data-trkask="'+k+'" style="display:none"><p>هيتشال علامة «تم» من كل أيام '+m.n+'، وهتبدأ من الأول. متأكد؟</p>'
+   +'<div class="two"><button type="button" class="trkbtn" data-trkyes="'+k+'">أيوة، صفّر</button><button type="button" class="trkbtn c" data-trkno="'+k+'">لأ، رجّعني</button></div></div>';
+  return h;
+}
+function paint(scroll){
+  var el=g('t-track');if(!el)return;
+  var st=load();buildAll(st);
+  el.innerHTML=CSS+summary(st)+chips(st)+'<div id="trklist">'+listHtml(st,cur)+'</div>';
+  if(scroll&&!scrolled[cur]){
+    var t=el.querySelector('.trkrow.today');
+    if(t&&t.scrollIntoView){scrolled[cur]=1;setTimeout(function(){try{t.scrollIntoView({block:'center'})}catch(e){}},200)}
+  }
+}
+function repaintList(){
+  var st=load(),box=g('trklist');
+  if(box)box.innerHTML=listHtml(st,cur);
+  var root=g('t-track');if(!root)return;
+  var head=root.querySelector('.trkhero'),s=stat(st,cur);
+  if(head){var b=head.querySelector('.big b'),sp=head.querySelector('.big span'),bar=head.querySelector('.trkbar i');
+    if(b)b.textContent=ar(s.pct)+'٪';if(sp)sp.textContent=ar(s.done)+' من '+ar(s.total)+' · باقي '+ar(s.left);if(bar)bar.style.width=s.pct+'%'}
+  Array.prototype.forEach.call(root.querySelectorAll('[data-trkgo]'),function(c){
+    var k=c.getAttribute('data-trkgo'),ss=stat(st,k);
+    c.innerHTML=META[k].ic+' '+META[k].n+' · '+ar(ss.pct)+'٪';c.classList.toggle('on',k===cur)});
+  var allDone=0,allTotal=0;ORD.forEach(function(k){var ss=stat(st,k);allDone+=ss.done;allTotal+=ss.total});
+  var p=allTotal?Math.round(allDone*100/allTotal):0,bb=head&&head.querySelector('.big b');
+  if(bb){bb.textContent=ar(p)+'٪';var s2=head.querySelector('.big span'),br=head.querySelector('.trkbar i');
+    if(s2)s2.textContent=ar(allDone)+' من '+ar(allTotal)+' ورد · باقي '+ar(allTotal-allDone);if(br)br.style.width=p+'%'}
+}
+document.addEventListener('click',function(e){
+  var t=e.target;if(!t||!t.closest||!t.closest('#t-track'))return;
+  var go=t.closest('[data-trkgo]'),rs=t.closest('[data-trkreset]'),ys=t.closest('[data-trkyes]'),no=t.closest('[data-trkno]'),ap=t.closest('[data-trkapply]');
+  if(go){var k=go.getAttribute('data-trkgo');if(k!==cur){cur=k;paint(true)}return}
+  if(ap){var ka=ap.getAttribute('data-trkapply'),inp=document.querySelector('[data-trkgin="'+ka+'"]');
+    var v=inp?Math.round(+inp.value):0;
+    if(!(v>=1)){alert('اكتب عدد أيام صحيح.');return}
+    if(v>1200)v=1200;
+    var st=load();st.goal[ka]=v;if(ka==='hifz')st.goal.rev=v;save(st);
+    if(ka==='hifz'&&cur==='rev'){}else{}
+    paint(false);return}
+  if(rs){var a=document.querySelector('[data-trkask="'+rs.getAttribute('data-trkreset')+'"]');if(a)a.style.display='block';rs.style.display='none';return}
+  if(no){var k2=no.getAttribute('data-trkno');var a2=document.querySelector('[data-trkask="'+k2+'"]');if(a2)a2.style.display='none';var r2=document.querySelector('[data-trkreset="'+k2+'"]');if(r2)r2.style.display='block';return}
+  if(ys){var k3=ys.getAttribute('data-trkyes'),st2=load();if(st2.done[k3])delete st2.done[k3];save(st2);paint(false);return}
+});
+document.addEventListener('change',function(e){
+  var t=e.target;if(!t||!t.getAttribute||t.getAttribute('data-trkk')===null)return;
+  var k=t.getAttribute('data-trkk'),d=t.getAttribute('data-trkday'),st=load();
+  if(!st.done[k]||typeof st.done[k]!=='object')st.done[k]={};
+  if(t.checked)st.done[k][d]=1;else delete st.done[k][d];
+  save(st);
+  var row=t.closest('.trkrow');if(row){row.classList.toggle('done',!!t.checked);var lb=row.querySelector('.trkck label');if(lb)lb.textContent=t.checked?'✓':'○'}
+  repaintList();
+});
+try{var _os=window.show;window.show=function(t){_os.apply(this,arguments);if(t==='track')setTimeout(function(){paint(true)},60)}}catch(e){}
+paint(false);
+window.__trk={data:function(){return TRACK},key:KEY,paint:paint,cur:function(){return cur}};
 })();
 </script>
 
