@@ -53,6 +53,7 @@ def collect(max_pages=40):
 
 A = re.compile(r'تفسير\s+سورة\s+(.+?)\s+للأطفال\s*\|\s*الجزء\s*([0-9٠-٩]+)')
 B = re.compile(r'تفسير\s+القرآن\s+للأطفال\s*\|\s*الجزء\s*([0-9٠-٩]+)\s*\|\s*سورة\s+(.+?)\s*\|')
+D = re.compile(r'تفسير\s+سورة\s+(.+?)\s+للأطفال\s*[—\-|:]\s*الجزء\s*([0-9٠-٩]+)\s*من\s*([0-9٠-٩]+)')
 C = re.compile(r'تفسير\s+سورة\s+([^|\n]+?)\s+للأطفال')
 FULL = 'السورة كاملة'
 
@@ -65,14 +66,22 @@ def parse(posts):
         if m:
             name, lab = m.group(1).strip(), 'الجزء %d' % num(m.group(2))
         else:
-            m = B.search(t)
+            m = D.search(t)
             if m:
-                name, lab = m.group(2).strip(), 'الجزء %d' % num(m.group(1))
+                name = m.group(1).strip()
+                lab = 'الجزء %d من %d' % (num(m.group(2)), num(m.group(3)))
             else:
-                m = C.search(t)
-                if not m:
-                    continue
-                name, lab, full = m.group(1).strip(), FULL, True
+                m = B.search(t)
+                if m:
+                    name, lab = m.group(2).strip(), 'الجزء %d' % num(m.group(1))
+                else:
+                    m = C.search(t)
+                    if not m:
+                        continue
+                    tail = t[m.end():m.end() + 40]
+                    if 'الجزء' in tail:
+                        continue
+                    name, lab, full = m.group(1).strip(), FULL, True
         part = {'label': lab, 'tg': 'https://t.me/%s/%d' % (CH, pid), 'pid': pid}
         if full:
             part['full'] = True
@@ -222,11 +231,17 @@ def main():
         # حماية: القناة ساعات بتعيد نشر نفس الجزء ببوست جديد (نفس اللابل، لينك مختلف)
         # فبنمنع أي لابل مكرر جوه السورة الواحدة — الأصلي بيفضل والمعروض مايتكررش
         labs = {p.get('label') for p in cur['parts']}
-        for p in v['parts']:
-            if p['tg'] not in tgs and p['label'] not in labs:
-                cur['parts'].append({'label': p['label'], 'tg': p['tg']})
-                labs.add(p['label'])
-                added_p += 1
+        newps = [p for p in v['parts'] if p['tg'] not in tgs and p['label'] not in labs]
+        # إعادة نشر بسلسلة أجزاء مرقّمة («الجزء P من T») أحدث من كل الظاهر → القديم يتخفي والجديد يبقى أساسي
+        if newps and all(' من ' in p['label'] for p in newps) and vis and \
+                max(pnum(p.get('tg')) for p in vis) < min(p['pid'] for p in newps):
+            for p in vis:
+                p['hidden'] = True
+            upd.append(cur['name'])
+        for p in newps:
+            cur['parts'].append({'label': p['label'], 'tg': p['tg']})
+            labs.add(p['label'])
+            added_p += 1
     print('قناة: %d بوست · %d سورة · %d جزء' % (len(posts), len(ch), sum(len(v['parts']) for v in ch.values())))
     print('سور جديدة: %d · أجزاء جديدة: %d · تحديث لينك: %d' % (len(added_s), added_p, len(upd)))
     if added_s:
