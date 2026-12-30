@@ -278,6 +278,7 @@ nav{bottom:var(--nvoff,0px)!important;transform:translateZ(0)}
   <section class="tab" id="t-certs"></section>
   <section class="tab" id="t-hifz"></section>
   <section class="tab" id="t-track"></section>
+  <section class="tab" id="t-rev"><iframe src="review.html" loading="lazy" title="جدول المراجعة اليومي" style="width:100%;height:calc(100vh - 132px);min-height:520px;border:0;border-radius:14px;background:#000;display:block"></iframe></section>
   <section class="tab" id="t-salah"></section>
   <section class="tab" id="t-more"></section>
   <section class="tab" id="t-ram"></section>
@@ -298,7 +299,7 @@ nav{bottom:var(--nvoff,0px)!important;transform:translateZ(0)}
   <button data-t="kids"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9.5h.01M15 9.5h.01"/></svg>الأطفال</button>
   <button data-t="pod"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>بودكاست</button>
   <button data-t="fav"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.6-9.3-9A5.3 5.3 0 0 1 12 6a5.3 5.3 0 0 1 9.3 6c-2.3 4.4-9.3 9-9.3 9z"/></svg>مفضلتي</button>
-  <button data-t="track"><svg viewBox="0 0 24 24"><path d="M9 11l2 2 4-4"/><path d="M5 4h14v16H5z"/></svg>متابعتي</button>
+  <button data-t="track"><svg viewBox="0 0 24 24"><path d="M9 11l2 2 4-4"/><path d="M5 4h14v16H5z"/></svg>متابعتي</button><button data-t="rev"><svg viewBox="0 0 24 24"><path d="M8 3v3M16 3v3M4 8h16M5 5h14v16H5z"/><path d="M9 13l2 2 4-4"/></svg>المراجعة</button>
   <button data-t="salah"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>الصلاة</button>
   <button data-t="certs"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M8.5 13.5L7 22l5-2.6L17 22l-1.5-8.5"/></svg>شهاداتي</button>
   <button data-t="more"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>المزيد</button>
@@ -994,7 +995,7 @@ function renderHome(){seedNew();
    +'<a class="tile" data-go="pray"><b>تعليم الصلاة للأطفال</b><span>خطوة بخطوة بالصور والكتابة</span></a>'
    +'<a class="tile" data-go="certs"><b>شهاداتي</b><span>شهادة لأي سؤال أو إنجاز + تحميل PDF</span></a>'
    +'<a class="tile" data-go="hifz"><b>تحفيظ القرآن</b><span>خطة يومية بالصفحة والآية</span></a>'
-   +'<a class="tile" data-go="track"><b>متابعتي</b><span>التفسير والحفظ والمراجعة والقصص — علامة «تم» وشريط تقدم</span></a>'
+   +'<a class="tile" data-go="track"><b>متابعتي</b><span>التفسير والحفظ والمراجعة والقصص — علامة «تم» وشريط تقدم</span></a>'    +'<a class="tile" data-go="rev"><b>جدول المراجعة اليومي</b><span>احفظ النهاردة وراجع المستحق — يوم، ٣ أيام، أسبوع، شهر</span></a>'
    +'<a class="tile" data-go="ram"><b>رمضان</b><span>عدّاد، ختمة 30 يوم، أدعية</span></a>'
    +'<a class="tile" data-go="salah"><b>الصلاة والتذكير</b><span>مواقيت، قبلة، أذان وتنبيهات</span></a>'
    +'<a class="tile" href="player.html"><b>المشغل بدون نت</b><span>كمّل من حيث وقفت</span></a>'
