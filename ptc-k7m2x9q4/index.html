@@ -468,6 +468,11 @@ html.dark .drwov{background:rgba(0,0,0,.62)}
 .accr b{display:block;font-size:12px;color:var(--tx)}
 .accr span{font-size:9.5px;color:var(--mut);direction:ltr;display:block;text-align:right}
 .accbadge{font-size:9.5px;font-weight:800;color:var(--pri);background:var(--pri-soft);border-radius:20px;padding:3px 8px}
+.accout{display:block;width:100%;margin-top:10px;padding:13px;border-radius:12px;border:1px solid #DC2626;
+  background:#DC2626;color:#fff;font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer;text-align:center}
+.accout:active{opacity:.85}
+.accout.gray{background:transparent;color:#DC2626;border-color:rgba(220,38,38,.35)}
+.accnote{font-size:10.5px;color:var(--mut);margin-top:8px;line-height:1.7}
 
 /* ---- dark mode contrast: keypad + inputs + placeholders ---- */
 html.dark{--mut2:#A9A6A0}
@@ -7047,7 +7052,16 @@ function accList(){
 function accView(){
   var A = accList(), a = drwAcct();
   var h = '<div class="accwrap"><div class="ptitle">تبديل الحساب</div>';
-  h += '<div class="acccard"><div class="accn">' + esc(a.n) + '</div><div class="accs">' + esc(a.s) + '</div></div>';
+  var se = accSess();
+  if (se){
+    h += '<div class="acccard"><div class="accn">' + esc(se.email) + '</div>' +
+      '<div class="accs">' + (se.editor ? 'محرر — يقدر يعدل ويرفع' : 'مشاهدة فقط — ممنوع يعدل') + '</div></div>' +
+      '<button class="accout" onclick="accLogout()">تسجيل خروج</button>' +
+      '<div class="accnote">بعد الخروج هترجع لشاشة الدخول وتقدر تدخل بالإيميل والباسورد اللي عايزه. ' +
+      (se.editor ? '' : 'الحساب الحالي للمشاهدة؛ عشان تعدل ادخل بحساب المكتب.') + '</div>';
+  } else {
+    h += '<div class="acccard"><div class="accn">' + esc(a.n) + '</div><div class="accs">' + esc(a.s) + '</div></div>';
+  }
   h += '<div class="accsec">الحسابات المحفوظة</div>';
   if (!A.list.length) h += '<div class="accempty">مفيش حسابات مضافة. ضيف حساب من تحت.</div>';
   A.list.forEach(function(x){
@@ -7063,6 +7077,24 @@ function accView(){
     '<div class="ofhint" style="margin-top:10px">ده أساس بس: الأكونت بيتحفظ على الجهاز وتقدر تنقل بينهم. الربط الفعلي (دخول وخروج وبيانات كل حساب) بيتظبط لما نوع الحسابات يتحدد.</div>' +
     '</div>';
   return h;
+}
+function accSess(){
+  try {
+    if (typeof SB !== 'undefined' && SB && SB.sess && SB.sess.email){
+      return { email: SB.sess.email, editor: !!window.IS_EDITOR };
+    }
+  } catch(e){}
+  return null;
+}
+function accLogout(){
+  var se = accSess();
+  var dirty = false;
+  try { dirty = (typeof sbLS === 'function' && sbLS('sonbol_ov_dirty') === '1'); } catch(e){}
+  var m = 'هتخرج من الحساب' + (se ? ' (' + se.email + ')' : '') + '.\n' +
+    'عشان تدخل تاني هتحتاج الإيميل والباسورد.';
+  if (dirty) m += '\n\n⚠ فيه تعديلات لسه ماترفعتش للسيرفر. اعمل «مزامنة» الأول لو عايز تحتفظ بيها.';
+  if (!window.confirm(m)) return;
+  try { sbLogout(true); } catch(e){ location.reload(); }
 }
 function accAdd(){
   var n = el('accName'), i = el('accId');
