@@ -1,4 +1,4 @@
-const C='hub-shell-v19';
+const C='hub-shell-v20';
 const Q='/app/quran-uthmani.json';
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.add(new Request('/app/hub.html',{cache:'reload'}))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('hub-shell-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
