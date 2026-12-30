@@ -1,5 +1,5 @@
 /* بصائر — service worker موحّد: الصفحات والنصوص والمصحف والقرآن والخطوط + وسائط محفوظة */
-const VERSION = 'v322';
+const VERSION = 'v323';
 const SHELL = 'qasas-shell-' + VERSION;
 const MEDIA = 'qasas-media-v1';
 const VIDEO = 'qasas-video-v1';
@@ -9,7 +9,7 @@ const SHELL_FILES = [
   '/app/mushaf-pages.html', '/app/mushaf.html', '/app/quran.html',
   '/app/podcast.html', '/app/podcast-tafsir.html', '/app/podcast-sira.html',
   '/app/offline.html', '/app/prophets-map.html', '/app/prophets-timeline.html',
-  '/app/kids-videos.html', '/app/kids-plan.html', '/app/hifz.html',
+  '/app/kids-videos.html', '/app/kids-plan.html', '/app/hifz.html', '/app/review.html',
   '/app/data.json', '/app/feed-stories.xml', '/app/hub-bg.css',
   '/app/hub.webmanifest', '/app/manifest.webmanifest', '/app/player-manifest.json',
   '/app/player-192.png', '/app/player-512.png', '/app/player-maskable-512.png',
