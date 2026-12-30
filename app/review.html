@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>جدول المراجعة اليومي — بصائر</title>
+<meta name="theme-color" content="#000000">
+<style>
+:root{--bg:#000;--card:#121212;--gold:#d4af37;--line:#2a2415;--txt:#f5efdc;--mut:#a79d82;--ok:#34a853}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:Tahoma,"Segoe UI","Noto Naskh Arabic",Arial,sans-serif;line-height:1.6;padding:14px 12px calc(90px + env(safe-area-inset-bottom))}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:20px;margin:6px 0 2px;color:var(--gold);font-weight:700}
+.sub{color:var(--mut);font-size:13px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.card h2{font-size:16px;margin:0 0 10px;color:var(--gold);display:flex;align-items:center;gap:8px;justify-content:space-between}
+.card h2 .tag{font-size:11px;color:var(--mut);border:1px solid var(--line);border-radius:20px;padding:2px 9px;font-weight:400}
+.hero{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.hero div{background:#0b0b0b;border:1px solid var(--line);border-radius:12px;padding:9px 4px}
+.hero b{display:block;font-size:19px;color:var(--gold)}
+.hero span{font-size:11px;color:var(--mut)}
+.bar{height:8px;background:#0b0b0b;border:1px solid var(--line);border-radius:20px;overflow:hidden;margin:10px 0 4px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#7a5a0a,var(--gold));width:0}
+.barlbl{display:flex;justify-content:space-between;font-size:11px;color:var(--mut)}
+.sur{font-size:17px;color:var(--txt);font-weight:700;margin:2px 0 6px}
+.sur small{color:var(--gold);font-weight:400;font-size:13px}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
+.steps button{flex:1 1 auto;min-width:calc(50% - 6px);background:#0b0b0b;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:9px 8px;font:inherit;font-size:13px;cursor:pointer}
+.steps button.on{border-color:var(--gold);color:var(--gold)}
+.steps button:disabled{opacity:.45}
+.ayah{border-top:1px solid var(--line);padding:9px 0;display:flex;gap:10px;align-items:flex-start}
+.ayah:first-of-type{border-top:0}
+.ayah .n{color:var(--gold);font-size:12px;min-width:26px;padding-top:5px}
+.ayah .t{flex:1;font-size:16px;line-height:2.1;transition:filter .2s}
+.ayah.hide .t{filter:blur(7px);user-select:none}
+.ayah .p{background:#0b0b0b;border:1px solid var(--line);color:var(--gold);border-radius:9px;width:34px;height:34px;cursor:pointer;font-size:14px}
+.ayah .p.playing{border-color:var(--gold)}
+.btns{display:flex;gap:8px;margin-top:12px}
+.btn{flex:1;background:var(--gold);color:#111;border:0;border-radius:11px;padding:12px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line);font-weight:400}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding:9px 0}
+.row:first-of-type{border-top:0}
+.row .l{flex:1}
+.row .l b{display:block;font-size:14px}
+.row .l span{font-size:11px;color:var(--mut)}
+.row .l span.late{color:#e5a53a}
+.row .ok{background:#0b0b0b;border:1px solid var(--gold);color:var(--gold);border-radius:9px;padding:7px 12px;font:inherit;font-size:12px;cursor:pointer}
+.empty{color:var(--mut);font-size:13px;text-align:center;padding:10px 0}
+.streak{display:flex;gap:4px;justify-content:space-between;margin-top:6px}
+.streak i{flex:1;height:22px;border-radius:5px;background:#0b0b0b;border:1px solid var(--line);position:relative}
+.streak i.on{background:var(--gold);border-color:var(--gold)}
+.streak i em{position:absolute;bottom:-15px;left:0;right:0;text-align:center;font-size:8px;color:var(--mut);font-style:normal}
+.cfg{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--mut)}
+.cfg select,.cfg input{background:#0b0b0b;color:var(--txt);border:1px solid var(--line);border-radius:9px;padding:7px;font:inherit;font-size:13px}
+.foot{text-align:center;color:var(--mut);font-size:11px;margin-top:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>جدول المراجعة اليومي</h1>
+<div class="sub" id="today">—</div>
+
+<div class="card">
+  <div class="hero">
+    <div><b id="hToday">٠</b><span>حفظ النهاردة</span></div>
+    <div><b id="hRev">٠</b><span>مراجعة النهاردة</span></div>
+    <div><b id="hTotal">٠</b><span>إجمالي المحفوظ (آية)</span></div>
+  </div>
+  <div class="bar"><i id="bar"></i></div>
+  <div class="barlbl"><span id="barLbl">٠٪</span><span id="streakLbl">السلسلة: ٠ يوم</span></div>
+  <div class="streak" id="streak"></div>
+</div>
+
+<div class="card" id="hifzCard">
+  <h2>احفظ النهاردة <span class="tag" id="hifzTag">—</span></h2>
+  <div class="sur" id="hifzSur">—</div>
+  <div class="steps">
+    <button data-step="1">١ · اسمع المنشاوي</button>
+    <button data-step="2">٢ · نظر ×٥</button>
+    <button data-step="3">٣ · غيب ×٥</button>
+    <button data-step="4">٤ · اربط النهايات</button>
+  </div>
+  <div id="ayahs"></div>
+  <div class="btns">
+    <button class="btn" id="doneHifz">خلصت حفظ النهاردة</button>
+    <button class="btn ghost" id="skipHifz">تخطّي</button>
+  </div>
+</div>
+
+<div class="card">
+  <h2>راجع النهاردة <span class="tag" id="revTag">—</span></h2>
+  <div id="revList"></div>
+</div>
+
+<div class="card">
+  <h2>الخطة</h2>
+  <div class="cfg">
+    <label>ابدأ من سورة
+      <select id="cfgSur"></select>
+    </label>
+    <label>آيات في اليوم
+      <input id="cfgPer" type="text" value="٥" inputmode="numeric">
+    </label>
+  </div>
+  <div class="btns"><button class="btn ghost" id="saveCfg">حفظ الخطة</button></div>
+</div>
+
+<div class="foot">صدقة جارية عن د/أسماء سنبل<br>Eng /Mahmoud Sonbol</div>
+</div>
+
+<script>
+var KEY='hub_rev_v1', TKEY='hub_track_v1', Q=null, cur=null, STAGES=[1,3,7,30], STEPNAMES={1:'سماع',2:'نظر',3:'غيب',4:'نهايات'};
+var audio=new Audio(), playing=null;
+
+function ar(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
+function p3(n){n=String(n);while(n.length<3)n='0'+n;return n}
+function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function addDays(iso,n){var d=new Date(iso+'T00:00:00');d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function diffDays(a,b){return Math.round((new Date(b+'T00:00:00')-new Date(a+'T00:00:00'))/86400000)}
+function load(k,def){try{var v=JSON.parse(localStorage.getItem(k));return v&&typeof v==='object'?v:def}catch(e){return def}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+
+var S=load(KEY,null)||{v:1,plan:{s:1,a:1,per:5},units:[],log:{}};
+if(!S.plan)S.plan={s:1,a:1,per:5};
+if(!S.units)S.units=[];
+if(!S.log)S.log={};
+
+function track(){return load(TKEY,{done:{},goal:{},rec:{}})}
+function markTrack(kind,day){var t=track();t.done=t.done||{};t.done[kind]=t.done[kind]||{};t.done[kind][day]=1;save(TKEY,t)}
+
+function surahByNum(n){return Q&&Q[n-1]?Q[n-1]:null}
+
+function planRange(){
+  var s=S.plan.s, a=S.plan.a, per=S.plan.per;
+  var sur=surahByNum(s); if(!sur) return null;
+  if(a>sur.a.length){s++;a=1;S.plan.s=s;S.plan.a=a;save(KEY,S);sur=surahByNum(s);if(!sur)return null}
+  var to=Math.min(a+per-1,sur.a.length);
+  return {s:s,name:sur.name,from:a,to:to,total:sur.a.length,ayahs:sur.a.slice(a-1,to)};
+}
+
+function dueList(){
+  var t=today(), out=[];
+  for(var i=0;i<S.units.length;i++){
+    var u=S.units[i]; if(u.st>=STAGES.length) continue;
+    var due=addDays(u.d,STAGES[u.st]);
+    if(due<=t) out.push({u:u,due:due,late:diffDays(due,t),stage:u.st});
+  }
+  out.sort(function(x,y){return x.due<y.due?-1:x.due>y.due?1:0});
+  return out;
+}
+
+function streakDays(){
+  var t=today(), n=0, d=t;
+  while(true){
+    var L=S.log[d];
+    if(L&&(L.h||L.r)){n++;d=addDays(d,-1)} else break;
+  }
+  return n;
+}
+
+function renderToday(){
+  var d=new Date();
+  var days=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+  var months=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  document.getElementById('today').textContent=days[d.getDay()]+' '+ar(d.getDate())+' '+months[d.getMonth()]+' '+ar(d.getFullYear());
+}
+
+function renderHero(){
+  var t=today(), L=S.log[t]||{}, due=dueList();
+  document.getElementById('hToday').textContent=ar(L.h?1:0);
+  document.getElementById('hRev').textContent=ar(L.r||0);
+  var total=0; for(var i=0;i<S.units.length;i++) total+=S.units[i].to-S.units[i].from+1;
+  document.getElementById('hTotal').textContent=ar(total);
+  var need=1+due.length, got=(L.h?1:0)+(L.r||0), pct=need?Math.min(100,Math.round(got/need*100)):0;
+  document.getElementById('bar').style.width=pct+'%';
+  document.getElementById('barLbl').textContent=ar(pct)+'٪ من جدول النهاردة';
+  document.getElementById('streakLbl').textContent='السلسلة: '+ar(streakDays())+' يوم';
+  var st='', t2=today();
+  for(var k=13;k>=0;k--){
+    var dd=addDays(t2,-k), LL=S.log[dd]||{};
+    st+='<i class="'+(LL.h||LL.r?'on':'')+'"><em>'+ar(parseInt(dd.slice(8),10))+'</em></i>';
+  }
+  document.getElementById('streak').innerHTML=st;
+  document.getElementById('revTag').textContent=due.length?ar(due.length)+' مستحق':'مفيش';
+  document.getElementById('hifzTag').textContent=ar(S.plan.per)+' آية/يوم';
+}
+
+function renderHifz(){
+  cur=planRange();
+  var box=document.getElementById('ayahs'), sur=document.getElementById('hifzSur');
+  if(!cur){sur.textContent='خلصت المصحف كله';box.innerHTML='';return}
+  sur.innerHTML='سورة '+cur.name+' <small>· الآيات من '+ar(cur.from)+' إلى '+ar(cur.to)+' (من '+ar(cur.total)+')</small>';
+  var h='';
+  for(var i=0;i<cur.ayahs.length;i++){
+    h+='<div class="ayah" data-i="'+i+'"><span class="n">'+ar(cur.from+i)+'</span>'+
+       '<span class="t">'+cur.ayahs[i]+'</span>'+
+       '<button class="p" data-play="'+i+'" aria-label="شغّل">▶</button></div>';
+  }
+  box.innerHTML=h;
+  box.querySelectorAll('[data-play]').forEach(function(b){
+    b.addEventListener('click',function(){playAyah(cur.s,cur.from+parseInt(b.getAttribute('data-play'),10),b)});
+  });
+  // reset step buttons
+  document.querySelectorAll('.steps button').forEach(function(b){b.classList.remove('on');b.disabled=false});
+}
+
+function playAyah(s,a,btn){
+  if(playing){playing.classList.remove('playing')}
+  playing=btn; if(btn)btn.classList.add('playing');
+  audio.src='https://everyayah.com/data/Minshawy_Murattal_128kbps/'+p3(s)+p3(a)+'.mp3';
+  audio.play().catch(function(){});
+}
+audio.addEventListener('ended',function(){
+  if(playing)playing.classList.remove('playing');
+  playing=null;
+});
+
+function renderRev(){
+  var list=dueList(), box=document.getElementById('revList');
+  if(!list.length){box.innerHTML='<div class="empty">مفيش مراجعة مستحقة النهاردة — ارتاح أو قدّم اللي بكرة.</div>';return}
+  var h='';
+  for(var i=0;i<list.length;i++){
+    var it=list[i], u=it.u, sur=surahByNum(u.s);
+    var label=STAGES[it.stage]===1?'مراجعة اليوم اللي بعده':STAGES[it.stage]===3?'مراجعة ٣ أيام':STAGES[it.stage]===7?'مراجعة أسبوع':'مراجعة شهر';
+    h+='<div class="row" data-u="'+u.id+'"><div class="l"><b>سورة '+(sur?sur.name:u.s)+' — الآيات من '+ar(u.from)+' إلى '+ar(u.to)+'</b>'+
+       '<span class="'+(it.late>0?'late':'')+'">'+label+(it.late>0?' · متأخر '+ar(it.late)+' يوم':'')+'</span></div>'+
+       '<button class="ok" data-ok="'+u.id+'">تم</button></div>';
+  }
+  box.innerHTML=h;
+  box.querySelectorAll('[data-ok]').forEach(function(b){
+    b.addEventListener('click',function(){doReview(b.getAttribute('data-ok'))});
+  });
+}
+
+function doReview(id){
+  var t=today();
+  for(var i=0;i<S.units.length;i++){
+    if(S.units[i].id===id){S.units[i].st++;break}
+  }
+  S.log[t]=S.log[t]||{}; S.log[t].r=(S.log[t].r||0)+1;
+  save(KEY,S); markTrack('rev',t);
+  renderHero(); renderRev();
+}
+
+function doHifz(){
+  if(!cur) return;
+  var t=today();
+  var u={id:'u'+Date.now(),s:cur.s,from:cur.from,to:cur.to,d:t,st:0};
+  S.units.push(u);
+  S.plan.a=cur.to+1;
+  if(S.plan.a>cur.total){S.plan.s=cur.s+1;S.plan.a=1}
+  S.log[t]=S.log[t]||{}; S.log[t].h=1;
+  save(KEY,S); markTrack('hifz',t);
+  renderHero(); renderHifz(); renderRev();
+}
+
+function skipHifz(){
+  if(!cur) return;
+  S.plan.a=cur.to+1;
+  if(S.plan.a>cur.total){S.plan.s=cur.s+1;S.plan.a=1}
+  save(KEY,S); renderHifz();
+}
+
+function fillCfg(){
+  var sel=document.getElementById('cfgSur'), h='';
+  if(Q) for(var i=0;i<Q.length;i++) h+='<option value="'+(i+1)+'">'+Q[i].name+'</option>';
+  sel.innerHTML=h;
+  sel.value=String(S.plan.s||1);
+  document.getElementById('cfgPer').value=ar(S.plan.per||5);
+}
+
+document.querySelectorAll('.steps button').forEach(function(b){
+  b.addEventListener('click',function(){
+    var st=parseInt(b.getAttribute('data-step'),10);
+    if(st===1){
+      // play whole range in order
+      var i=0;
+      (function next(){
+        if(i>=cur.ayahs.length) return;
+        var btn=document.querySelector('[data-play="'+i+'"]');
+        playAyah(cur.s,cur.from+i,btn);
+        i++;
+        audio.onended=function(){setTimeout(next,700)};
+      })();
+      b.classList.add('on'); return;
+    }
+    if(st===2){document.querySelectorAll('.ayah').forEach(function(a){a.classList.remove('hide')});b.classList.add('on');return}
+    if(st===3){document.querySelectorAll('.ayah').forEach(function(a){a.classList.add('hide')});b.classList.add('on');return}
+    if(st===4){
+      var h='';
+      for(var i=0;i<cur.ayahs.length;i++){
+        var w=cur.ayahs[i].split(/\s+/); var tail=w.slice(-2).join(' ');
+        h+='<div class="row"><div class="l"><b>'+ar(cur.from+i)+'</b><span>'+tail+'</span></div></div>';
+      }
+      var box=document.getElementById('ayahs');
+      box.innerHTML=h+'<div class="btns"><button class="btn ghost" id="backAyahs">رجّع الآيات</button></div>';
+      document.getElementById('backAyahs').addEventListener('click',renderHifz);
+      b.classList.add('on'); return;
+    }
+  });
+});
+
+document.getElementById('doneHifz').addEventListener('click',doHifz);
+document.getElementById('skipHifz').addEventListener('click',skipHifz);
+document.getElementById('saveCfg').addEventListener('click',function(){
+  var s=parseInt(document.getElementById('cfgSur').value,10)||1;
+  var raw=document.getElementById('cfgPer').value.replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)});
+  var p=Math.max(1,Math.min(20,parseInt(raw,10)||5));
+  S.plan.s=s; S.plan.a=1; S.plan.per=p; save(KEY,S);
+  renderHero(); renderHifz();
+});
+
+fetch('quran-uthmani.json').then(function(r){return r.json()}).then(function(j){
+  Q=j.surahs;
+  renderToday(); renderHero(); renderHifz(); renderRev(); fillCfg();
+}).catch(function(){
+  document.getElementById('hifzSur').textContent='محتاج تحميل نص القرآن مرة واحدة (نت) وبعدها يشتغل أوفلاين.';
+});
+</script>
+</body>
+</html>
